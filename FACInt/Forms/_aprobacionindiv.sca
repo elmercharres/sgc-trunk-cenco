@@ -1,0 +1,805 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K2
+[CLASS] cform
+[CLASSLOC] ..\..\pagint\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmAprobacionIndiv
+[START PROPERTIES]
+Height = 387
+Width = 548
+DoCreate = .T.
+AutoCenter = .T.
+Caption = "Aprobación Individual de Cuota de ON"
+WindowType = 1
+grabadook = .F.
+acciondefault = NO TIENE
+Name = "frmAprobacionIndiv"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 9
+Proxyloader1.claseent = EntFinSucCC
+Proxyloader1.sistema = ACC
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If Not DoDefault()
+	Return .F.
+Endif
+With Thisform
+	IF USED("CuotasPendientes")
+* Cuota de ON
+		Select ("CuotasPendientes")
+		Locate FOR idON = Cuotas.idON AND idCuota = Cuotas.idCuota
+		.Caption = "Aprobación Individual de Cuota de ON"
+		.lblTitulo.Caption = "¿Confirma la emisión de una Nota de Débito por esta Cuota?"
+		.Proveedor.Value = Padl(CuotasPendientes.CodigoProv,6,'0') + ' ' + CuotasPendientes.RazonSocial
+		.Division.Value = Padl(CuotasPendientes.Division,1,'0') + ' ' + CuotasPendientes.Denominacion
+		.FormaPago.Value = CuotasPendientes.FormaPago
+		.FhCuota.Value = CuotasPendientes.FhCuota
+		.IdCuota.Value = CuotasPendientes.IdCuota
+		.Importe.Value = CuotasPendientes.Importe
+		.Nro.Value = CuotasPendientes.Nro
+		.DescMoneda.Value = CuotasPendientes.DescMoneda
+		.DescMotivo.Value = CuotasPendientes.DescMotivo
+		.DescTipoOn.Value = CuotasPendientes.DescTipoOn
+	EndIf
+	IF USED("NotasPendientes")
+* Débito o Crédito
+		IF Notas.idTipoComp	= TIPOCOMPNOTAS_CREMP
+			.Caption = "Aprobación Individual de Nota de Crédito"
+			.lblTitulo.Caption = "¿Confirma la emisión de esta Nota de Crédito?"
+		else
+			.Caption = "Aprobación Individual de Nota de Débito"
+			.lblTitulo.Caption = "¿Confirma la emisión de esta Nota de Débito?"
+		endif
+		Select ("NotasPendientes")
+		Locate FOR idTipoComp = Notas.idTipoComp AND idb = Notas.idb AND idNota = Notas.idNota
+	
+		.Proveedor.Value = Padl(NotasPendientes.CodigoProv,6,'0') + ' ' + NotasPendientes.RazonSocial
+		.Division.Value = Padl(NotasPendientes.Division,1,'0') + ' ' + NotasPendientes.Denominacion
+		.FormaPago.Value = NotasPendientes.FormaPago
+		.lblFecha.caption = "Fecha Vigencia"
+		.FhCuota.Value = NotasPendientes.FhVigencia
+		.Importe.Value = NotasPendientes.Importe
+		.lblIdentidad.caption = "Secuencia"
+		.Nro.Value = PADL(NotasPendientes.idTipocomp,2,'0') + '-' + PADL(NotasPendientes.cc,4,'0') + '-' + PADL(NotasPendientes.idNota,8,'0')
+		.IdCuota.Visible = .F.
+		.DescMoneda.Value = NotasPendientes.DescMoneda
+		.lblMotivo.caption = "Motivo"
+		.DescMotivo.Value = NotasPendientes.DescMotivo
+		.lblTipo.Caption = "Observación"
+		.DescTipoOn.Value = NotasPendientes.Descrip
+	EndIf
+	IF USED("FacCliPendAprob")
+* Facturas
+
+		IF FacturasIndiv.idTipoComp	= TIPOCOMPFACTURAS
+			.Caption = "Aprobación Individual de Comprobantes"
+			.lblTitulo.Caption = "¿Confirma la aprobación de este comprobante?"
+		endif
+
+		Select ("FacCliPendAprob")
+		Locate FOR idTipoCompInt = FacturasIndiv.idTipoComp AND idbCompInt = FacturasIndiv.idb AND idMovInt= FacturasIndiv.idFact
+	
+		.Clbl10 ="Cliente"
+		.Proveedor.Value = Padl(FacCliPendAprob.NroCliente,6,'0') + ' ' + FacCliPendAprob.DenominacionCliente
+		.Clbl9 ="Sucursal"	
+		.Division.Value = Padl(FacCliPendAprob.NumeroSucursal,3,'0') + ' ' + FacCliPendAprob.DescripSucursal
+
+		.FormaPago.Value = FacCliPendAprob.FormaPago
+		.lblFecha.caption = "Fecha Vigencia"
+		.FhCuota.Value = FacCliPendAprob.FhVto
+		.Importe.Value = FacCliPendAprob.Importe
+		.lblIdentidad.caption = "Secuencia"
+		.Nro.Value = PADL(FacCliPendAprob.idTipocompint,2,'0') + '-' + PADL(FacCliPendAprob.cc,4,'0') + '-' + PADL(FacCliPendAprob.idMovInt,8,'0')
+		.IdCuota.Visible = .F.
+		.DescMoneda.Value = FacCliPendAprob.DescMoneda
+		.lblMotivo.caption = "Motivo"
+		.DescMotivo.Value = FacCliPendAprob.DescripMotivo
+		.lblTipo.Caption = "Observación"
+		.DescTipoOn.Value = FacCliPendAprob.DescripTipoComp
+	EndIf
+
+
+	IF USED("DeudaAgrupada")
+		SELECT DeudaAgrupada
+		GO top
+		SCAN
+			DO CASE
+				CASE DeudaAgrupada.Tipo = 1
+					.Saldo1H.Value = DeudaAgrupada.SaldoHasta
+					.Saldo1T.Value = DeudaAgrupada.SaldoTotal
+				CASE DeudaAgrupada.Tipo = 2
+					.Saldo2H.Value = DeudaAgrupada.SaldoHasta
+					.Saldo2T.Value = DeudaAgrupada.SaldoTotal
+				CASE DeudaAgrupada.Tipo = 3
+					.Saldo3H.Value = DeudaAgrupada.SaldoHasta
+					.Saldo3T.Value = DeudaAgrupada.SaldoTotal
+			endcase
+		endscan
+	else
+		* No hay información de saldos para presentar
+		.Saldo1H.visible = .F.
+		.Saldo2H.visible = .F.
+		.Saldo3H.visible = .F.
+		.Saldo1T.visible = .F.
+		.Saldo2T.visible = .F.
+		.Saldo3T.visible = .F.
+		.lblSaldo1.visible = .F.
+		.lblSaldo2.visible = .F.
+		.lblSaldo3.visible = .F.
+		.lblSaldo4.visible = .F.
+		.lblSaldo5.visible = .F.
+		.lblSaldo6.visible = .F.
+	endif
+	.cmdAceptar.Enabled = .T.
+	.cmdCancelar.Enabled = .T.
+ENDWITH
+RETURN .t.
+ENDPROC
+PROCEDURE Unload
+If Not DoDefault()
+	Return .F.
+Endif
+Return (thisform.retorno)
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+grabadook
+retorno
+*aceptar 
+*cancelar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50P0OZP
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\..\pagint\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAceptar
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Top = 344
+Left = 196
+Enabled = .F.
+Name = "cmdAceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+Thisform.retorno = 'S'
+
+Thisform.GrabadoOk = .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50P0OZQ
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\..\pagint\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCancelar
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Top = 344
+Left = 280
+Name = "cmdCancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+Thisform.retorno = "N"
+
+Thisform.GrabadoOk = .T.
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\..\pagint\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTitulo
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+FontBold = .T.
+Caption = "¿Confirma la emisión de una Nota de Débito por esta Cuota?"
+Height = 15
+Left = 84
+Top = 12
+Width = 338
+TabIndex = 7
+Name = "lblTitulo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] FhCuota
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 420
+Top = 148
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "FhCuota"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q50
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFecha
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Fecha Cuota"
+Left = 336
+Top = 148
+Name = "lblFecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q51
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblIdentidad
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Cuota"
+Left = 24
+Top = 148
+Name = "lblIdentidad"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q52
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipo
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Tipo de ON"
+Height = 15
+Left = 24
+Top = 124
+Width = 55
+Name = "lblTipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q53
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl6
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Importe"
+Left = 24
+Top = 172
+Name = "Clbl6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMotivo
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Motivo ON"
+Left = 24
+Top = 196
+Name = "lblMotivo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q55
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl8
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Moneda"
+Left = 336
+Top = 172
+Name = "Clbl8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl9
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "División"
+Height = 15
+Left = 24
+Top = 72
+Width = 38
+Name = "Clbl9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q57
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl10
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Proveedor"
+Left = 24
+Top = 48
+Name = "Clbl10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSaldo4
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "  en esta región y esta división"
+Left = 36
+Top = 256
+Name = "lblSaldo4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q58
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Nro
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 148
+Width = 108
+DisabledBackColor = 255,255,255
+Name = "Nro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q59
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] idCuota
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 228
+Top = 148
+Width = 48
+DisabledBackColor = 255,255,255
+Name = "idCuota"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q5A
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Importe
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 108
+Top = 172
+Width = 108
+DisabledBackColor = 255,255,255
+Name = "Importe"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q5B
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] DescMoneda
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 420
+Top = 172
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "DescMoneda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q5C
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Proveedor
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+ControlSource = ""
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 48
+Width = 408
+DisabledBackColor = 255,255,255
+Name = "Proveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q5D
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] DescTipoOn
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 124
+Width = 408
+DisabledBackColor = 255,255,255
+Name = "DescTipoOn"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Division
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 72
+Width = 408
+DisabledBackColor = 255,255,255
+Name = "Division"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] DescMotivo
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 196
+Width = 408
+DisabledBackColor = 255,255,255
+Name = "DescMotivo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Saldo2T
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 420
+Top = 280
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "Saldo2T"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Saldo1T
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 420
+Top = 256
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "Saldo1T"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Saldo3T
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 420
+Top = 304
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "Saldo3T"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSaldo5
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "  en esta región por las otras divisiones"
+Left = 36
+Top = 280
+Name = "lblSaldo5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K0X5Q5H
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSaldo6
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "  con el resto de la(s) empresa(s)"
+Left = 36
+Top = 304
+Name = "lblSaldo6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K13G26H
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Saldo1H
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 278
+Top = 256
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "Saldo1H"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K13G26I
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Saldo2H
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 278
+Top = 280
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "Saldo2H"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K13G26J
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Saldo3H
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "99999999.99"
+Left = 278
+Top = 304
+Width = 96
+DisabledBackColor = 255,255,255
+Name = "Saldo3H"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSaldo1
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Deuda registrada por el proveedor"
+Left = 24
+Top = 232
+Name = "lblSaldo1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSaldo2
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 1
+Caption = " A la fecha"
+Height = 15
+Left = 314
+Top = 232
+Width = 60
+Name = "lblSaldo2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13K13G26X
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSaldo3
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 1
+Caption = "  Total"
+Height = 15
+Left = 479
+Top = 232
+Width = 37
+Name = "lblSaldo3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1FU0Y7EQ5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl7
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Caption = "Forma de Pago"
+Height = 15
+Left = 24
+Top = 98
+Width = 74
+Name = "Clbl7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1FU0Y7EQ6
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] FormaPago
+[PARENT] frmAprobacionIndiv
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 98
+Width = 408
+DisabledBackColor = 255,255,255
+Name = "FormaPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h¾NX‘Û6 ..\generalint\libs\strings.hÆO’’Û6 ..\libs\_facturacion.hÎPY‘Û6[END RESERVED1]
+[EOF]

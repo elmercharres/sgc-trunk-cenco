@@ -1,0 +1,324 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OR8MH
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession 
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OR8MI
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] formMedioPagoCotABM
+[START PROPERTIES]
+DoCreate = .T.
+Caption = "Cotización de Medios de Pago"
+acciondefault = Pag_MedioPagoCot_Consultar
+aliasdet = MedioPagoCotDet
+alias = MedioPagoCot
+entidaddefault = MedioPagoCot
+accionpost = Pag_MedioPagoCot_Consultar
+Name = "formMedioPagoCotABM"
+cmdAceptar.Top = 245
+cmdAceptar.Left = 129
+cmdAceptar.TabIndex = 2
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 245
+cmdCancelar.Left = 217
+cmdCancelar.TabIndex = 3
+cmdCancelar.Name = "cmdCancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdAgregar.Visible = .F.
+pgfSolapa.Page1.cmdAgregar.Name = "cmdAgregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 3
+pgfSolapa.Page1.grddetalle.Column1.ControlSource = "descrip"
+pgfSolapa.Page1.grddetalle.Column1.Width = 137
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.ControlSource = "moneda"
+pgfSolapa.Page1.grddetalle.Column2.Width = 140
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.ControlSource = "cotizacion"
+pgfSolapa.Page1.grddetalle.Column3.Width = 84
+pgfSolapa.Page1.grddetalle.Column3.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column3.DynamicCurrentControl = "iif(TomaCotizacionMoneda='S','Text2','Text1')"
+pgfSolapa.Page1.grddetalle.Column3.Format = "R"
+pgfSolapa.Page1.grddetalle.Column3.InputMask = "9999.99"
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Height = 192
+pgfSolapa.Page1.grddetalle.Highlight = .T.
+pgfSolapa.Page1.grddetalle.Left = 5
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.RecordSource = "MedioPagoCotDet"
+pgfSolapa.Page1.grddetalle.Top = 18
+pgfSolapa.Page1.grddetalle.Width = 384
+pgfSolapa.Page1.grddetalle.permitedobleclick = .T.
+pgfSolapa.Page1.grddetalle.hacerdobleclick = Iif(This.Parent.cmdModificar.Enabled = .T.,This.Parent.cmdModificar.Click(),.T.)
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdModificar.Visible = .F.
+pgfSolapa.Page1.cmdModificar.Name = "cmdModificar"
+pgfSolapa.Page1.cmdEliminar.Visible = .F.
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.Caption = "Cotización de Medios de Pago"
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 7
+pgfSolapa.Left = 5
+pgfSolapa.Width = 403
+pgfSolapa.Height = 257
+pgfSolapa.TabIndex = 1
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.TabIndex = 5
+Proxyloader1.claseent = MedioPagoCot
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE haycambios
+Return GetNextModified(0,ThisForm.AliasDet) # 0
+ENDPROC
+PROCEDURE Init
+Lparameters lcCodAcc
+
+Local lnacceso
+
+If !DoDefault(lcCodAcc) then
+	Return .F.
+Endif
+
+* Cotizacion
+Thisform.pxyCotizacion.Invocar(Thisform.resCotizacion, 'ListarVigente')
+If Not Empty(Thisform.pxyCotizacion.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCotizacion.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+
+* Agregar el valor de COTT en cursor de la grilla
+cAlias=Alias()
+Select COTTcValoracion
+Scan
+	Select MedioPagoCotDet
+	Replace Cotizacion With COTTcValoracion.ValorConv ;
+		For MedioPagoCotDet.IdMoneda = COTTcValoracion.IdMoneda And ;
+		MedioPagoCotDet.TomaCotizacionMoneda = "S"
+Endscan
+
+Select MedioPagoCotDet
+Tableupdate(.T.)
+*!*	Se para sobre el primer registro "Editable"
+Goto Top
+Locate For TomaCotizacionMoneda = "N"
+
+Select &cAlias
+Thisform.pgfSolapa.Page1.grddetalle.Column3.SetFocus
+
+If lcCodAcc = 'C'
+	Thisform.pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .T.
+Endif
+
+lnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", "Pag_MedioPagoCot_Actualizar" )
+If not IsNull(lnacceso)
+  if lnacceso = 'S'
+    Thisform.pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .F.
+  Else
+	Thisform.pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .T.    
+  endif  
+endif
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column1.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column2.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column3.Resize
+This.parent.resizecolumnas()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MC13H1E3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] formMedioPagoCotABM
+[START PROPERTIES]
+Caption = "pxyCotizacion"
+Left = 336
+Top = 276
+TabIndex = 6
+ZOrderSet = 30
+claseent = Valoracion
+claseres = ResCOTTCValoracionLista
+autoinvocmetodo = ListarVigente
+sistema = BOF
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OVCD8
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Caption = "Medio de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OVCD9
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OVCDA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Caption = "Moneda"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OVCDB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OVCDC
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Caption = "Cotización"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90OVCDD
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Format = "R"
+InputMask = "9999.99"
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .T.
+Endif
+If This.Value < 0
+	goPresentador.Mensaje( "El monto no puede ser menor a cero.",;
+		MB_ok + MB_IconExclamation, Informa )
+*!*	Pablo / 16-05-2002 (.18287.)
+*!*	Forzar a cero si el valor introducido es incorrecto
+	this.Value = 0
+	Return .F.
+Endif
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MC11028R
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Text2
+[PARENT] formMedioPagoCotABM.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Format = "R"
+InputMask = "9999.99"
+Left = 276
+Top = 276
+Name = "Text2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.hö'Âu½, ..\generalint\libs\strings.hþ(Èu½, ..\libs\pagos.h*lsá,[END RESERVED1]
+[EOF]

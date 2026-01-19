@@ -1,0 +1,637 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NLK5R
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NLK5S
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] Cform12
+[START PROPERTIES]
+DataSession = 1
+Top = 0
+Left = 1
+Height = 216
+Width = 476
+DoCreate = .T.
+Caption = "Solicitud de Generación de Asientos de Cierres"
+acciondefault = CIE_PA_AsientosSolicitar
+entidaddefault = PA
+accionpost = CIE_PA_AsientosSolicitar
+Name = "Cform12"
+Proxyloader1.Left = 396
+Proxyloader1.Top = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE procesar
+
+
+lnEmpresa = Thisform.cempresaregion.cboEmpresa.Value
+lnRegion = ThisForm.cempresaregion.cboRegion.Value
+
+Wait Window Nowait "Procesando...." 
+
+ldfechaD = thisform.cntfechas.cntfecha.txtdate.Value
+ldfechaH = thisform.cntfechas.cntfechah.txtdate.Value
+
+If Month(ldfechad) <> Month(ldfechah) or Year(ldfechad) <> Year(ldfechah)
+	lcConfirmar= "No puede ejecutarse el proceso para una fecha hasta mayor al último día del mes seleccionado"
+	goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+	Return .f.
+endif
+	
+
+*preguntar si desea correr el RXT
+If ldfechaH # ldfechaD
+	lcConfirmar="Se Solicitará la generación de los Asientos Contables correspondientes al período del " + Alltrim(Dtoc(ldFechaD)) + ;
+		" al " + Alltrim(Dtoc(ldFechaH))+ "."
+Else
+	lcConfirmar="Se Solicitará la generación de los Asientos Contables del día " + Alltrim(Dtoc(ldFechaH)) + "."
+Endif
+
+If goPresentador.Mensaje(lcConfirmar ,MB_YesNo+MB_IconQuestion,Informa) # 6
+	Return .F.
+EndIf
+
+ThisForm.pxyEntidad.Invocar( , "SolicitarxER", 5, lnEmpresa, lnRegion, ldFechaD, ldFechaH)
+
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+	Thisform.errwarning()
+	thisform.cmdprocesa.Enabled = .f.
+	Return .f.
+EndIf
+
+
+* avisar que el proceso ha terminado
+lcConfirmar=" La Solicitud se ha generado"
+goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+
+
+*Thisform.Requery()
+ThisForm.cmdprocesa.Enabled = .f.
+
+
+* Si le muestro o no el botón Procesar!
+
+thisform.permisoproc = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_PA_AsientosProc" ) = "S")
+thisform.cmdcorrerProc.Visible = thisform.permisoproc 
+
+Return .t.
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lcResultado
+
+
+If Empty(Thisform.cempresaregion.cboEmpresa.Value) or Empty(ThisForm.cempresaregion.cboRegion.Value)
+	lcConfirmar="Debe informar Empresa y Región"
+	goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+	Return .f.
+endif
+	
+lnEmpresa = Thisform.cempresaregion.cboEmpresa.Value
+lnRegion = ThisForm.cempresaregion.cboRegion.Value
+
+Thisform.Empresa=Thisform.cempresaregion.cboEmpresa.Value
+Thisform.Region=ThisForm.cempresaregion.cboRegion.Value
+
+
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "LeerProcEmpReg", 5, LnEmpresa, lnRegion)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyEntidad.Err)
+	Return .F.
+EndIf
+
+
+
+ENDPROC
+PROCEDURE Init
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.cmdprocesa.Enabled = .f.
+
+If not thisform.cempresaregion.invocarproxy()
+	Return .F.
+EndIf
+If !Empty(ThisForm.Err.Value)
+	ThisForm.ErrWarning( "No pudo armar la información de Empresa - Región", ThisForm.Err)
+	Return .F.
+EndIf
+
+thisform.cntFechas.cntFecha.txtDate.Value = ''	&&GoApp.GetSvrDate('D') -1
+thisform.cntFechas.cntfechah.txtdate.Value = ''	&&GoApp.GetSvrDate('D') -1
+
+thisform.cntfechas.txtfhproceso.Value = ''
+thisform.cntfechas.txtfhsolicitud.Value = ''
+
+thisform.permisoproc = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_PA_AsientosProc" ) = "S")
+*thisform.permisoproc = .t.
+
+
+thisform.cmdcorrerproc.Visible = thisform.permisoproc
+
+
+ThisForm.cmdprocesa.Enabled = .F.
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+empresa
+region
+lcvalorparc
+permisoproc
+*procesar 
+*invocarproxy 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOQO
+[CLASS] cmdaceptar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdTraer
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 59
+Left = 389
+Picture = ..\generalint\media\b_traer.jpg
+DownPicture = ..\generalint\media\b_traer_over.jpg
+DisabledPicture = ..\generalint\media\b_traer_off.jpg
+Name = "CmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If thisform.invocarproxy()
+	thisform.cntfechas.txtfhproceso.Value = ttod(PA.fhUltimoProceso)
+	thisform.cntfechas.txtfhsolicitud.value = ttod(Iif( empty(PA.fhUltimaSolic), pa.fhUltimoProceso, pa.fhUltimaSolic))
+	ThisForm.cntfechas.cntfecha.txtDate.Value = ttod(Iif( empty(PA.fhUltimaSolic), pa.fhUltimoProceso, pa.fhUltimaSolic)) +1
+	ThisForm.cntfechas.cntfechah.txtdate.Value = 	ThisForm.cntfechas.cntfecha.txtDate.Value 
+	If not empty(ThisForm.cntfechas.cntfecha.txtDate.Value) and not empty(ThisForm.cntfechas.cntfechah.txtdate.Value)
+		ThisForm.cmdprocesa.Enabled = .T.
+	endif
+endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOQY
+[CLASS] cmdaceptar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdProcesa
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 96
+Left = 389
+Picture = ..\media\b_solicitar.jpg
+DownPicture = ..\media\b_solicitar_over.jpg
+DisabledPicture = ..\media\b_solicitar_off.jpg
+ToolTipText = "Procesa"
+Name = "cmdProcesa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.procesar()
+Thisform.cmdtraer.Click()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOQZ
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdCerrar
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 156
+Left = 389
+Name = "CmdCerrar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOR0
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] cempresaregion
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 25
+Left = 14
+Width = 370
+Height = 60
+TabIndex = 0
+usatodas = .F.
+Name = "cempresaregion"
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.imgoblig = .T.
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.esobligatorio = .T.
+cboRegion.imgoblig = .T.
+cboRegion.Name = "cboRegion"
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Name = "lblRegion"
+cboCC.Left = 82
+cboCC.Top = 71
+cboCC.Visible = .F.
+cboCC.Name = "cboCC"
+lblCC.Left = 10
+lblCC.Top = 71
+lblCC.Visible = .F.
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Vartype (Thisform.Empresa) = 'N'
+	If Thisform.Empresa <> this.Value
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+
+ENDPROC
+PROCEDURE cboRegion.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Vartype (Thisform.Region) = 'N'
+	If Thisform.Region <> this.Value
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOR1
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 97
+Left = 12
+Width = 372
+Height = 83
+TabIndex = 4
+pccaption = Fechas
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOR2
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecha
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Top = 51
+Left = 63
+Width = 118
+Height = 18
+Enabled = .F.
+TabIndex = 2
+Name = "cntFecha"
+txtDate.Enabled = .F.
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Visible = .F.
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If This.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Value = GoApp.GetSvrDate('D') - 1
+EndIf
+
+thisform.cempregtipocc1.cntFechas.cntFechaH.txtDate.Value = this.Value
+
+If Vartype (Thisform.Fechadesde) = 'D' 
+	If Thisform.Fechadesde <> this.Value
+		
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+If not empty(ThisForm.cntfechas.cntfecha.txtDate.Value) and not empty(ThisForm.cntfechas.cntfechah.txtdate.Value)
+	ThisForm.cmdprocesa.Enabled = .T.
+Else
+	ThisForm.cmdprocesa.Enabled = .F.
+endif
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Parent.txtDate.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Parent.txtDate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NLK5R
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Caption = "Desde: "
+Left = 27
+Top = 51
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOR4
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CntFechaH
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Top = 51
+Left = 226
+TabIndex = 4
+Name = "CntFechaH"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Value = GoApp.GetSvrDate('D') - 1
+EndIf
+
+If Vartype (Thisform.FechaHasta) = 'D' 
+	If thisform.fechahasta <> this.Value
+	
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+If not empty(ThisForm.cntfechas.cntfecha.txtDate.Value) and not empty(ThisForm.cntfechas.cntfechah.txtdate.Value)
+	ThisForm.cmdprocesa.Enabled = .T.
+Else
+	ThisForm.cmdprocesa.Enabled = .F.
+endif
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+
+
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Parent.txtDate.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Parent.txtDate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NTOR8
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblfechaHasta
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Caption = "Hasta: "
+Height = 15
+Left = 192
+Top = 51
+Width = 37
+TabIndex = 3
+Name = "lblfechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NLK5R
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Caption = "Fh. Ultimo Proceso:"
+Left = 4
+Top = 14
+TabIndex = 1
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260TCG6U
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Caption = "Fh. Ultima Solicitud:"
+Left = 191
+Top = 14
+TabIndex = 1
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WZ0NLK5R
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtfhproceso
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 99
+Top = 12
+Width = 69
+Name = "txtfhproceso"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260TCG6V
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtfhsolicitud
+[PARENT] Cform12.cntFechas
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 288
+Top = 12
+Width = 60
+Name = "txtfhsolicitud"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0X50Z4WQU
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] Cform12
+[START PROPERTIES]
+Caption = "pxyEntidad"
+Left = 396
+Top = 13
+claseent = PA
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12Y0RH9VL
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdCorrerProc
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 125
+Left = 389
+Picture = ..\media\b_procesar.jpg
+DownPicture = ..\media\b_procesar_over.jpg
+DisabledPicture = ..\media\b_procesar_off.jpg
+Enabled = .T.
+ToolTipText = "Procesa"
+Name = "CmdCorrerProc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+lnEmpresa = thisform.cempresaregion.cboempresa.Value
+lnRegion = thisform.cempresaregion.cboRegion.Value
+
+*preguntar si desea correr el proceso 
+lcConfirmar= "Desea ejecutar el proceso de todas las solicitudes de la Empresa/Región seleccionada ? " + Chr(13) + ;
+"El proceso demorará varios minutos."
+If goPresentador.Mensaje(lcConfirmar ,MB_YesNo+MB_IconQuestion,Informa) # 6
+	Return .F.
+Endif
+Set Step On 
+lcparam = "050000" 
+
+xx = ThisForm.pxyEntidad.Invocar( , "ProcesarxER", lcparam)
+If !Empty(Thisform.pxyEntidad.err.Value)
+	Thisform.err.setfrom( Thisform.pxyEntidad.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+
+* avisar que el proceso ha terminado
+lcConfirmar=" El proceso ha finalizado "
+goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+
+Thisform.cmdtraer.Click()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.h1”Œ*/ ..\generalint\libs\strings.h2’Œ*/	 cierres.h&3‘Œ*/[END RESERVED1]
+[EOF]

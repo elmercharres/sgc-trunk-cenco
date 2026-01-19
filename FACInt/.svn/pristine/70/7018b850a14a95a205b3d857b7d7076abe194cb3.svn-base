@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<FacturaNota>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocomp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fecha' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocomp' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='docasoc' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fsmb' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ivamb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iimb' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fsmc' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ivamc' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iimc' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='varmc' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='varmb' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idp' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='proveedor' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='legal' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='total' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='brutong' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmonedacomp' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripmoneda' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='secuencia' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idoc' rs:number='25' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='periva' rs:number='26' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='27' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuentaobj' rs:number='28' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripcuenta' rs:number='29' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='950' idmovp='19' idtipocomp='39' fecha='2005-02-10' estado='Generada' tipocomp='Nota de Debito A (Proveedor)' docasoc='' fsmb='0.0000' ivamb='0.0000' iimb='0.0000' fsmc='45.0000' ivamc='9.4500' iimc='0.0000' varmc='0.0000' varmb='0.0000' idp='332' division='1-Molinos rio de la plata S.A.' proveedor='1297-Molinos rio de la plata S.A.' legal='4545-00000004' total='54.4500' brutong='0.0000' idmonedacomp='1' descripmoneda='Peso' secuencia='39-0217-00000019' idoc='0' periva='0.0000' descrip='' cuentaobj='4396' descripcuenta='Diferencias cotizac./tenencia' />
+<z:row idb='950' idmovp='20' idtipocomp='39' fecha='2005-06-10' estado='Generada' tipocomp='Nota de Debito A (Proveedor)' docasoc='' fsmb='0.0000' ivamb='0.0000' iimb='0.0000' fsmc='80.0000' ivamc='16.8000' iimc='0.0000' varmc='0.0000' varmb='0.0000' idp='822' division='1-Procter &amp; gamble interamericas inc.' proveedor='1948-Procter &amp; gamble interamericas inc.' legal='0885-00009999' total='96.8000' brutong='0.0000' idmonedacomp='1' descripmoneda='Peso' secuencia='39-0217-00000020' idoc='0' periva='0.0000' descrip='' cuentaobj='4396' descripcuenta='Diferencias cotizac./tenencia' />
+<z:row idb='950' idmovp='21' idtipocomp='39' fecha='2005-06-15' estado='Generada' tipocomp='Nota de Debito A (Proveedor)' docasoc='' fsmb='0.0000' ivamb='0.0000' iimb='0.0000' fsmc='9000.0000' ivamc='1890.0000' iimc='0.0000' varmc='0.0000' varmb='0.0000' idp='270' division='10-SWIFT ARM.(CARNES)' proveedor='1086-Swift armour s.a. argentina' legal='9879-00000888' total='10890.0000' brutong='0.0000' idmonedacomp='1' descripmoneda='Peso' secuencia='39-0217-00000021' idoc='0' periva='0.0000' descrip='hola a todos !!!' cuentaobj='4396' descripcuenta='Diferencias cotizac./tenencia' />
+<z:row idb='950' idmovp='22' idtipocomp='39' fecha='2005-06-23' estado='Generada' tipocomp='Nota de Debito A (Proveedor)' docasoc='' fsmb='0.0000' ivamb='0.0000' iimb='0.0000' fsmc='500.0000' ivamc='105.0000' iimc='0.0000' varmc='0.0000' varmb='0.0000' idp='270' division='1-Swift amour s.a. argentina' proveedor='1086-Swift armour s.a. argentina' legal='5879-00087987' total='605.0000' brutong='0.0000' idmonedacomp='1' descripmoneda='Peso' secuencia='39-0217-00000022' idoc='0' periva='0.0000' descrip='prueba de observaciones' cuentaobj='4396' descripcuenta='Diferencias cotizac./tenencia' />
+<z:row idb='950' idmovp='23' idtipocomp='39' fecha='2005-06-23' estado='Generada' tipocomp='Nota de Debito A (Proveedor)' docasoc='' fsmb='0.0000' ivamb='0.0000' iimb='0.0000' fsmc='6000.0000' ivamc='1260.0000' iimc='0.0000' varmc='0.0000' varmb='0.0000' idp='270' division='1-Swift amour s.a. argentina' proveedor='1086-Swift armour s.a. argentina' legal='0898-00098798' total='7260.0000' brutong='0.0000' idmonedacomp='1' descripmoneda='Peso' secuencia='39-0217-00000023' idoc='0' periva='0.0000' descrip='complemento de entrega  fc  400003153  op.' cuentaobj='4396' descripcuenta='Diferencias cotizac./tenencia' />
+<z:row idb='950' idmovp='24' idtipocomp='39' fecha='2005-06-23' estado='Generada' tipocomp='Nota de Debito A (Proveedor)' docasoc='' fsmb='0.0000' ivamb='0.0000' iimb='0.0000' fsmc='5500.0000' ivamc='1155.0000' iimc='0.0000' varmc='0.0000' varmb='0.0000' idp='270' division='1-Swift amour s.a. argentina' proveedor='1086-Swift armour s.a. argentina' legal='0987-09879879' total='6655.0000' brutong='0.0000' idmonedacomp='1' descripmoneda='Peso' secuencia='39-0217-00000024' idoc='0' periva='0.0000' descrip='complemento de entrega  fc  400003434  op.' cuentaobj='4396' descripcuenta='Diferencias cotizac./tenencia' />
+</rs:data>
+</xml>
+</FacturaNota>
+</Tables>
+<Tables Format='DS.ADO'>
+<DescOC>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idoc' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipooc' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrooc' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+</rs:data>
+</xml>
+</DescOC>
+</Tables>
+</Root>

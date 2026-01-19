@@ -1,0 +1,620 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<CABECERA>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='nrosecuencia' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='proveedor' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrofactura' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fecharecep' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idoc' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idempresa' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='usuario' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idp' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cc' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocomp' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmoneda' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripmoneda' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row nrosecuencia='16-3004-00000028' proveedor='1080 - Cia. gillette de argentina' nrofactura='4512451' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='28' idb='3004' usuario='Juan Pablo Rodríguez' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura B' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000019' proveedor='1080 - Cia. gillette de argentina' nrofactura='65' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='19' idb='3004' usuario='Juan Pablo Rodríguez' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000010' proveedor='1080 - Cia. gillette de argentina' nrofactura='1111' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='10' idb='3004' usuario='Juan Pablo Rodríguez' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-12' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000016' proveedor='1080 - Cia. gillette de argentina' nrofactura='7777777' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='16' idb='3004' usuario='Britos Cynthia (Disco)' idp='266' cc='3004 - SGL Vicente López' estado='Pendiente de Aceptacion' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-12' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000016' proveedor='1080 - Cia. gillette de argentina' nrofactura='7777777' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='16' idb='3004' usuario='Britos Cynthia (Disco)' idp='266' cc='3004 - SGL Vicente López' estado='Pendiente de Aceptacion' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-12' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000017' proveedor='1080 - Cia. gillette de argentina' nrofactura='88888888' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='17' idb='3004' usuario='Britos Cynthia (Disco)' idp='266' cc='3004 - SGL Vicente López' estado='Pendiente de Aceptacion' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-12' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000018' proveedor='1080 - Cia. gillette de argentina' nrofactura='156' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='18' idb='3004' usuario='Juan Pablo Rodríguez' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000001' proveedor='1080 - Cia. gillette de argentina' nrofactura='1' fecharecep='1900-01-01' idoc='3951' idempresa='1' idregion='1' idmovp='1' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000002' proveedor='1080 - Cia. gillette de argentina' nrofactura='2' fecharecep='1900-01-01' idoc='3951' idempresa='1' idregion='1' idmovp='2' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000003' proveedor='1080 - Cia. gillette de argentina' nrofactura='3' fecharecep='1900-01-01' idoc='3951' idempresa='1' idregion='1' idmovp='3' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000004' proveedor='1080 - Cia. gillette de argentina' nrofactura='3' fecharecep='1900-01-01' idoc='3951' idempresa='1' idregion='1' idmovp='4' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000006' proveedor='1080 - Cia. gillette de argentina' nrofactura='9' fecharecep='1900-01-01' idoc='3951' idempresa='1' idregion='1' idmovp='6' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000007' proveedor='7380 - Gargarella donatucci y cia. s.a.i.c.' nrofactura='9512' fecharecep='1900-01-01' idoc='3953' idempresa='1' idregion='1' idmovp='7' idb='3004' usuario='Leonardo Barisio' idp='688' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Gargarella donatucci y cia. s.a.i.c.' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000008' proveedor='7380 - Gargarella donatucci y cia. s.a.i.c.' nrofactura='5485' fecharecep='1900-01-01' idoc='3953' idempresa='1' idregion='1' idmovp='8' idb='3004' usuario='Leonardo Barisio' idp='688' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Gargarella donatucci y cia. s.a.i.c.' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000020' proveedor='1080 - Cia. gillette de argentina' nrofactura='15' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='20' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000022' proveedor='1080 - Cia. gillette de argentina' nrofactura='6' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='22' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000024' proveedor='1080 - Cia. gillette de argentina' nrofactura='963' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='24' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000025' proveedor='1080 - Cia. gillette de argentina' nrofactura='8' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='25' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000026' proveedor='1080 - Cia. gillette de argentina' nrofactura='154' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='26' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000027' proveedor='1080 - Cia. gillette de argentina' nrofactura='555555' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='27' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-15' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000014' proveedor='1080 - Cia. gillette de argentina' nrofactura='666666' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='14' idb='3004' usuario='Britos Cynthia (Disco)' idp='266' cc='3004 - SGL Vicente López' estado='Pendiente de Aceptacion' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-12' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000015' proveedor='1080 - Cia. gillette de argentina' nrofactura='55555' fecharecep='1900-01-01' idoc='3964' idempresa='1' idregion='1' idmovp='15' idb='3004' usuario='Britos Cynthia (Disco)' idp='266' cc='3004 - SGL Vicente López' estado='Pendiente de Aceptacion' division='1-Cia. gillette de argentina' tipocomp='Factura C' idmoneda='1' fhgeneracion='2002-06-12' descripmoneda='Peso' />
+<z:row nrosecuencia='16-3004-00000005' proveedor='1080 - Cia. gillette de argentina' nrofactura='4' fecharecep='1900-01-01' idoc='3951' idempresa='1' idregion='1' idmovp='5' idb='3004' usuario='Leonardo Barisio' idp='266' cc='3004 - SGL Vicente López' estado='Correcta con Ajuste' division='1-Cia. gillette de argentina' tipocomp='Recibo Factura C' idmoneda='1' fhgeneracion='2002-06-11' descripmoneda='Peso' />
+</rs:data>
+</xml>
+</CABECERA>
+</Tables>
+<Tables Format='DS.ADO'>
+<FIJOS>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovaj' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descimpfac' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descivap' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descimpintp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacp' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsip' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivap' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpintp' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajface' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsie' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivae' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpinte' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacpmb' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsipmb' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivapmb' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpitnpmb' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacemb' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsiemb' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivaemb' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpintemb' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='1' idregion='1' idmovp='1' idb='3004' idmovaj='1' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-276.9800' ajfacsie='-197.8000' ajivae='-41.5300' ajimpinte='-37.6500' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-276.9800' ajfacsiemb='-197.8000' ajivaemb='-41.5300' ajimpintemb='-37.6500' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idmovaj='2' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='-1.0300' ajivae='0.5700' ajimpinte='0.6100' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='-1.0300' ajivaemb='0.5700' ajimpintemb='0.6100' />
+<z:row idempresa='1' idregion='1' idmovp='3' idb='3004' idmovaj='3' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='-1.0300' ajivae='0.5700' ajimpinte='0.6100' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='-1.0300' ajivaemb='0.5700' ajimpintemb='0.6100' />
+<z:row idempresa='1' idregion='1' idmovp='4' idb='3004' idmovaj='4' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='5' idb='3004' idmovaj='5' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='6' idb='3004' idmovaj='6' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='7' idb='3004' idmovaj='8' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-400.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-342572.1500' ajfacsie='-244957.4300' ajivae='-51259.5300' ajimpinte='-46355.1900' ajfacpmb='-400.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-342572.1500' ajfacsiemb='-244957.4300' ajivaemb='-51259.5300' ajimpintemb='-46355.1900' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idmovaj='9' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-2497.1100' ajfacsip='-197.9700' ajivap='-299.5700' ajimpintp='-399.6100' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='-2497.1100' ajfacsipmb='-197.9700' ajivapmb='-299.5700' ajimpitnpmb='-399.6100' ajfacemb='0.0000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='10' idb='3004' idmovaj='15' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-109.9000' ajfacsip='-90.0000' ajivap='-18.9000' ajimpintp='0.0000' ajface='-0.9000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='-0.9000' ajfacpmb='-109.9000' ajfacsipmb='-90.0000' ajivapmb='-18.9000' ajimpitnpmb='0.0000' ajfacemb='-0.9000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='-0.9000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idmovaj='27' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-0.1000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1278.3200' ajfacsie='-899.9900' ajivae='-188.9900' ajimpinte='-171.3500' ajfacpmb='-0.1000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1278.3200' ajfacsiemb='-899.9900' ajivaemb='-188.9900' ajimpintemb='-171.3500' />
+<z:row idempresa='1' idregion='1' idmovp='15' idb='3004' idmovaj='26' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-9999811.0000' ajfacsip='0.0000' ajivap='-9999811.0000' ajimpintp='0.0000' ajface='-971.3600' ajfacsie='-800.0000' ajivae='0.0000' ajimpinte='-171.3600' ajfacpmb='-9999811.0000' ajfacsipmb='0.0000' ajivapmb='-9999811.0000' ajimpitnpmb='0.0000' ajfacemb='-971.3600' ajfacsiemb='-800.0000' ajivaemb='0.0000' ajimpintemb='-171.3600' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idmovaj='24' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1399.4000' ajfacsie='-1000.0000' ajivae='-209.0000' ajimpinte='-190.4000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1399.4000' ajfacsiemb='-1000.0000' ajivaemb='-209.0000' ajimpintemb='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idmovaj='25' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1399.4000' ajfacsie='-1000.0000' ajivae='-209.0000' ajimpinte='-190.4000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1399.4000' ajfacsiemb='-1000.0000' ajivaemb='-209.0000' ajimpintemb='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idmovaj='24' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1399.4000' ajfacsie='-1000.0000' ajivae='-209.0000' ajimpinte='-190.4000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1399.4000' ajfacsiemb='-1000.0000' ajivaemb='-209.0000' ajimpintemb='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idmovaj='25' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1399.4000' ajfacsie='-1000.0000' ajivae='-209.0000' ajimpinte='-190.4000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1399.4000' ajfacsiemb='-1000.0000' ajivaemb='-209.0000' ajimpintemb='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='17' idb='3004' idmovaj='23' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-999999900.0000' ajfacsip='-999999899.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-40.0400' ajfacsie='0.0000' ajivae='-21.0000' ajimpinte='-19.0400' ajfacpmb='-999999900.0000' ajfacsipmb='-999999899.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-40.0400' ajfacsiemb='0.0000' ajivaemb='-21.0000' ajimpintemb='-19.0400' />
+<z:row idempresa='1' idregion='1' idmovp='18' idb='3004' idmovaj='31' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1260.3600' ajfacsie='-900.0000' ajivae='-189.0000' ajimpinte='-171.3600' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1260.3600' ajfacsiemb='-900.0000' ajivaemb='-189.0000' ajimpintemb='-171.3600' />
+<z:row idempresa='1' idregion='1' idmovp='19' idb='3004' idmovaj='36' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-1209397.0000' ajfacsip='-999500.0000' ajivap='-209895.0000' ajimpintp='0.0000' ajface='-94.2000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='-94.2000' ajfacpmb='-1209397.0000' ajfacsipmb='-999500.0000' ajivapmb='-209895.0000' ajimpitnpmb='0.0000' ajfacemb='-94.2000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='-94.2000' />
+<z:row idempresa='1' idregion='1' idmovp='20' idb='3004' idmovaj='38' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-1440.9000' ajfacsip='-1190.0000' ajivap='-249.9000' ajimpintp='0.0000' ajface='-54.2200' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='-54.2200' ajfacpmb='-1440.9000' ajfacsipmb='-1190.0000' ajivapmb='-249.9000' ajimpitnpmb='0.0000' ajfacemb='-54.2200' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='-54.2200' />
+<z:row idempresa='1' idregion='1' idmovp='22' idb='3004' idmovaj='39' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-126.0400' ajfacsie='-90.0000' ajivae='-18.9000' ajimpinte='-17.1400' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-126.0400' ajfacsiemb='-90.0000' ajivaemb='-18.9000' ajimpintemb='-17.1400' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idmovaj='40' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-1237.8000' ajfacsip='-616.1000' ajivap='-129.3800' ajimpintp='0.0000' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='-1237.8000' ajfacsipmb='-616.1000' ajivapmb='-129.3800' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='25' idb='3004' idmovaj='41' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1256.5300' ajfacsie='-1021.1000' ajivae='-235.4300' ajimpinte='0.0000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1256.5300' ajfacsiemb='-1021.1000' ajivaemb='-235.4300' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='26' idb='3004' idmovaj='42' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1235.5300' ajfacsie='-1021.1000' ajivae='-214.4300' ajimpinte='0.0000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1235.5300' ajfacsiemb='-1021.1000' ajivaemb='-214.4300' ajimpintemb='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='27' idb='3004' idmovaj='43' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='-1429.9500' ajfacsie='-1021.1000' ajivae='-214.4300' ajimpinte='-194.4200' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-1429.9500' ajfacsiemb='-1021.1000' ajivaemb='-214.4300' ajimpintemb='-194.4200' />
+<z:row idempresa='1' idregion='1' idmovp='28' idb='3004' idmovaj='37' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='-1209397.0000' ajfacsip='-999500.0000' ajivap='-209895.0000' ajimpintp='0.0000' ajface='-94.2000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='-94.2000' ajfacpmb='-1209397.0000' ajfacsipmb='-999500.0000' ajivapmb='-209895.0000' ajimpitnpmb='0.0000' ajfacemb='-94.2000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='-94.2000' />
+</rs:data>
+</xml>
+</FIJOS>
+</Tables>
+<Tables Format='DS.ADO'>
+<VARIABLES_PROV>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impvarprov' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='alivarprov' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprov' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprovmb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='1' idregion='1' idmovp='7' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-400.0000' ajvarprovmb='-400.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-500.0000' ajvarprovmb='-500.0000' />
+<z:row idempresa='1' idregion='1' idmovp='10' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-1.0000' ajvarprovmb='-1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='19' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-1.0000' ajvarprovmb='-1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='20' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-1.0000' ajvarprovmb='-1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-100.0000' ajvarprovmb='-100.0000' />
+<z:row idempresa='1' idregion='1' idmovp='28' idb='3004' idconcepto='4' impvarprov='Percepcion IIBB Cerveza' alivarprov='0.0000' ajvarprov='-1.0000' ajvarprovmb='-1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='17' impvarprov='Percepcion IIBB Bs. AS' alivarprov='0.0000' ajvarprov='-999.9600' ajvarprovmb='-999.9600' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='17' impvarprov='Percepcion IIBB Bs. AS' alivarprov='0.0000' ajvarprov='-92.3200' ajvarprovmb='-92.3200' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='18' impvarprov='Percepcion IIBB San Luis' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='18' impvarprov='Percepcion IIBB San Luis' alivarprov='0.0000' ajvarprov='-100.0000' ajvarprovmb='-100.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='20' impvarprov='Percepcion IIBB (Cerveza)' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='20' impvarprov='Percepcion IIBB (Cerveza)' alivarprov='0.0000' ajvarprov='-100.0000' ajvarprovmb='-100.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='21' impvarprov='Percepcion IIBB Mendoza' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='22' impvarprov='Percepcion PASIS' alivarprov='0.0000' ajvarprov='-100.0000' ajvarprovmb='-100.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='22' impvarprov='Percepcion PASIS' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='22' impvarprov='Percepcion PASIS' alivarprov='0.0000' ajvarprov='-100.0000' ajvarprovmb='-100.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='45' impvarprov='Percepción IIBB Sgo. Del Estero' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='46' impvarprov='Percepción IIBB Bs. As' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='47' impvarprov='Percepción IIBB San Luis' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='48' impvarprov='Percepción IIBB Mendoza' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='49' impvarprov='Percepción IVA' alivarprov='0.0000' ajvarprov='-0.0100' ajvarprovmb='-0.0100' />
+<z:row idempresa='1' idregion='1' idmovp='17' idb='3004' idconcepto='49' impvarprov='Percepción IVA' alivarprov='0.0000' ajvarprov='-1.0000' ajvarprovmb='-1.0000' />
+</rs:data>
+</xml>
+</VARIABLES_PROV>
+</Tables>
+<Tables Format='DS.ADO'>
+<VARIABLES_EMP>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impvaremp' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='alivaremp' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvaremp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarempmb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='4' impvaremp='Percepcion IIBB Cerveza' alivaremp='0.0000' ajvaremp='1.0000' ajvarempmb='1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='3' idb='3004' idconcepto='4' impvaremp='Percepcion IIBB Cerveza' alivaremp='0.0000' ajvaremp='1.0000' ajvarempmb='1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='17' impvaremp='Percepcion IIBB Bs. AS' alivaremp='0.0000' ajvaremp='0.9600' ajvarempmb='0.9600' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='17' impvaremp='Percepcion IIBB Bs. AS' alivaremp='0.0000' ajvaremp='-17.9900' ajvarempmb='-17.9900' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='22' impvaremp='Percepcion PASIS' alivaremp='0.0000' ajvaremp='1.0000' ajvarempmb='1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='49' impvaremp='Percepción IVA' alivaremp='0.0000' ajvaremp='1.0000' ajvarempmb='1.0000' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='59' impvaremp='Percepción IVA' alivaremp='0.0000' ajvaremp='1.0000' ajvarempmb='1.0000' />
+</rs:data>
+</xml>
+</VARIABLES_EMP>
+</Tables>
+<Tables Format='DS.ADO'>
+<MOTIVOS>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motivo' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='3004' idmovp='1' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='1' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='4' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='4' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='4' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='4' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='4' motivo='Otros' />
+<z:row idb='3004' idmovp='5' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='5' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='5' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='5' motivo='Otros' />
+<z:row idb='3004' idmovp='6' motivo='Otros' />
+<z:row idb='3004' idmovp='7' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='7' motivo='Otros' />
+<z:row idb='3004' idmovp='8' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='8' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='8' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='8' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='8' motivo='Otros' />
+<z:row idb='3004' idmovp='10' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='14' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='14' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='14' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='15' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='15' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='15' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='16' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='16' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='16' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='17' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='17' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='18' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='18' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='19' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='19' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='20' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='20' motivo='Otros' />
+<z:row idb='3004' idmovp='22' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='22' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='22' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='22' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='22' motivo='Otros' />
+<z:row idb='3004' idmovp='24' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='24' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='24' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='25' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='25' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='25' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='25' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='25' motivo='Otros' />
+<z:row idb='3004' idmovp='26' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='27' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='27' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='27' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='27' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='27' motivo='Otros' />
+<z:row idb='3004' idmovp='28' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='28' motivo='Diferencia de Unidades' />
+</rs:data>
+</xml>
+</MOTIVOS>
+</Tables>
+<Tables Format='DS.ADO'>
+<DescOC>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idoc' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipooc' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrooc' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idoc='3951' tipooc='OC  Abierta' nrooc='208000019' />
+<z:row idoc='3953' tipooc='OC  Abierta' nrooc='208000020' />
+<z:row idoc='3964' tipooc='OC  Abierta' nrooc='208000022' />
+</rs:data>
+</xml>
+</DescOC>
+</Tables>
+<Tables Format='DS.ADO'>
+<Impuestos>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripimpuesto' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprov' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprovmb' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarempmb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvaremp' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='1' idregion='1' idmovp='7' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-400.0000' ajvarprovmb='-400.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-500.0000' ajvarprovmb='-500.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='10' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-1.0000' ajvarprovmb='-1.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='19' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-1.0000' ajvarprovmb='-1.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='20' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-1.0000' ajvarprovmb='-1.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-100.0000' ajvarprovmb='-100.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='28' idb='3004' idconcepto='4' descripimpuesto='Percepcion IIBB Cerveza' ajvarprov='-1.0000' ajvarprovmb='-1.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='17' descripimpuesto='Percepcion IIBB Bs. AS' ajvarprov='-999.9600' ajvarprovmb='-999.9600' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='17' descripimpuesto='Percepcion IIBB Bs. AS' ajvarprov='-92.3200' ajvarprovmb='-92.3200' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='18' descripimpuesto='Percepcion IIBB San Luis' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='18' descripimpuesto='Percepcion IIBB San Luis' ajvarprov='-100.0000' ajvarprovmb='-100.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='20' descripimpuesto='Percepcion IIBB (Cerveza)' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='20' descripimpuesto='Percepcion IIBB (Cerveza)' ajvarprov='-100.0000' ajvarprovmb='-100.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='21' descripimpuesto='Percepcion IIBB Mendoza' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='22' descripimpuesto='Percepcion PASIS' ajvarprov='-100.0000' ajvarprovmb='-100.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='22' descripimpuesto='Percepcion PASIS' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='22' descripimpuesto='Percepcion PASIS' ajvarprov='-100.0000' ajvarprovmb='-100.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='45' descripimpuesto='Percepción IIBB Sgo. Del Estero' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='46' descripimpuesto='Percepción IIBB Bs. As' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='47' descripimpuesto='Percepción IIBB San Luis' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='48' descripimpuesto='Percepción IIBB Mendoza' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='49' descripimpuesto='Percepción IVA' ajvarprov='-0.0100' ajvarprovmb='-0.0100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='17' idb='3004' idconcepto='49' descripimpuesto='Percepción IVA' ajvarprov='-1.0000' ajvarprovmb='-1.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='1' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-197.8000' ajvaremp='-197.8000' />
+<z:row idempresa='1' idregion='1' idmovp='1' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-41.5300' ajvaremp='-41.5300' />
+<z:row idempresa='1' idregion='1' idmovp='1' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-37.6500' ajvaremp='-37.6500' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1.0300' ajvaremp='-1.0300' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.5700' ajvaremp='0.5700' />
+<z:row idempresa='1' idregion='1' idmovp='2' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.6100' ajvaremp='0.6100' />
+<z:row idempresa='1' idregion='1' idmovp='3' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1.0300' ajvaremp='-1.0300' />
+<z:row idempresa='1' idregion='1' idmovp='3' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.5700' ajvaremp='0.5700' />
+<z:row idempresa='1' idregion='1' idmovp='3' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.6100' ajvaremp='0.6100' />
+<z:row idempresa='1' idregion='1' idmovp='4' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='4' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='4' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='5' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='5' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='5' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='6' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='6' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='6' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='7' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-244957.4300' ajvaremp='-244957.4300' />
+<z:row idempresa='1' idregion='1' idmovp='7' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-51259.5300' ajvaremp='-51259.5300' />
+<z:row idempresa='1' idregion='1' idmovp='7' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-46355.1900' ajvaremp='-46355.1900' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-197.9700' ajvarprovmb='-197.9700' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-299.5700' ajvarprovmb='-299.5700' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='8' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='-399.6100' ajvarprovmb='-399.6100' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='10' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-90.0000' ajvarprovmb='-90.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='10' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-18.9000' ajvarprovmb='-18.9000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='10' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-0.9000' ajvaremp='-0.9000' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-899.9900' ajvaremp='-899.9900' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-188.9900' ajvaremp='-188.9900' />
+<z:row idempresa='1' idregion='1' idmovp='14' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-171.3500' ajvaremp='-171.3500' />
+<z:row idempresa='1' idregion='1' idmovp='15' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-800.0000' ajvaremp='-800.0000' />
+<z:row idempresa='1' idregion='1' idmovp='15' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-9999811.0000' ajvarprovmb='-9999811.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='15' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-171.3600' ajvaremp='-171.3600' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1000.0000' ajvaremp='-1000.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-209.0000' ajvaremp='-209.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-190.4000' ajvaremp='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1000.0000' ajvaremp='-1000.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-209.0000' ajvaremp='-209.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-190.4000' ajvaremp='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1000.0000' ajvaremp='-1000.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-209.0000' ajvaremp='-209.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-190.4000' ajvaremp='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1000.0000' ajvaremp='-1000.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-209.0000' ajvaremp='-209.0000' />
+<z:row idempresa='1' idregion='1' idmovp='16' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-190.4000' ajvaremp='-190.4000' />
+<z:row idempresa='1' idregion='1' idmovp='17' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-999999899.0000' ajvarprovmb='-999999899.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='17' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-21.0000' ajvaremp='-21.0000' />
+<z:row idempresa='1' idregion='1' idmovp='17' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-19.0400' ajvaremp='-19.0400' />
+<z:row idempresa='1' idregion='1' idmovp='18' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-900.0000' ajvaremp='-900.0000' />
+<z:row idempresa='1' idregion='1' idmovp='18' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-189.0000' ajvaremp='-189.0000' />
+<z:row idempresa='1' idregion='1' idmovp='18' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-171.3600' ajvaremp='-171.3600' />
+<z:row idempresa='1' idregion='1' idmovp='19' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-999500.0000' ajvarprovmb='-999500.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='19' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-209895.0000' ajvarprovmb='-209895.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='19' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-94.2000' ajvaremp='-94.2000' />
+<z:row idempresa='1' idregion='1' idmovp='20' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-1190.0000' ajvarprovmb='-1190.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='20' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-249.9000' ajvarprovmb='-249.9000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='20' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-54.2200' ajvaremp='-54.2200' />
+<z:row idempresa='1' idregion='1' idmovp='22' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-90.0000' ajvaremp='-90.0000' />
+<z:row idempresa='1' idregion='1' idmovp='22' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-18.9000' ajvaremp='-18.9000' />
+<z:row idempresa='1' idregion='1' idmovp='22' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-17.1400' ajvaremp='-17.1400' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-616.1000' ajvarprovmb='-616.1000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-129.3800' ajvarprovmb='-129.3800' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='24' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='25' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1021.1000' ajvaremp='-1021.1000' />
+<z:row idempresa='1' idregion='1' idmovp='25' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-235.4300' ajvaremp='-235.4300' />
+<z:row idempresa='1' idregion='1' idmovp='25' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='26' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1021.1000' ajvaremp='-1021.1000' />
+<z:row idempresa='1' idregion='1' idmovp='26' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-214.4300' ajvaremp='-214.4300' />
+<z:row idempresa='1' idregion='1' idmovp='26' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='27' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-1021.1000' ajvaremp='-1021.1000' />
+<z:row idempresa='1' idregion='1' idmovp='27' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-214.4300' ajvaremp='-214.4300' />
+<z:row idempresa='1' idregion='1' idmovp='27' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-194.4200' ajvaremp='-194.4200' />
+<z:row idempresa='1' idregion='1' idmovp='28' idb='3004' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-999500.0000' ajvarprovmb='-999500.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='28' idb='3004' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-209895.0000' ajvarprovmb='-209895.0000' ajvarempmb='0.0000' ajvaremp='0.0000' />
+<z:row idempresa='1' idregion='1' idmovp='28' idb='3004' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-94.2000' ajvaremp='-94.2000' />
+</rs:data>
+</xml>
+</Impuestos>
+</Tables>
+<Tables Format='DS.ADO'>
+<Motivos>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motivo' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='3004' idmovp='1' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='1' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='4' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='4' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='4' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='4' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='4' motivo='Otros' />
+<z:row idb='3004' idmovp='5' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='5' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='5' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='5' motivo='Otros' />
+<z:row idb='3004' idmovp='6' motivo='Otros' />
+<z:row idb='3004' idmovp='7' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='7' motivo='Otros' />
+<z:row idb='3004' idmovp='8' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='8' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='8' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='8' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='8' motivo='Otros' />
+<z:row idb='3004' idmovp='10' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='14' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='14' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='14' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='15' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='15' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='15' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='16' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='16' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='16' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='17' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='17' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='18' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='18' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='19' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='19' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='20' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='20' motivo='Otros' />
+<z:row idb='3004' idmovp='22' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='22' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='22' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='22' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='22' motivo='Otros' />
+<z:row idb='3004' idmovp='24' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='24' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='24' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='25' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='25' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='25' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='25' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='25' motivo='Otros' />
+<z:row idb='3004' idmovp='26' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='27' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='27' motivo='Diferencia de Unidades' />
+<z:row idb='3004' idmovp='27' motivo='Diferencia de precio' />
+<z:row idb='3004' idmovp='27' motivo='Error de Cálculo' />
+<z:row idb='3004' idmovp='27' motivo='Otros' />
+<z:row idb='3004' idmovp='28' motivo='Diferencia de Descuentos' />
+<z:row idb='3004' idmovp='28' motivo='Diferencia de Unidades' />
+</rs:data>
+</xml>
+</Motivos>
+</Tables>
+<Tables Format='DS.ADO'>
+<Totales>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='usuario' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalempmb' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalprovmb' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idp='266' division='1-Cia. gillette de argentina' usuario='Juan Pablo Rodríguez' fhgeneracion='2002-06-15' idmovp='28' idb='3004' totalempmb='-19295.5400' totalprovmb='-1012421291.700' />
+<z:row idp='688' division='1-Gargarella donatucci y cia. s.a.i.c.' usuario='Leonardo Barisio' fhgeneracion='2002-06-11' idmovp='8' idb='3004' totalempmb='-342572.1500' totalprovmb='-2897.1100' />
+</rs:data>
+</xml>
+</Totales>
+</Tables>
+</Root>

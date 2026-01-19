@@ -1,0 +1,989 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3N5
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] generacioncompinterco
+[START PROPERTIES]
+DataSession = 2
+Top = -1
+Left = 0
+Height = 434
+Width = 616
+DoCreate = .T.
+Caption = "Generación de Comprobantes InterCompany"
+WindowState = 0
+acciondefault = No Tiene
+expclave = IdMovAsoc
+Name = "generacioncompinterco"
+grdSelec.ColumnCount = 10
+grdSelec.Column1.ColumnOrder = 1
+grdSelec.Column1.Width = 70
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ColumnOrder = 2
+grdSelec.Column2.Width = 105
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 3
+grdSelec.Column3.Width = 152
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 5
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 6
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ColumnOrder = 7
+grdSelec.Column6.Width = 105
+grdSelec.Column6.ReadOnly = .T.
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.ColumnOrder = 8
+grdSelec.Column7.Width = 125
+grdSelec.Column7.ReadOnly = .T.
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.ColumnOrder = 9
+grdSelec.Column8.Width = 50
+grdSelec.Column8.ReadOnly = .T.
+grdSelec.Column8.Name = "Column8"
+grdSelec.Column9.ColumnOrder = 10
+grdSelec.Column9.Width = 200
+grdSelec.Column9.ReadOnly = .T.
+grdSelec.Column9.Name = "Column9"
+grdSelec.Column10.ColumnOrder = 4
+grdSelec.Column10.Width = 90
+grdSelec.Column10.ReadOnly = .T.
+grdSelec.Column10.Name = "Column10"
+grdSelec.Height = 302
+grdSelec.Left = 3
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 7
+grdSelec.Top = 60
+grdSelec.Width = 605
+grdSelec.ZOrderSet = 4
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 552
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 2
+Proxyloader1.ZOrderSet = 0
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 398
+cmdCerrar.Left = 533
+cmdCerrar.Width = 75
+cmdCerrar.TabIndex = 6
+cmdCerrar.ZOrderSet = 1
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 60
+cntBot.cmdModif.Left = 3
+cntBot.cmdModif.Visible = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 24
+cntBot.cmdNuevo.Left = 3
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 0
+cntBot.cmdSeleccionar.Left = 3
+cntBot.cmdSeleccionar.Visible = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 84
+cntBot.cmdEliminar.Left = 3
+cntBot.cmdEliminar.Visible = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 144
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Visible = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 224
+cntBot.Left = 529
+cntBot.Enabled = .F.
+cntBot.TabIndex = 4
+cntBot.ZOrderSet = 2
+cntBot.Name = "cntBot"
+proxyloader.Left = 482
+proxyloader.Top = 0
+proxyloader.TabIndex = 8
+proxyloader.ZOrderSet = 3
+proxyloader.claseent = RecTransferencia
+proxyloader.autoinvocmetodo = 
+proxyloader.sistema = SGL
+proxyloader.claseres = ResRecTransferenciaLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 11
+cmdTraer.Left = 534
+cmdTraer.Enabled = .T.
+cmdTraer.TabIndex = 3
+cmdTraer.Visible = .T.
+cmdTraer.ZOrderSet = 7
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+LPARAMETERS tcAccion
+
+if !Dodefault(tcAccion)
+   Return .F.
+EndIf
+
+ThisForm.cntBot.cmdConsultar.Enabled = .F.
+
+ThisForm.grdSelec.Init
+
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+
+Select(ThisForm.Alias)
+
+If Not Eof()
+	IF TYPE("goPresentador") != "O"
+		Local lnIdb, lnIdMovP
+		lnIdb	 	= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovP	= Evaluate(ThisForm.Alias + ".IdMovP")
+
+		Do Form (ThisForm.FormDat) With 'C', lnIdb, lnIdMovP
+	ELSE
+		PRIVATE pcFormDat, lnIdb, lnIdMovP
+		pcFormDat = (ThisForm.FormDat)
+		lnIdb 		= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovp	= Evaluate(ThisForm.Alias + ".IdMovP")
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovP], Thisform, .F. )
+			*               comando                    , form    , no modal
+
+	ENDIF
+
+EndIf
+
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+If !DoDefault(nColIndex)
+	Return .F.
+EndIf
+
+If Reccount(Thisform.Alias) > 0 then
+	ThisForm.Generar.Enabled = .T.
+EndIf
+
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	If Not Isnull(lcAlias)
+		Select (lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource  = lcAlias + ".CCOrigen"
+		.column2.ControlSource  = "Padl(CCOrigen,4,'0')+'-'+Padl(IdMovAsoc,8,'0')"
+		.column3.ControlSource  = lcAlias + ".DescripOrigen"
+		.column4.ControlSource  = lcAlias + ".FhGeneracion"
+		.column5.ControlSource  = lcAlias + ".CC"
+		If IdMov <> 0 then
+			.column6.ControlSource  = "Padl(CC,4,'0')+'-'+Padl(IdMov,8,'0')"
+			.column7.ControlSource  = lcAlias + ".Descrip"
+		Else
+			.column6.ControlSource  = ""
+			.column7.ControlSource  = ""
+		EndIf
+		.column8.ControlSource  = lcAlias + ".Manual"
+		.column9.ControlSource  = lcAlias + ".Obs"
+		.column10.ControlSource  = lcAlias + ".Fecha"
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lcAlias
+Local lnCount, ldFechaMin
+
+ldFechaMin = {}
+lnCount = 0
+
+* Valida los controles que son obligatorios
+If Not ThisForm.ValidarControles(ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+
+* Invoco el proxy
+Thisform.pxyLista.Invocar( Thisform.resLista, 'ListarAFacturar' )
+If !Empty(Thisform.pxyLista.err.Value)
+	Thisform.err.setfrom( Thisform.pxyLista.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyLista.err)
+	Return .F.
+Endif
+
+*!*	Valida que existan datos y que la fecha a procesar no sea mayor a la fecha contable
+lcAlias = Alias()
+Select &lcAlias
+Calculate Min(Fecha) to ldFechaMin
+Delete For Fecha > ldFechaMin All
+Count to lnCount
+Go top
+
+Thisform.lblfecha.Caption = ''
+Thisform.lblCantaProc.Caption = ''
+ThisForm.Generar.Enabled = .F.
+
+If lnCount = 0
+	goPresentador.Mensaje("No se encontraron datos para la consulta realizada",Mb_IconInformation,INFORMA)
+	Return .F.
+Endif
+
+If !Thisform.validarfecha(ldFechaMin)
+	goPresentador.Mensaje("Las recepciones de transferencias pendientes tienen fecha de imputación mayor a la fecha de imputación de facturación.",Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+
+Thisform.lblfecha.Caption = Dtoc(ldFechaMin)
+Thisform.lblCantaProc.Caption = Alltrim(Str(lnCount))
+ThisForm.Generar.Enabled = .T.
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters tcMetodo, lnIdEmpresa, lnIdRegion
+Thisform.pxyCC.invocar(Thisform.ResCC, tcMetodo, lnIdEmpresa, lnIdRegion)
+If !Empty(Thisform.pxyCC.err.Value)
+	Thisform.err.setfrom(Thisform.pxyCC.err)
+	Thisform.errwarning("Fallo de Invocación", Thisform.pxyCC.err)
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyfechacontable
+Parameters lcMetodo, lnIdb, lnIdTipoComp
+Thisform.pxyFechaContable.invocar( Thisform.ResFechaContable, lcmetodo ,lnIdb, lnIdTipoComp)
+If !Empty(Thisform.pxyFechaContable.err.Value)
+	Thisform.err.setfrom( Thisform.pxyFechaContable.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyFechaContable.err)
+	Return .F.
+Endif
+If Not Used("FechaContable")
+	gopresentador.mensaje("No se pudo obtener la fecha contable",mb_ok+mb_iconinformation,Informa )
+	Return .F.
+EndIf
+
+If Reccount() = 0
+	gopresentador.mensaje("No se pudo obtener la fecha contable",mb_ok+mb_iconinformation,Informa )
+	Return .F.
+EndIf
+
+replace FechaContable.Fecha With Ttod(FechaContable.Fecha) + Iif( Dow(FechaContable.Fecha, 1) = 7, 2, 1)
+
+Return .T.
+ENDPROC
+PROCEDURE validarfecha
+*!*	Valida que la fecha de los registros a procesar
+*!*	sea menor o igual a la fecha de imputación contable
+Lparameters tdFechaMin
+Local lnIdbAdm
+lnIdbAdm = 0
+
+NOTE: SE UTILIZAN LOS CÓDIGOS DE EMPRESA-REGION FIJOS PARA TRAER EL IDB DE
+*     ADMINISTRACION DE LA EMPRESA DISCO
+
+*!* Modificado el 21/06/2007 para agregar empresa Jumbo.
+*!* If !ThisForm.InvocarProxyCC("LeerAdminReg",1,1)
+If !ThisForm.InvocarProxyCC("LeerAdminReg",2,1)
+	Return .F.
+EndIf
+
+lnIdbAdm = CC.Idb
+
+If !Thisform.InvocarProxyFechaContable("Leer", lnIdbAdm, TIPOCOMP_BOLETOPAGO)
+	Return .F.
+EndIf
+If tdFechaMin > FechaContable.Fecha
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*validarfecha Valida que la fecha pasada como parámetro sea < o = a la fecha de imputación contable
+*invocarproxyfechacontable 
+*invocarproxycc 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Generar_old
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Top = 396
+Left = 348
+Height = 26
+Width = 75
+Picture = ..\media\b_generar.jpg
+DownPicture = ..\media\b_generar_over.jpg
+DisabledPicture = ..\media\b_generar_off.jpg
+Enabled = .F.
+TabIndex = 5
+Visible = .F.
+ZOrderSet = 5
+Name = "Generar_old"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdbOrigen, lnIdMovOrigen, lnIdTipoCompDetOrigen
+Local lnIdbDestino, lnIdMovDestino, lnIdTipoCompDetDestino
+Local lcTs, lnCount, lnProgress
+
+Thisform.Err.Reset()
+Local lcContinua
+
+lcContinua = .T.
+
+Select(Thisform.Alias)
+Count to lnCount
+Go Top
+
+If Not Eof()
+	If Reccount(Thisform.Alias)=1 then
+		llConf = goPresentador.Mensaje("¿Confirma que desea Generar el Comprobante InterCompany de este elemento?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	Else
+		llConf = goPresentador.Mensaje("¿Confirma que desea Generar los Comprobantes InterCompany de estos elementos?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	Endif
+	If llConf = 6 then
+		Thisform.progressbar1.Value = 0
+		Thisform.progressbar1.Max = lnCount
+		Thisform.progressbar1.Refresh
+		Thisform.progressbar1.Visible = .T.
+		lnProgress = 0
+		Scan
+			lnIdbOrigen 		 	= Evaluate( Thisform.Alias + ".IdbAsoc")
+			lnIdMovOrigen 		 	= Evaluate( Thisform.Alias + ".IdMovAsoc")
+			lnIdTipoCompDetOrigen 	= Evaluate( Thisform.Alias + ".IdTipoCompDetAsoc")
+			lnIdbDestino 		 	= Evaluate( Thisform.Alias + ".Idb")
+			lnIdMovDestino 		 	= Evaluate( Thisform.Alias + ".IdMov")
+			lnIdTipoCompDetDestino 	= Evaluate( Thisform.Alias + ".IdTipoCompDet")
+			lcTs					= Evaluate( Thisform.Alias + ".Ts")
+
+			Thisform.pxyComprobater.Invocar( , "GenerarInterco", lnIdbOrigen, lnIdMovOrigen, lnIdTipoCompDetOrigen, ;
+				lnIdbDestino, lnIdMovDestino, lnIdTipoCompDetDestino, Ts, ;
+				goApp.IdPais, goApp.NomApp )
+			If Not Empty(Thisform.pxyComprobater.Err.Value)
+				Thisform.Err.SetFrom( Thisform.pxyComprobater.Err)
+				Thisform.Errwarning()
+				This.Enabled = .F.
+				ThisForm.grdSelec.RecordSource = ""
+				thisform.err.reset
+				*-----------------------------------------------
+				Thisform.progressbar1.Visible = .F.
+				Thisform.progressbar1.Value = 0
+				Thisform.progressbar1.Refresh
+				*-----------------------------------------------
+				Return .F.
+				lcContinua = .F.
+			Endif
+
+			lnProgress = lnProgress + 1
+			Thisform.progressbar1.Value = lnProgress
+			Thisform.progressbar1.Refresh
+			DoEvents
+		Endscan
+
+		If lcContinua then
+			goPresentador.Mensaje("El proceso se ha realizado con éxito",MB_OK+MB_IconInformation,Informa)
+			Thisform.progressbar1.Visible = .F.
+			Thisform.progressbar1.Value = 0
+			Thisform.progressbar1.Refresh
+			Thisform.LockScreen =.T.
+			Thisform.Requery
+			Thisform.LockScreen =.F.
+		Endif
+	Endif
+Endif
+
+Thisform.Enablebuttons()
+
+Return Thisform.pxyLista.Err.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = "pxyFechaContable"
+Height = 15
+Left = 144
+Top = 408
+Width = 106
+TabIndex = 3
+ZOrderSet = 6
+claseent = FechaContable
+autoinvocmetodo = 
+sistema = CIE
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = "pxyComprobater"
+Height = 15
+Left = 12
+Top = 396
+Width = 98
+TabIndex = 3
+ZOrderSet = 6
+claseent = FacComprobater
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = "pxyCC"
+Height = 15
+Left = 288
+Top = 408
+Width = 37
+TabIndex = 3
+ZOrderSet = 6
+claseent = CC
+autoinvocmetodo = 
+sistema = MNL
+claseres = ResCCLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1100M8V03
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = "pxyProcAutom"
+Height = 15
+Left = 420
+Top = 408
+Width = 86
+TabIndex = 3
+ZOrderSet = 6
+claseent = ProcAutom
+autoinvocmetodo = 
+claseres = ResRecTransferenciaLista
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1100M8V04
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Generar
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Top = 367
+Left = 533
+Height = 26
+Width = 75
+Picture = ..\media\b_generar.jpg
+DownPicture = ..\media\b_generar_over.jpg
+DisabledPicture = ..\media\b_generar_off.jpg
+Enabled = .F.
+TabIndex = 5
+ZOrderSet = 5
+Name = "Generar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.Err.Reset()
+
+Select(Thisform.Alias)
+Count to lnCount
+Go Top
+
+If Not Eof()
+	If Reccount(Thisform.Alias)=1 then
+		llConf = goPresentador.Mensaje("¿Confirma que desea Generar el Comprobante InterCompany de este elemento?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	Else
+		llConf = goPresentador.Mensaje("¿Confirma que desea Generar los Comprobantes InterCompany de estos elementos?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	Endif
+	If llConf = 6 then
+		Thisform.pxyProcAutom.Invocar( ,"ProcesarInterCo", '0101'+ goApp.IdPais + 'G')
+		If Not Empty(Thisform.pxyProcAutom.Err.Value)
+			Thisform.Err.SetFrom( Thisform.pxyProcAutom.Err)
+			Thisform.Errwarning()
+			This.Enabled = .F.
+			ThisForm.grdSelec.RecordSource = ""
+			thisform.err.reset
+		ELSE
+			goPresentador.Mensaje("El proceso se ha realizado con éxito",MB_OK+MB_IconInformation,Informa)
+		ENDIF		
+	Endif
+Endif
+
+Thisform.Enablebuttons()
+
+Return Thisform.pxyProcAutom.Err.Value = 0
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ12F4BR
+[CLASS] progressbar
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Progressbar1
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Top = 370
+Left = 3
+Width = 525
+Height = 20
+Visible = .F.
+mostrarporcentaje = .T.
+Name = "Progressbar1"
+txtFrente.Name = "txtFrente"
+lblPorcentaje.Name = "lblPorcentaje"
+lblCantidad.Name = "lblCantidad"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = "Fecha a procesar:"
+Left = 60
+Top = 12
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblfecha
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = ""
+Left = 156
+Top = 12
+Name = "lblfecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RU0OUQFY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = "Cantidad a procesar:"
+Left = 46
+Top = 36
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RU0OUQFZ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCantaProc
+[PARENT] generacioncompinterco
+[START PROPERTIES]
+Caption = ""
+Height = 15
+Left = 156
+Top = 36
+Width = 2
+Name = "lblCantaProc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "CC Origen"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11GX8L
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Secuencia O."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11GX8M
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11GX8N
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo Comprobante O."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11GX8O
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11V8S2
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Fecha Gen."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11V8S3
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0J
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "CC Destino"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0K
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0L
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column6
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Secuencia D."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0M
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0N
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column7
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo Comprobante D."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0O
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0P
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column8
+[START PROPERTIES]
+Alignment = 2
+Caption = "Manual"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0Q
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0R
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column9
+[START PROPERTIES]
+Alignment = 2
+Caption = "Observaciones"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC11YS0S
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RV0XP2WF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] generacioncompinterco.grdSelec.Column10
+[START PROPERTIES]
+Caption = "Fecha Contable"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RV0XP2WG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] generacioncompinterco.grdSelec.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hNÆG~µ6 ..\generalint\libs\strings.hVÇ‡~µ6 ..\libs\_facturacion.h^ÈK~µ6 ..\libs\fac_shared.hfÉK~µ6[END RESERVED1]
+[EOF]

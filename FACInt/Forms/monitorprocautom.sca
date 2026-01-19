@@ -1,0 +1,416 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3N5
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] MonProcAutom
+[START PROPERTIES]
+DataSession = 2
+Top = -1
+Left = 0
+Height = 434
+Width = 613
+DoCreate = .T.
+Caption = "Monitor de Procesos Automáticos"
+WindowState = 0
+expclave = IdNota
+entidaddefault = ProcAutom
+alias = Procesos
+acciondefault = No Tiene
+Name = "MonProcAutom"
+grdSelec.ColumnCount = 5
+grdSelec.Column1.ColumnOrder = 1
+grdSelec.Column1.Width = 60
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ColumnOrder = 2
+grdSelec.Column2.Width = 50
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 3
+grdSelec.Column3.Width = 319
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 4
+grdSelec.Column4.Width = 67
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 5
+grdSelec.Column5.Width = 68
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Height = 360
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 4
+grdSelec.Top = 24
+grdSelec.Width = 588
+grdSelec.ZOrderSet = 6
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 552
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 2
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 398
+cmdCerrar.Left = 533
+cmdCerrar.Width = 75
+cmdCerrar.TabIndex = 10
+cmdCerrar.ZOrderSet = 2
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 60
+cntBot.cmdModif.Left = 3
+cntBot.cmdModif.Visible = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 24
+cntBot.cmdNuevo.Left = 3
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 0
+cntBot.cmdSeleccionar.Left = 3
+cntBot.cmdSeleccionar.Visible = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 84
+cntBot.cmdEliminar.Left = 3
+cntBot.cmdEliminar.Visible = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 144
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Picture = ..\generalint\media\b_ver.jpg
+cntBot.cmdConsultar.DisabledPicture = ..\generalint\media\b_ver_off.jpg
+cntBot.cmdConsultar.Visible = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 224
+cntBot.Left = 529
+cntBot.Enabled = .F.
+cntBot.Visible = .F.
+cntBot.TabIndex = 4
+cntBot.ZOrderSet = 3
+cntBot.Name = "cntBot"
+proxyloader.Left = 12
+proxyloader.Top = 396
+proxyloader.TabIndex = 8
+proxyloader.ZOrderSet = 4
+proxyloader.claseent = ProcAutom
+proxyloader.autoinvocmetodo = 
+proxyloader.claseres = ResNdNcLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 108
+cmdTraer.Left = 532
+cmdTraer.TabIndex = 3
+cmdTraer.Visible = .F.
+cmdTraer.ZOrderSet = 0
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion
+
+If !DoDefault(tcAccion)
+	Return .F.
+Endif
+
+CREATE CURSOR  Procesos (idempresa i, idregion i, nomempresa c(10), nomregion c(10), nombre c(30), NombreMetodo c(30), Estado c(15), Registros i)
+
+
+INSERT INTO Procesos VALUES (1,1,"Disco","Bs. As.","Devolución/Decomiso","ProcesarDebitoDevDecom","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,1,"Disco","Bs. As.","Boletos de Pago","ProcesarBPPendientes","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,1,"Disco","Bs. As.","Comprobantes InterCo","ProcesarInterCo","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,1,"Disco","Bs. As.","Cuotas de ON","ProcesarDebitoCuotaON","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,1,"Disco","Bs. As.","Notas Manuales","ProcesarNotaAprobada","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,3,"Disco","Cordoba","Devolución/Decomiso","ProcesarDebitoDevDecom","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,3,"Disco","Cordoba","Boletos de Pago","ProcesarBPPendientes","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,3,"Disco","Cordoba","Cuotas de ON","ProcesarDebitoCuotaON","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,3,"Disco","Cordoba","Notas Manuales","ProcesarNotaAprobada","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,5,"Disco","Cuyo","Devolución/Decomiso","ProcesarDebitoDevDecom","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,5,"Disco","Cuyo","Cuotas de ON","ProcesarDebitoCuotaON","{sin datos}",0)
+INSERT INTO Procesos VALUES (1,5,"Disco","Cuyo","Notas Manuales","ProcesarNotaAprobada","{sin datos}",0)
+INSERT INTO Procesos VALUES (15,1,"Ekono","Bs. As.","Devolución/Decomiso","ProcesarDebitoDevDecom","{sin datos}",0)
+INSERT INTO Procesos VALUES (15,1,"Ekono","Bs. As.","Boletos de Pago","ProcesarBPPendientes","{sin datos}",0)
+INSERT INTO Procesos VALUES (15,1,"Ekono","Bs. As.","Cuotas de ON","ProcesarDebitoCuotaON","{sin datos}",0)
+INSERT INTO Procesos VALUES (15,1,"Ekono","Bs. As.","Notas Manuales","ProcesarNotaAprobada","{sin datos}",0)
+
+Thisform.materializar.Enabled = .T.
+
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+If !DoDefault(nColIndex)
+	Return .F.
+EndIf
+
+
+
+ENDPROC
+PROCEDURE grdSelec.bind
+If Not DoDefault(ThisForm.Alias)
+	Return .F.
+Endif
+
+With This
+	If Not Isnull(ThisForm.Alias)
+		.RecordSourceType = 1
+		.RecordSource = ThisForm.Alias
+		.column1.ControlSource = ThisForm.Alias + ".NomEmpresa"
+		.column2.ControlSource = ThisForm.Alias + ".NomRegion"
+		.column3.ControlSource = ThisForm.Alias + ".nombre"
+		.column4.ControlSource = ThisForm.Alias + ".estado"
+		.column5.ControlSource = ThisForm.Alias + ".Registros"
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+liempresa
+liregion
+ocultarmensaje
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Materializar
+[PARENT] MonProcAutom
+[START PROPERTIES]
+Top = 398
+Left = 413
+Height = 26
+Width = 75
+Picture = ..\generalint\media\b_ver.jpg
+DownPicture = ..\generalint\media\b_ver_over.jpg
+DisabledPicture = ..\generalint\media\b_ver_off.jpg
+Enabled = .F.
+TabIndex = 8
+ZOrderSet = 5
+Name = "Materializar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdProveedor, lnIdDivision, lnSector , lnSeccion
+
+*!*	Llamar al servicio que trae los datos
+SELECT (Thisform.alias)
+scan
+	lcReturn = Thisform.pxyLista.Invocar( , EVALUATE(ThisForm.alias +".NombreMetodo"),;
+											STR(EVALUATE(ThisForm.alias +".idEmpresa"),2,0) + ;
+											STR(EVALUATE(ThisForm.alias +".IdRegion"),2,0) + ;
+											goApp.IdPais + 'C')
+
+
+	Replace Estado With iif(Left(lcReturn,1)='S',"Completo","Pendiente")
+
+	IF Left(lcReturn,1)='N'
+		replace Registros with Val(SubStr(lcReturn, 2, 8))
+	Endif		
+endscan
+
+thisform.grdSelec.bind()
+
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] MonProcAutom.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Empresa"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] MonProcAutom.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] MonProcAutom.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Región"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] MonProcAutom.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] MonProcAutom.grdSelec.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Proceso"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NT
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] MonProcAutom.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NY
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] MonProcAutom.grdSelec.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NZ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] MonProcAutom.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O0
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] MonProcAutom.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Registros"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O1
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] MonProcAutom.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h†"ÊuI/ ..\generalint\libs\strings.hŽ#	M/ ..\libs\_facturacion.h–$ÓeF0[END RESERVED1]
+[EOF]

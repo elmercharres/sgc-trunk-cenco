@@ -1,0 +1,2602 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] SELECCIONARCC
+[START PROPERTIES]
+Height = 393
+Width = 731
+DoCreate = .T.
+AutoCenter = .T.
+BorderStyle = 3
+Caption = "Selección de Centro de Costos"
+WindowType = 1
+sinseleccion = .T.
+invocaempregxacc = .T.
+Name = "SELECCIONARCC"
+Proxyloader1.Left = 12
+Proxyloader1.Top = 351
+Proxyloader1.TabIndex = 4
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Destroy
+If ThisForm.Sinseleccion
+	If Used('ResultaCC')
+		USE IN ResultaCC
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE Init
+Lparameters lnEmpresa, lnRegion, lcAccion, llSinAccesos
+*-- La accion es correspondiente a cada modulo del cual se usa esta pantalla, esto tiene q ver con los
+*-- permisos a los q cada usuario tiene en los correspondientes modulos de los q se utiliza
+*-- esta pantalla, por ejemplo si esta pantalla de llama llama del modulo de MNL,
+*-- la accion correspondiente sera MNL_DatosBasicos_Consulta, para q su uso sea el adecuado.
+*-- Parametros
+*-- lnEmpresa tiene valor solamente muestra la empresa indicada
+*-- lnRegion tiene valor solamente muestra la region indicada
+*-- lcAccion, accion del modulo de donde se esta invocando la pantalla
+*-- liAccesos, .F. Valida por Accesos, .T. NO valioda por accesos
+
+ThisForm.acciondefault = lcAccion
+Thisform.llSinAccesos = llSinAccesos
+
+If Vartype(lcAccion) <> 'C' or Empty(lcAccion)
+	GoPresentador.Mensaje("Falta especificar la acción en la llamada a la pantalla de selección de centro de costos.",Mb_OK+Mb_IconExclamation,Informa)
+	Return .F.
+EndIf
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Used('EmpReg')
+	GoPresentador.Mensaje("Para utilizar esta pantalla de consulta debe tener Permisos en el modulo MNL.",Mb_OK+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+*-- Si la empresa y region viene vacias es q el usuario puede elegir por el combo
+*-- Guardo los valores
+ThisForm.Idempresa = Iif(!Empty(lnEmpresa),lnEmpresa,0)
+ThisForm.Idregion = Iif(!Empty(lnRegion),lnRegion,0)
+
+ThisForm.cntGral.cntDatos.cntRangoCC.lblDesdeDesc.Caption =''
+ThisForm.cntGral.cntDatos.cntRangoCC.lblHastaDesc.Caption =''
+
+Wait WINDOW "Cargando los datos necesarios de CC..." NOWAIT
+
+If ThisForm.invocarlistararbol()
+	If ThisForm.DatosArbol()
+		If !ThisForm.LlenarCbos()
+			Return .F.
+		EndIf
+	Else
+		Return .F.
+	EndIf
+EndIf
+
+*-- Si la empresa y region viene vacias es q el usuario puede elegir por el combo
+If !Empty(ThisForm.Idempresa)
+	ThisForm.cntGral.cntDatos.cboEmpresas.Value = ThisForm.Idempresa
+	ThisForm.cntGral.cntDatos.cboEmpresas.Enabled = .F.
+	
+	Select * ;
+		From REmpReg ;
+		Where IdEmpresa = ThisForm.Idempresa ;
+		Into Cursor RegionesxEmp ReadWrite ;
+		Order by Region
+	
+		Insert into RegionesxEmp(IdRegion,Region) Values(-1,'[Todas]')
+		ThisForm.cntGral.cntDatos.cboRegion.RowSource = 'RegionesxEmp.Region,IdRegion'
+				
+	If !Empty(ThisForm.Idregion)
+		ThisForm.cntGral.cntDatos.cboRegion.Value = ThisForm.Idregion
+		ThisForm.cntGral.cntDatos.cboRegion.Enabled = .F.
+	Else
+		ThisForm.cntGral.cntDatos.cboRegion.Value = -1
+	EndIf
+EndIf
+
+*-- Como es una pantalla auxiliar y puede entrar y salir cuando quiera, le muestro la ultima seleccion
+If Used('ResultaCC')
+	Wait WINDOW "Cargando selección de CC..." NOWAIT
+	Select * ;
+		FROM ResultaCC ;
+		WHERE Idb <> 0 ;
+		INTO CURSOR UltimaSelec
+		
+	Scan
+		lcIdClave = "K"+Alltrim(Str(UltimaSelec.IdClave))
+		ThisForm.cntGral.TrvCC.SeleccionarAncestros(lcIdClave)
+		ThisForm.cntGral.TrvCC.SeleccionarDescendientes(lcIdClave)
+	EndScan
+	ThisForm.cmdSeleccionar.Enabled = .T.
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+PROCEDURE datosarbol
+*-- Divido los datos segun como deben ir ordenados en el arbol
+
+If Thisform.llSinAccesos
+	*-- NO valido por Accesos --*
+
+	*-- Si ya viene Empresa desde otra pantallas, filtro el Arbol tambien
+	If Empty(Thisform.IdEmpresa)
+		Select Distinct IdEmpresa, Empresa ;
+			From CC ;
+			Where CC.Estado = 'A' ;
+		Into Cursor REmpresa
+	Else
+		Select Distinct IdEmpresa, Empresa ;
+			From CC ;
+			Where CC.Estado = 'A' And CC.IdEmpresa = Thisform.IdEmpresa ;
+		Into Cursor REmpresa
+	EndIf
+
+	*-- Si ya viene Region desde otra pantallas, filtro el Arbol tambien
+	If Empty(Thisform.IdRegion)
+		Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region ;
+			From CC A ;
+			Inner Join REmpresa B On A.IdEmpresa = B.IdEmpresa ;
+			Where A.Estado = 'A';
+		Into Cursor REmpReg
+	Else
+		Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region ;
+			From CC A ;
+			Inner Join REmpresa B On A.IdEmpresa = B.IdEmpresa ;
+			Where A.Estado = 'A' And A.IdRegion = Thisform.IdRegion ;
+		Into Cursor REmpReg
+	EndIf
+
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+	Into Cursor REmpRegCad
+
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena, A.IdB, A.CC, A.Descrip ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+	Into Cursor REmpRegCadBoca
+	
+Else
+	*-- SI valido por Accesos --*
+
+	*-- Si ya viene Empresa desde otra pantallas, filtro el Arbol tambien
+	If Empty(Thisform.IdEmpresa)
+		Select Distinct A.IdEmpresa, A.Empresa ;
+			From CC A ;
+			Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A' ;
+		Union ;
+		Select Distinct A.IdEmpresa, A.Empresa ;
+			From CC A ;
+			Inner Join LCC X On X.IdEmpresa = 0 And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A' ;
+		Into Cursor REmpresa
+	Else
+		Select Distinct A.IdEmpresa, A.Empresa ;
+			From CC A ;
+			Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A' And A.IdEmpresa = Thisform.IdEmpresa ;
+		Union ;
+		Select Distinct A.IdEmpresa, A.Empresa ;
+			From CC A ;
+			Inner Join LCC X On X.IdEmpresa = 0 And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A' And A.IdEmpresa = Thisform.IdEmpresa ;
+		Into Cursor REmpresa
+	EndIf
+
+	*-- Si ya viene Region desde otra pantallas, filtro el Arbol tambien
+	If Empty(Thisform.IdRegion)
+		Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region ;
+			From CC A ;
+			Inner Join REmpresa B On A.IdEmpresa = B.IdEmpresa ;
+			Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A';
+		Union ;
+		Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region ;
+			From CC A ;
+			Inner Join REmpresa B On A.IdEmpresa = B.IdEmpresa ;
+			Inner Join LCC X On X.IdEmpresa = 0 And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A';
+		Into Cursor REmpReg
+	Else
+		Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region ;
+			From CC A ;
+			Inner Join REmpresa B On A.IdEmpresa = B.IdEmpresa ;
+			Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A' And A.IdRegion = Thisform.IdRegion ;
+		Union ;
+		Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region ;
+			From CC A ;
+			Inner Join REmpresa B On A.IdEmpresa = B.IdEmpresa ;
+			Inner Join LCC X On X.IdEmpresa = 0 And A.IdRegion = X.IdRegion ;
+			Where A.Estado = 'A' And A.IdRegion = Thisform.IdRegion ;
+		Into Cursor REmpReg
+	EndIf
+
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion And A.IdCadena = X.IdCadena ;
+	Union ;		
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion And X.IdCadena = 0 ;
+	Union ;
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On X.IdEmpresa = 0 And A.IdRegion = X.IdRegion And X.IdCadena = 0 ;
+	Into Cursor REmpRegCad
+	
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena, A.IdB, A.CC, A.Descrip ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion And A.IdCadena = X.IdCadena And A.Idb >= X.IDBDesde And A.Idb <= X.IdbHasta ;
+	Union ;
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena, A.IdB, A.CC, A.Descrip ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion And A.IdCadena = X.IdCadena And X.IDBDesde = 0 And X.IdbHasta = 0 ;
+	Union ;
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena, A.IdB, A.CC, A.Descrip ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On A.IdEmpresa = X.IdEmpresa And A.IdRegion = X.IdRegion And X.IdCadena = 0 And X.IDBDesde = 0 And X.IdbHasta = 0 ;
+	Union ;
+	Select Distinct A.IdEmpresa, A.Empresa, A.IdRegion, A.Region, A.IdCadena, A.DescripCadena, A.IdB, A.CC, A.Descrip ;
+		From CC A ;
+		Inner Join REmpReg B On A.IdEmpresa = B.IdEmpresa And A.IdRegion = B.IdRegion ;
+		Inner Join LCC X On X.IdEmpresa = 0 And A.IdRegion = X.IdRegion And X.IdCadena = 0 And X.IDBDesde = 0 And X.IdbHasta = 0 ;
+	Into Cursor REmpRegCadBoca
+
+EndIf
+
+*-- Ordeno el cursor de locales por CC
+Select REmpRegCadBoca
+Index On CC Tag CC
+
+*GL*	*-- Si ya viene Empresa - Region desde otra pantallas, filtro el Arbol tambien
+*GL*	If !Empty(Thisform.idempresa)
+*GL*		*-- Divido los datos segun como deben ir ordenados en el arbol
+*GL*		Select DISTINCT IdEmpresa, Empresa ;
+*GL*		   From EmpReg ;
+*GL*		   Where IdEmpresa = Thisform.idempresa And Estado = 'A';
+*GL*		   Into Cursor REmpresa
+
+*GL*		If !Empty(Thisform.idregion)
+*GL*			Select DISTINCT IdEmpresa, Empresa, IdRegion, Region ;
+*GL*			   From EmpReg ;
+*GL*			   Where IdEmpresa = Thisform.idempresa And IdRegion = Thisform.idregion  And Estado = 'A';
+*GL*			   Into Cursor REmpReg
+*GL*		Else
+*GL*			Select DISTINCT IdEmpresa, Empresa, IdRegion, Region ;
+*GL*			   From EmpReg ;
+*GL*			   Where IdEmpresa = Thisform.idempresa And Estado = 'A';
+*GL*			   Into Cursor REmpReg	
+*GL*		EndIf
+
+
+*GL*		If Used('LCC')
+*GL*			*--Valido por CC a los q tiene ACCESOS--*
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena ;
+*GL*				From CC ;
+*GL*				Inner Join LCC On CC.IdRegion = LCC.IdRegion ;
+*GL*				Where LCC.IdCadena = 0 And  LCC.IDBDesde = 0 And LCC.IdbHasta = 0;	
+*GL*			Union All ;
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena ;
+*GL*				From CC ;
+*GL*				Inner Join LCC On CC.Idb = LCC.IdbDesde ;
+*GL*				Where CC.Idb >= LCC.IDBDesde And CC.Idb <= LCC.IdbHasta ;
+*GL*			Into Cursor REmpRegCad
+
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena, CC.IdB, CC.CC,CC.Descrip ;
+*GL*				From CC ;
+*GL*				Inner Join LCC On CC.Idb = LCC.IdbDesde ;
+*GL*				Where CC.Idb >= LCC.IDBDesde And CC.Idb <= LCC.IdbHasta ;	
+*GL*			Union All ;
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena, CC.IdB, CC.CC,CC.Descrip ;
+*GL*				From CC ;
+*GL*				Inner Join LCC On CC.IdRegion = LCC.IdRegion ;
+*GL*				Where LCC.IdCadena = 0 And  LCC.IDBDesde = 0 And LCC.IdbHasta = 0;	
+*GL*			Into Cursor REmpRegCadBoca
+*GL*			Select * from REmpRegCadBoca Order by CC Into Cursor REmpRegCadBoca Readwrite
+*GL*			
+*GL*		Else
+*GL*			*--NO Valido por CC a los q tiene ACCESOS--*
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena ;
+*GL*				From CC ;
+*GL*				Into Cursor REmpRegCad
+
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena, CC.IdB, CC.CC,CC.Descrip ;
+*GL*				From CC ;
+*GL*				Into Cursor REmpRegCadBoca ;
+*GL*				Order by CC
+*GL*		EndIf
+*GL*		
+*GL*	Else	
+*GL*		*-- Divido los datos segun como deben ir ordenados en el arbol
+*GL*		If Thisform.llSinAccesos
+*GL*			*-- NO valido por Accesos --*
+*GL*			Select DISTINCT IdEmpresa, Empresa ;
+*GL*			   From CC ;
+*GL*			   Where Estado = 'A';
+*GL*			   Into Cursor REmpresa
+
+*GL*			Select DISTINCT IdEmpresa, Empresa, IdRegion, Region ;
+*GL*			   From CC ;
+*GL*		   	   Where Estado = 'A';
+*GL*			   Into Cursor REmpReg
+
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena ;
+*GL*			   From CC ;
+*GL*			   Into Cursor REmpRegCad
+
+*GL*			Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena, CC.IdB,CC.CC,CC.Descrip ;
+*GL*			   From CC ;
+*GL*			   Into Cursor REmpRegCadBoca ;
+*GL*			   Order by CC		
+*GL*			
+*GL*		Else
+*GL*			*--SI valido por Accesos--*
+*GL*			Select DISTINCT IdEmpresa, Empresa ;
+*GL*			   From EmpReg ;
+*GL*			   Where Estado = 'A';
+*GL*			   Into Cursor REmpresa
+
+*GL*			Select DISTINCT IdEmpresa, Empresa, IdRegion, Region ;
+*GL*			   From EmpReg ;
+*GL*		   	   Where Estado = 'A';
+*GL*			   Into Cursor REmpReg
+
+*GL*			If Used('LCC')		
+*GL*				*--Valido por CC a los q tiene ACCESOS--*
+*GL*				Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena ;
+*GL*				   From CC ;
+*GL*				   Inner Join LCC On CC.Idb = LCC.IdbDesde ;
+*GL*				   Where CC.Idb >= LCC.IDBDesde And CC.Idb <= LCC.IdbHasta ;
+*GL*				   Into Cursor REmpRegCad
+
+*GL*				Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena, CC.IdB,CC.CC,CC.Descrip ;
+*GL*				   From CC ;
+*GL*				   Inner Join LCC On CC.Idb = LCC.IdbDesde ;
+*GL*				   Where CC.Idb >= LCC.IDBDesde And CC.Idb <= LCC.IdbHasta ;
+*GL*				   Into Cursor REmpRegCadBoca ;
+*GL*				   Order by CC
+*GL*			Else
+*GL*				*-- NO Valido por CC a los q tiene ACCESOS--*
+*GL*				Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena ;
+*GL*				   From CC ;
+*GL*				   Into Cursor REmpRegCad
+
+*GL*				Select DISTINCT CC.IdEmpresa, CC.Empresa, CC.IdRegion, CC.Region, CC.IdCadena, CC.DescripCadena, CC.IdB,CC.CC,CC.Descrip ;
+*GL*				   From CC ;
+*GL*				   Into Cursor REmpRegCadBoca ;
+*GL*				   Order by CC		
+*GL*			EndIf
+*GL*		EndIf
+*GL*	EndIf
+
+*-- Armo el cursor final
+If Used('Emp_Bocas')
+	use in Emp_Bocas
+EndIf
+
+*-- Creo el cursor q va a llenar el arbol
+Create CURSOR Emp_Bocas (IdClave I(4), IdPadre I(4), Nivel I(4), IdEmpresa I(4), Empresa C(30), IdRegion I(4), Region C(30),;
+						 IdCadena I(4), Cadena C(30), IdB I(4), CC I(4), Boca C(30), Estado C(1), IdTipo C(1), IdTipoVta I,;
+						 IdZona I)
+				 			
+*-- Organizo los datos para q aparezcan en el TreeView diferenciando padres
+*-- Rama Empresas
+Select REmpresa
+lnIdClave = 0
+lnIdPadre = 0
+lnNivel = 1
+Scan
+	lnIdClave = lnIdClave + 1
+	Insert INTO Emp_Bocas(IdClave,IdPadre,Nivel,IdEmpresa,Empresa) Values(lnIdClave, lnIdPadre, lnNivel, REmpresa.IdEmpresa, REmpresa.Empresa)
+EndScan
+
+*-- Rama Regiones segun empresa
+Select REmpReg
+Scan
+	lnNivel = 2
+	lnIdClave = lnIdClave + 1
+	m.IdEmpresa = REmpReg.IdEmpresa	
+	Select REmpresa
+	Locate For REmpresa.IdEmpresa = m.IdEmpresa
+	If Found()
+		Select Emp_Bocas
+		Locate For Emp_Bocas.IdEmpresa = REmpresa.IdEmpresa
+		If Found()
+			m.Padre = Emp_Bocas.IdClave
+			Insert INTO Emp_Bocas(IdClave,IdPadre,Nivel,IdRegion,Region) Values(lnIdClave, m.Padre, lnNivel, REmpReg.IdRegion, REmpReg.Region)
+		EndIf
+	EndIf
+EndScan
+
+*-- Rama Cadenas segun Empresa-Region
+*-- Select para saber quien es la empresa padre padre
+Select REmpRegCad
+Scan
+	lnNivel = 3
+	lnIdClave = lnIdClave + 1
+	m.IdRegion = REmpRegCad.IdRegion
+	m.IdEmpresaPadre = REmpRegCad.IdEmpresa
+	Select Emp_Bocas
+	*-- busco la empresa padre de la region
+	Locate For Emp_Bocas.IdEmpresa = m.IdEmpresaPadre
+	If Found()
+		m.IdClavePadre = Emp_Bocas.IdClave
+		*-- busco la region padre de la cadena
+		Locate For Emp_Bocas.IdRegion = m.IdRegion AND Emp_Bocas.IdPadre = m.IdClavePadre
+		If Found()
+			m.Padre = Emp_Bocas.IdClave
+			Insert INTO Emp_Bocas(IdClave,IdPadre,Nivel,IdCadena,Cadena) Values(lnIdClave, m.Padre, lnNivel, REmpRegCad.IdCadena, REmpRegCad.DescripCadena)
+		EndIf
+	EndIf
+EndScan
+
+
+*-- Rama Bocas segun Empresa-Region-Cadenas
+Select REmpRegCadBoca
+Scan
+	lnNivel = 4
+	lnIdClave = lnIdClave + 1
+	m.IdCadena = REmpRegCadBoca.IdCadena
+	m.IdRegionPadre = REmpRegCadBoca.IdRegion
+	m.IdEmpresaPadre = REmpRegCadBoca.IdEmpresa
+	Select Emp_Bocas
+	*-- busco la empresa padre de la region
+	Locate For Emp_Bocas.IdEmpresa = m.IdEmpresaPadre
+	If Found()
+		m.IdClaveEmpPadre = Emp_Bocas.IdClave
+		Locate For Emp_Bocas.IdPadre = m.IdClaveEmpPadre AND Emp_Bocas.IdRegion = m.IdRegionPadre
+		If Found()
+			m.ClaveRegPadre = Emp_Bocas.IdClave
+			Locate For Emp_Bocas.IdCadena = m.IdCadena AND Emp_Bocas.IdPadre = m.ClaveRegPadre
+			If Found()
+				m.Padre = Emp_Bocas.IdClave
+				Insert INTO Emp_Bocas(IdClave,IdPadre,Nivel,IdEmpresa,Empresa,IdRegion,Region,IdCadena,Cadena,IdB,CC,Boca);
+				Values(lnIdClave, m.Padre, lnNivel, REmpRegCadBoca.IdEmpresa, REmpRegCadBoca.Empresa,;
+					REmpRegCadBoca.IdRegion, REmpRegCadBoca.Region, REmpRegCadBoca.IdCadena, REmpRegCadBoca.DescripCadena,;
+					REmpRegCadBoca.IdB,REmpRegCadBoca.CC, REmpRegCadBoca.Descrip)
+			EndIf
+		EndIf
+	EndIf
+EndScan
+
+*-- Inserto los Datos Estado y TipoCC de las bocas para q despues sea mas facil la seleccion por rangos
+Select Emp_Bocas
+Scan
+	If Emp_Bocas.Nivel = 4
+		m.Idb = Emp_Bocas.CC
+		Select CC
+		Locate For CC.CC = m.Idb
+		If Found()
+			Replace Emp_Bocas.IdTipo WITH CC.IdTipo,;
+					Emp_Bocas.Estado WITH CC.Estado,;
+					Emp_Bocas.IdTipoVta WITH CC.IdTipoVta,;
+					Emp_Bocas.IdZona WITH CC.IdZona
+		EndIf
+	EndIf
+EndScan
+
+*-- Cargo el arbol
+Select Emp_Bocas
+Index On IdPadre Tag IdPadre
+
+Scan
+	lcClave = "K"+Alltrim(Str(IdClave))
+	DO Case
+		Case Emp_Bocas.Nivel = 1
+			lcDescrip = Alltrim(Empresa)
+		Case Emp_Bocas.Nivel = 2
+			lcDescrip = Alltrim(Region)
+		Case Emp_Bocas.Nivel = 3
+			lcDescrip = Alltrim(Cadena)
+		Case Emp_Bocas.Nivel = 4
+			lcDescrip = ALLTRIM(STR(CC))+' - '+Alltrim(Boca)
+	EndCase
+	lcPadre = Iif(IdPadre = 0,"","K"+Alltrim(Str(IdPadre)))
+	llok = ThisForm.cntGral.trvCC.agregaritem (lcClave, lcDescrip, lcPadre)
+EndScan
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarlistararbol
+*-- Realiza la invocacion de Emp-Reg-CC
+If Empty(ThisForm.Err.Value)
+	ThisForm.pxyLista.Invocar(ThisForm.ResLista, "ListarCompleto")
+	If not Empty(ThisForm.pxyLista.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyLista.Err)
+		ThisForm.errwarning()
+	EndIf
+EndIf
+
+If not ThisForm.llsinaccesos
+	*-- Realiza invocacion de CC x Accesos
+	If Empty(ThisForm.Err.Value)
+		ThisForm.pxyCCxACC.Invocar(ThisForm.ResCCxACC, "ListarCCxApPaisUsrOp",goApp.MasterId,goApp.IdPais,Thisform.acciondefault)
+		If not Empty(ThisForm.pxyCCxACC.Err.Value)
+			ThisForm.Err.SetFrom(ThisForm.pxyCCxACC.Err)
+			ThisForm.errwarning()
+		EndIf
+	EndIf
+EndIf
+
+*-- Si el renago viene vacio quiere decir q tiene acceso a todo, borro la traba
+*-- para q no me limite nada
+*GL*	If Used('LCC')
+*GL*		Select LCC
+*GL*		If LCC.IdbDesde = 0 Or LCC.IdbHasta = 0
+*GL*			USE In LCC
+*GL*		EndIf
+*GL*	EndIf
+
+Return Empty(ThisForm.Err.Value)
+
+Return .T.
+ENDPROC
+PROCEDURE limpiar
+*-- Limpio la pantalla
+ThisForm.cntGral.cntDatos.cntRangoCC.lblDesdeDesc.Caption = ''
+ThisForm.cntGral.cntDatos.cntRangoCC.lblHastaDesc.Caption = ''
+
+ThisForm.cntGral.cntDatos.cboEmpresas.Value = -1
+
+*-- LLeno el Cbo de Cadenas
+If Empty(Thisform.IdEmpresa)
+	If Used('CadenasAux')
+		ThisForm.cntGral.cntDatos.cboCadena.RowSource = SPACE(0)
+		USE IN CadenasAux
+	EndIf
+
+	Select REmpRegCad
+	AFields(CadenasAuxTemp)
+	Create Cursor CadenasAux from array CadenasAuxTemp
+
+	Select CadenasAux
+	Insert Into CadenasAux(IdCadena,DescripCadena) Values(-1,'[Todas]')	
+	ThisForm.cntGral.cntDatos.cboCadena.RowSource = 'CadenasAux.DescripCadena,IdCadena'
+EndIf
+
+ThisForm.cntGral.cntDatos.cboCadena.Value = -1
+
+ThisForm.cntGral.cntDatos.cboTipoCC.Value = 'X'
+ThisForm.cntGral.cntDatos.cboEstado.Value = 'X'
+ThisForm.cntGral.cntDatos.txtDescrip.Value = Space(0)
+ThisForm.cntGral.cntDatos.cntRangoCC.txtDesde.Value = 0
+ThisForm.cntGral.cntDatos.cntRangoCC.txtHasta.Value = 0
+ThisForm.cntGral.cntDatos.cntCanal.cboCanales.Value = -1
+ThisForm.cntGral.cntDatos.cboFormato.Value = -1
+*ThisForm.cntGral.cntDatos.cboEstratergia.Value = -1
+ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+Thisform.cntGral.cntdatos.cboGerenteComercial.Value = -1
+
+*-- Agrego TODOS a Zonas
+If Used('ZonaPrecioAux')
+	ThisForm.cntGral.cntDatos.cntCanal.cboZonas.RowSource = SPACE(0)
+	USE IN ZonaPrecioAux
+EndIf
+
+Select ZonaPrecio
+AFields(ZonaPrecioAuxTemp)
+Create Cursor ZonaPrecioAux from array ZonaPrecioAuxTemp
+
+Select ZonaPrecioAux
+Append Blank
+Replace IdZona with -1 , Descrip with '[Todas]'
+
+ThisForm.cntGral.cntDatos.cntCanal.cboZonas.RowSource = 'ZonaPrecioAux.Descrip,IdZona'
+ThisForm.cntGral.cntDatos.cntCanal.cboZonas.Value = -1
+
+ThisForm.cntGral.cntDatos.cboRegion.RowSource = ''
+
+*-- Si la empresa y region viene vacias es q el usuario puede elegir por el combo
+If !Empty(ThisForm.Idempresa)
+	ThisForm.cntGral.cntDatos.cboEmpresas.Value = ThisForm.Idempresa
+	ThisForm.cntGral.cntDatos.cboEmpresas.Enabled = .F.
+	
+	Select * ;
+		From REmpReg ;
+		Where IdEmpresa = ThisForm.Idempresa ;
+		Into Cursor RegionesxEmp ReadWrite ;
+		Order by Region
+	
+		Insert into RegionesxEmp(IdRegion,Region) Values(-1,'[Todas]')
+		ThisForm.cntGral.cntDatos.cboRegion.RowSource = 'RegionesxEmp.Region,IdRegion'
+				
+	If !Empty(ThisForm.Idregion)
+		ThisForm.cntGral.cntDatos.cboRegion.Value = ThisForm.Idregion
+	Else
+		ThisForm.cntGral.cntDatos.cboRegion.Value = -1
+	EndIf
+Else
+	If Used('RegionesAux')
+		USE IN RegionesAux
+	EndIf
+
+
+	Select REmpReg
+	AFields(RegionesAuxTemp)
+	Create Cursor RegionesAux from array RegionesAuxTemp
+
+	Select RegionesAux
+	Insert into RegionesAux(IdRegion,Region) Values(-1,'[Todas]')
+
+	ThisForm.cntGral.cntDatos.cboRegion.RowSource = 'RegionesAux.Region,IdRegion'
+	ThisForm.cntGral.cntDatos.cboRegion.Value = -1
+EndIf
+
+ThisForm.Validacion()
+ThisForm.cntGral.cntDatos.cboEmpresas.SetFocus()
+
+
+ENDPROC
+PROCEDURE llenarcbos
+*-- LLeno el Cbo de Empresas
+Select *;
+	from REmpresa ;
+	into cursor EmpresasAux ReadWrite ;
+	ORDER BY Empresa
+
+Select EmpresasAux
+Append Blank
+Replace IdEmpresa with -1 , Empresa with '[Todas]'
+
+ThisForm.cntGral.cntDatos.cboEmpresas.Value = -1
+
+*-- LLeno el Cbo de Regiones
+Select EmpReg
+AFields(RegionesAuxTemp)
+Create Cursor RegionesAux from array RegionesAuxTemp
+
+Select RegionesAux
+Append Blank
+Replace IdRegion with -1 , Region with '[Todas]'
+
+ThisForm.cntGral.cntDatos.cboRegion.Value = -1
+
+
+*-- LLeno el Cbo de Cadenas CON TODOS, si Emp y Region vienen fijos hago un select para cadenas
+If !Empty(Thisform.IdEmpresa)
+	
+	Select Distinc IdCadena, DescripCadena ;
+		From REmpRegCad ;
+		Where IdEmpresa = Thisform.IdEmpresa ;
+		Into Cursor CadenasAux ReadWrite ;
+		Order by DescripCadena
+	
+	IF !EMPTY(Thisform.idRegion)
+
+		SELECT distinc B.descrip, b.IdZonaComerc from CC A INNER JOIN ZonasComerciales B ;
+		ON A.idZonaComercial = B.idZonaComerc ;
+		WHERE A.IdEmpresa = Thisform.idempresa   AND A.IdRegion = Thisform.Idregion ;
+		order BY B.descrip;
+		INTO CURSOR ZonasComercialesAux ReadWrite
+	
+				
+		*--Gerente Comercial
+		SELECT distinc B.Apellido , b.Nombre , b.IdGerenteComerc from CC A INNER JOIN GerenteComercial B ;
+		ON A.idGerenteComerc = B.IdGerenteComerc ;
+		WHERE A.IdEmpresa = Thisform.idempresa   AND A.IdRegion = Thisform.Idregion;
+		order BY B.Apellido , B.Nombre ;
+		INTO CURSOR GerenteComercialAux ReadWrite
+	
+	
+	
+	ELSE
+
+		&&&Esta vacia la Región
+		
+		Select ZonasComerciales
+		AFields(ZonasComercialesTemp)
+		CREATE CURSOR ZonasComercialesAux FROM ARRAY ZonasComercialesTemp
+	
+		
+		Select GerenteComercial
+		AFIELDS(GerenteComercialTemp)
+		CREATE CURSOR GerenteComercialAux FROM ARRAY GerenteComercialTemp
+
+	Endif
+
+Else
+	Select REmpRegCad
+	AFields(CadenasAuxTemp)
+	Create Cursor CadenasAux from array CadenasAuxTemp
+	
+	
+	*--Creo los cursores auxiliares
+	*--Zona Comercial
+		
+	Select ZonasComerciales
+	AFields(ZonasComercialesTemp)
+	CREATE CURSOR ZonasComercialesAux FROM ARRAY ZonasComercialesTemp
+	
+		
+	Select GerenteComercial
+	AFIELDS(GerenteComercialTemp)
+	CREATE CURSOR GerenteComercialAux FROM ARRAY GerenteComercialTemp
+	
+	
+EndIf
+
+
+
+
+*!*	ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+
+
+SELECT GerenteComercialAux
+Append Blank
+Replace IdGerenteComerc with -1 , Apellido with '[Todas]'
+ThisForm.cntGral.cntDatos.cboGerenteComercial.RowSource = "Alltrim(GerenteComercialAux.Apellido) + ' ' + alltrim(GerenteComercialAux.Nombre) , IdGerenteComerc"
+ThisForm.cntGral.cntDatos.cboGerenteComercial.Value = -1	
+
+
+SELECT ZonasComercialesAux
+Append Blank
+Replace IdZonaComerc with -1 , Descrip with '[Todas]'
+ThisForm.cntGral.cntDatos.cboZonaCom.RowSource = 'ZonasComercialesAux.Descrip,IdZonaComerc'
+ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+
+
+Insert Into CadenasAux(IdCadena,DescripCadena) Values(-1,'[Todas]')
+ThisForm.cntGral.cntDatos.cboCadena.RowSource = 'CadenasAux.DescripCadena,IdCadena'
+ThisForm.cntGral.cntDatos.cboCadena.Value = -1
+
+
+*-- LLeno el Cbo de TiposCC
+Select *;
+	from TiposCC ;
+	into cursor TiposCCAux ReadWrite ;
+	ORDER BY Descrip
+
+*-- Inserto todos y no local
+Insert into TiposCCAux(IdTipo,Descrip) Values('Z','No Local')
+Insert into TiposCCAux(IdTipo,Descrip) Values('X','[Todas]')
+
+ThisForm.cntGral.cntDatos.cboTipoCC.Value = 'X'
+
+*-- LLeno cbo de estados
+ThisForm.cntGral.cntDatos.cboEstado.AddItem('Activo',1,1)
+ThisForm.cntGral.cntDatos.cboEstado.AddListItem ('A',1,2)
+ThisForm.cntGral.cntDatos.cboEstado.AddItem('Inactivo',2,1)
+ThisForm.cntGral.cntDatos.cboEstado.AddListItem ('I',2,2)
+ThisForm.cntGral.cntDatos.cboEstado.AddItem('[Todas]',3,1)
+ThisForm.cntGral.cntDatos.cboEstado.AddListItem ('X',3,2)
+ThisForm.cntGral.cntDatos.cboEstado.Value = 'X'
+
+*-- Agrego TODOS a Canales
+Select RptTipoVta
+Append Blank
+Replace IdTipoVta with -1 , Descrip with '[Todas]'
+
+ThisForm.cntGral.cntDatos.cntCanal.cboCanales.Value = -1
+
+*-- Agrego TODOS a Zonas
+Select ZonaPrecio
+AFields(ZonaPrecioAuxTemp)
+Create Cursor ZonaPrecioAux from array ZonaPrecioAuxTemp
+
+Select ZonaPrecioAux
+Append Blank
+Replace IdZona with -1 , Descrip with '[Todas]'
+
+ThisForm.cntGral.cntDatos.cntCanal.cboZonas.Value = -1
+
+*-- Agrego TODOS a Formato
+Select Formato
+Append Blank
+Replace IdFormato with -1 , Descrip with '[Todas]'
+
+ThisForm.cntGral.cntDatos.cboFormato.Value = -1
+
+
+*!*	*-- Agrego TODOS a ZonaCOmercial
+*!*	Select ZonasComerciales
+*!*	Append Blank
+*!*	Replace IdZonaComerc with -1 , Descrip with '[Todas]'
+
+*!*	ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+
+*!*	*-- Agrego TODOS a GerenteCOmercial
+*!*	Select GerenteComercial
+*!*	Append Blank
+*!*	Replace IdGerenteComerc with -1 , Apellido with '[Todas]'
+
+*!*	ThisForm.cntGral.cntDatos.cboGerenteComercial.Value = -1
+
+
+
+
+Return .T.
+
+ENDPROC
+PROCEDURE rangos_seleccion
+Lparameters lcQueHace
+
+LOCAL lnEmpresa ,lnRegion ,lnCadena ,lnIdTipo ,lcEstado ,;
+lcDescripCC ,lnIdbD ,lnIdbH ,lnCanal ,lnZona ,lnFormato ,;
+lnZonaComer , lnGerenteComercial
+
+lcIdClave = 0
+
+*-- Eligio Rangos de Bocas
+lnEmpresa = ThisForm.cntGral.cntDatos.cboEmpresas.Value
+lnRegion = ThisForm.cntGral.cntDatos.cboRegion.Value
+lnCadena = ThisForm.cntGral.cntDatos.cboCadena.Value
+lnIdTipo = Alltrim(ThisForm.cntGral.cntDatos.cboTipoCC.Value)
+lcEstado = Alltrim(ThisForm.cntGral.cntDatos.cboEstado.Value)
+lcDescripCC = Alltrim(Upper(ThisForm.cntGral.cntDatos.txtDescrip.Value))
+lnIdbD = ThisForm.cntGral.cntDatos.cntRangoCC.txtDesde.Value
+lnIdbH = ThisForm.cntGral.cntDatos.cntRangoCC.txtHasta.Value
+lnCanal = ThisForm.cntGral.cntDatos.cntCanal.cboCanales.Value
+lnZona = ThisForm.cntGral.cntDatos.cntCanal.cboZonas.Value
+lnFormato = ThisForm.cntGral.cntDatos.cboFormato.Value
+lnZonaComer = ThisForm.cntGral.cntDatos.cboZonaCom.Value
+lnGerenteComercial = ThisForm.cntGral.cntDatos.cboGerenteComercial.value
+
+*-- Hago un select de manera concatenada segun opciones seleccionada
+lsConsulta = 'Select * From CC Where'
+
+*-- Cuando elige Empresa y/o Region y/o Cadena
+If lnEmpresa <> -1
+	If lnRegion <> -1
+		If lnCadena <> -1
+			*-- Empresa - Region - Cadena --*
+			lsConsulta = lsConsulta + ' IdEmpresa = lnEmpresa And IdRegion = lnRegion And IdCadena = lnCadena'
+		Else
+			*-- Empresa - Region --*
+			lsConsulta = lsConsulta + ' IdEmpresa = lnEmpresa And IdRegion = lnRegion'
+		EndIf
+	Else
+		*-- Empresa --*
+		lsConsulta = lsConsulta + ' IdEmpresa = lnEmpresa'
+	EndIf
+EndIf
+
+*-- Filtra por Tipo de CC
+If  lnIdTipo <> 'X'
+	If lnEmpresa <> -1
+		If lnIdTipo == 'Z'	&& No Local, filtra por todal las bocas q no sean local
+			lsConsulta = lsConsulta + ' And IdTipo <> "S"'
+		Else
+			lsConsulta = lsConsulta + ' And IdTipo = lnIdTipo'
+		EndIf
+	Else
+		If lnIdTipo == 'Z'	&& No Local, filtra por todal las bocas q no sean local
+			lsConsulta = lsConsulta + ' IdTipo <> "S"'
+		Else
+			lsConsulta = lsConsulta + ' IdTipo = lnIdTipo'
+		EndIf
+	EndIf
+Else
+
+EndIf
+
+*-- Filtra por estado
+If lcEstado <> 'X'
+	If lnIdTipo <> 'X' Or lnEmpresa <> -1
+		lsConsulta = lsConsulta + ' And Estado = lcEstado'
+	Else
+		lsConsulta = lsConsulta + ' Estado = lcEstado'
+	EndIf
+EndIf
+
+*-- Filtra por Descripcion
+If !Empty(lcDescripCC)
+	lcDescripCC = '%'+Alltrim(Upper(ThisForm.cntGral.cntDatos.txtDescrip.Value))+'%'
+	If lcEstado <> 'X' Or lnIdTipo <> 'X' Or lnEmpresa <> -1
+		lsConsulta = lsConsulta + ' And ALLTRIM(UPPER(Descrip)) Like lcDescripCC'
+	Else
+		lsConsulta = lsConsulta + ' ALLTRIM(UPPER(Descrip)) Like lcDescripCC'
+	EndIf
+EndIf
+
+*-- Filtra por Rango de Boca
+If !Empty(lnIdbD)
+	If lcEstado <> 'X' OR lnIdTipo <> 'X' OR !Empty(lcDescripCC) Or lnEmpresa <> -1
+		lsConsulta = lsConsulta + ' And Between(CC.CC,lnIdbD,lnIdbH)'
+	Else
+		lsConsulta = lsConsulta + ' Between(CC.CC,lnIdbD,lnIdbH)'
+	EndIf
+EndIf
+
+*-- Filtra por Canal
+If lnCanal <> -1
+	If lcEstado <> 'X' OR lnIdTipo <> 'X' OR !Empty(lcDescripCC) OR !Empty(lnIdbD) Or lnEmpresa <> -1
+		lsConsulta = lsConsulta + ' And IdTipoVta = lnCanal'
+	Else
+		lsConsulta = lsConsulta + ' IdTipoVta = lnCanal'
+	EndIf
+EndIf
+
+*-- Filtra por zona
+If lnZona <> -1
+	If lcEstado <> 'X' OR lnIdTipo <> 'X' OR !Empty(lcDescripCC) OR !Empty(lnIdbD) OR ;
+		lnCanal <> -1 Or lnEmpresa <> -1
+		lsConsulta = lsConsulta + ' And IdZona = lnZona'
+	Else
+		lsConsulta = lsConsulta + ' IdZona = lnZona'
+	EndIf
+EndIf
+
+*-- Filtra por Formato
+If lnFormato <> -1
+	If lcEstado <> 'X' OR lnIdTipo <> 'X' OR !Empty(lcDescripCC) OR !Empty(lnIdbD) OR ;
+		lnCanal <> -1 Or lnEmpresa <> -1 Or lnZona <> -1
+		lsConsulta = lsConsulta + ' And IdFormato = lnFormato'
+	Else
+		lsConsulta = lsConsulta + ' IdFormato = lnFormato'
+	EndIf
+EndIf
+
+
+*-- Filtra por Zona Comercial
+If lnZonaComer <> -1
+	If lcEstado <> 'X' OR lnIdTipo <> 'X' OR !Empty(lcDescripCC) OR !Empty(lnIdbD) OR ;
+		lnCanal <> -1 Or lnEmpresa <> -1 Or lnZona <> -1 Or lnFormato <> -1 && Or lnEstrategia <> -1
+		lsConsulta = lsConsulta + ' And IdZonaComercial = lnZonaComer'
+	Else
+		lsConsulta = lsConsulta + ' IdZonaComercial = lnZonaComer'
+	EndIf
+EndIf
+
+*--SMC 06/05/2004
+*-- Filtra por Gerente Comercial
+If lnGerenteComercial  <> -1
+	If lcEstado <> 'X' OR lnIdTipo <> 'X' OR !Empty(lcDescripCC) OR !Empty(lnIdbD) OR ;
+		lnCanal <> -1 Or lnEmpresa <> -1 Or lnZona <> -1 Or lnFormato <> -1  Or lnZonaComer <> -1 && Or lnEstrategia <> -1
+		lsConsulta = lsConsulta + ' And IdGerenteComerc = lnGerenteComercial'
+	Else
+		lsConsulta = lsConsulta + ' IdGerenteComerc = lnGerenteComercial'
+	EndIf
+EndIf
+
+
+lsConsulta = lsConsulta + ' Into Cursor ResultaAux'
+
+*-- Ejecuta el Select
+&lsConsulta	
+
+*-- Sino encuentra datos tiro un msg		
+If Reccount('ResultaAux') = 0
+	GoPresentador.Mensaje('No se ha encontrado centros de costo para el rango solicitado. Verificar accesos con Seguridad Informática.',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+	Return .F.		
+EndIf
+
+*-- Agrupa los resultados
+Select Idb ;
+	From ResultaAux ;
+	where Idb>0 ;
+	Group by Idb ;
+	Into Cursor ResultaAux
+	
+*-- Traigo el cursor ResultaCC que tiene la seleccion actual del arbol	
+Thisform.traer_datos_selec
+
+If lcQueHace == 'A'
+	*-- Agrego solo los nuevos (No seleccionados)
+	Select Idb from ResultaAux A where not exists (Select Idb From ResultaCC C where C.Idb=A.Idb) into cursor Seleccion
+Else
+	*-- borro solo los ya seleccioandos
+	Select A.Idb from ResultaAux A inner join ResultaCC C on C.Idb=A.Idb into cursor Seleccion	
+EndIf
+
+USE in ResultaAux
+		
+*-- Cruzo los idb q cumplen con la condicion con los datos del arbol a des/seleccionar
+Select Emp_Bocas.* ;
+	from Emp_Bocas ;
+	Inner join Seleccion On Emp_Bocas.Idb = Seleccion.Idb ;
+	Order by IdEmpresa, IdRegion, IdCadena ;
+	Into Cursor Seleccion
+
+
+Select Seleccion
+If Reccount() > 0
+
+	lnIdEmpresa = Seleccion.IdEmpresa
+	lnIdRegion  = Seleccion.IdRegion
+	lnIdCadena  = Seleccion.IdCadena
+
+	*-- Marco/Desmarco segun corresponda
+	If lcQueHace == 'A'
+		Scan
+
+			If	lnIdEmpresa # Seleccion.IdEmpresa ;
+				or	lnIdRegion  # Seleccion.IdRegion ;
+				or	lnIdCadena  # Seleccion.IdCadena
+				
+				lnIdEmpresa = Seleccion.IdEmpresa
+				lnIdRegion  = Seleccion.IdRegion
+				lnIdCadena  = Seleccion.IdCadena
+				
+				ThisForm.cntGral.TrvCC.SeleccionarAncestros(lcIdClave)
+			EndIf
+
+			lcIdClave = "K"+Alltrim(Str(Seleccion.IdClave))			
+			ThisForm.cntGral.TrvCC.Seleccionaritem(lcIdClave)
+		EndScan
+
+		ThisForm.cntGral.TrvCC.SeleccionarAncestros(lcIdClave)
+	Else && Eliminar
+	*-- Como hay muchos idb que cuelgan de una rama, los desmarco de a uno
+	*-- y cuando cambia la emp, reg o cad chequeo segun tenga hermanos o no
+	*-- si puede desmarcarse el nivel superior
+	
+	*-- Nota: antes esta validacion la hacia por cada item y tardaba muchisimo tiempo
+	
+		Scan	
+			If	lnIdEmpresa # Seleccion.IdEmpresa ;
+				or	lnIdRegion  # Seleccion.IdRegion ;
+				or	lnIdCadena  # Seleccion.IdCadena
+				
+				lnIdEmpresa = Seleccion.IdEmpresa
+				lnIdRegion  = Seleccion.IdRegion
+				lnIdCadena  = Seleccion.IdCadena
+				
+				If !ThisForm.cntGral.TrvCC.TieneHermanosSeleccionados(lcIdClave)
+					ThisForm.cntGral.TrvCC.DesSeleccionarAncestros(lcIdClave)
+				EndIf
+			EndIf
+			
+			lcIdClave = "K"+Alltrim(Str(Seleccion.IdClave))
+		
+			ThisForm.cntGral.TrvCC.desseleccionaritem(lcIdClave)
+		EndScan
+
+		ThisForm.cntGral.TrvCC.DesSeleccionarAncestros(lcIdClave)
+		
+	EndIf
+EndIf
+
+
+USE in Seleccion
+ENDPROC
+PROCEDURE traer_datos_selec
+*-- Paso los datos seleccionado en el tree a un cursor limpio
+If Used('ResultaCC')
+	USE IN ResultaCC
+EndIf
+
+Select Emp_Bocas
+AFields(Resulta)
+Create Cursor ResultaCC from array Resulta
+
+Select Emp_Bocas
+
+Scan
+	lcClave = "K"+Alltrim(Str(Emp_Bocas.IdClave))
+	If ThisForm.cntGral.TrvCC.estaseleccionado(lcClave)
+		Insert INTO ResultaCC(IdClave,IdPadre,Nivel,IdEmpresa,Empresa,IdRegion,Region,IdCadena,Cadena,Idb,Boca,Estado,CC,IdTipo) ;
+			Values(Emp_Bocas.IdClave,Emp_Bocas.IdPadre,Emp_Bocas.Nivel,Emp_Bocas.IdEmpresa,;
+			Emp_Bocas.Empresa,Emp_Bocas.IdRegion,Emp_Bocas.Region,Emp_Bocas.IdCadena,;
+			Emp_Bocas.Cadena,Emp_Bocas.Idb,Emp_Bocas.Boca,Emp_Bocas.Estado,Emp_Bocas.CC,Emp_Bocas.IdTipo)
+	EndIf
+EndScan
+ENDPROC
+PROCEDURE validacion
+*-- Valido q haya seleccionado algun dato para habilitar/Desh los botones de agregar eliminar
+If ThisForm.cntGral.cntDatos.cboEmpresas.Value <> -1	Or ;
+	ThisForm.cntGral.cntDatos.cboRegion.Value <> -1		Or ;
+	ThisForm.cntGral.cntDatos.cboCadena.Value <> -1		Or ;
+	ThisForm.cntGral.cntDatos.cboTipoCC.Value <> 'X'	Or ;
+	ThisForm.cntGral.cntDatos.cboEstado.Value <> 'X'	Or ;
+	!Empty(ThisForm.cntGral.cntDatos.txtDescrip.Value)	Or ;
+	!Empty(ThisForm.cntGral.cntDatos.cntRangoCC.txtDesde.Value) Or ;
+	!Empty(ThisForm.cntGral.cntDatos.cntRangoCC.txtHasta.Value) Or ;
+	ThisForm.cntGral.cntDatos.cntCanal.cboCanales.Value <> -1	Or ;
+	ThisForm.cntGral.cntDatos.cntCanal.cboZonas.Value <> -1 	Or ;
+	ThisForm.cntGral.cntDatos.cboFormato.Value <> -1			Or ;
+	ThisForm.cntGral.cntDatos.cboZonaCom.Value <> -1			OR ;
+	ThisForm.cntGral.cntDatos.cboGerenteComercial.Value <> -1	
+
+	ThisForm.cntGral.Cmdagregar.Enabled = .T.
+	ThisForm.cntGral.CmdEliminar.Enabled = .T.
+Else
+	ThisForm.cntGral.Cmdagregar.Enabled = .F.
+	ThisForm.cntGral.CmdEliminar.Enabled = .F.
+EndIf
+
+*-- Des/Habilito Seleccionar
+Select Emp_Bocas
+Scan
+	lcClave = "K"+Alltrim(Str(Emp_Bocas.IdClave))
+	If ThisForm.cntGral.TrvCC.estaseleccionado(lcClave)
+		ThisForm.cmdSeleccionar.Enabled = .T.
+		Return .T.
+	EndIf
+EndScan
+
+ThisForm.cmdSeleccionar.Enabled = .F.
+
+ENDPROC
+PROCEDURE verificarango
+If !Empty(ThisForm.cntGral.cntDatos.cntRangoCC.txtDesde.Value) Or;
+	!Empty(ThisForm.cntGral.cntDatos.cntRangoCC.txtHasta.Value)
+	
+	ThisForm.cntGral.cntDatos.cntRangoCC.txtDesde.esobligatorio = .T.
+	ThisForm.cntGral.cntDatos.cntRangoCC.txtHasta.esobligatorio = .T.
+Else
+	ThisForm.cntGral.cntDatos.cntRangoCC.txtDesde.esobligatorio = .F.
+	ThisForm.cntGral.cntDatos.cntRangoCC.txtHasta.esobligatorio = .F.
+EndIf
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idempresa
+idregion
+sinseleccion
+llsinaccesos Especifica si se valida por accesos o no, el default es .F.
+*llenarcbos 
+*verificarango 
+*invocarlistararbol 
+*datosarbol 
+*limpiar 
+*rangos_seleccion 
+*validacion 
+*traer_datos_selec 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntGral
+[PARENT] SELECCIONARCC
+[START PROPERTIES]
+Top = 4
+Left = 4
+Width = 716
+Height = 357
+TabIndex = 1
+Name = "cntGral"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] cmdagregar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdagregar
+[PARENT] SELECCIONARCC.cntGral
+[START PROPERTIES]
+Top = 327
+Left = 75
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_agregar.jpg
+DownPicture = ..\generalint\media\b_agregar_over.jpg
+DisabledPicture = ..\generalint\media\b_agregar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 2
+Name = "Cmdagregar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.MousePointer = 11
+Wait Window "Agregando Centros de Costo..." NoWait
+
+Thisform.Enabled= .F.
+
+*-- Agrego la seleccion del usuario al arbol
+ThisForm.Rangos_Seleccion('A')
+
+ThisForm.Limpiar()
+
+Thisform.Enabled= .T.
+
+ThisForm.MousePointer = 0
+Wait Clear
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] SELECCIONARCC.cntGral
+[START PROPERTIES]
+Top = 5
+Left = 4
+Width = 313
+Height = 316
+TabIndex = 1
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRangoCC
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Top = 258
+Left = 40
+Width = 233
+Height = 52
+TabIndex = 12
+Name = "cntRangoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDesde
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "k"
+InputMask = "999999"
+Left = 54
+TabIndex = 2
+Top = 5
+Width = 43
+Name = "txtDesde"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+IF !EMPTY(This.Value)
+	IF !EMPTY(This.Parent.txtHasta.Value)
+		IF This.Value > This.Parent.txtHasta.Value
+			GoPresentador.Mensaje("El Centro de Costo 'Desde' no puede ser mayor al Centro de Costo 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+			This.Value = 0
+			This.Parent.lblDesdeDesc.Caption = ''
+			Return .F.
+		ENDIF
+	ENDIF
+	*-- Busco la descripcion del CC seleccionado
+	SELECT * ;
+		FROM CC ;
+		WHERE CC = This.Value ;
+		Into Cursor CCDesc
+	
+	IF RECCOUNT('CCDesc') <> 0
+		This.Parent.lblDesdeDesc.Caption = ALLTRIM(CCDesc.Descrip)
+	ELSE
+		This.Parent.lblDesdeDesc.Caption = ''
+		GoPresentador.Mensaje("Verifique permisos para el CC seleccionado.",Mb_Ok+Mb_IconInformation+MB_def2,INFORMA)
+		This.Value = 0
+	ENDIF
+ENDIF
+
+Thisform.verificarango()
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtHasta
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "k"
+Height = 17
+InputMask = "999999"
+Left = 54
+TabIndex = 6
+Top = 29
+Width = 43
+Name = "txtHasta"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+IF !EMPTY(This.Value)
+	IF !EMPTY(This.Parent.txtDesde.Value)
+		IF This.Value < This.Parent.txtDesde.Value
+			GoPresentador.Mensaje("El Centro de Costo 'Hasta' no puede ser menor al Centro de Costo 'Desde'.",Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+			This.Value = 0
+			This.Parent.lblHastaDesc.Caption = ''
+			Return .F.
+		ENDIF
+	ENDIF
+	*-- Busco la descripcion del CC seleccionado
+	SELECT * ;
+		FROM CC ;
+		WHERE CC = This.Value ;
+		Into Cursor CCDesc
+	
+	IF RECCOUNT('CCDesc') <> 0
+		This.Parent.lblHastaDesc.Caption = ALLTRIM(CCDesc.Descrip)
+	ELSE
+		This.Parent.lblHastaDesc.Caption = ''
+		GoPresentador.Mensaje("Verifique permisos para el CC seleccionado.",Mb_Ok+Mb_IconInformation+MB_def2,INFORMA)
+		This.Value = 0
+	ENDIF
+ENDIF
+
+Thisform.VerificaRango()
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 20
+Top = 6
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 22
+Top = 30
+TabIndex = 5
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesdeDesc
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Caption = "lblDesdeDesc"
+Height = 15
+Left = 104
+Top = 6
+Width = 65
+TabIndex = 4
+Name = "lblDesdeDesc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHastaDesc
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Caption = "lblHastaDesc"
+Height = 15
+Left = 104
+Top = 30
+Width = 63
+TabIndex = 8
+Name = "lblHastaDesc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdpuntos1
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Top = 3
+Left = 209
+Enabled = .F.
+Visible = .F.
+Name = "Cmdpuntos1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Private pcParam1,pcParam2,pcParam3,pcParam4
+pcParam1 = 'S'
+pcParam2 = 'IMP'
+pcParam3 = .f.
+pcParam4 = 'S'
+
+lnCC = goPresentador.EjecutarFormulario("Do Form Forms\frmconsccabm With pcParam1,pcParam2,pcParam3,pcParam4", ThisForm, .T.)
+
+If Not Empty(Nvl(lnCC,0))
+	This.Parent.txtDesde.Value = lnCC
+	This.Parent.txtDesde.Valid()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdpuntos2
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntRangoCC
+[START PROPERTIES]
+Top = 30
+Left = 209
+Enabled = .F.
+Visible = .F.
+Name = "Cmdpuntos2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Private pcParam1,pcParam2,pcParam3,pcParam4
+pcParam1 = 'S'
+pcParam2 = 'IMP'
+pcParam3 = .f.
+pcParam4 = 'S'
+
+lnCC = goPresentador.EjecutarFormulario("Do Form Forms\frmconsccabm With pcParam1,pcParam2,pcParam3,pcParam4", ThisForm, .T.)
+
+If Not Empty(Nvl(lnCC,0))
+	This.Parent.txtHasta.Value = lnCC
+	This.Parent.txtHasta.Valid()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDescrip
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Height = 17
+Left = 85
+TabIndex = 9
+Top = 163
+Width = 219
+Name = "txtDescrip"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 40
+Top = 7
+TabIndex = 14
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegion
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Región:"
+Left = 47
+Top = 28
+TabIndex = 15
+Name = "lblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCadena
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Cadena:"
+Left = 43
+Top = 48
+TabIndex = 16
+Name = "lblCadena"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoCC
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Tipo de CC:"
+Left = 28
+Top = 104
+TabIndex = 17
+Name = "lblTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEstado
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 47
+Top = 144
+TabIndex = 22
+Name = "lblEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDescrip
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Descripción:"
+Left = 26
+Top = 164
+TabIndex = 23
+Name = "lblDescrip"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresas
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "EmpresasAux.Empresa, IdEmpresa"
+Value = 0
+Height = 17
+Left = 85
+TabIndex = 1
+Top = 6
+Width = 219
+Name = "cboEmpresas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*-- Busco las regiones para la empresa seleccionada
+If This.Value <> -1
+	*-- Regiones segun empresa
+	This.Parent.cboRegion.RowSource = Space(0)
+	This.Parent.cboCadena.RowSource = Space(0)
+	If Used('RegionesxEmp')
+		USE IN RegionesxEmp
+	EndIf
+	If Used('CadenasxEmp')
+		USE IN CadenasxEmp
+	EndIf
+
+	Select * ;
+		From REmpReg ;
+		Where IdEmpresa = EmpresasAux.IdEmpresa ;
+		Into Cursor RegionesxEmp ReadWrite ;
+		ORDER BY Region
+
+	INSERT INTO RegionesxEmp(IdRegion,Region) VALUES (-1 ,'[Todas]')
+	This.Parent.cboRegion.RowSource = 'RegionesxEmp.Region,IdRegion'
+	ThisForm.cntGral.cntDatos.cboRegion.Value = -1
+
+	*-- Cadenas segun empresa
+	If Used('CadenaxEmp')
+		USE IN CadenasxEmp
+	EndIf
+
+	Select Distinc IdCadena, DescripCadena ;
+		From REmpRegCad ;
+		WHERE IdEmpresa = EmpresasAux.IdEmpresa ;
+		INTO CURSOR CadenasxEmp READWRITE ;
+		ORDER BY DescripCadena
+
+	Insert Into CadenasxEmp(IdCadena,DescripCadena)Values(-1 , '[Todas]')
+	This.Parent.cboCadena.RowSource = 'CadenasxEmp.DescripCadena,IdCadena'
+	ThisForm.cntGral.cntDatos.cboCadena.Value = -1
+	
+
+
+
+Else
+	
+	This.Parent.cboRegion.RowSource = SPACE(0)
+	This.Parent.cboRegion.RowSource = 'RegionesAux.Region,IdRegion'
+	ThisForm.cntGral.cntDatos.cboRegion.Value = -1
+	
+	This.Parent.cboCadena.RowSource = SPACE(0)
+	This.Parent.cboCadena.RowSource = 'CadenasAux.DescripCadena,IdCadena'
+	ThisForm.cntGral.cntDatos.cboCadena.Value = -1
+	
+	This.Parent.cboZonaCom.RowSource = SPACE(0)
+	This.Parent.cboZonaCom.RowSource = 'ZonasComercialesAux.Descrip,IdZonaComerc'
+	ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+	
+	This.Parent.cboGerenteComercial.RowSource = SPACE(0)
+	This.Parent.cboGerenteComercial.RowSource = "Alltrim(GerenteComercialAux.Apellido) + ' ' + alltrim(GerenteComercialAux.Nombre) , IdGerenteComerc"
+	ThisForm.cntGral.cntDatos.cboGerenteComercial.Value = -1
+
+	
+
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "RegionesAux.Region,IdRegion"
+Value = 0
+Height = 17
+Left = 85
+TabIndex = 2
+Top = 27
+Width = 219
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+IF This.Value <> -1
+	IF This.Parent.cboEmpresas.Value = -1
+		GoPresentador.Mensaje('No ha Seleccionado una Empresa',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+		This.Value = -1
+		Return .F.			
+	ENDIF
+	
+	*--Lleno los combos de Gerente y Zona de Precio
+	ThisForm.cntGral.cntDatos.cboZonaCom.RowSource = ''
+	ThisForm.cntGral.cntDatos.cboGerenteComercial.RowSource = ''
+	
+	*--Gerente Comercial
+	SELECT distinc B.descrip, b.IdZonaComerc from CC A INNER JOIN ZonasComerciales B ;
+	ON A.idZonaComercial = B.idZonaComerc ;
+	WHERE A.IdEmpresa = This.Parent.cboEmpresas.Value AND A.IdRegion = This.value;
+	order BY B.descrip;
+	INTO CURSOR ZonasComercialesEmpReg ReadWrite
+	
+	INSERT INTO ZonasComercialesEmpReg( IdZonaComerc , Descrip ) VALUES (-1,'[Todas]')
+	ThisForm.cntGral.cntDatos.cboZonaCom.RowSource = 'ZonasComercialesEmpReg.Descrip,IdZonaComerc'
+	ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+		
+
+		
+	*--Gerente Comercial
+	SELECT distinc B.Apellido , b.Nombre , b.IdGerenteComerc from CC A INNER JOIN GerenteComercial B ;
+	ON A.idGerenteComerc =  B.IdGerenteComerc ;
+	WHERE A.IdEmpresa = This.Parent.cboEmpresas.Value AND A.IdRegion = This.value;
+	order BY B.Apellido , B.Nombre ;
+	INTO CURSOR GerenteComercialEmpReg ReadWrite
+	
+	INSERT INTO GerenteComercialEmpReg( IdGerenteComerc , Apellido) VALUES (-1,'[Todos]')
+	This.Parent.cboGerenteComercial.RowSource = "Alltrim(GerenteComercialEmpReg.Apellido) + ' ' + alltrim(GerenteComercialEmpReg.Nombre) , IdGerenteComerc"
+	ThisForm.cntGral.cntDatos.cboGerenteComercial.Value = -1
+	
+
+ELSE
+	
+	This.Parent.cboZonaCom.RowSource = SPACE(0)
+	This.Parent.cboZonaCom.RowSource = 'ZonasComercialesAux.Descrip,IdZonaComerc'
+	ThisForm.cntGral.cntDatos.cboZonaCom.Value = -1
+	
+	This.Parent.cboGerenteComercial.RowSource = SPACE(0)
+	This.Parent.cboGerenteComercial.RowSource = "Alltrim(GerenteComercialAux.Apellido) + ' ' + alltrim(GerenteComercialAux.Nombre) , IdGerenteComerc"
+	ThisForm.cntGral.cntDatos.cboGerenteComercial.Value = -1
+
+	
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCadena
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "CadenasAux.DescripCadena, IdCadena"
+Value = 0
+Height = 17
+Left = 85
+TabIndex = 3
+Top = 47
+Width = 219
+Name = "cboCadena"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+IF This.Value <> -1
+	IF This.Parent.cboEmpresas.Value = -1 Or;
+		This.Parent.cboRegion.Value = -1
+		
+		GoPresentador.Mensaje('No ha Seleccionado Empresa o Region',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+		ThisForm.cntGral.cntDatos.cboCadena.Value = -1
+		Return .F.			
+	ENDIF
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoCC
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "TiposCCAux.Descrip, IdTipo"
+Height = 17
+Left = 85
+TabIndex = 6
+Top = 103
+Width = 219
+Name = "cboTipoCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstado
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+Height = 17
+Left = 85
+TabIndex = 8
+Top = 143
+Width = 219
+Name = "cboEstado"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "pxyTiposCC"
+Left = 160
+Top = 68
+TabIndex = 13
+claseent = TipoCC
+claseres = ResTipoCCLista
+sistema = MNL
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntCanal
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Top = 207
+Left = 40
+Width = 233
+Height = 46
+TabIndex = 11
+Name = "cntCanal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCanal
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntCanal
+[START PROPERTIES]
+Caption = "Canal de Venta:"
+Left = 5
+Top = 5
+TabIndex = 1
+Name = "lblCanal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblZona
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntCanal
+[START PROPERTIES]
+Caption = "Zona de Precio:"
+Left = 7
+Top = 26
+TabIndex = 3
+Name = "lblZona"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCanales
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntCanal
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "RptTipoVta.Descrip,IdtipoVta"
+Value = 0
+Height = 17
+Left = 84
+TabIndex = 2
+Top = 4
+Width = 144
+Name = "cboCanales"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+*-- Segun canal de venta traigo las zonas
+This.Parent.cboZonas.RowSource = SPACE(0)
+IF USED('ZonaPrecioAux')
+	USE IN ZonaPrecioAux
+ENDIF
+
+SELECT * ;
+	FROM ZonaPrecio ;
+	WHERE IdTipoVta = This.Value ;
+	INTO CURSOR ZonaPrecioAux ReadWrite
+	
+Select ZonaPrecioAux
+Append Blank
+Replace IdZona with -1 , Descrip with '[Todas]'
+
+This.Parent.cboZonas.RowSource = 'ZonaPrecioAux.Descrip, IdZona'
+This.Parent.cboZonas.Value = -1
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntCanal
+[START PROPERTIES]
+Caption = "pxyZonaPrecio"
+Left = -55
+Top = 26
+TabIndex = 5
+sistema = COT
+claseent = CotZonaPcio
+claseres = ResZonaPrecioLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntCanal
+[START PROPERTIES]
+Caption = "pxyCanalVta"
+Left = 161
+Top = 7
+TabIndex = 6
+claseent = CotCanalVta
+sistema = COT
+claseres = ResRptTipoVtaLista
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboZonas
+[PARENT] SELECCIONARCC.cntGral.cntDatos.cntCanal
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "ZonaPrecioAux.Descrip, IdZona"
+Value = 0
+Height = 17
+Left = 84
+TabIndex = 4
+Top = 25
+Width = 144
+Name = "cboZonas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFormato
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Formato:"
+Left = 40
+Top = 124
+TabIndex = 18
+Name = "lblFormato"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "pxyFormato"
+Left = 256
+Top = 87
+TabIndex = 24
+sistema = MNL
+claseent = Formato
+claseres = ResRPTFormatoLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboFormato
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Formato.Descrip, IdFormato"
+Value = 0
+Height = 17
+Left = 85
+TabIndex = 7
+Top = 123
+Width = 219
+Name = "cboFormato"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Estrategia:"
+Enabled = .F.
+Left = 11
+Top = 185
+Visible = .F.
+TabIndex = 19
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "pxyEstrategia"
+Enabled = .F.
+Left = 242
+Top = 174
+Visible = .F.
+TabIndex = 25
+sistema = MNL
+claseent = Segmento
+claseres = ResSegmentoLista
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstratergia
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Segmento.Descrip,IdSegmento"
+Enabled = .F.
+Height = 17
+Left = 64
+TabIndex = 10
+Top = 184
+Visible = .F.
+Width = 219
+Name = "cboEstratergia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblZonaC
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "Zona Comercial:"
+Left = 8
+Top = 67
+TabIndex = 21
+Name = "lblZonaC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OA0MVSU4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+Caption = "pxyZonaComerc"
+Height = 15
+Left = 172
+Top = 143
+Width = 94
+TabIndex = 26
+sistema = MNL
+claseent = ZonaComerc
+claseres = ResZonaComercLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboZonaCom
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "ZonasComerciales.Descrip,IdZonaComerc"
+Value = 0
+Height = 17
+Left = 85
+TabIndex = 4
+Top = 66
+Width = 219
+Name = "cboZonaCom"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _18B0RAFG9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BackStyle = 0
+Caption = "Gte Comercial:"
+Height = 15
+Left = 14
+Top = 87
+Width = 72
+TabIndex = 20
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _18B0RAFGA
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboGerenteComercial
+[PARENT] SELECCIONARCC.cntGral.cntDatos
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Alltrim(GerenteComercial.Apellido) + ' '  + alltrim(GerenteComercial.Nombre) , IdGerenteComerc"
+Value = 0
+Height = 17
+Left = 85
+TabIndex = 5
+Top = 84
+Width = 219
+Name = "cboGerenteComercial"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+ENDIF
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdEliminar
+[PARENT] SELECCIONARCC.cntGral
+[START PROPERTIES]
+Top = 327
+Left = 169
+Picture = ..\generalint\media\b_eliminar.jpg
+DownPicture = ..\generalint\media\b_eliminar_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 3
+Name = "CmdEliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Saco la seleccion del usuario del arbol
+ThisForm.MousePointer = 11
+Wait Window "Eliminando Centros de Costo..." NoWait
+
+Thisform.Enabled= .F.
+
+ThisForm.Rangos_Seleccion('E')
+ThisForm.Limpiar()
+
+Thisform.Enabled= .T.
+
+ThisForm.MousePointer = 0
+Wait Clear
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarca
+[PARENT] SELECCIONARCC.cntGral
+[START PROPERTIES]
+Top = 323
+Left = 322
+Caption = "Marcar / Desmarcar todos"
+TabIndex = 4
+Name = "chkMarca"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Empty(This.Value)
+	This.Parent.TrvCC.Desseleccionartodo()
+	ThisForm.cmdSeleccionar.Enabled = .F.
+Else
+	This.Parent.TrvCC.SeleccionarTodo()
+	ThisForm.cmdSeleccionar.Enabled = .T.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ3
+[CLASS] ctreeview
+[CLASSLOC] ..\generalint\libs\ctreeview.vcx
+[BASECLASS] olecontrol
+[OBJNAME] TrvCC
+[PARENT] SELECCIONARCC.cntGral
+[START PROPERTIES]
+Top = 5
+Left = 324
+Height = 310
+Width = 383
+Name = "TrvCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If !DoDefault()
+	Return .F.
+EndIf
+
+*-- Saco la seleccion del usuario del arbol
+ThisForm.MousePointer = 11
+Wait Window "Actualizando Centros de Costo..." NoWait
+
+Thisform.Enabled= .F.
+
+If !This.estaseleccionado(This.SelectedItem.Key)
+	This.SeleccionarAncestros(This.SelectedItem.Key)
+	This.SeleccionarDescendientes(This.SelectedItem.Key)
+Else
+	If !This.TieneHermanosSeleccionados(This.SelectedItem.Key)
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+		This.DesSeleccionarAncestros(This.SelectedItem.Key)
+	Else
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+
+Thisform.Enabled= .T.
+
+ThisForm.MousePointer = 0
+Wait Clear
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=64396
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=47342
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WAE5B
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCerrar
+[PARENT] SELECCIONARCC
+[START PROPERTIES]
+Top = 363
+Left = 624
+Picture = ..\generalint\media\b_salir.jpg
+TabIndex = 3
+Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.Release()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IV0WADZ2
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] SELECCIONARCC
+[START PROPERTIES]
+Caption = "pxyLista"
+Left = 108
+Top = 351
+TabIndex = 5
+claseent = CC
+claseres = ResCCCLista
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O00QHGR5
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSeleccionar
+[PARENT] SELECCIONARCC
+[START PROPERTIES]
+Top = 363
+Left = 540
+Picture = ..\generalint\media\b_seleccionar.jpg
+DownPicture = ..\generalint\media\b_seleccionar_over.jpg
+DisabledPicture = ..\generalint\media\b_seleccionar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 2
+ToolTipText = "Salir con selección"
+Name = "cmdSeleccionar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Pasa la seleccion del Tree a el cursor ResultaCC
+Thisform.traer_datos_selec
+
+ThisForm.Sinseleccion = .F.
+ThisForm.Release()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SG0MXK58
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] SELECCIONARCC
+[START PROPERTIES]
+Caption = "pxyCCxACC"
+Left = 192
+Top = 351
+autoinvocmetodo = 
+claseent = Acceso
+sistema = ACC
+claseres = ResRPTCCxAccLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _18B0UWK2A
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] SELECCIONARCC
+[START PROPERTIES]
+Caption = "pxyGerenteComercialLista"
+Height = 15
+Left = 324
+Top = 360
+Width = 152
+TabIndex = 8
+claseent = GerenteComercial
+autoinvocmetodo = Listar
+sistema = MNL
+Name = "Proxyloader11"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+*--
+loRes.SetTableDef( 0, , ,"GerenteComercial","IdGerenteComerc I, Nombre C(30),Apellido C(30)")
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h¶íÎFŠ8[END RESERVED1]
+[EOF]

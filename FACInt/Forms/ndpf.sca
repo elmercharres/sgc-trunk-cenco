@@ -1,0 +1,700 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L6
+[CLASS] cformdatdet
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmNdPF
+[START PROPERTIES]
+Height = 344
+Width = 445
+DoCreate = .T.
+Caption = "Pendientes"
+aliasgrd = .F.
+acciondefault = no tiene
+Name = "frmNdPF"
+Proxyloader1.Left = 204
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 4
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 312
+cmdAceptar.Left = 154
+cmdAceptar.TabIndex = 1
+cmdAceptar.Name = "cmdAceptar"
+cmdrevertir.Top = 312
+cmdrevertir.Left = 238
+cmdrevertir.TabIndex = 2
+cmdrevertir.Visible = .F.
+cmdrevertir.Name = "cmdrevertir"
+cmdCancelar.Top = 311
+cmdCancelar.Left = 238
+cmdCancelar.TabIndex = 3
+cmdCancelar.Name = "cmdCancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcCodAcc, tcAlias
+Local lcAliasGRD
+If Not DoDefault(tcCodAcc,tcAlias)
+	Return .F.
+Endif
+
+Thisform.EsAlta = Iif(tcCodAcc = "A",.T.,.F.)
+With Thisform.CntNDProf
+	.TxtCC.Value = Alltr(Str(cc.cc,4)) + ' - ' + Alltr(cc.Descrip)
+	.GrdNDPendientes.RecordSourceType = 1
+	.GrdNDPendientes.RecordSource =""
+Endwith
+
+*!*	Para un alta lista los docs. pendientes
+If Thisform.EsAlta
+	Thisform.cmdcancelar.Enabled = .T.
+	lcAliasGRD = "DocPendientesCtaCte"
+Else
+	Thisform.cmdcancelar.Enabled = .F.
+	lcAliasGRD = "NotaDoc"
+Endif
+llCurVacio = Used( "NdPfPend" ) And Empty( Reccount( "NdPfPend" ) )
+With Thisform
+	.cmdAceptar.Enabled = Not llCurVacio
+	With .CntNDProf
+		.chkMarcarTodos.Enabled		= Not llCurVacio
+		.lblTotal.Visible			= Not llCurVacio
+		.txtTotal.Visible			= Not llCurVacio
+		.lbl_grilla_oblig1.Visible	= Not llCurVacio
+	Endwith
+Endwith
+
+Thisform.CntNDProf.GrdNDPendientes.bind( lcAliasGRD )
+If Thisform.EsAlta And Not llCurVacio
+	Thisform.Calcular_Total()
+Endif
+
+ENDPROC
+PROCEDURE Unload
+Return thisform.acepto
+ENDPROC
+PROCEDURE calcular_total
+Local lcAlias, lnRecno
+
+lcAlias = Alias()
+lnRecno = Recno( lcAlias )
+Select ( Thisform.AliasGRD )
+Sum MontoNeto For sel = 1 To Thisform.CntNDProf.TxtTotal.Value
+If Used( lcAlias )
+	Select ( lcAlias )
+	If lnRecno < Reccount( lcAlias )
+		Goto lnRecno
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+If Thisform.esalta
+	If Reccount("NdPfPend") > 0
+		If Empty(Thisform.cntndprof.txttotal.Value)
+			goPresentador.Mensaje("Debe elegir al menos un documento", MB_IconInformation, Informa )
+			Thisform.cntndprof.grdndpendientes.column2.text1.SetFocus
+			Return .T.
+		Endif
+	Endif
+
+	If Not Thisform.Validar_Totales()
+		Return .F.
+	EndIf
+Endif
+
+Thisform.Acepto = .T.
+*!*	Actualizar los datos en el cursor
+=Tableupdate( 1, .T., Thisform.AliasGRD )
+Thisform.Release
+Return
+
+ENDPROC
+PROCEDURE cmdCancelar.Click
+Thisform.acepto = .F.
+Thisform.Release
+Return
+
+ENDPROC
+PROCEDURE invocarlistarxpendientes
+*!*	Parameters lnidTipocomp,lncc,lnempresa,lnregion, lnidp, lndiv
+
+*!*	Thisform.pxyNdNcProv.Invocar( Thisform.resNdNcProv, 'ListarxPendientes', lnidTipocomp,lncc,lnempresa,lnregion,lnidp,lndiv)
+
+*!*	If Not Empty(Thisform.pxyNdNcProv.Err.Value)
+*!*		Thisform.Err.SetFrom( Thisform.pxyNdNcProv.Err, Thisform.pxyNdNcProv.Err.Value )
+*!*		Thisform.ErrWarning()
+*!*		Return .F.
+*!*	Endif
+
+*!*	Return .T.
+
+ENDPROC
+PROCEDURE marcardesmarcar
+Lparameters lnValor
+
+Select ( lcAliasGRD )
+Replace All Sel With lnValor In ( Thisform.AliasGRD )
+Sum MontoNeto For Sel = 1 To Thisform.CntNDProf.TxtTotal.Value
+
+Thisform.CntNDProf.grdNdPendientes.Refresh
+
+ENDPROC
+PROCEDURE seteargrilla
+
+*!*	With ThisForm.CntNDProf.GrdNDPendientes
+*!*		.RecordSourceType = 1
+*!*		.RecordSource = "NdPfPend"
+*!*		.Column1.ControlSource = "NdPfPend.Sel"
+*!*	**	.Column2.ControlSource = "Replicate('0',4-Len(Alltrim(Str(NdPfPend.prefijo,4))))+ Alltrim(Str(NdPfPend.prefijo,4)) + '-' + Replicate('0',8-Len(Alltrim(Str(NdPfPend.NroNota,8))))+ Alltrim(Str(NdPfPend.NroNota,8))"
+*!*		.Column2.ControlSource = "Padl(NdPfPend.prefijo,4,'0') + '-' + padl(NdPfPend.NroNota,8,'0')"
+*!*		.Column3.ControlSource = "NdPfPend.Importe"
+*!*	EndWith
+
+
+*!*	*Estado c(1), idb I,CC I, IdNota I,NroNota I, Importe I, Sel I
+
+
+ENDPROC
+PROCEDURE validar_totales
+*-------------------------------------------------------------------
+* Validar los totales ingresados contra los conceptos.
+*-------------------------------------------------------------------
+Local lcMSG
+lcMSG = ""
+
+Select "TotalConcepto"
+Locate For Upper( NomCampo ) = Upper( "CFactsimpImp" )
+If Not Found()
+	lcMSG = "Error de consistencia de datos, no se encuentra 'CFactsimpImp'."
+Else
+	If Empty( TotalConcepto.Importe )
+*!*		En el caso que se ingresen primero los Sectores/Secciones antes que
+*!*		los importes de los conceptos fijos, guardar el total de los SS en
+*!*		el concepto fijo 'CFactsimpImp' (Concepto de Facturacion sin Impuesto).
+		Replace TotalConcepto.Importe With Thisform.CntNDProf.TxtTotal.Value
+	Else
+		If TotalConcepto.Importe <> Thisform.CntNDProf.TxtTotal.Value
+			lcMSG = "La suma total de los documentos pendientes debe "	;
+				+ "ser igual al concepto sin facturación, que es de: "	;
+				+ Alltrim( Str( TotalConcepto.Importe, 12, 2 ) ) + "."
+		Endif
+	Endif
+Endif
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_Ok + MB_IconExclamation, Informa )
+Endif
+
+Return Empty( lcMSG )
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+acepto Sale del formulario aceptando = .t.
+esalta
+aliasgrd
+*invocarlistarxpendientes 
+*seteargrilla 
+*marcardesmarcar 
+*calcular_total 
+*validar_totales 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntNDProf
+[PARENT] frmNdPF
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 420
+Height = 288
+TabIndex = 5
+Name = "CntNDProf"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L6
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] GrdNDPendientes
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+ColumnCount = 3
+Height = 138
+Left = 12
+Panel = 1
+ReadOnly = .F.
+TabIndex = 1
+Top = 108
+Width = 396
+Name = "GrdNDPendientes"
+Column1.Width = 18
+Column1.ReadOnly = .F.
+Column1.Sparse = .F.
+Column1.Name = "Column1"
+Column2.Alignment = 2
+Column2.Width = 249
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.Width = 108
+Column3.ReadOnly = .T.
+Column3.Format = "R"
+Column3.InputMask = "999999999999.99"
+Column3.Name = "Column3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE bind
+Lparameters lcAlias
+
+Thisform.AliasGRD = lcAlias
+
+If Thisform.EsAlta
+	With Thisform.cntNdProf.grdNdPendientes
+		.RecordSourceType = 1
+		.RecordSource = Thisform.AliasGRD
+		.column1.ControlSource	= Thisform.AliasGRD + ".Sel"
+*		.column2.ControlSource	= "Padl(" + Thisform.AliasGRD + ".IdBCompInt,4,'0') + '-' + padl(" + Thisform.AliasGRD + ".IdMovInt,8,'0')"
+		.column2.ControlSource	= "Padl(Alltr(Str(cc.cc,4)),4,'0') + '-' + padl(" + Thisform.AliasGRD + ".IdMovInt,8,'0')"
+		.column3.ControlSource	= Thisform.AliasGRD + ".MontoNeto"
+		.column3.Format			= "999999999999999.99"
+		.column3.InputMask		= "999999999999999.99"
+	Endwith
+Else
+	With Thisform.cntNdProf.grdNdPendientes
+		.RecordSourceType = 1
+		.RecordSource = Thisform.AliasGRD
+*		.column1.ControlSource = "NdPfPend.Sel"
+		.column2.ControlSource = "Padl(" + Thisform.AliasGRD + ".Cc,4,'0') + '-' + padl(" + Thisform.AliasGRD + ".IdMovDoc,8,'0')"
+		.column3.ControlSource = ""
+	Endwith
+Endif
+
+This.Parent.chkMarcarTodos.Alias = Thisform.AliasGRD
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdPF.CntNDProf.GrdNDPendientes.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L6
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Chkbox
+[PARENT] frmNdPF.CntNDProf.GrdNDPendientes.Column1
+[START PROPERTIES]
+Top = 202
+Left = 69
+Caption = ""
+ReadOnly = .F.
+Name = "Chkbox"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.Calcular_Total()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y409X
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdPF.CntNDProf.GrdNDPendientes.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. ND Pro-Forma"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y409Y
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmNdPF.CntNDProf.GrdNDPendientes.Column2
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y409Z
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdPF.CntNDProf.GrdNDPendientes.Column3
+[START PROPERTIES]
+Caption = "Importe Total"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40A6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmNdPF.CntNDProf.GrdNDPendientes.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40A7
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig1
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Left = 12
+Top = 271
+TabIndex = 3
+ZOrderSet = 50
+Name = "Lbl_grilla_oblig1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40A8
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Caption = "Centro de Costo:"
+Left = 12
+Top = 36
+TabIndex = 35
+ZOrderSet = 24
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40A9
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDivision
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Alignment = 3
+ControlSource = "divisiones.denominacion"
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 84
+Width = 300
+ZOrderSet = 25
+Name = "txtDivision"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AA
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtEmpresa
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+ControlSource = "Empresas.empresa"
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 12
+Width = 120
+ZOrderSet = 25
+Name = "TxtEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRegion
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+ControlSource = "Regiones.region"
+Enabled = .F.
+Left = 288
+Top = 12
+Width = 120
+ZOrderSet = 25
+Name = "txtRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDivision
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Caption = "División:"
+Left = 55
+Top = 84
+TabIndex = 16
+ZOrderSet = 7
+Name = "LblDivision"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblProveedor
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Caption = "Proveedor:"
+Left = 41
+Top = 60
+TabIndex = 18
+ZOrderSet = 8
+Name = "lblProveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AE
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtProveedor
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Alignment = 3
+ControlSource = "Prov.razonsocial"
+Enabled = .F.
+Height = 17
+Left = 108
+TabIndex = 5
+Top = 60
+Width = 300
+ZOrderSet = 25
+Name = "TxtProveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtCC
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 36
+Width = 300
+ZOrderSet = 25
+Name = "TxtCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AF
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblEmpresa
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 50
+Top = 12
+TabIndex = 31
+ZOrderSet = 13
+Name = "LblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblRegion
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Caption = "Región:"
+Left = 242
+Top = 12
+TabIndex = 30
+ZOrderSet = 13
+Name = "LblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AI
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblTotal
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Caption = "Total:"
+Left = 264
+Top = 252
+TabIndex = 31
+ZOrderSet = 13
+Name = "LblTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AJ
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtTotal
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Alignment = 3
+Value = 0.00
+Enabled = .F.
+Height = 17
+InputMask = "999999999.99"
+Left = 300
+Top = 252
+Width = 108
+ZOrderSet = 25
+Name = "TxtTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0Y40AK
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarcarTodos
+[PARENT] frmNdPF.CntNDProf
+[START PROPERTIES]
+Top = 252
+Left = 12
+campo = Sel
+alias = (Thisform.AliasGRD)
+Name = "chkMarcarTodos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+Thisform.Calcular_Total()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0YK9L5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmNdPF
+[START PROPERTIES]
+Caption = "pxyNdNcProv"
+Left = 288
+Top = 0
+TabIndex = 2
+ZOrderSet = 6
+claseres = ResNdNcProvLista
+claseent = NdNcProv
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hž]
+Mh- ..\generalint\libs\strings.h¦^Mh- ..\libs\_facturacion.h®_'Zn-[END RESERVED1]
+[EOF]

@@ -1,0 +1,1297 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LZ0USFNA
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LZ0USFNB
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmLPPSeleccion
+[START PROPERTIES]
+Top = 11
+Left = 0
+Height = 431
+Width = 611
+DoCreate = .T.
+Caption = "Selección de Lista de Pago Provisoria"
+nrecno = 0
+cerrarform = .F.
+ocultarmensaje = .F.
+alias = AnticipoLista
+autorequery = .T.
+formdat = forms\LPPDetalle
+defaultaccion = C
+expclave = (".T.")
+entidaddefault = LPP
+acciondefault = no tiene
+Name = "frmLPPSeleccion"
+grdSelec.ColumnCount = 4
+grdSelec.Column1.ControlSource = ""
+grdSelec.Column1.Width = 175
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = ""
+grdSelec.Column2.Width = 175
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ControlSource = ""
+grdSelec.Column3.Width = 110
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ControlSource = ""
+grdSelec.Column4.Width = 110
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Height = 294
+grdSelec.Highlight = .T.
+grdSelec.Left = 7
+grdSelec.Panel = 1
+grdSelec.RecordSource = ""
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 5
+grdSelec.Top = 96
+grdSelec.Width = 596
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 516
+Proxyloader1.Top = 36
+Proxyloader1.TabIndex = 3
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 396
+cmdCerrar.Left = 528
+cmdCerrar.TabIndex = 7
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 0
+cntBot.cmdModif.Left = 17
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.Visible = .F.
+cntBot.cmdModif.ZOrderSet = 7
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 0
+cntBot.cmdNuevo.Left = 18
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.ZOrderSet = 0
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdseleccionar.Top = 48
+cntBot.cmdseleccionar.Left = 372
+cntBot.cmdseleccionar.Enabled = .F.
+cntBot.cmdseleccionar.Visible = .F.
+cntBot.cmdseleccionar.ZOrderSet = 1
+cntBot.cmdseleccionar.Name = "cmdseleccionar"
+cntBot.cmdeliminar.Top = 48
+cntBot.cmdeliminar.Left = 300
+cntBot.cmdeliminar.Enabled = .F.
+cntBot.cmdeliminar.Visible = .F.
+cntBot.cmdeliminar.ZOrderSet = 2
+cntBot.cmdeliminar.Name = "cmdeliminar"
+cntBot.cmdConsultar.Top = 0
+cntBot.cmdConsultar.Left = 101
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.ZOrderSet = 6
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 396
+cntBot.Left = -6
+cntBot.Width = 268
+cntBot.Height = 36
+cntBot.TabIndex = 6
+cntBot.Name = "cntBot"
+proxyloader.Left = 516
+proxyloader.Top = 48
+proxyloader.TabIndex = 4
+proxyloader.claseent = LPP
+proxyloader.claseres = ResLPPLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 12
+cmdTraer.Left = 529
+cmdTraer.TabIndex = 2
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE habilitarcontroles
+Local lnTipoSel
+lnTipoSel = Thisform.cntBuscar.optTipoBusqueda.Value
+
+With Thisform.cntBuscar
+	.ctnFechasPago.Visible = (lnTipoSel = 1)
+	.ctnFechasPago.SetAll("Visible", (lnTipoSel = 1))
+*	.ctnFechasPago.cntFechaPagoDesde.txtDate.EsObligatorio	= (lnTipoSel = 1)
+*	.ctnFechasPago.cntFechaPagoHasta.txtDate.EsObligatorio	= (lnTipoSel = 1)
+
+	.ctnEntFinSuc.Visible							= (lnTipoSel = 2)
+	.ctnEntFinSuc.cboBanco.EsObligatorio			= (lnTipoSel = 2)
+	.ctnEntFinSuc.cboSucursal.EsObligatorio			= (lnTipoSel = 2)
+Endwith
+
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters pnIdEmpresa, pnIdRegion
+
+Local lnIdB, lnIdPais, lcNomApp , lcMSG
+
+lnIdPais	= GoApp.IdPais
+lcNomApp	= GoApp.NomApp
+lcMSG		= ""
+
+With Thisform
+*!*	SE LLAMAN A DOS SERVICIOS DISTINTOS, DEPENDIENDO DEL TIPO DE CONSULTA (NACIONAL/REGIONAL)
+	If .nacionalregional = "N" && NACIONAL
+
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxTipo
+*!*	PARAMETROS: "A"
+*!*	ACCION:  Devuelve un Cursor CC con los CC que son Administraciones. Al cursor hay que filtrarlo por empresa
+*!*	Campos del Res (Idb, IdEmpresa)
+*!*	Obtener en una variable el idb para la empresa de la pantalla.
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxTipo", GoApp.IdPais, GoApp.NomApp, "PAG_Consulta", "H")
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select * From AuxCC				;
+			WHERE Estado = "A"			;
+			And idEmpresa = pnIdEmpresa	;
+			INTO Cursor Empresa_CC
+
+*!*			VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Reccount("Empresa_CC") = 0
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración de Holding"
+			Case Reccount("Empresa_CC") > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos de Administración de Holding activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG,MB_OK+MB_ICONEXCLAMATION,Informa)
+			If thisform.cntBuscar.ctnEmpresaRegion.CantidadEmpresas > 1
+				thisform.cntBuscar.ctnEmpresaRegion.Reinicializar()
+				Return .T.
+			EndIf
+			Return .F.
+		Endif
+	Else && REGIONAL
+*!*			If Empty(pnIdRegion)
+*!*				Return .t.
+*!*			endif
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxERTipo
+*!*	PARAMETROS: Empresa,Region,"A", .T., Goapp.IdPais, Goapp.NomApp
+*!*	ACCION:  Devuelve un cursor CC con el CC de Administracion Regional
+
+*!*	Campos del Res (Idb)
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxERTipo", pnIdEmpresa, pnIdRegion, "A", .T., GoApp.IdPais, GoApp.NomApp)
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select * From AuxCC		;
+			WHERE Estado = "A"	;
+			INTO Cursor Empresa_CC
+
+*!*		VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Reccount("Empresa_CC") = 0
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración para la Empresa - Región"
+			Case Reccount("Empresa_CC") > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG,MB_OK+MB_ICONEXCLAMATION,Informa)
+			If thisform.cntBuscar.ctnEmpresaRegion.CantidadEmpresas > 1
+				thisform.cntBuscar.ctnEmpresaRegion.Reinicializar()
+				Return .T.
+			EndIf
+			Return .F.
+		Endif
+	Endif
+Endwith
+Return .T.
+
+ENDPROC
+PROCEDURE llamarformhijo
+Parameters tcAccion
+Local lcFormDat, lnIdEmpresa, lnIdRegion, lnIdEntidadFin,;
+	lnIdSucursal, lnIdMedioPago, ldFechaPago, loFormPadre
+
+If Empty(tcAccion)
+	Return .F.
+Endif
+If tcAccion <> "A"
+	Select(Thisform.Alias)
+	If Eof(Thisform.Alias)
+		Return .F.
+	Endif
+Endif
+
+*!*	Cargar las variables predeterminadas
+lcFormDat		= (Thisform.FormDat)
+lnIdEmpresa		= Thisform.cntBuscar.ctnEmpresaRegion.idEmpresa
+lnIdRegion		= Thisform.cntBuscar.ctnEmpresaRegion.idRegion
+lnIdEntidadFin	= Evaluate( (Thisform.Alias) + ".idEntidadFin" )
+lnIdSucursal	= Evaluate( (Thisform.Alias) + ".idSucursal" )
+lnIdMedioPago	= Evaluate( (Thisform.Alias) + ".idMedioPago" )
+ldFechaPago		= Evaluate( (Thisform.Alias) + ".fhPago" )
+
+*!*	En un ALTA solo se hace REQUERY si tiene los datos obligatorios cargados.
+*!*	En una CONSULTA nunca se hace REQUERY.
+If tcAccion = "A"
+	loFormPadre	= Iif(Thisform.ValidarControles(Thisform),Thisform, Null )
+Else
+	loFormPadre	= Iif(tcAccion="C",Null, Thisform)
+Endif
+
+With Thisform
+	If Type("goPresentador") != "O"
+		Local lcAccion, lcNacionalRegional
+		lcAccion			= tcAccion
+		lcNacionalRegional	= .NacionalRegional
+
+		Do Form (.FormDat) With lcAccion, lcNacionalRegional, lnIdEmpresa, lnIdRegion,;
+			lnIdEntidadFin,	lnIdSucursal, lnIdMedioPago, ldFechaPago, loFormPadre
+	Else
+		Private pcAccion, pcFormDat, pcNacionalRegional, lnIdEmpresa, lnIdRegion,;
+			lnIdEntidadFin,	lnIdSucursal, lnIdMedioPago, ldFechaPago, poFormPadre
+		pcFormDat			= lcFormDat
+		pcAccion			= tcAccion
+		pcNacionalRegional	= .NacionalRegional
+		poFormPadre			= loFormPadre
+		pnIdEmpresa			= lnIdEmpresa
+		pnIdRegion			= lnIdRegion
+		pnIdEntidadFin		= lnIdEntidadFin
+		pnIdSucursal		= lnIdSucursal
+		pnIdMedioPago		= lnIdMedioPago
+		pdFechaPago			= ldFechaPago
+
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With pcAccion, pcNacionalRegional, pnIdEmpresa, ]	;
+			+ [pnIdRegion, pnIdEntidadFin, pnIdSucursal, pnIdMedioPago, ]			;
+			+ [pdFechaPago, poFormPadre], Thisform, .F.)
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE mostrarestadodoc
+Lparameters tcEstado
+Local lcDescEst
+lcDescEst = ""
+Do Case
+	Case tcEstado = "G"
+		lcDescEst = "Generado"
+	Case tcEstado = "N"
+		lcDescEst = "Anulado"
+	Case tcEstado = "P"
+		lcDescEst = "Aprobado"
+	Case tcEstado = "R"
+		lcDescEst = "Rechazado"
+	Case tcEstado = "O"
+		lcDescEst = "Generada OPA"
+Endcase
+
+Return (lcDescEst)
+
+ENDPROC
+PROCEDURE limpiar_grilla
+If Used( "ListaPagoProv" )
+	Select "ListaPagoProv"
+	Delete All In "ListaPagoProv"
+	Thisform.grdselec.Refresh()
+
+	With Thisform.cntBot
+		.cmdModif.Enabled			= .F.
+		.cmdConsultar.Enabled		= .F.
+	Endwith
+	ThisForm.Botonerarpt1.cmdimprimir.Enabled = .F.
+Endif
+
+ENDPROC
+PROCEDURE preparardatos
+*-- Busco los datos para armar el Rpt
+
+*-- Parametros para Invocaion
+lnIdEmpresa	= Thisform.cntBuscar.ctnEmpresaRegion.cboEmpresa.Value
+lnIdRegion	= Thisform.cntBuscar.ctnEmpresaRegion.cboRegion.Value
+ldFhPago = Evaluate( (Thisform.Alias) + ".FhPago" )
+lnIdEntidad = Evaluate( (Thisform.Alias) + ".IdEntidadFin" )
+lnIdSucursal = Evaluate( (Thisform.Alias) + ".IdSucursal" )
+lnIdMedio = Evaluate( (Thisform.Alias) + ".IdMedioPago" )
+
+**LEO**		loRes = CreateObject('CRes')
+**LEO**		loRes.Reset
+**LEO**		loRes.AddCursor('LosId')
+**LEO**		*-- siempre que paso un xml
+**LEO**		loRes.ReqFormats = 'TS.ATT'
+**LEO**		lcXmlId = loRes.Save('LosId')
+**LEO**		lcTagId = 'LosId'
+
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+Thisform.pxyDatos.Invocar(Thisform.ResDatos,"RPTListar",lnIdEmpresa,lnIdRegion,ldFhPago,lnIdEntidad,lnIdSucursal,lnIdMedio)
+
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDatos.Err)
+	Return Null
+Endif
+
+If Reccount('Cabecera') = 0 Or Reccount('Detalle') = 0
+	This.Err.SetNew(,SinDatos)
+	Return Null
+Endif
+
+*!* Se realiza el corte por cupo para mostrar en el reporte como se generarán las Listas Definitivas.
+If Not Thisform.validarxcupo()
+	This.Err.SetNew (1,'Error al calcular el limite de las Listas de Pago')
+	Return Null
+Endif
+
+Return Thisform.ResDatos
+
+ENDPROC
+PROCEDURE prepararparametros
+lcEmpresa = Alltrim(ThisForm.cntBuscar.ctnEmpresaRegion.cboEmpresa.DisplayValue)
+lcRegion = Alltrim(ThisForm.cntBuscar.ctnEmpresaRegion.cboRegion.DisplayValue)
+
+ThisForm.Botonerarpt1.controlrpt.Agregarparametro("lcEmpresa",lcEmpresa)
+ThisForm.Botonerarpt1.controlrpt.Agregarparametro("lcRegion",lcRegion)
+ENDPROC
+PROCEDURE validarxcupo
+Local lclimite, liacumula, lilimite, ligrupo
+
+lclimite = Thisform.pxyParametro.Invocar( , "LeerString", PARAM_LIMITELISTAS)
+If Not Empty(Thisform.pxyParametro.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyParametro.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Empty(lclimite) Or Isnull(lclimite)
+	Return .F.
+Else
+
+	lilimite = Val(Alltrim(lclimite))
+	liacumula = 0
+	ligrupo = 0
+
+	Select a.*, 0 As grupo ;
+		From Detalle a ;
+		INTO Cursor Detalle_Aux Readwrite
+
+	Select Detalle_Aux
+	Go Top
+
+	liacumula = liacumula + Detalle_Aux.Importe
+	ligrupo = ligrupo + 1
+	Replace grupo With ligrupo
+
+	Skip 1
+
+	Do While !Eof()
+		If Detalle_Aux.Importe > lilimite
+			goPresentador.Mensaje('La siguiente OP: ' + Detalle_Aux.NroOP + ;
+				' supera el limite de: $'+Alltrim(Str(lilimite))+Chr(13)+ ;
+				'No puede continuar con la generarción de la Lista.' ;
+				,MB_OK + MB_IconStop,Informa)
+			Return .F.
+		Else
+			If liacumula + Detalle_Aux.Importe > lilimite
+				ligrupo = ligrupo + 1
+				liacumula = 0
+			Endif
+
+			Replace grupo With ligrupo
+			liacumula = liacumula + Detalle_Aux.Importe
+		Endif
+
+		Skip 1
+	Enddo
+
+	Use In Detalle
+
+	Select * ;
+		From Detalle_Aux ;
+		Into Cursor Detalle
+
+	Use In Detalle_Aux
+
+	Thisform.ResDatos.Reset()
+	Thisform.ResDatos.addcursor('Cabecera')
+	Thisform.ResDatos.addcursor('Detalle')
+Endif
+
+
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lnIdEmpresa, lnIdRegion, lnFPDesde, lnFPHasta, lnIdEntidadFin, lnIdSucursal
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not Thisform.ValidarControles(Thisform)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_Ok + MB_IconExclamation, Informa)
+	Return .F.
+Endif
+
+With Thisform.cntBuscar
+*!*	Datos de la Empresa/Region
+	lnIdEmpresa		= .ctnEmpresaRegion.cboEmpresa.Value
+	lnIdRegion		= .ctnEmpresaRegion.cboRegion.Value
+*!*	Rango de Fechas
+	lnFPDesde		= .ctnFechasPago.cntFechaPagoDesde.txtDate.Value
+	lnFPHasta		= .ctnFechasPago.cntFechaPagoHasta.txtDate.Value
+*!*	Datos de la Ent. Financiera/Sucursal
+	lnIdEntidadFin	= .ctnEntFinSuc.cboBanco.Value
+	lnIdSucursal	= .ctnEntFinSuc.cboSucursal.Value
+Endwith
+
+*!*	BUSQUEDA POR NRO
+With Thisform.cntBuscar
+	If .optTipoBusqueda.Value = 1
+*!*		Busqueda por fecha de pago
+		Thisform.pxyLista.invocar(Thisform.resLista, "ListarXFechaPago", lnIdEmpresa, lnIdRegion, lnFPDesde, lnFPHasta)
+
+	Else
+*!*		Busqueda por Inst. Financiera
+		Thisform.pxyLista.invocar(Thisform.resLista, "ListarXEntFinSuc", lnIdEmpresa, lnIdRegion, lnIdEntidadFin, lnIdSucursal)
+	Endif
+Endwith
+
+If !Empty(Thisform.pxyLista.err.Value)
+	Thisform.err.setfrom( Thisform.pxyLista.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+*!*	SI LA BUSQUEDA NO TRAJO DATOS, INFORMAR
+*--------------------------------------------------------------------
+* La propiedad 'OcultarMensaje' es de modo predetermiando Falso(.F.)
+* pero en el caso que se ejecute este metodo desde otro formulario
+* se le pasa el parametro en True(.T.) para que si no encuentra ningun
+* registro no muestre ningún mensaje .
+*--------------------------------------------------------------------
+If Not Thisform.OcultarMensaje
+	If Reccount("ListaPagoProv") = 0
+		goPresentador.Mensaje("No existen datos para la consulta.",Mb_Ok+MB_IconExclamation,Informa)
+		Return .F.
+	Endif
+Endif
+Thisform.OcultarMensaje = .F.
+
+Thisform.grdselec.Refresh()
+Thisform.grdselec.SetFocus()
+Return .T.
+
+ENDPROC
+PROCEDURE Init
+Lparameters tcAccion, tcNacionalRegional
+local lnAcceso
+
+With Thisform
+	.NacionalRegional = tcNacionalRegional
+
+	.acciondefault = "PAG_LPP_Consultar" + tcNacionalRegional
+
+	If Not DoDefault(tcAccion)
+		Return .F.
+	Endif
+
+	If Not .cntBuscar.ctnEmpresaRegion.InvocarProxy(.NacionalRegional)
+		Return .F.
+	Endif
+
+	With .cntBuscar
+		.ctnEntFinSuc.Top = .ctnFechasPago.Top
+	EndWith
+
+*!*	CONTROLES DE LA CABECERA
+	.habilitarcontroles()
+Endwith
+
+thisform.entidaddefault 				= "LPP"
+thisform.acciondefault 					= "Pag_LPP_Consulta"	+ tcNacionalRegional
+thisform.accionpost						= "Pag_LPP_Consulta"	+ tcNacionalRegional
+*thisform.cntbot.cmdConsultar.accion 	= "Consulta"				+ tcNacionalRegional
+*thisform.cntbot.cmdModif.accion 		= "Actualizar"				+ tcNacionalRegional
+
+lnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", "Pag_LPP_Consulta" + tcNacionalRegional)
+If not IsNull(lnacceso)
+  if lnacceso = 'S'
+ 	thisform.cntBot.cmdConsultar.visible = .T.
+  Else
+ 	thisform.cntBot.cmdConsultar.visible = .F.
+  endif  
+EndIf
+
+lnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", "Pag_LPP_Actualizar" + tcNacionalRegional)
+If not IsNull(lnacceso)
+  if lnacceso = 'S'
+ 	thisform.cntBot.cmdModif.visible = .T.
+  Else
+ 	thisform.cntBot.cmdModif.visible = .F.
+  endif  
+EndIf
+
+
+
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column3.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column4.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "ListaPagoProv"
+	.ReadOnly			= .T.
+	.Enabled			= .T.
+	.Highlight		= .T.
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1
+				lcCtrSrc = "Descrip_Ent"
+			Case lnCount = 2
+				lcCtrSrc = "Descrip_Suc"
+			Case lnCount = 3
+				lcCtrSrc = "FhPago"
+			Case lnCount = 4
+				lcCtrSrc = "Descrip_Pag"
+		Endcase
+		If Not Empty( lcCtrSrc )
+			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+			.Columns( lnCount ).ControlSource	= lcCtrSrc
+			.Columns( lnCount ).ReadOnly		= .T.
+		Endif
+	Next lnCount
+	.Refresh()
+Endwith
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+Return thisform.LlamarFormHijo( "M" )
+
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+Return thisform.LlamarFormHijo( "A" )
+
+ENDPROC
+PROCEDURE cntBot.cmdeliminar.Click
+ 
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Return thisform.LlamarFormHijo( "C" )
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+*!*	Validar que el rango de fechas no supere los seis meses
+Local ldDesde, ldHasta
+
+With Thisform.cntBuscar.ctnFechasPago
+	ldDesde	= .cntFechaPagoDesde.txtDate.Value
+	ldHasta	= .cntFechaPagoHasta.txtDate.Value
+Endwith
+
+If Thisform.cntBuscar.optTipoBusqueda.Value = 1
+	If ldHasta < ldDesde
+		goPresentador.Mensaje("Fecha Desde superior a la Fecha Hasta.",MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+	If ldHasta > Gomonth( ldDesde, 6)
+		goPresentador.Mensaje("El rango de Fechas no puede superar los 6 meses.", MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+Endif
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Used( "ListaPagoProv" )
+	Thisform.cntBot.cmdModif.Enabled		= (Reccount( "ListaPagoProv" ) > 0)
+	Thisform.cntBot.cmdConsultar.Enabled	= (Reccount( "ListaPagoProv" ) > 0)
+	ThisForm.Botonerarpt1.cmdimprimir.Enabled	= (Reccount( "ListaPagoProv" ) > 0)
+Endif
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+nacionalregional
+nrecno
+seleccionnuevaempresa Indicador que se usa para saber si se seleccionó una nueva empresa y no hay que avisar el cambio de regiones
+cerrarform
+ocultarmensaje
+*habilitarcontroles Habilita los controles de acuerdo al tipo de búqueda, por Orden de Pago o Proveedor
+*invocarproxycc Invoca al proxy que trae los datos de centros de costos para validar que tenga derechos de acceso
+*llamarformhijo Llama al form hijo cambiando unicamente el parametro de CODACC
+*mostrarestadodoc 
+*limpiar_grilla 
+*preparardatos 
+*prepararparametros 
+*validarxcupo 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LZ0USFNA
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntBuscar
+[PARENT] frmLPPSeleccion
+[START PROPERTIES]
+Top = 4
+Left = 7
+Width = 512
+Height = 77
+TabIndex = 1
+Name = "cntBuscar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LZ0USFNB
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoBusqueda
+[PARENT] frmLPPSeleccion.cntBuscar
+[START PROPERTIES]
+Height = 60
+Left = 10
+Top = 8
+Width = 115
+ZOrderSet = 0
+Name = "optTipoBusqueda"
+Option1.Caption = "Fecha de Pago"
+Option1.Left = 5
+Option1.Top = 5
+Option1.AutoSize = .T.
+Option1.Name = "Option1"
+Option2.Caption = "Inst. Financiera"
+Option2.Left = 5
+Option2.Top = 24
+Option2.AutoSize = .T.
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.Limpiar_Grilla()
+Thisform.HabilitarControles()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0XUC6P
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnEmpresaRegion
+[PARENT] frmLPPSeleccion.cntBuscar
+[START PROPERTIES]
+Top = 8
+Left = 131
+Width = 374
+Height = 24
+ZOrderSet = 2
+tipocons = 1
+Name = "ctnEmpresaRegion"
+LblRegion.Left = 189
+LblRegion.Top = 5
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 16
+LblEmpresa.Top = 5
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 63
+cboEmpresa.Top = 4
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 229
+cboRegion.Top = 4
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE emppostalcambiar
+With Thisform.cntBuscar
+	.ctnEntFinSuc.idEmpresa = This.idEmpresa
+	.ctnEntFinSuc.InvocarProxy()
+Endwith
+
+ENDPROC
+PROCEDURE empprealcambiar
+Thisform.SeleccionNuevaEmpresa = .T.
+If This.idEmpresaAnt <> 0 And Not Isnull(This.idEmpresaAnt)
+	If goPresentador.Mensaje("Al cambiar de Región se perderán los datos cargados."+Chr(13)+;
+			"Desea cambiar igualmente ?." ,MB_YESNO+MB_ICONQUESTION+MB_DEF1,Informa) = 7 && NO
+		Thisform.SeleccionNuevaEmpresa = .F.
+		Return .F.
+	Endif
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE regprealcambiar
+If Not Thisform.SeleccionNuevaEmpresa && Si cambia solamente la región
+	If This.idRegion <> 0
+		If 	goPresentador.Mensaje("Al cambiar de Región se perderán los datos cargados."+Chr(13)+;
+				"Desea cambiar igualmente ?." ,MB_YESNO+MB_ICONQUESTION+MB_DEF1,Informa) = 7 && NO
+			Return .F.
+		Endif
+	Endif
+Endif
+
+If Not Thisform.InvocarProxyCC(This.idEmpresa, This.idRegion)
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE regpostalcambiar
+thisform.Limpiar_Grilla()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NM0LLLB7
+[CLASS] ctnentfinsuc
+[CLASSLOC] ..\libs\cpagos.vcx
+[BASECLASS] container
+[OBJNAME] ctnEntFinSuc
+[PARENT] frmLPPSeleccion.cntBuscar
+[START PROPERTIES]
+Top = 32
+Left = 131
+Width = 374
+Height = 26
+BorderColor = 192,192,192
+incluirinactivas = .F.
+Name = "ctnEntFinSuc"
+lblBanco.Name = "lblBanco"
+lblSucursal.Name = "lblSucursal"
+cboBanco.Name = "cboBanco"
+cboSucursal.Name = "cboSucursal"
+pxy_pxyEntFin.Name = "pxy_pxyEntFin"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE sucpostalcambiar
+thisform.Limpiar_Grilla()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0XUC6Q
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnFechasPago
+[PARENT] frmLPPSeleccion.cntBuscar
+[START PROPERTIES]
+Top = 42
+Left = 131
+Width = 374
+Height = 26
+ZOrderSet = 3
+Name = "ctnFechasPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0XUC6T
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmLPPSeleccion.cntBuscar.ctnFechasPago
+[START PROPERTIES]
+Caption = "Fh Pago Desde:"
+Left = 8
+Top = 5
+TabIndex = 1
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0XUC6U
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmLPPSeleccion.cntBuscar.ctnFechasPago
+[START PROPERTIES]
+Caption = "Fh Pago Hasta:"
+Left = 194
+Top = 5
+TabIndex = 3
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QU0Z5V56
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaPagoDesde
+[PARENT] frmLPPSeleccion.cntBuscar.ctnFechasPago
+[START PROPERTIES]
+Top = 4
+Left = 86
+Width = 113
+Height = 18
+TabIndex = 2
+Name = "cntFechaPagoDesde"
+txtDate.Width = 70
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 94
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Top = 0
+cmdPickDate.Left = 72
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+thisform.Limpiar_Grilla()
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QU0ZDIIL
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaPagoHasta
+[PARENT] frmLPPSeleccion.cntBuscar.ctnFechasPago
+[START PROPERTIES]
+Top = 4
+Left = 271
+Width = 112
+Height = 18
+TabIndex = 4
+Name = "cntFechaPagoHasta"
+txtDate.Width = 70
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 94
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Top = 0
+cmdPickDate.Left = 72
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+thisform.Limpiar_Grilla()
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ139GYX
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmLPPSeleccion
+[START PROPERTIES]
+Caption = "pxyListarxTipoCC"
+Left = 516
+Top = 60
+sistema = MNL
+claseent = CC
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P90ZSOHY
+[CLASS] botonerarpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] container
+[OBJNAME] Botonerarpt1
+[PARENT] frmLPPSeleccion
+[START PROPERTIES]
+Top = 396
+Left = 168
+Width = 216
+Height = 180
+BorderWidth = 0
+Name = "Botonerarpt1"
+cmdVistaPrevia.Top = 48
+cmdVistaPrevia.Left = 252
+cmdVistaPrevia.Enabled = .F.
+cmdVistaPrevia.Visible = .F.
+cmdVistaPrevia.Name = "cmdVistaPrevia"
+cmdimprimir.Top = 0
+cmdimprimir.Left = 12
+cmdimprimir.Enabled = .F.
+cmdimprimir.Name = "cmdimprimir"
+controlrpt.Top = 0
+controlrpt.Left = 108
+controlrpt.pathrpt = reports\repLisProvisorias.rpt
+controlrpt.Name = "controlrpt"
+cmdGenerarRpd.Top = 12
+cmdGenerarRpd.Left = 108
+cmdGenerarRpd.Name = "cmdGenerarRpd"
+cmdLimpiar.Top = 12
+cmdLimpiar.Left = 252
+cmdLimpiar.Enabled = .F.
+cmdLimpiar.Visible = .F.
+cmdLimpiar.Name = "cmdLimpiar"
+cmdExportar.Name = "cmdExportar"
+Proxyloader3.Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LZ0USFNA
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmLPPSeleccion
+[START PROPERTIES]
+Caption = "pxyDatos"
+Left = 468
+Top = 408
+autoinvocmetodo = 
+claseent = LPP
+claseres = ResRPTListarLPPLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1A00OO6TF
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmLPPSeleccion
+[START PROPERTIES]
+Caption = "pxyParametro"
+Left = 372
+Top = 396
+claseent = Parametro
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0N
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmLPPSeleccion.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Ins. Financiera"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0O
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmLPPSeleccion.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0P
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmLPPSeleccion.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Sucursal"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0Q
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmLPPSeleccion.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0R
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmLPPSeleccion.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Fecha de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0S
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmLPPSeleccion.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0T
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmLPPSeleccion.grdSelec.Column4
+[START PROPERTIES]
+Caption = "Medio de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80MNY0U
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmLPPSeleccion.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0YP9NR
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdAnular
+[PARENT] frmLPPSeleccion.cntBot
+[START PROPERTIES]
+Top = 0
+Left = 270
+Picture = ..\media\b_anular.jpg
+DownPicture = ..\media\b_anular_over.jpg
+DisabledPicture = ..\media\b_anular_off.jpg
+ZOrderSet = 3
+letra = N
+Name = "CmdAnular"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N60YMXTT
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAprobar
+[PARENT] frmLPPSeleccion.cntBot
+[START PROPERTIES]
+Top = 0
+Left = 354
+Picture = ..\media\b_aprobar.jpg
+DownPicture = ..\media\b_aprobar_over.jpg
+DisabledPicture = ..\media\b_aprobar_off.jpg
+ZOrderSet = 4
+letra = P
+Name = "cmdAprobar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N60YMXTU
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdGenerarOP
+[PARENT] frmLPPSeleccion.cntBot
+[START PROPERTIES]
+Top = 0
+Left = 438
+Picture = ..\media\b_generarop.jpg
+DownPicture = ..\media\b_generarop_over.jpg
+DisabledPicture = ..\media\b_generarop_off.jpg
+ZOrderSet = 5
+letra = O
+Name = "cmdGenerarOP"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.h\ñd(/ ..\generalint\libs\strings.h&]e(/ ..\libs\pagos.h.^\æ0[END RESERVED1]
+[EOF]

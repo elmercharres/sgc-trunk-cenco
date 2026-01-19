@@ -1,0 +1,1375 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKB
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession()
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKC
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmConstanciaPago
+[START PROPERTIES]
+Height = 400
+Width = 770
+DoCreate = .T.
+Caption = "Ingreso de constancia de Pago"
+WindowState = 0
+formpadre = .F.
+idmediopagoenop = 0
+acciondefault = NO TIENE
+Name = "frmConstanciaPago"
+cmdaceptar.Top = 370
+cmdaceptar.Left = 312
+cmdaceptar.Picture = ..\generalint\media\b_aceptar.jpg
+cmdaceptar.DownPicture = ..\generalint\media\b_aceptar_over.jpg
+cmdaceptar.DisabledPicture = ..\generalint\media\b_aceptar_off.jpg
+cmdaceptar.MouseIcon = ..\generalint\media\hand.cur
+cmdaceptar.TabIndex = 2
+cmdaceptar.ZOrderSet = 2
+cmdaceptar.Name = "cmdaceptar"
+cmdcancelar.Top = 370
+cmdcancelar.Left = 408
+cmdcancelar.TabIndex = 3
+cmdcancelar.ZOrderSet = 3
+cmdcancelar.Name = "cmdcancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdagregar.Top = 0
+pgfSolapa.Page1.cmdagregar.Left = 707
+pgfSolapa.Page1.cmdagregar.Visible = .F.
+pgfSolapa.Page1.cmdagregar.ZOrderSet = 1
+pgfSolapa.Page1.cmdagregar.Name = "cmdagregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 6
+pgfSolapa.Page1.grddetalle.Column1.Width = 20
+pgfSolapa.Page1.grddetalle.Column1.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.Width = 150
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.Width = 150
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Column4.Width = 150
+pgfSolapa.Page1.grddetalle.Column4.Name = "Column4"
+pgfSolapa.Page1.grddetalle.Column5.Name = "Column5"
+pgfSolapa.Page1.grddetalle.Column6.Width = 125
+pgfSolapa.Page1.grddetalle.Column6.Name = "Column6"
+pgfSolapa.Page1.grddetalle.Height = 108
+pgfSolapa.Page1.grddetalle.Left = 23
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.Top = 116
+pgfSolapa.Page1.grddetalle.Width = 696
+pgfSolapa.Page1.grddetalle.ZOrderSet = 13
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdmodificar.Top = 36
+pgfSolapa.Page1.cmdmodificar.Left = 707
+pgfSolapa.Page1.cmdmodificar.Visible = .F.
+pgfSolapa.Page1.cmdmodificar.ZOrderSet = 2
+pgfSolapa.Page1.cmdmodificar.Name = "cmdmodificar"
+pgfSolapa.Page1.cmdEliminar.Top = 73
+pgfSolapa.Page1.cmdEliminar.Left = 707
+pgfSolapa.Page1.cmdEliminar.Visible = .F.
+pgfSolapa.Page1.cmdEliminar.ZOrderSet = 3
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.FontSize = 4
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 12
+pgfSolapa.Left = 12
+pgfSolapa.Width = 744
+pgfSolapa.Height = 348
+pgfSolapa.TabIndex = 1
+pgfSolapa.ZOrderSet = 0
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 5
+Proxyloader1.ZOrderSet = 4
+Proxyloader1.claseent = OP
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE mostrarestadodoc
+Lparameters tcEstado
+Local lcEstado
+
+Do Case
+	Case tcEstado = ESTADO_ASIGNADO_BANCO
+		lcEstado = "Asignado a Banco"
+	Case tcEstado = ESTADO_EMTIDO
+		lcEstado = "Emitido"
+	Case tcEstado = ESTADO_CONFIRMADO
+		lcEstado = "Confirmado"
+	Case tcEstado = ESTADO_REEMPLAZADO
+		lcEstado = "Reemplazado"
+	Case tcEstado = ESTADO_INGRESADA_CONSTANCIA
+		lcEstado = "Ingresada Constancia"
+	Otherwise
+		lcEstado = ""
+Endcase
+
+Return ( lcEstado )
+
+ENDPROC
+PROCEDURE invocarproxyconstanciapago
+*--------------------------------------------------------------------
+* Traer todas las constancias de pago existentes.
+*--------------------------------------------------------------------
+With Thisform
+	.pxyTipoConst.Invocar( .resTipoConst, "Listar" )
+	If Not Empty( .pxyTipoConst.Err.Value )
+		.Err.SetFrom( .pxyTipoConst.Err )
+		.ErrWarning()
+		Return .F.
+	Endif
+
+	If Reccount() = 0
+		.Err.SetNew( 1, "No se encontraron Tipos de constancias de pago." )
+		.ErrWarning()
+		Return .F.
+	EndIf
+EndWith
+
+Return .T.
+
+ENDPROC
+PROCEDURE estadonromediopago
+*--------------------------------------------------------------------
+* Establece el estado del Numero del medio de pago.
+*--------------------------------------------------------------------
+Local llUsaInsFin, llEmiteCheq
+
+llUsaInsFin = ( Aux_OPMediosPago.UsaInstFinanciera == "S" )
+llEmiteCheq = ( Aux_OPMediosPago.EmiteCheque == "S" )
+
+With Thisform.pgfSolapa.page1
+	.ctnChequeTrans.txtNumeroMedioPago.Value = ""
+	If llUsaInsFin Or llEmiteCheq
+		.ctnChequeTrans.txtNumeroMedioPago.EsObligatorio	= .T.
+		.ctnChequeTrans.txtNumeroMedioPago.Enabled			= .T.
+		If Not Empty( Aux_OPMediosPago.NroMedioPago )
+			.ctnChequeTrans.txtNumeroMedioPago.Value		= Aux_OPMediosPago.NroMedioPago
+		EndIf
+	Else
+		.ctnChequeTrans.txtNumeroMedioPago.EsObligatorio	= .F.
+		.ctnChequeTrans.txtNumeroMedioPago.Enabled			= .F.
+	EndIf
+Endwith
+
+
+ENDPROC
+PROCEDURE habilitarcambiobanco
+Thisform.pgfSolapa.PAge1.cmdCambioBanco.Enabled = ;
+	(Aux_OPMediosPago.CambiarInstFinEnIngContancia == 'S') AND (Aux_OPMediosPago.Seleccion)
+
+ENDPROC
+PROCEDURE validarultimocierre
+Lparameters tdFecha
+
+Local lcModulo, lnIdRegion
+
+With Thisform
+	lcModulo = goApp.NomApp
+	lnIdEmpresa = .pgfSolapa.page1.ctnEmpresaRegion.IdEmpresa
+	If .pgfSolapa.page1.ctnEmpresaRegion.idregion = 0
+		lnIdRegion = REGION_BSAS
+	Else
+		lnIdRegion = .pgfSolapa.page1.ctnEmpresaRegion.idregion
+	EndIf
+
+	.pxyUltimoCierre.Invocar( .resUltimoCierre, "BuscarXModReg", lcModulo, lnIdEmpresa, lnIdRegion )
+	If Not Empty( .pxyUltimoCierre.Err.Value )
+		.Err.SetFrom( .pxyUltimoCierre.Err )
+		.ErrWarning()
+		.Err.Reset
+		Return .F.
+	Endif
+
+	If Reccount("UltimoCierre") = 0
+		.Err.SetNew( 1, "La fecha de cierre no esta cargada." )
+		.ErrWarning()
+		ThisForm.Err.Reset
+		Return .F.
+	EndIf
+EndWith
+
+Select UltimoCierre
+Go TOP
+If tdFecha <= UltimoCierre.Fecha
+	goPresentador.Mensaje( "La fecha de constancia de pago no puede ser menor o igual a la fecha del último cierre.", MB_Ok + MB_IconExclamation, Informa )
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE haycambios
+*!*	Si tiene seleccionado algun medio de pago de la grilla
+*!*	este metodo retorna .T.
+Return ( Not Empty( thisform.IdMedioPagoenOP ) )
+
+ENDPROC
+PROCEDURE update
+*!* Declaracion de las variables donde se van a cargar los datosde la pantalla
+
+Local lcXMLParametros, liIdB, liIdEmpresa, liIdMov, liIdPago , liIdMedioPagoEnOP,		; 
+	  liIdTipoConstancia, lcUsaInstFinanciera, lcCambiarInstFinEnIngContancia , 		;
+	  lcAgregaDiasFinan, lcCuentaContable, lcCuentaContableControl,						;
+	  liIdCuentaContableBanco , liIdSubcuentaBanco, liIdSubcuentaControlBanco, lnMonto,	; 
+	  liIdEntidadFin, liIdSucursal, lcNroConstancia, liTipoCompDet, ldFhConstancia,		; 
+	  lcNroMedioPago, lcTs, liNroProximoAsiento, lcTsOP, lnIdbAdminBanco 
+
+*!* Busco en el cursor OPMediosPago el registro que se va a modificar
+*!* para sacar los datos viejos del banco
+Select OPMediosPago
+Locate For IdMedioPagoEnOP = Thisform.IdMedioPagoEnOP
+If not Found()
+	goPresentador.Mensaje("Error al obtener los datos del banco.",MB_OK+MB_ICONEXCLAMATION,Informa)
+	Return .F.
+EndIf
+
+*!*	Cargar las variables con los datos de la pantalla
+liIdB						= OrdenPago.IdB
+liIdEmpresa					= Opmediospago.Idempresa
+liIdMov						= OrdenPago.IdPago
+liIdPago 					= OrdenPago.IdPago
+liTipoCompDet				= Ordenpago.Tipocompdet
+liNroProximoAsiento			= Ordenpago.NroProximoAsiento
+liIdMedioPagoEnOP			= Thisform.IdMedioPagoEnOP
+With Thisform.pgfSolapa.page1
+	liIdTipoConstancia		= .ctnConstanciaPago.CboTipoConstancia.Value
+	lcNroConstancia			= .ctnConstanciaPago.txtNroConstancia.Value
+	ldFhConstancia			= .ctnConstanciaPago.cntFhConstancia.txtDate.Value
+	lcNroMedioPago			= .ctnChequeTrans.txtNumeroMedioPago.Value
+EndWith
+lcUsaInstFinanciera 		= Aux_OPMediosPago.Usainstfinanciera
+lcAgregaDiasFinan			= Aux_OPMediosPago.AgregaDiasFinan
+lcCambiarInstFinEnIngContancia = Aux_OPMediosPago.CambiarInstFinEnIngContancia
+lcCuentaContable			= Aux_OPMediosPago.CuentaContableMedioPago
+lcCuentaContableControl	 	= Aux_OPMediosPago.CuentaContableControlMedioPago 
+liIdCuentaContableBancoViejo 	= OPMediosPago.IdCuentaContableBanco 
+liIdSubcuentaControlBancoViejo	= OPMediosPago.IdSubcuentaControlBanco
+liIdCuentaContableBancoNuevo 	= Aux_OPMediosPago.IdCuentaContableBanco 
+liIdSubcuentaBancoNuevo			= Aux_OPMediosPago.IdSubcuentaBanco
+lnMonto						= Aux_OPMediosPago.ImporteNac
+liIdEntidadFin 				= Aux_OPMediosPago.idEntidadFin
+liIdSucursal				= Aux_OPMediosPago.idSucursal
+lcTs						= Aux_OPMediosPago.Ts
+lnIdbAdminBanco				= Aux_OPMediosPago.IdbAdminBanco
+lcTsOP 						= Ordenpago.Ts
+
+*!* Creacion del cursor donde se van a cargar los datos que luego se enviaran en un archivo XML
+
+Create cursor Parametros(IdB i, IdEmpresa i, IdMov i, IdPago i, IdMedioPagoEnOP i,			;
+	UsaInstFinanciera c(1), AgregaDiasFinan C(1), CuentaContable c(30), 					;
+	CuentaContableControl c(30), IdCuentaContableBancoViejo i, 								;
+	IdSubcuentaControlBancoViejo i,	IdCuentaContableBancoNuevo i, IdSubcuentaBancoNuevo i, 	;
+	Monto n(19,4), IdEntidadFin i, IdSucursal I, NroProximoAsiento i, TipoCompDet i, 		; 
+	IdTipoConstancia i, NroConstancia c(20), FhConstancia d, NroMedioPago c(20),			; 
+	Ts c(24), TsOP c(24), IdbAdminBanco I, CambiarInstFinEnIngContancia C(1))
+
+*!* Carga de los campos del cursor con los valores de las variables
+
+Select Parametros
+Append blank
+	replace IdB WITH liIdb	 									,;
+		IdEmpresa WITH liIdEmpresa	 							,;
+		IdMov WITH liIdMov										,;
+		IdPago WITH liIdPago 									,;
+		IdMedioPagoEnOP WITH liIdMedioPagoEnOP					,;
+		UsaInstFinanciera WITH lcUsaInstFinanciera	 			,;
+		AgregaDiasFinan WITH lcAgregaDiasFinan					,;
+		CuentaContable WITH lcCuentaContable					,;						
+		CuentaContableControl WITH lcCuentaContableControl		,; 
+		IdCuentaContableBancoViejo WITH liIdCuentaContableBancoViejo		,;
+		IdSubcuentaControlBancoViejo WITH liIdSubcuentaControlBancoViejo	,; 
+		IdCuentaContableBancoNuevo WITH liIdCuentaContableBancoNuevo		,;
+		IdSubcuentaBancoNuevo WITH liIdSubcuentaBancoNuevo					,;
+		Monto WITH lnMonto	 									,;
+		IdEntidadFin WITH liIdEntidadFin						,; 
+		IdSucursal WITH liIdSucursal							,;
+		NroProximoAsiento WITH liNroProximoAsiento	 			,;
+		TipoCompDet WITH liTipoCompDet							,; 
+		IdTipoConstancia WITH liIdTipoConstancia 				,;
+		NroConstancia WITH lcNroConstancia						,; 
+		FhConstancia WITH ldFhConstancia						,; 
+		NroMedioPago WITH lcNroMedioPago						,;
+		Ts WITH lcTs 											,;
+		TsOP WITH lcTsOP 										,;
+		IdbAdminBanco WITH lnIdbAdminBanco						,;
+		CambiarInstFinEnIngContancia WITH lcCambiarInstFinEnIngContancia
+	
+*!* Armado del archivo XML que se pasara como parametro en la invocacion 
+
+myres = CREATEOBJECT("cRes")
+myres.ReqFormats = "TS.ATT"
+myres.AddCursor("Parametros")
+lcXMLParametros = myres.Save()
+myres.Reset()
+
+With Thisform
+	.pxyEntidad.Invocar( , "Confirmar", lcXMLParametros)
+	If Not Empty( .pxyEntidad.Err.Value )
+		.Err.SetFrom( .pxyEntidad.Err )
+		Return .F.
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE Init
+Lparameters tcCodAcc, tnIdB, tnIdPago, toFormPadre
+
+*Local lcApeyNom
+With Thisform
+	.idB		= tnIdB
+	.idPago		= tnIdPago
+	.FormPadre	= toFormPadre
+
+*!*	Llamo al invocar leer por default
+	If Not DoDefault(tcCodAcc)
+		Return .F.
+	Endif
+
+	lcApeyNom = .pxyAcceso.Invocar( , "TraerXUsuarioNT")
+	If Not Empty( .pxyAcceso.Err.Value )
+		.Err.SetFrom( .pxyAcceso.Err )
+		.ErrWarning()
+		Return .F.
+	EndIf
+
+	With .pgfSolapa.page1
+		.ctnEmpresaRegion.idEmpresa		= OrdenPago.IdEmpresa
+		.ctnEmpresaRegion.idRegion		= OrdenPago.IdRegion
+		.ctnEmpresaRegion.EsConsulta	= .T.
+		If Not .ctnEmpresaRegion.InvocarProxy()
+			Return .F.
+		Endif
+
+		.Cntproveedorbuscar1.idEmpresa		= OrdenPago.IdEmpresa
+		.Cntproveedorbuscar1.idRegion		= OrdenPago.idRegion
+		.cntproveedorbuscar1.esconsulta 	= .T.
+		If Not .Cntproveedorbuscar1.InvocarProxy( OrdenPago.IdP, OrdenPago.IdGrupo )
+			Return .F.
+		Endif
+		.cntproveedorbuscar1.txtProv.Enabled = .F.
+		.cntproveedorbuscar1.cgrupopago1.cboGrupoPago.Enabled = .F.
+		
+		If Not thisform.InvocarProxyConstanciaPago()
+			Return .F.
+		Endif
+
+*!*		Crear el cursor auxiliar con el campo "Seleccion".
+		Select .F. As Seleccion									,;
+			IdMedioPagoEnOP										,;
+			Importe												,;
+			ImporteNac											,;
+			IdMedioPago											,;
+			Descrip_Med											,;
+			IdEntidadFin										,;
+			Descrip_Ent											,;
+			IdSucursal											,;
+			Descrip_Suc											,;
+			Estado												,;
+			UsaInstFinanciera									,;
+			AgregaDiasFinan										,;
+			CuentaContableMedioPago								,;
+			CuentaContableControlMedioPago						,;
+			IdCuentaContableBanco								,;
+			IdSubcuentaBanco									,;
+			IdSubcuentaControlBanco								,;
+			EmiteCheque											,;
+			IdTipoConstancia									,;
+			NroConstancia										,;
+			NroMedioPago										,;
+			Ttod(FhConstancia) as FhConstancia					,;
+			Ttod(FhVencimiento) as FhVencimiento				,;
+			Ttod(FhGeneracion) as FhGeneracion					,;
+			Ttod(FhPago) as FhPago								,;
+			ThisForm.MostrarEstadoDOC(Estado) as Descrip_est	,;
+			Ts													,;
+			IdbAdminBanco										,;
+			CambiarInstFinEnIngContancia						;
+		From OPMediosPago										;
+		where 	(Estado in ( ESTADO_EMTIDO, ESTADO_CONFIRMADO)	;
+			Or		(Estado = ESTADO_ASIGNADO_BANCO	And UsaInstFinanciera = 'N' ) 	; && Para efectivo
+			Or		(Estado = ESTADO_ASIGNADO_BANCO	And TipoEmision = 'CH' )   		; && Para cheques que se hagan a mano
+			Or		(Estado = ESTADO_ASIGNADO_BANCO	And TipoEmision = 'OE' )) 		; && Para OEs que se hagan a mano
+		AND ( TipoEmision <> 'PP' 								;
+			OR (TipoEmision = 'PP' AND OEImpresa = 'S')) 		; 					&& Las PP tienen que tener la OE impresa
+		into cursor "Aux_OPMediosPago" ReadWrite
+		replace all FhConstancia with goApp.GetSvrDate( "D" )
+		If Reccount( "Aux_OPMediosPago" ) = 0
+			goPresentador.Mensaje( "No hay medios de pago que tengan pendiente el ingreso de la contancia de pago", MB_Ok + MB_IconExclamation, Informa )
+			Return .f.
+		EndIf
+
+		Select "Aux_OPMediosPago"
+
+		.txtResponsable.Value 						= lcApeyNom
+		.txtFechaIngreso.Value						= goApp.GetSvrDate( "D" )
+		.ctnConstanciaPago.cntFhConstancia.txtDate.Value	= goApp.GetSvrDate( "D" )
+
+		Local lcTipoComp, lnCC, lcContador
+		lcTipoComp = Padl(COMP_OP,2,'0')
+		lcCC       = Padl(OrdenPago.CC,4,'0')
+		lcContador = Padl(OrdenPago.idPago,8,'0')
+		.txtNroOP.Value = lcTipoComp + lcCC + lcContador
+
+*!*		Boundear la grilla con los datos del leer.
+		Select "Aux_OPMediosPago"
+		Go top
+		.grdDetalle.bind()
+	Endwith
+	.HabilitarCambioBanco()
+Endwith
+
+
+ENDPROC
+PROCEDURE invocarleer
+With Thisform
+	.pxyEntidad.Invocar( .resEntidad, "LeerCompleto", .idB, .idPago )
+	If Not Empty(.pxyEntidad.Err.Value)
+		.Err.SetFrom( .pxyEntidad.Err)
+		.ErrWarning()
+	Else
+		.AliasDet = .resEntidad.GetAlias(1)
+	Endif
+Endwith
+Return Thisform.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE valid
+Local lcMSG
+lcMSG = ""
+
+*!*	Verificar que haya seleccionado algun medio de pago
+If Empty( Thisform.IdMedioPagoenOP )
+	lcMSG = "Debe seleccionar algún medio de pago."
+Else
+	Select Aux_OPMediosPago
+	Locate For IdMedioPagoenOP = Thisform.IdMedioPagoenOP
+Endif
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_Ok + MB_IconExclamation, Informa )
+	Return .f.
+EndIf
+
+If Not Thisform.ValidarUltimoCierre(ThisForm.pgfSolapa.Page1.ctnConstanciaPago.cntFhConstancia.txtDate.Value)
+	Return .F.
+EndIf
+
+Return DoDefault()
+
+
+ENDPROC
+PROCEDURE cmdaceptar.Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Vartype(Thisform.FormPadre) = "O"
+*--------------------------------------------------------------------
+* Setear la propiedad 'OcultarMensaje' en .T. para 'no mostrar' el 
+* mensaje que indica que no se encontraron registro para la consulta.
+*--------------------------------------------------------------------
+	Thisform.FormPadre.OcultarMensaje = .T.
+	Thisform.FormPadre.Requery()
+Endif
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "Aux_OPMediosPago"
+	.ReadOnly			= .F.
+
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1				&& Seleccion
+				lcCtrSrc = "Seleccion"
+			Case lnCount = 2				&& Medio de Pago
+				lcCtrSrc = "Descrip_Med"
+			Case lnCount = 3				&& Banco
+				lcCtrSrc = "Descrip_Ent"
+			Case lnCount = 4				&& Sucursal
+				lcCtrSrc = "Descrip_Suc"
+			Case lnCount = 5				&& Monto
+				lcCtrSrc = "Importe"
+			Case lnCount = 6				&& Estado
+				lcCtrSrc = "Descrip_Est"
+		Endcase
+		If Not Empty( lcCtrSrc )
+			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+
+			.Columns( lnCount ).ControlSource	= lcCtrSrc
+			If lnCount = 5
+				.Columns( lnCount ).InputMask	= "999999999999.99"
+			Endif
+			.Columns( lnCount ).ReadOnly	= (lnCount > 1)
+			If lnCount > 1
+				.Columns( lnCount ).Text1.Style	= 1
+			EndIf
+		Endif
+	Next lnCount
+	.Refresh()
+Endwith
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.AfterRowColChange
+Lparameters nColIndex
+
+If Not DoDefault( nColIndex )
+	Return .F.
+Endif
+
+This.Parent.ctnConstanciaPago.Refresh()
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+formpadre
+idb
+idpago
+idmediopagoenop
+*mostrarestadodoc 
+*invocarproxyconstanciapago Invoca al proxy de constancias de pago y carga el combo con el resultado
+*setearcomboconstanciaspago Setear el combo de constancias de pago para que muestre el listado con las misma.
+*estadonromediopago 
+*habilitarcambiobanco 
+*validarultimocierre 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NZ0JX25C
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_TipoConst
+[PARENT] frmConstanciaPago
+[START PROPERTIES]
+Caption = "pxyTipoConst"
+Left = 72
+Top = 0
+autoinvocmetodo = 
+claseres = ResTipoConstLista
+claseent = TipoConst
+Name = "pxy_TipoConst"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY1087VG
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 104
+Left = 11
+Height = 160
+Width = 720
+ZOrderSet = 0
+pccaption = Medios de Pago
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0O669O
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroOP
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+ControlSource = ""
+Enabled = .F.
+Height = 17
+Left = 67
+TabIndex = 8
+Top = 12
+Width = 112
+ZOrderSet = 4
+esobligatorio = .T.
+Name = "txtNroOP"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If not Empty( This.Value )
+	If This.Value < This.Parent.txtFhGen.Value
+		goPresentador.Mensaje( "La fecha de pago no puede ser anterior a la fecha de la generación", MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NN0MSI5M
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnEmpresaRegion
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 32
+Left = 11
+Width = 180
+Height = 48
+BorderWidth = 0
+TabIndex = 1
+ZOrderSet = 5
+filtrarinactivas = .T.
+esconsulta = .T.
+Name = "ctnEmpresaRegion"
+LblRegion.Left = 7
+LblRegion.Top = 29
+LblRegion.Name = "LblRegion"
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 96
+Proxyloader8.Top = 14
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 55
+cboRegion.Top = 28
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtResponsable
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 611
+TabIndex = 8
+Top = 36
+Width = 108
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "txtResponsable"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If not Empty( This.Value )
+	If This.Value < This.Parent.txtFhGen.Value
+		goPresentador.Mensaje( "La fecha de pago no puede ser anterior a la fecha de la generación", MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFechaIngreso
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 611
+TabIndex = 8
+Top = 12
+Width = 60
+ZOrderSet = 7
+esobligatorio = .T.
+Name = "txtFechaIngreso"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If not Empty( This.Value )
+	If This.Value < This.Parent.txtFhGen.Value
+		goPresentador.Mensaje( "La fecha de pago no puede ser anterior a la fecha de la generación", MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Responsable:"
+Left = 542
+Top = 37
+TabIndex = 7
+ZOrderSet = 8
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0O669P
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroLista
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Nro. OP:"
+Left = 21
+Top = 13
+TabIndex = 7
+ZOrderSet = 9
+Name = "lblNroLista"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fh. Ingreso:"
+Left = 547
+Top = 13
+TabIndex = 7
+ZOrderSet = 10
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKB
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnConstanciaPago
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 278
+Left = 11
+Width = 516
+Height = 41
+pccaption = Constancia de Pago
+Name = "ctnConstanciaPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY13PZTI
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipo
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+Caption = "Tipo"
+Left = 12
+Top = 13
+TabIndex = 1
+Name = "lblTipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY13PZTS
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboTipoConstancia
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "150,0"
+RowSourceType = 2
+RowSource = "TipoConstancias.Descrip,IdTipoConstancia"
+Value = 0
+Height = 17
+ColumnLines = .F.
+Left = 36
+TabIndex = 2
+Top = 12
+Width = 163
+esobligatorio = .T.
+Name = "CboTipoConstancia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumero
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+Caption = "Número:"
+Left = 218
+Top = 13
+TabIndex = 3
+ZOrderSet = 8
+Name = "lblNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY13PZTW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFecha
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+Caption = "Fecha:"
+Left = 364
+Top = 13
+TabIndex = 5
+ZOrderSet = 8
+Name = "lblFecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PK0PV8Z4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_UltCierre
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+Caption = "pxyUltimoCierre"
+Left = 406
+Top = 31
+TabIndex = 7
+autoinvocmetodo = 
+sistema = CIE
+claseent = UltimoCierre
+claseres = ResUltimoCierreLista
+Name = "pxy_UltCierre"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO0QJEWW
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFhConstancia
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+Top = 12
+Left = 401
+Width = 120
+Height = 18
+TabIndex = 6
+Name = "cntFhConstancia"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 101
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Empty(This.Value)
+	Return .T.
+EndIf
+
+If Not Thisform.Validarultimocierre(This.Value)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroConstancia
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnConstanciaPago
+[START PROPERTIES]
+Enabled = .T.
+Height = 17
+Left = 262
+MaxLength = 20
+TabIndex = 4
+Top = 12
+Width = 84
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "txtNroConstancia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY10A8B3
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnChequeTrans
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 278
+Left = 539
+Width = 192
+Height = 40
+pccaption = Nº Cheque / Trans. Bancaria
+Name = "ctnChequeTrans"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumeroMedioPago
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnChequeTrans
+[START PROPERTIES]
+Alignment = 3
+Enabled = .F.
+Height = 17
+Left = 58
+MaxLength = 16
+TabIndex = 8
+Top = 12
+Width = 120
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "txtNumeroMedioPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N713VNKC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumero
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.ctnChequeTrans
+[START PROPERTIES]
+Caption = "Número:"
+Left = 13
+Top = 13
+TabIndex = 7
+ZOrderSet = 8
+Name = "lblNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY14TS6R
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Left = 23
+Top = 224
+TabIndex = 17
+Name = "Lbl_grilla_oblig1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QM0YEV92
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCambioBanco
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 230
+Left = 571
+Height = 26
+Width = 147
+Picture = ..\media\b_cambiarinstfinanciera.jpg
+DownPicture = ..\media\b_cambiarinstfinanciera_over.jpg
+DisabledPicture = ..\media\b_cambiarinstfinanciera_off.jpg
+Name = "cmdCambioBanco"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdEmpresa, lnIdEntidadFin, lnIdSucursal
+
+lnIdEmpresa = OrdenPago.IdEmpresa
+lnIdEntidadFin = Aux_OPMediosPago.IdEntidadFin
+lnIdSucursal = Aux_OPMediosPago.IdSucursal
+
+If Type("goPresentador") != "O"
+	Do Form Forms\modificarentidadfin With lnIdEmpresa, lnIdEntidadFin, lnIdSucursal
+Else
+	llGrabar = goPresentador.EjecutarFormulario ([Do Form Forms\modificarentidadfin With 'Aux_OPMediosPago', ] + Transform(lnIdEmpresa) + [, ] + Transform(lnIdEntidadFin) + [, ] + Transform(lnIdSucursal), Thisform, .T.)
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12D0ZPXBO
+[CLASS] cntproveedorgrupopago
+[CLASSLOC] ..\libs\cpagos.vcx
+[BASECLASS] container
+[OBJNAME] Cntproveedorbuscar1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 10
+Left = 191
+Width = 344
+Height = 85
+mostrardivisiongrupo = .F.
+Name = "Cntproveedorbuscar1"
+Clbl3.Left = 28
+Clbl3.Top = 10
+Clbl3.Name = "Clbl3"
+lblDivision.Name = "lblDivision"
+txtProv.Left = 82
+txtProv.Top = 10
+txtProv.Name = "txtProv"
+CmdBuscarProv.Top = 6
+CmdBuscarProv.Left = 156
+CmdBuscarProv.Name = "CmdBuscarProv"
+cboDivision.Name = "cboDivision"
+Proxyloader2.Left = 208
+Proxyloader2.Top = 10
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader1.Left = 247
+Proxyloader1.Top = 10
+Proxyloader1.Name = "Proxyloader1"
+Ccuit1.lblCuit.Name = "lblCuit"
+Ccuit1.txtCuit.Name = "txtCuit"
+Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+Ccuit1.Top = 34
+Ccuit1.Left = 23
+Ccuit1.Name = "Ccuit1"
+LblDescProv.Left = 210
+LblDescProv.Top = 14
+LblDescProv.Name = "LblDescProv"
+Proxyloader3.Left = 247
+Proxyloader3.Top = 22
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader4.Left = 247
+Proxyloader4.Top = 34
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader5.Left = 247
+Proxyloader5.Top = 46
+Proxyloader5.Name = "Proxyloader5"
+Cgrupopago1.Clbl7.Name = "Clbl7"
+Cgrupopago1.cboGrupoPago.Name = "cboGrupoPago"
+Cgrupopago1.CcmdBuscarGrupo.Name = "CcmdBuscarGrupo"
+Cgrupopago1.Proxyloader6.Name = "Proxyloader6"
+Cgrupopago1.Top = 42
+Cgrupopago1.Left = 4
+Cgrupopago1.Name = "Cgrupopago1"
+Proxyloader6.Left = 189
+Proxyloader6.Top = 84
+Proxyloader6.Name = "Proxyloader6"
+Clbl1.Left = -18
+Clbl1.Top = 86
+Clbl1.Name = "Clbl1"
+cmdVerDivisiones.Top = 82
+cmdVerDivisiones.Left = 84
+cmdVerDivisiones.Name = "cmdVerDivisiones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WN
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY13JO0T
+[CLASS] checkbox
+[BASECLASS] checkbox
+[OBJNAME] chkSeleccion
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Top = 23
+Left = 11
+Height = 17
+Width = 60
+Caption = ""
+Value = .F.
+Name = "chkSeleccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnRecno
+lnRecno = Recno( "Aux_OPMediosPago" )
+Thisform.IdMedioPagoenOP = 0
+
+*Wait window Iif( this.Value, "True", "False" ) timeout 1
+If This.Value
+	Replace All Seleccion With .F.
+	Goto lnRecno In ( "Aux_OPMediosPago" )
+	Replace Seleccion With .T.
+	Thisform.IdMedioPagoenOP = Aux_OPMediosPago.IdMedioPagoenOP
+	Thisform.EstadoNroMedioPago()
+Else
+	This.Parent.Parent.Parent.ctnChequeTrans.txtNumeroMedioPago.Enabled = .F.
+	
+	If Empty(Aux_OPMediosPago.NroMedioPago)
+		This.Parent.Parent.Parent.ctnChequeTrans.txtNumeroMedioPago.Value = ""
+	Else
+		This.Parent.Parent.Parent.ctnChequeTrans.txtNumeroMedioPago.Value = Aux_OPMediosPago.NroMedioPago
+	EndIf
+Endif
+
+Thisform.HabilitarCambioBanco()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WP
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Caption = "Medio de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WQ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WR
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Caption = "Banco"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WS
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WT
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+Caption = "Sucursal"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WU
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+Caption = "Monto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WW
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WX
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column6
+[START PROPERTIES]
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0SP4WY
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConstanciaPago.pgfSolapa.Page1.grddetalle.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Format = "K"
+Margin = 0
+SelectOnEntry = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+SelectedForeColor = 255,255,0
+SelectedBackColor = 0,0,0
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.hmñd(/ ..\generalint\libs\strings.hne(/ ..\libs\pagos.h&oñd(/[END RESERVED1]
+[EOF]

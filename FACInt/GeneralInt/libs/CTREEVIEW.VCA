@@ -1,0 +1,706 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0I90LX7ZU
+[CLASS] olecontrol
+[BASECLASS] olecontrol
+[OBJNAME] ctreeview
+[START PROPERTIES]
+Height = 150
+Width = 130
+seleccionmultiple = .T.
+colorseleccionados = 255
+colornoseleccionados = 0
+Name = "ctreeview"
+[END PROPERTIES]
+[START PROTECTED]
+oldvalue^
+esobligatorio_assign
+enabled_assign
+visible_assign
+[END PROTECTED]
+[START METHODS]
+PROCEDURE DblClick
+*** ActiveX Control Event ***
+Local lcClave
+
+** Evita la expansión / contracción del nodo
+If !IsNull(This.SelectedItem)
+	This.SelectedItem.Expanded = !This.SelectedItem.Expanded
+EndIf
+
+	
+ENDPROC
+PROCEDURE Init
+Local cNuevaImagen, cmd
+*--- Setea el color del fondo de título
+
+If VarType(goPresentador) = "O"
+*!*		Local lccolor
+*!*		lccolor = "This.DisabledBackColor = RGB(" + gopresentador.pcncolordeshabilitado + ")"
+*!*		&lccolor
+*!*		lccolor = "This.BackColor = RGB(" + gopresentador.pcncolorfondocampos + ")"
+*!*		&lccolor
+	cNuevaImagen = 'oblig'+Alltrim(This.Name)
+	This.cimagen = cNuevaImagen
+	If (This.esobligatorio)
+		If Not(PEMSTATUS(Thisform,'Codacc',5) And (Thisform.codacc = 'C')) Then
+			This.Parent.AddObject(cNuevaImagen,'LBLOBLIG',(This.Left+2)+This.Width,(This.Top -2),This.Height)
+			This.imgOBLIG = Eval('This.Parent.'+cNuevaImagen)
+			cmd = 'this.parent.'+cNuevaImagen+'.visible = .t.'
+			&cmd.
+		Endif
+	Endif
+Endif
+
+
+ENDPROC
+PROCEDURE KeyPress
+lparameters nkeycode, nshiftaltctrl
+
+Local loControl
+
+*--------------------------------------------------
+*-- Ctrl+Shift+z rompe los XML, es el EOF
+*-- Por eso no lo permitimos
+*--------------------------------------------------
+IF TYPE('nshiftaltctrl') = "N"
+	If (nshiftaltctrl = 3) And (nkeycode = 26)
+		NoDefault
+		Return
+	EndIf
+EndIf
+*--------------------------------------------------
+
+
+if pemstatus(thisform,"HayCambios",5)
+	if nkeycode = 27 then
+		NoDefault
+
+		*-------------------------------------------------------------
+		*-- Obtiene el botón de Cancel
+		*-- Si no hay cierra el form "a la fuerza"
+		*-------------------------------------------------------------
+		loControl = This.BotonCancelDelForm()
+		If Not IsNull(loControl)
+			loControl.Click()
+		Else
+			If not thisform.haycambios() then
+				thisform.release
+			Endif
+		Endif
+		*-------------------------------------------------------------
+
+	endif
+endif
+
+If nkeycode = 32
+	This.DblClick()
+EndIf
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+DODEFAULT(nButton, nShift, nXCoord, nYCoord)
+
+IF VarTYPE(THIS.PARENT) = "O"
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+ENDIF
+ENDPROC
+PROCEDURE agregardesde
+Lparameters tcCursor, tcCampoClave, tcCampoDescrip, tcCampoPadre
+Local lcClave, lcDescrip, lcPadre
+
+*-- Chequea que se hayan pasado todos los parámetros
+If Empty(tcCursor)
+	goPresentador.Mensaje("Debe pasar el nombre del cursor",Mb_Ok+Mb_IconInformation,informa)
+	Return .F.
+EndIf
+If Empty(tcCampoClave)
+	goPresentador.Mensaje("Debe pasar el nombre del campo que contiene la clave",Mb_Ok+Mb_IconInformation,informa)
+	Return .F.
+EndIf
+If Empty(tcCampoDescrip)
+	goPresentador.Mensaje("Debe pasar el nombre del campo que contiene la descripción",Mb_Ok+Mb_IconInformation,informa)
+	Return .F.
+EndIf
+If Empty(tcCampoPadre)
+	goPresentador.Mensaje("Debe pasar el nombre del campo que contiene la clave del padre",Mb_Ok+Mb_IconInformation,informa)
+	Return .F.
+EndIf
+
+
+*-- Rescata todos los registros ordenados por el padre
+Select &tcCampoClave as Clave, &tcCampoDescrip as Descrip, &tcCampoPadre as Padre ;
+		from &tcCursor order by &tcCampoPadre into cursor TmpCursorTreeView
+
+
+*-- Agrega los registros al TreeView
+Select TmpCursorTreeView
+Scan
+	lcClave = Iif(Empty(TmpCursorTreeView.Clave), '', 'K' + Alltrim(Str(TmpCursorTreeView.Clave)))
+	lcDescrip = Alltrim(TmpCursorTreeView.Descrip)
+	lcPadre = Iif(Empty(TmpCursorTreeView.Padre), '', 'K' + Alltrim(Str(TmpCursorTreeView.Padre)))
+	This.AgregarItem(lcClave, lcDescrip, lcPadre)
+	This.Nodes(lcClave).EnsureVisible()
+EndScan
+
+
+*-- Libera el cursor
+USE in TmpCursorTreeView
+ENDPROC
+PROCEDURE agregaritem
+Lparameters cClave, cTexto, cPadre
+
+** Si la clave del item a agregar es nula o vacía, retorna .F.
+If IsNull(cClave) or Empty(cClave)
+	Return .F.
+EndIf
+
+** Si el texto del item a agregar es nulo o vacío, retorna .F.
+If IsNull(cTexto) or Empty(cTexto)
+	Return .F.
+EndIf
+
+** Si la clave del item a agregar ya existe, retorna .F.
+If This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Si trae padre, y no existe en el cTreeView, retorna .F.
+If !IsNull(cPadre) and !Empty(cPadre) and !This.ExisteItem(cPadre)
+	Return .F.
+EndIf
+
+** Agrega el item
+If IsNull(cPadre) or Empty(cPadre)
+	This.Nodes.Add(, 1, cClave, cTexto)
+Else
+	This.Nodes.Add(cPadre, 4, cClave, cTexto)
+EndIf
+** Lo marca no seleccionado
+This.DesSeleccionarItem(cClave)
+** Asegura que se vea
+*This.Nodes(cClave).EnsureVisible()
+
+
+Return .T.
+ENDPROC
+PROCEDURE botoncanceldelform
+**********************************************************************
+* Obtiene el botón de Cancel del form
+* OJO: Solo lobusca a nivel Form, no se mete recursivamente en los controles
+* Si no lo encuentra devuelve Null
+**********************************************************************
+Local loControl
+
+For each loControl in ThisForm.Controls
+	If loControl.BaseClass = "Commandbutton"
+		If loControl.Cancel And loControl.Visible And loControl.Enabled
+			Return loControl
+		Endif
+	Endif
+Next
+
+Return Null
+
+
+
+ENDPROC
+PROCEDURE contarhijos
+Lparameters cClave
+
+** Si la clave del item no existe, retorna 0
+If !This.ExisteItem (cClave)
+	Return 0
+EndIf
+
+Return This.Nodes(cClave).Children
+ENDPROC
+PROCEDURE contaritems
+Return This.Nodes.Count
+
+
+
+ENDPROC
+PROCEDURE contaritemsseleccionados
+Local lnContador, lnCantItems, lnSeleccionados
+
+lnSeleccionados = 0
+lnCantItems = This.ContarItems()
+For lnContador = 1 to lnCantItems
+	If This.Nodes(lnContador).Tag
+		lnSeleccionados = lnSeleccionados + 1
+	EndIf
+EndFor
+
+Return lnSeleccionados
+
+ENDPROC
+PROCEDURE contraeritem
+Lparameters lcClave
+
+If This.ExisteItem(lcClave)
+	This.Nodes(lcCLave).Expanded = .F.
+	Return .T.
+EndIf
+
+Return .F.
+ENDPROC
+PROCEDURE desseleccionarancestros
+Lparameters cClave
+** Dada una clave de un nodo N, habilita (verde) la cadena de ancestros,
+** excepto los ancestros que tengan otros descendientes seleccionados.
+Local loPadre
+
+** Si la clave del item no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Va subiendo desde lcKey al padre, al abuelo, etc.
+DO while This.TienePadre(cClave)
+	loPadre = This.Nodes(cClave).Parent
+	If !This.TieneHijosSeleccionados(loPadre.Key, cClave)
+		This.DesSeleccionarItem(loPadre.Key)
+	ELSE
+		EXIT
+	EndIf
+	cClave = loPadre.Key
+ENDDO
+
+RETURN .T.
+
+ENDPROC
+PROCEDURE desseleccionardescendientes
+LPARAMETERS lcClave
+LOCAL lnCantHijos, lnCont, lcNext, lcCommand
+
+** Si la clave del item no existe, retorna .F.
+If !This.ExisteItem (lcClave)
+	Return .F.
+ENDIF
+
+lnCantHijos = This.Nodes(lcClave).Children
+
+FOR lnCont = 1 TO lnCantHijos
+	IF lnCont = 1
+		This.DesSeleccionarDescendientes(This.Nodes(lcClave).Child.Key)
+	ELSE
+		lcNext = REPLICATE('.next',lnCont-1)
+		lcCommand = 'This.DesSeleccionarDescendientes(This.Nodes(lcClave).Child'+lcNext+'.Key)'
+		&lcCommand
+	ENDIF
+ENDFOR
+This.DesSeleccionarItem(lcClave)
+ENDPROC
+PROCEDURE desseleccionaritem
+Lparameters cClave
+
+** Si la clave del item a desseleccionar no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Marca el item como desseleccionado y lo colorea
+This.Nodes(cClave).Tag = .F.
+This.Nodes(cClave).ForeColor = This.ColorNoSeleccionados
+This.Nodes(cClave).Bold = .F.
+
+Return .T.
+ENDPROC
+PROCEDURE desseleccionartodo
+Local lnContador, lnCantItems
+
+lnCantItems = This.ContarItems()
+For lnContador = 1 to lnCantItems
+	This.DesSeleccionarItem(This.Nodes(lnContador).Key)
+EndFor
+
+Return .T.
+ENDPROC
+PROCEDURE eliminaritem
+Lparameters cClave
+
+** Si la clave del item a eliminar no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Elimina el item
+If This.ContarHijos(cClave) > 0 and !This.EliminarConHijos
+	Return .F.
+Else
+	This.Nodes.Remove(This.Nodes(cClave).Index)
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE enabled_assign
+Lparameters vnewval
+
+*-- Solo puedo cambiar la propiedad cuando la propiedad TIENEACCESO es .T.
+If m.vnewval
+	This.Enabled = .T.
+	If VarType(This.imgoblig) == 'O'
+		If Not(PEMSTATUS(Thisform,'codacc',5) And (Thisform.codacc == 'C'))
+			This.imgoblig.Visible = .T.
+		Endif
+	Endif
+Else
+	This.Enabled = .F.
+	If VarType(This.imgoblig) == 'O'
+		This.imgoblig.Visible = .F.
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE esobligatorio_assign
+Lparameters vNewVal
+Local cNuevaImagen, cmd
+
+If vNewVal then
+	If vNewVal <> This.esobligatorio
+		This.esobligatorio = m.vNewVal
+		If (This.esobligatorio)
+			If Not(PEMSTATUS(Thisform,'Codacc',5) And (Thisform.codacc == 'C'))
+				If Not Empty(This.cImagen)
+					If Type('this.parent.'+This.cImagen) <> 'O'
+						This.Parent.AddObject(This.cImagen,'lblOBLIG',This.Left+This.Width,This.Top,This.Height)
+						This.imgoblig = Eval('This.Parent.'+This.cImagen)
+					Endif
+					cmd = 'this.parent.'+This.cImagen+'.visible = this.visible'
+					&cmd.
+				EndIf
+			Endif
+		Endif
+	Endif
+Else
+	This.esobligatorio = m.vNewVal
+	If Vartype(This.imgoblig) == 'O' then
+		cmd = 'This.Parent.'+This.cImagen+ '.visible = .F.'
+		&cmd.
+		This.Parent.RemoveObject(This.cImagen)
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE estaseleccionado
+Lparameters cClave
+
+** Si la clave del item a seleccionar no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+Return This.Nodes(cClave).Tag
+ENDPROC
+PROCEDURE existeitem
+Lparameters cClave
+Local llNoExiste, lcOldOnError, lcTemp
+
+llNoExiste = .F.
+lcOldOnError = ON("ERROR")
+On Error llNoExiste = .T.
+lcTemp = This.Nodes(cClave)
+ON ERROR &lcOldOnError
+
+Return !llNoExiste
+ENDPROC
+PROCEDURE expandiritem
+Lparameters lcClave
+
+If This.ExisteItem(lcClave)
+	This.Nodes(lcCLave).Expanded = .T.
+	Return .T.
+EndIf
+
+Return .F.
+ENDPROC
+PROCEDURE modificaritem
+Lparameters cClave, cTexto
+
+** Si la clave del item a modificar no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Modifica el texto dol item
+This.Nodes(cClave).Text = cTexto
+
+Return .T.
+ENDPROC
+PROCEDURE nivelitem
+Lparameters cClave
+Local lnNivel
+
+** Si la clave del item no existe, retorna 0
+If !This.ExisteItem (cClave)
+	Return 0
+EndIf
+
+** Calcula recursivamente el nivel del item
+If !This.TienePadre(cClave)
+	lnNivel = 1
+Else
+	lnNivel = 1 + This.NivelItem(This.Padre(cClave))
+EndIf
+
+
+Return lnNivel
+
+ENDPROC
+PROCEDURE padre
+Lparameters cClave
+
+** Si la clave del item no existe, retorna 0
+If !This.ExisteItem (cClave)
+	Return ""
+EndIf
+
+** Verifica si tiene padre
+If This.TienePadre (cCLave)
+	Return This.Nodes(cClave).Parent.Key
+Else
+	Return ""
+EndIf
+
+ENDPROC
+PROCEDURE seleccionarancestros
+Lparameters cClave
+
+** Si la clave del item no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Selecciona recursivamente los ancestros
+If This.TienePadre(cClave)
+	This.SeleccionarAncestros(This.Padre(cClave))
+EndIf
+
+** Selecciona este item
+This.SeleccionarItem(cClave)
+
+Return .T.
+ENDPROC
+PROCEDURE seleccionardescendientes
+LPARAMETERS lcClave
+LOCAL lnCantHijos, lnCont, lcNext, lcCommand
+
+** Si la clave del item no existe, retorna .F.
+If !This.ExisteItem (lcClave)
+	Return .F.
+ENDIF
+
+lnCantHijos = This.Nodes(lcClave).Children
+
+FOR lnCont = 1 TO lnCantHijos
+	IF lnCont = 1
+		This.SeleccionarDescendientes(This.Nodes(lcClave).Child.Key)
+	ELSE
+		lcNext = REPLICATE('.next',lnCont-1)
+		lcCommand = 'This.SeleccionarDescendientes(This.Nodes(lcClave).Child'+lcNext+'.Key)'
+		&lcCommand
+	ENDIF
+ENDFOR
+This.SeleccionarItem(lcClave)
+ENDPROC
+PROCEDURE seleccionaritem
+Lparameters cClave
+
+** Si la clave del item a seleccionar no existe, retorna .F.
+If !This.ExisteItem (cClave)
+	Return .F.
+EndIf
+
+** Si no es selección múltiple, desmarca los que estén seleccionados
+If !This.SeleccionMultiple
+	This.DesSeleccionarTodo()
+EndIf
+
+** Marca el item como seleccionado y lo colorea
+This.Nodes(cClave).Tag = .T.
+This.Nodes(cClave).ForeColor = This.ColorSeleccionados
+This.Nodes(cClave).Bold = .T.
+
+Return .T.
+ENDPROC
+PROCEDURE seleccionartodo
+Local lnContador, lnCantItems
+
+lnCantItems = This.ContarItems()
+For lnContador = 1 to lnCantItems
+	This.SeleccionarItem(This.Nodes(lnContador).Key)
+EndFor
+
+Return .T.
+ENDPROC
+PROCEDURE textoitem
+Lparameters cClave
+
+** Si la clave del item no existe, retorna 0
+If !This.ExisteItem (cClave)
+	Return ""
+EndIf
+
+** Retorna el texto del item
+Return This.Nodes(cClave).Text
+
+ENDPROC
+PROCEDURE tienehermanosseleccionados
+Lparameters lcClave
+LOCAL lcClave1
+
+** Si la clave del item no existe, retorna .F.
+If !This.ExisteItem (lcClave)
+	Return .F.
+ENDIF
+
+lcClave1 = This.Padre(lcClave)
+
+IF EMPTY(lcClave1)
+	RETURN .F.
+ENDIF
+
+IF This.TieneHijosSeleccionados(lcClave1,lcClave)
+	RETURN .T.
+ENDIF
+
+RETURN .F.
+ENDPROC
+PROCEDURE tienehijosseleccionados
+LPARAMETERS lcClave1,lcClave
+LOCAL lcHijo
+
+** Si la clave del item no existe, retorna .F.
+** Clave del Padre
+If !This.ExisteItem (lcClave1)
+	Return .F.
+ENDIF
+
+*-- Busco la clave real del item
+lcClave = This.Nodes(lcClave).Key
+lnCantHijos = This.Nodes(lcClave1).Children
+
+FOR lnCont = 1 TO lnCantHijos
+	IF lnCont = 1
+		lcHijo = This.Nodes(lcClave1).Child.Key
+	ELSE
+		lcNext = REPLICATE('.next',lnCont-1)
+		lcCommand = 'This.Nodes(lcClave1).Child'+lcNext+'.Key'
+		lcHijo = &lcCommand
+	ENDIF
+	IF This.EstaSeleccionado(lcHijo)
+		IF lcHijo <> lcClave
+			RETURN .T.
+		ENDIF
+	ENDIF	
+ENDFOR
+
+RETURN .F.
+
+ENDPROC
+PROCEDURE tienepadre
+Lparameters cClave
+Local llNoExiste, lcOldOnError, lcTemp
+
+llNoExiste = .F.
+lcOldOnError = ON("ERROR")
+On Error llNoExiste = .T.
+lcTemp = This.Nodes(cClave).Parent.Key
+ON ERROR &lcOldOnError
+
+Return !llNoExiste
+ENDPROC
+PROCEDURE vaciar
+This.Nodes.Clear
+
+Return .T.
+ENDPROC
+PROCEDURE visible_assign
+Lparameters vNewVal
+Local lccmd
+
+If (This.esobligatorio)
+	If Vartype(This.imgoblig) == 'O' then
+		If Not(PEMSTATUS(Thisform,'Codacc',5) And (Thisform.codacc == 'C'))
+			This.imgoblig.Visible = vNewVal
+		EndIf
+	EndIf	
+Endif
+This.Visible = m.vNewVal
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=14286
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=47342
+[BINEND OLE2]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+cimagen
+esobligatorio Debe asignarse en tiempo de ejecución.
+imgoblig
+oldvalue
+seleccionmultiple Si es .T. permite seleccionar múltiples items.
+eliminarconhijos Si está en .T. permite eliminar un item que tenga hijos.
+colorseleccionados Color para los items seleccionados (asignar con la función RGB)
+colornoseleccionados Color para los items no seleccionados (asignar con la función RGB)
+*botoncanceldelform 
+*valuechange 
+*esobligatorio_assign 
+*enabled_assign 
+*visible_assign 
+*contaritemsseleccionados Retorna .T. si hay algún item seleccionado.
+*contaritems Retorna la cantidad de items del cTreeView.
+*agregaritem Agrega un item al cTreeView.
+*eliminaritem Elimina un item del cTreeView.
+*modificaritem Modifica el texto de un item del cTreeView.
+*seleccionaritem Selecciona un item del cTreeView.
+*existeitem Retorna .T. si el item existe en el cTreeView.
+*estaseleccionado Retorna .T. si el item está seleccionado.
+*nivelitem Retorna el nivel de un item del cTreeView (0 = el item no existe).
+*expandiritem Muestra los hijos de un item.
+*contraeritem Oculta los hijos de un item.
+*desseleccionaritem Desselecciona un item del cTreeView.
+*tienepadre Retorna .T. si el item tiene padre.
+*padre Retorna la clave del padre de un item ("" = no tiene padre o no existe el item)
+*vaciar Elimina todos los items del cTreeView.
+*textoitem Retorna el texto del item ("" = no existe el item).
+*contarhijos Retorna la cantidad de hijos de un nodo.
+*desseleccionartodo Desmarca todos los items del cTreeView.
+*seleccionartodo 
+*seleccionarancestros 
+*seleccionardescendientes 
+*desseleccionarancestros 
+*desseleccionardescendientes 
+*tienehermanosseleccionados 
+*tienehijosseleccionados 
+*agregardesde Agrega items desde un cursor o tabla.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ctreeview
+[START RESERVED1]
+ 	 strings.hFsÎhn,[END RESERVED1]
+[EOF]

@@ -1,0 +1,365 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<CABECERA>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='nrosecuencia' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='proveedor' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrofactura' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='11' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fecharecep' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idoc' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idempresa' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='usuario' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idp' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cc' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocomp' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmoneda' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhimpcontable' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhcomprobante' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripmoneda' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row nrosecuencia='16-0001-00000001' proveedor='1024 - Danone S.A. (Mexico)' nrofactura='986549876547' fecharecep='2006-06-02' idoc='111116144' idempresa='2' idregion='1' idmovp='1' idb='901' usuario='Bevacqua, Leonardo Andrés' idp='240' cc='1 - San Isidro Pru' estado='Correcta con Ajuste' division='1-Danone S.A. (Mexico)' tipocomp='Factura A' idmoneda='1' fhgeneracion='2007-09-14' fhimpcontable='2007-09-13' fhcomprobante='2006-06-02' descripmoneda='Peso' />
+<z:row nrosecuencia='16-0001-00000002' proveedor='1024 - Danone S.A. (Mexico)' nrofactura='987987654797' fecharecep='2006-06-02' idoc='111116144' idempresa='2' idregion='1' idmovp='2' idb='901' usuario='Bevacqua, Leonardo Andrés' idp='240' cc='1 - San Isidro Pru' estado='Correcta con Ajuste' division='1-Danone S.A. (Mexico)' tipocomp='Factura A' idmoneda='1' fhgeneracion='2007-09-14' fhimpcontable='2007-09-13' fhcomprobante='2006-06-02' descripmoneda='Peso' />
+</rs:data>
+</xml>
+</CABECERA>
+</Tables>
+<Tables Format='DS.ADO'>
+<FIJOS>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovaj' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descimpfac' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descivap' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descimpintp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacp' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsip' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivap' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpintp' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajface' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsie' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivae' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpinte' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacpmb' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsipmb' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivapmb' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpitnpmb' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacemb' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajfacsiemb' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajivaemb' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajimpintemb' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impfacsipe' rs:number='25' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impfacsip' rs:number='26' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ivae' rs:number='27' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ivap' rs:number='28' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impinte' rs:number='29' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impintp' rs:number='30' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='2' idregion='1' idmovp='1' idb='901' idmovaj='1' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='0.0000' ajfacsipmb='0.0000' ajivapmb='0.0000' ajimpitnpmb='0.0000' ajfacemb='-9945.0000' ajfacsiemb='-9000.0000' ajivaemb='-945.0000' ajimpintemb='0.0000' impfacsipe='10000.0000' impfacsip='1000.0000' ivae='1050.0000' ivap='105.0000' impinte='0.0000' impintp='0.0000' />
+<z:row idempresa='2' idregion='1' idmovp='2' idb='901' idmovaj='5' descimpfac='Costo Fact. sin Impuestos' descivap='I.V.A.' descimpintp='Impuestos Internos' ajfacp='0.0000' ajfacsip='0.0000' ajivap='0.0000' ajimpintp='0.0000' ajface='0.0000' ajfacsie='0.0000' ajivae='0.0000' ajimpinte='0.0000' ajfacpmb='-99450.0000' ajfacsipmb='-90000.0000' ajivapmb='-9450.0000' ajimpitnpmb='0.0000' ajfacemb='0.0000' ajfacsiemb='0.0000' ajivaemb='0.0000' ajimpintemb='0.0000' impfacsipe='10000.0000' impfacsip='100000.0000' ivae='1050.0000' ivap='10500.0000' impinte='0.0000' impintp='0.0000' />
+</rs:data>
+</xml>
+</FIJOS>
+</Tables>
+<Tables Format='DS.ADO'>
+<VARIABLES_PROV>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impvarprov' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='alivarprov' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprov' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprovmb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='varprov' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+</rs:data>
+</xml>
+</VARIABLES_PROV>
+</Tables>
+<Tables Format='DS.ADO'>
+<VARIABLES_EMP>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impvaremp' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='alivaremp' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvaremp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarempmb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='varemp' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+</rs:data>
+</xml>
+</VARIABLES_EMP>
+</Tables>
+<Tables Format='DS.ADO'>
+<MOTIVOS>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motivo' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='901' idmovp='1' motivo='Diferencia de precio' />
+<z:row idb='901' idmovp='2' motivo='Diferencia de precio' />
+</rs:data>
+</xml>
+</MOTIVOS>
+</Tables>
+<Tables Format='DS.ADO'>
+<DescOC>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idoc' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipooc' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrooc' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idoc='111116144' tipooc='OC  Abierta' nrooc='999005710' />
+</rs:data>
+</xml>
+</DescOC>
+</Tables>
+<Tables Format='DS.ADO'>
+<Impuestos>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripimpuesto' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprov' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarprovmb' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvarempmb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajvaremp' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalemp' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalprov' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='2' idregion='1' idmovp='1' idb='901' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-9000.0000' ajvaremp='-9000.0000' totalemp='10000.0000' totalprov='1000.0000' />
+<z:row idempresa='2' idregion='1' idmovp='1' idb='901' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='-945.0000' ajvaremp='-945.0000' totalemp='1050.0000' totalprov='105.0000' />
+<z:row idempresa='2' idregion='1' idmovp='1' idb='901' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' totalemp='0.0000' totalprov='0.0000' />
+<z:row idempresa='2' idregion='1' idmovp='2' idb='901' idconcepto='0' descripimpuesto='Costo Fact. sin Impuestos' ajvarprov='-90000.0000' ajvarprovmb='-90000.0000' ajvarempmb='0.0000' ajvaremp='0.0000' totalemp='10000.0000' totalprov='100000.0000' />
+<z:row idempresa='2' idregion='1' idmovp='2' idb='901' idconcepto='0' descripimpuesto='I.V.A.' ajvarprov='-9450.0000' ajvarprovmb='-9450.0000' ajvarempmb='0.0000' ajvaremp='0.0000' totalemp='1050.0000' totalprov='10500.0000' />
+<z:row idempresa='2' idregion='1' idmovp='2' idb='901' idconcepto='0' descripimpuesto='Impuestos Internos' ajvarprov='0.0000' ajvarprovmb='0.0000' ajvarempmb='0.0000' ajvaremp='0.0000' totalemp='0.0000' totalprov='0.0000' />
+</rs:data>
+</xml>
+</Impuestos>
+</Tables>
+<Tables Format='DS.ADO'>
+<Motivos>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motivo' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='901' idmovp='1' motivo='Diferencia de precio' />
+<z:row idb='901' idmovp='2' motivo='Diferencia de precio' />
+</rs:data>
+</xml>
+</Motivos>
+</Tables>
+<Tables Format='DS.ADO'>
+<Totales>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='usuario' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='true'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalempmb' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalprovmb' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalemp' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalprov' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idp='240' division='1-Danone S.A. (Mexico)' usuario='Bevacqua, Leonardo Andrés' fhgeneracion='2007-09-14' idmovp='2' idb='901' totalempmb='-9945.0000' totalprovmb='-99450.0000' totalemp='22100.0000' totalprov='111605.0000' />
+</rs:data>
+</xml>
+</Totales>
+</Tables>
+</Root>

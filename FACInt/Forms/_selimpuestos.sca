@@ -1,0 +1,245 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] Cform12
+[START PROPERTIES]
+DataSession = 1
+Top = 27
+Left = 19
+Height = 341
+Width = 302
+DoCreate = .T.
+Caption = "Impuestos"
+WindowType = 1
+acciondefault = NO TIENE
+Name = "Cform12"
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+
+If not DoDefault()
+	Return .f.
+EndIf
+
+If not Used("Impuestos")
+	Return .f.
+EndIf
+
+Thisform.cgrid1.bind(null)
+
+Select * from Impuestos ;
+where Seleccion = 0		;
+into cursor SelImpuestos readwrite
+
+Thisform.cgrid1.bind("SelImpuestos")
+
+
+ENDPROC
+PROCEDURE aceptar
+
+Select SelImpuestos
+Scan for Seleccion = 1
+	Select Impuestos
+	Replace Seleccion With 1 for IdImpTipo = SelImpuestos.IdImpTipo
+	Insert into TotalConcepto( ;
+				FijoVar, Tipo, Orden, NomCampo, Elimina, IdConcepto, Descrip, Importe) ;
+		Values ( 'V', 'I', 100, Space(0), 'S', SelImpuestos.IdImpTipo, SelImpuestos.Impuesto, 0.00)
+EndScan
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*aceptar 
+*cancelar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TL
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdaceptar1
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 300
+Left = 58
+Name = "Ccmdaceptar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+Thisform.Aceptar()
+Thisform.Release
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TM
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdcancelar1
+[PARENT] Cform12
+[START PROPERTIES]
+Top = 300
+Left = 168
+Name = "Ccmdcancelar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.Release
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TN
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] Cgrid1
+[PARENT] Cform12
+[START PROPERTIES]
+ColumnCount = 2
+Height = 276
+Left = 12
+Panel = 1
+Top = 12
+Width = 276
+Name = "Cgrid1"
+Column1.CurrentControl = "Ccheckbox1"
+Column1.Width = 16
+Column1.Sparse = .F.
+Column1.Name = "Column1"
+Column2.Width = 239
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE bind
+Lparameters lcAlias
+
+With This
+	If Not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = lcAlias + ".Seleccion"
+		.column2.ControlSource = lcAlias + ".Impuesto"
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] Cform12.Cgrid1.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] Cform12.Cgrid1.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0W126Z
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] Cform12.Cgrid1.Column1
+[START PROPERTIES]
+Top = 2
+Left = 170
+Caption = ""
+Name = "Ccheckbox1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] Cform12.Cgrid1.Column2
+[START PROPERTIES]
+Caption = "Impuesto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] Cform12.Cgrid1.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[EOF]

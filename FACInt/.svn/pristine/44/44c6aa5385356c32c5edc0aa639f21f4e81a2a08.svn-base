@@ -1,0 +1,2859 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0N38YC
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0N38YD
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmAnticipoOP
+[START PROPERTIES]
+Height = 472
+Width = 783
+DoCreate = .T.
+BorderStyle = 3
+Caption = "Datos de la Orden de Pago de Anticipo"
+WindowState = 0
+subtotalapagar = 0
+acciondefault = NO TIENE
+Name = "frmAnticipoOP"
+cmdAceptar.Top = 441
+cmdAceptar.Left = 297
+cmdAceptar.TabIndex = 2
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 441
+cmdCancelar.Left = 385
+cmdCancelar.TabIndex = 3
+cmdCancelar.Name = "cmdCancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdAgregar.Top = 216
+pgfSolapa.Page1.cmdAgregar.Left = 731
+pgfSolapa.Page1.cmdAgregar.Enabled = .F.
+pgfSolapa.Page1.cmdAgregar.TabIndex = 11
+pgfSolapa.Page1.cmdAgregar.Visible = .F.
+pgfSolapa.Page1.cmdAgregar.ZOrderSet = 1
+pgfSolapa.Page1.cmdAgregar.Name = "cmdAgregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 5
+pgfSolapa.Page1.grddetalle.Column1.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column1.Enabled = .F.
+pgfSolapa.Page1.grddetalle.Column1.Width = 175
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column1.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column1.DynamicCurrentControl = "IIF(thisform.codacc='A',  'cboMedioPago', 'Text1' )"
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column2.Enabled = .F.
+pgfSolapa.Page1.grddetalle.Column2.Width = 160
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column2.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column2.DynamicCurrentControl = 'IIF(thisform.codacc="A", "cboBanco", "Text1" )'
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column3.Enabled = .F.
+pgfSolapa.Page1.grddetalle.Column3.Width = 160
+pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column3.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column3.DynamicCurrentControl = 'IIF(thisform.codacc="A", "cboSucursal", "Text1" )'
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Column4.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column4.Enabled = .F.
+pgfSolapa.Page1.grddetalle.Column4.Width = 85
+pgfSolapa.Page1.grddetalle.Column4.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column4.Name = "Column4"
+pgfSolapa.Page1.grddetalle.Column5.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column5.Enabled = .F.
+pgfSolapa.Page1.grddetalle.Column5.Width = 100
+pgfSolapa.Page1.grddetalle.Column5.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column5.Name = "Column5"
+pgfSolapa.Page1.grddetalle.Enabled = .F.
+pgfSolapa.Page1.grddetalle.Height = 81
+pgfSolapa.Page1.grddetalle.Left = 28
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.RecordSource = ""
+pgfSolapa.Page1.grddetalle.TabIndex = 10
+pgfSolapa.Page1.grddetalle.Top = 160
+pgfSolapa.Page1.grddetalle.Width = 708
+pgfSolapa.Page1.grddetalle.ZOrderSet = 2
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdModificar.Top = 252
+pgfSolapa.Page1.cmdModificar.Left = 731
+pgfSolapa.Page1.cmdModificar.Enabled = .F.
+pgfSolapa.Page1.cmdModificar.TabIndex = 12
+pgfSolapa.Page1.cmdModificar.Visible = .F.
+pgfSolapa.Page1.cmdModificar.ZOrderSet = 3
+pgfSolapa.Page1.cmdModificar.Name = "cmdModificar"
+pgfSolapa.Page1.cmdEliminar.Top = 288
+pgfSolapa.Page1.cmdEliminar.Left = 731
+pgfSolapa.Page1.cmdEliminar.Enabled = .F.
+pgfSolapa.Page1.cmdEliminar.TabIndex = 13
+pgfSolapa.Page1.cmdEliminar.Visible = .F.
+pgfSolapa.Page1.cmdEliminar.ZOrderSet = 4
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.FontSize = 4
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Comment = "ResAnticipoLista"
+pgfSolapa.Top = 12
+pgfSolapa.Left = 12
+pgfSolapa.Width = 768
+pgfSolapa.Height = 420
+pgfSolapa.TabIndex = 1
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 9
+Proxyloader1.Top = 419
+Proxyloader1.TabIndex = 6
+Proxyloader1.claseent = OPA
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE anularopa
+*--------------------------------------------------------------------
+* Anula la orden de Pago de Anticipo, una vez que se han cumplido
+* las validaciones pertinentes en el boton de Aceptar.
+*--------------------------------------------------------------------
+Local lnidB, lnIdPago, lnTipoComp, lnIdbComp, lcMotivo, lcTs, lcXML, ldFhAnulacion
+lnidB		= OrdenPago.IdB
+lnIdPago	= OrdenPago.IdPago
+lcMotivo	= OrdenPago.MotivoAnulacion
+lcTs		= OrdenPago.TS
+ldFhAnulacion	= GoApp.GetSvrDate('T')
+
+ThisForm.ActualizarCursorMediosPago()
+
+lcXml = ThisForm.resEntidad.Save("OrdenPago", "*")
+Thisform.pxyEntidad.Invocar( "", "Anular", lnidB, lnIdPago, lcMotivo, lcTs, lcXML, ldFhAnulacion)
+If Not Empty(Thisform.pxyEntidad.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyEntidad.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+Local lnIdEmpresa, lnIdRegion, lnIdPais, lcNomApp , lcMSG
+lnIdEmpresa	= Thisform.pgfSolapa.page1.ctnEmpresaRegion.idempresa
+lnIdRegion	= Thisform.pgfSolapa.page1.ctnEmpresaRegion.idregion
+lnIdPais	= GoApp.IdPais
+lcNomApp	= GoApp.NomApp
+lcMSG		= ""
+
+Local Array laEmpresa_CC(1)
+
+With Thisform
+*!*	SE LLAMAN A DOS SERVICIOS DISTINTOS, DEPENDIENDO DEL TIPO DE CONSULTA (NACIONAL/REGIONAL)
+	If .nacionalregional = 'N' && NACIONAL
+
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxTipo
+*!*	PARAMETROS: 'A'
+*!*	ACCION:  Devuelve un Cursor CC con los CC que son Administraciones. Al cursor hay que filtrarlo por empresa
+*!*	Campos del Res (Idb, IdEmpresa)
+*!*	Obtener en una variable el idb para la empresa de la pantalla.
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxTipo", GoApp.IdPais, GoApp.NomApp, "PAG_Consulta", "H")
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select Idb, CC From AuxCC				;
+			Where Estado = "A"			;
+			And idempresa = lnIdEmpresa	;
+			Into Array laEmpresa_CC
+
+*!*		VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Empty(laEmpresa_CC)
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración de Holding de la Orden de Pago"
+			Case Alen(laEmpresa_CC, 1) > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos de Administración de Holding activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG, MB_OK + MB_IconExclamation, Informa)
+			Return .F.
+		Endif
+	Else && REGIONAL
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxERTipo
+*!*	PARAMETROS: Empresa,Region,'A', .T., Goapp.IdPais, Goapp.NomApp
+*!*	ACCION:  Devuelve un cursor CC con el CC de Administracion Regional
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxERTipo", lnIdEmpresa, lnIdRegion, 'A', .T., GoApp.IdPais, GoApp.NomApp)
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select Idb, CC From AuxCC	;
+			Where Estado = "A"		;
+			Into Array laEmpresa_CC
+
+*!*		validar el cursor secundario con la empresa discriminada
+		Do Case
+			Case Empty(laEmpresa_CC)
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración para la Empresa - Región de la Orden de Pago"
+			Case Alen(laEmpresa_CC, 1) > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG, MB_OK + MB_IconExclamation, Informa)
+			Return .F.
+		Endif
+	Endif
+
+*	If (.codacc = 'A') And Not Empty(laEmpresa_CC)
+	If Not Empty(laEmpresa_CC)
+		.pgfSolapa.page1.ctnProveedor.idb = laEmpresa_CC[1,1]
+		.pgfSolapa.page1.ctnProveedor.CC = laEmpresa_CC[1,2]
+	Endif
+Endwith
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyformapago
+Parameters tnIdp, tnIdDivision && Recibe el idp del proveedor, division
+Local lnIdEmpresa, lnIdRegionm, llEsConsulta
+
+lnIdEmpresa = Thisform.idempresa
+lnIdRegion = ThisForm.idregion
+llEsConsulta = (thisform.codacc <> "A")
+
+With ThisForm
+	*!*	SE LLAMAN A DOS SERVICIOS DISTINTOS, DEPENDIENDO DEL TIPO DE CONSULTA (NACIONAL/REGIONAL)
+	If .nacionalregional = 'N' && NACIONAL
+		.pxyProvPagoNac.Invocar( .ResProvPagoNac, "Leer", lnIdEmpresa , tnIdp, tnIdDivision)
+		If !Empty(.pxyProvPagoNac.Err.Value) Then
+			.Err.SetFrom( .pxyProvPagoNac.Err)
+			.ErrWarning()
+			Return .F.
+		EndIf
+
+*!*		Solo ejecutar las validaciones cuando esta dando un alta.
+		If Not llEsConsulta
+			If Reccount('AuxFormaPago') = 0
+				goPresentador.Mensaje("No existe la forma de pago para el Proveedor, División, "	;
+					+ "Empresa", MB_OK + MB_IconExclamation, Informa)
+				Return .F.
+			EndIf
+
+			If AuxFormaPago.idFormaPago = FORMAPAGO_REG
+				goPresentador.Mensaje("No se puede pagar nacionalmente a este proveedor "	;
+					+ "ya que su forma de pago es regional", MB_OK + MB_IconExclamation, Informa)
+				Return .F.
+			EndIf
+		EndIf
+
+	Else && REGIONAL
+		.pxyProvDivPagoReg.Invocar( .ResProvDivPagoReg, "LeerxEmpReg", tnIdp, tnIdDivision, lnIdEmpresa, lnIdRegion )
+		If !Empty(ThisForm.pxyProvDivPagoReg.Err.Value) Then
+			ThisForm.Err.SetFrom( thisform.pxyProvDivPagoReg.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+
+*!*		Solo ejecutar las validaciones cuando esta dando un alta.
+		If Not llEsConsulta
+			If Reccount('AuxFormaPago') = 0
+				goPresentador.Mensaje("No existe la forma de pago para el Proveedor, División, "	;
+					+ "Empresa, Región", MB_OK + MB_IconExclamation, Informa)
+				Return .F.
+			EndIf
+			If AuxFormaPago.idFormaPago = FORMAPAGO_NAC
+				goPresentador.Mensaje("No se puede pagar regionalmente a este proveedor "	;
+					+ "ya que su forma de pago es nacional", MB_OK + MB_IconExclamation, Informa)
+				Return .F.
+			EndIf
+		EndIf
+	EndIf 
+
+*!* Se obtiene la Forma de Pago para el Proveedor-División
+	.pxyGrupoPagoProv.Invocar( .ResGrupoPagoProv, "LeerFormaPago", lnIdEmpresa, lnIdRegion, tnIdp, tnIdDivision)
+	If !Empty(.pxyGrupoPagoProv.Err.Value) Then
+		.Err.SetFrom( .pxyGrupoPagoProv.Err)
+		.ErrWarning()
+		Return .F.
+	Endif
+
+	If Used ('GrupoPagoProv')
+		If Not llEsConsulta
+			If Reccount('GrupoPagoProv') = 0
+				goPresentador.Mensaje("No existen Datos Financieros de Pago para el Proveedor, División, "	;
+					+ "Empresa", MB_OK + MB_IconExclamation, Informa)
+				Return .F.
+			Endif
+		Endif
+
+*!* Genero el nuevo cursor AuxFormaPago a partir de los datos de MNP y Pagos
+		Select a.IdFormaPago, b.DiasFinancieros, b.ChequeOrden, b.BloqueoPagar, b.CtaCte, b.Sucursal, b.Banco ;
+			From AuxFormaPago a, ;
+					GrupoPagoProv b ;
+			Into Cursor AuxFormaPago
+	Endif
+
+
+*!*	Solo ejecutar las validaciones cuando esta dando un alta.
+	If Not llEsConsulta
+		If AuxFormaPago.BloqueoPagar <> "N"
+			goPresentador.Mensaje("La Empresa-Division esta bloqueada para pagar", MB_OK + MB_IconExclamation, Informa)
+			Return .F.
+		EndIf
+	EndIf
+EndWith 
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxymediopago
+*!*	Invocar al proxy de medios de pago
+Local lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa	= Thisform.IdEmpresa
+lnIdRegion	= Thisform.IdRegion
+
+With Thisform
+	.pxyMedioPago.Invocar( .ResMedioPago, "ListarxEmpReg", lnIdEmpresa, lnIdRegion)
+	If !Empty(.pxyMedioPago.Err.Value)
+		.Err.SetFrom( .pxyMedioPago.Err)
+		Return .F.
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE mostrarestadoopa
+If Used( "OrdenPago" )
+	If OrdenPago.Estado = ESTADO_VIGENTE
+		Thisform.pgfSolapa.Page1.ctnDatosCabecera.txtEstado.Value = "Vigente"
+	Else
+		Thisform.pgfSolapa.Page1.ctnDatosCabecera.txtEstado.Value = "Anulada"
+	Endif
+Else
+	Thisform.pgfSolapa.Page1.ctnDatosCabecera.txtEstado.Value = ""
+Endif
+
+ENDPROC
+PROCEDURE invocarproxyentidades
+*!*	Invocar al proxy de entidades financieras
+lnIdEmpresa	= Thisform.IdEmpresa
+With Thisform
+	.pxyEntFin.Invocar( .resEntFin, "ListarSuc", lnIdEmpresa)
+	If !Empty(.pxyEntFin.Err.Value)
+		.Err.SetFrom( .pxyEntFin.Err)
+		Return .F.
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE crearcursorsucursales
+Parameters pnIdEntidadFin
+
+Thisform.pgfSolapa.Page1.grddetalle.Column3.cboSucursal.RowSource = ""
+
+*!*	Tomo el primer banco y creo un cursor con estos datos
+Select DescripSuc						,;
+	IdSucursal							;
+	from EntFinSuc						;
+	where IdEntidadFin = pnIdEntidadFin	;
+	into Cursor AuxEntFinSuc Readwrite
+
+Thisform.pgfSolapa.Page1.grddetalle.Column3.cboSucursal.RowSource = "AuxEntFinSuc.descripsuc,idsucursal"
+
+Return Used( "AuxEntFinSuc" )
+
+ENDPROC
+PROCEDURE crearcursorbancos
+*!*	Crear los cursores de bancos y sucursales
+Select Descrip				,;
+	IdEntidadFin 			;
+	from EntFinSuc			;
+	group By IdEntidadFin	;
+	into Cursor AuxEntFin Readwrite
+Return Used( "AuxEntFin" )
+
+ENDPROC
+PROCEDURE grabar
+
+*-- Actualizar los datos que faltaban de la cabecera e la OP
+Replace ;
+	fhVencimiento	with  Thisform.pgfSolapa.Page1.cntFechaVencimiento.txtDate.Value ,;
+	fhGeneracion	with  Thisform.pgfSolapa.Page1.ctnDatosCabecera.txtfechaGeneracion.Value,;
+	fhPago			with  Thisform.pgfSolapa.Page1.cntFechaPago.txtDate.Value ;
+In OrdenPago							
+
+ThisForm.ActualizarCursorMediosPago()
+
+Return .T.
+
+ENDPROC
+PROCEDURE mostrarestadodoc
+Lparameters tcEstado
+Local lcEstado
+
+Do Case
+	Case tcEstado = ESTADO_ASIGNADO_BANCO
+		lcEstado = "Asignado a Banco"
+	Case tcEstado = ESTADO_EMTIDO
+		lcEstado = "Emitido"
+	Case tcEstado = ESTADO_CONFIRMADO
+		lcEstado = "Confirmado"
+	Case tcEstado = ESTADO_REEMPLAZADO
+		lcEstado = "Reemplazado"
+	Case tcEstado = ESTADO_INGRESADA_CONSTANCIA
+		lcEstado = "Ingresada Constancia"
+	Otherwise
+		lcEstado = ""
+Endcase
+
+Return (lcEstado)
+
+ENDPROC
+PROCEDURE validarfechapago
+*--------------------------------------------------------------------
+* Valida si la fecha de pago ingresada es correcta 
+*-------------------------------------------------------------------
+* Parametros
+* ==========
+* tdFechaPago: Valor de la fecha de pago
+*--------------------------------------------------------------------
+Parameters tdFechaPago
+Local ldFechaGen, ldFechaPago
+
+With Thisform.pgfSolapa.page1
+	ldFechaGen = .ctnDatosCabecera.txtFechaGeneracion.Value
+
+*!*	Si es un alta, la fecha debe ser mayor o igual que la fecha de generacion
+	If tdFechaPago < ldFechaGen
+		goPresentador.mensaje("La fecha de pago debe ser mayor o igual a la fecha de generación de la OP", MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+
+	.cntFechaPago.txtDate.Value = tdFechaPago
+	.ctnDatosProveedor.txtFechaPago.Value = tdFechaPago
+EndWith
+Return .T.
+
+ENDPROC
+PROCEDURE opadesconadaenop
+*************************************************************************
+* Indica si la OPA ya fue descontada en una OP
+*************************************************************************
+Local loRes, llDescontada
+
+loRes = CreateObject("CRes")
+
+*-- Obtengo los datos de la Cta Cte de la OPA
+With ThisForm
+	.pxyCtaCte.Invocar( loRes , "LeerxCBarra", COMP_OP, OrdenPago.CC, OrdenPago.idPago)
+	If !Empty(.pxyCtaCte.Err.Value) Then
+		.Err.SetFrom( .pxyCtaCte.Err)
+		.ErrWarning()
+		Return .F.
+	Endif
+EndWith
+
+*-- Verifico que no esté descontada
+llDescontada = (CtaCte.MontoActual <> OrdenPago.Total)
+
+If Used("CtaCte")
+	USE In CtaCte
+EndIf
+
+Return llDescontada
+
+ENDPROC
+PROCEDURE pasarimportesamonedanacional
+******************************************************************************
+* Pasa el importe del anticipo a moneda nacional, para ponerlo como subtotal
+* de la OPA
+******************************************************************************
+Local lbTomaCotizacion, lnIdMoneda, lnCotizacion, lnImporte, lnImporteNac
+
+lbTomaCotizacion = MedioPago.TomaCotizacionMoneda
+If lbTomaCotizacion = "S"
+	lnIdMoneda = Anticipo.IdMoneda
+	lnCotizacion = ThisForm.ObtenerCotizacion(lnIdMoneda)
+Else && No toma cotización de la moneda
+	lnCotizacion = MedioPago.Cotizacion
+EndIf
+
+If Not Empty(ThisForm.Err.Value) Or (lnCotizacion = 0)
+	This.Err.SetNew( ,"No pudo obtenerse la cotización de la moneda del anticipo")
+EndIf
+
+If Empty(ThisForm.Err.Value)
+	lnImporte = Anticipo.MontoAnticipo						&&  Calculo el Importe en Moneda Pago según la cotización
+	lnImporteNac = lnImporte * lnCotizacion	
+	lnImporteNac = Round(lnImporteNac,2)					&& Redondeo a dos decimales
+	Replace SubTotal with lnImporteNac in OrdenPago			&& Asigno los valores Calculados al Recordset									
+Endif
+ENDPROC
+PROCEDURE obtenercotizacion
+Lparameters lnIdMoneda
+*********************************************************************
+* Obtiene la cotización de una moneda de MNA
+* Cursor: COTTCValoracion
+* Campos: IdMoneda, ValorConv
+*********************************************************************
+Local lcAlias, lnCotizacion
+
+lcAlias = Alias()
+Select COTTCValoracion
+Locate for COTTCValoracion.IdMoneda = lnIdMoneda
+
+If Not Found()
+	Select lcAlias	
+	ThisForm.Err.SetNew(, "No pudo obtenerse la cotización de la moneda")
+	Return 0
+EndIf
+
+lnCotizacion = COTTCValoracion.ValorConv
+If lnCotizacion = 0
+	Select lcAlias	
+	ThisForm.Err.SetNew(, "No pudo obtenerse la cotización de la moneda")
+	Return 0
+Endif
+
+Select (lcAlias)
+Return lnCotizacion
+ENDPROC
+PROCEDURE pasarimportemediopagoamonedamediopago
+Lparameters lnIdMoneda, lbTomaCotizacion, lnCotizacionMedioPago
+*************************************************************************
+* Devuelve la cotizacion del Importe en la cotización de la moneda 
+* indicada
+*************************************************************************
+Local lnCotizacion, lnImporteNac, lnImporte
+
+If lbTomaCotizacion 
+	lnCotizacion = ThisForm.ObtenerCotizacion(lnIdMoneda)
+Else && No toma cotización de la moneda
+	lnCotizacion = lnCotizacionMedioPago
+EndIf
+
+If Not Empty(ThisForm.Err.Value) Or (lnCotizacion = 0)
+	This.Err.SetNew( ,"No pudo obtenerse la cotización de la moneda del medio de pago")
+	Return 0
+EndIf
+
+If Empty(ThisForm.Err.Value)
+	lnImporteNac = OrdenPago.Total
+	lnImporte = lnImporteNac / lnCotizacion	
+	lnImporte = Round(lnImporte,2)					
+EndIf
+
+Return lnImporte
+ENDPROC
+PROCEDURE validarfechavencimiento
+*--------------------------------------------------------------------
+* Valida si la fecha de vencimiento ingresada es correcta
+*-------------------------------------------------------------------
+* Parametros
+* ==========
+* tdFechaVenc: Valor de la fecha de vencimiento
+*--------------------------------------------------------------------
+Parameters tdFechaVenc
+Local ldFechaPago, ldFechaGen
+
+With Thisform.pgfSolapa.page1
+	ldFechaGen = .ctnDatosCabecera.txtFechaGeneracion.Value
+	ldFechaPago = .cntFechaPago.txtDate.Value
+	
+	*-- Calculo el próximo día hábil de la fecha de vencimiento
+	tdFechaVenc = ThisForm.ProximoDiaHabil(tdFechaVenc)
+	If Not Empty(ThisForm.Err.Value)
+		Return .F.
+	Endif
+	
+	*-- La fecha debe ser mayor o igual que la fecha de pago y la de generación
+	If Empty(ldFechaPago)
+		If tdFechaVenc < ldFechaGen
+			goPresentador.mensaje("La fecha de vencimiento debe ser mayor o igual a la fecha de generación de la OP", MB_ok + MB_IconExclamation, Informa )
+			Return .F.
+		Endif
+	Else
+		If tdFechaVenc < ldFechaPago 
+			goPresentador.mensaje("La fecha de vencimiento debe ser mayor o igual a la fecha de pago de la OP", MB_ok + MB_IconExclamation, Informa )
+			Return .F.
+		Endif
+	EndIf
+	
+	.cntFechaVencimiento.txtDate.Value = tdFechaVenc
+	.ctnDatosProveedor.txtFechaVencimiento.Value = tdFechaVenc
+EndWith
+Return .T.
+
+ENDPROC
+PROCEDURE proximodiahabil
+Lparameters tdFecha
+******************************************************************
+* Calcular el siguiente dia habil a la fecha recibida como parámetro
+******************************************************************
+Local lcProxHabil, lcDate, ldProxHabil
+
+With Thisform
+	lcProxHabil = .pxyEntidad.Invocar( , "PrimerDiaHabil", Thisform.pgfSolapa.page1.ctnProveedor.idb, tdFecha)
+	If Not Empty(.pxyEntidad.Err.Value) Then
+		.Err.SetFrom( .pxyEntidad.Err)
+		Return {}
+	Endif
+Endwith
+
+lcDate = Set("date")
+Set Date To Dmy
+ldProxHabil = Ctod(lcProxHabil)
+Set Date To &lcDate
+
+Return ldProxHabil
+ENDPROC
+PROCEDURE calcularretenciones
+Local loRes, lcXml
+Local lnIdEmpresa, lnIdP, lnMontoRetenido
+
+*----------------------------------------------------------
+* Genero el XML de la OP
+* Da error si hay fechas en Nulo
+*----------------------------------------------------------
+Replace FhVencimiento with Date() In OrdenPago
+loRes = Createobject("CRES")
+With loRes
+	.AddCursor("OrdenPago")
+	.AddCursor("OpDocAPagar")
+	.ReqFormats = "DS.ADO"
+	.ReqFormatsUpda = "UP.ADO"
+	lcXml = .Save()
+Endwith
+Replace FhVencimiento with {01/01/1900} In OrdenPago
+*----------------------------------------------------------
+
+*!*	Invocar el servicio que trae las retenciones
+Thisform.pxyRetenciones.Invocar( loRes, "CalcularRetenciones", lcXml)
+If Not Empty(Thisform.pxyRetenciones.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyRetenciones.Err)
+	Return .F.
+EndIf
+
+loRes.Reset
+
+If Not Eof("Retenciones")
+	Insert into OPRetencion ( ;
+		Idb, ;
+		IdPago, ;
+		IdImpTipo, ;
+		DescTipo, ;
+		IdTipoCompDocAPagar, IdbDocAPagar, IdMovDocAPagar, ;
+		BaseImponible, ;
+		Alicuota, ;
+		Promocion, ;
+		FhHastaPromocion, ;
+		PorcConvenioMultilateral, ;
+		MontoRetenido, ;
+		IdRegion, ;
+		CC, ;
+		CCAdmin, ;
+		CuentaContable, ;
+		IdEmpresa, ;
+		IdImp )  ;
+	Values(  ;
+		OrdenPago.Idb, ;
+		0, ;
+		Retenciones.IdImpTipo,	 ;
+		Retenciones.DescripcionRet,	 ;
+		0, 0, 0,	 ;
+		Retenciones.BaseImponible,	 ;
+		Retenciones.Alicuota,	 ;
+		Retenciones.Promocion,	 ;
+		Retenciones.FhHastaPromocion, ;	
+		Retenciones.PorcConvenioMultilateral,	 ;
+		Retenciones.MontoRetenido,	 ;
+		0,	 ;
+		0,	 ;
+		Retenciones.CCAdmin, ;	
+		Retenciones.CuentaContable, ;	
+		OrdenPago.IdEmpresa, ;
+		Retenciones.IdImp )
+	lnMontoRetenido = OPRetencion.MontoRetenido
+Else
+	lnMontoRetenido = 0
+Endif
+
+lnIdEmpresa = OrdenPago.IdEmpresa
+lnIdP = OrdenPago.IdP
+Replace Total with OrdenPago.Subtotal - lnMontoRetenido in OrdenPago
+Replace ImporteNac with OrdenPago.Total in OPMediosPago
+
+*-- Lleno el cursor de las Retenciones Acumuladas
+Select OpAcumRet
+Delete From OPAcumRet
+TableUpdate(.T.)
+
+Select AcumuladoRetenciones
+Scan For Changed = 1 
+	Insert Into OPAcumRet ;
+		(IdImpTipo, IdEmpresa , IdRegion, IdP, Anio, Mes, ;
+			BaseImponibleAcumulada, RetencionesAcumuladas, Ts) ;
+		Values (AcumuladoRetenciones.IdImpTipo, lnIdEmpresa, ;
+			AcumuladoRetenciones.IdRegion, lnIdP, AcumuladoRetenciones.Anio, ;
+			AcumuladoRetenciones.Mes, AcumuladoRetenciones.BaseImponibleAcumulada, ;
+			AcumuladoRetenciones.RetencionesAcumuladas, AcumuladoRetenciones.Ts)
+EndScan
+
+ENDPROC
+PROCEDURE usuariont
+****************************************************************
+* Obtiene el usuario NT
+****************************************************************
+Local lcApeyNom 
+
+lcApeyNom = .pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(.pxyAcceso.Err.Value)
+	.Err.SetFrom( .pxyAcceso.Err)
+	.ErrWarning()
+Endif
+Return lcApeyNom 
+
+ENDPROC
+PROCEDURE mostrarusuarioresponsable
+**************************************************************************
+* Muestra el usuario responsable
+**************************************************************************
+Local lcApeyNom
+
+If OrdenPago.Estado <> ESTADO_VIGENTE
+	lcApeyNom = OrdenPago.Desc_UserAnulacion
+Else
+	If .codacc = "C"
+		lcApeyNom = OrdenPago.Desc_UserGeneracion
+	Else
+		lcApeyNom = ThisForm.UsuarioNT()
+		If This.Err.Value <> 0
+			Return .F.
+		Endif
+	EndIf
+EndIf
+
+ThisForm.pgfSolapa.Page1.ctnDatosCabecera.txtResponsable.Value = lcApeyNom
+Return .T.
+
+
+ENDPROC
+PROCEDURE initcontrols
+*****************************************************************
+* Inicializa los controles del form
+*****************************************************************
+
+With .pgfSolapa.page1
+	If thisform.codacc <> "A"
+		.cntFechaPago.txtDate.value = Ttod(OrdenPago.FhPago)
+	EndIf
+
+	*-- Label de grilla con datos obligatorios
+	.Lbl_grilla_oblig1.Visible = (thisform.codacc == "A")
+
+	*-- Setear los datos de la Empresa/Region
+	.ctnEmpresaRegion.EsConsulta	= .T.
+	.ctnEmpresaRegion.idEmpresa		= Thisform.idEmpresa
+	.ctnEmpresaRegion.idRegion		= Thisform.idRegion
+	If Not .ctnEmpresaRegion.invocarproxy(Thisform.NacionalRegional)
+		Return .F.
+	EndIf
+
+	*-- Setear los datos del Proveedor/Division
+	.ctnProveedor.EsConsulta	= .T.
+	.ctnProveedor.idProveedor	= Anticipo.idP
+	.ctnProveedor.IdDivision	= Anticipo.idDivision
+	If Not .ctnProveedor.invocarproxy( Anticipo.IdP, Anticipo.IdDivision )
+		Return .F.
+	EndIf
+
+EndWith
+
+Return .T.
+ENDPROC
+PROCEDURE initbancos
+*************************************************************************
+* Inicializa los controles de los bancos
+*************************************************************************
+Local lnIdEntFin
+
+With .pgfSolapa.page1
+
+	*-- Crear los cursores de bancos y sucursales
+	If Not Thisform.CrearCursorBancos()
+		Return .F.
+	Else
+		Go Top In EntFinSuc
+		lnIdEntFin = EntFinSuc.IdEntidadFin
+	EndIf
+	
+	If thisform.EsAlta
+		.grdDetalle.Column2.cboBanco.ListIndex = 0
+	EndIf
+
+	*-- Tomar el primer banco y crear un cursor con estos datos
+	If Not Thisform.CrearCursorSucursales(lnIdEntFin)
+		Return .F.
+	Endif
+	If thisform.EsAlta
+		.grdDetalle.Column3.cboSucursal.ListIndex = 0
+	EndIf
+EndWith
+
+Return .T.
+ENDPROC
+PROCEDURE pasardatosacabeceraop
+**********************************************************************
+* Pasa los datos a la cabecera de la OP
+**********************************************************************
+With Thisform.pgfSolapa.Page1.ctnProveedor
+	Replace 									;
+		idEmpresa	with .idEmpresa				,;
+		idRegion	with .idRegion				,;
+		idp			with .idProveedor			,;
+		idDivision	with .idDivision			,;
+		idAnticipo	with ThisForm.idAnticipo	,;
+		idb			with .idb					,;
+		CC			with .CC					,;
+		TipoCompDet	with COMPDET_OPA 			;
+	In OrdenPago
+Endwith
+ENDPROC
+PROCEDURE mostrarretenciones
+***********************************************************************
+* Muestra las retenciones de la OPA
+***********************************************************************
+
+*--------------------------------------------------
+*-- Si es un Alta, calcula la retención de ganancias
+*--------------------------------------------------
+If .EsAlta 
+	.CalcularRetenciones()
+	If This.Err.Value <> 0
+		Return .F.
+	EndIf
+EndIf
+*--------------------------------------------------
+
+ThisForm.pgfSolapa.Page1.ctnMontosAPagar.txtRetencionGanancias.Value = OPRetencion.MontoRetenido
+ENDPROC
+PROCEDURE actualizarcursormediospago
+*******************************************************************************
+* Actualiza el cursor de medios de pago antes de grabar
+*******************************************************************************
+Select EntFinSuc
+Locate For IdEntidadFin = OPMediosPago.IdEntidadFin And IdSucursal = OPMediosPago.IdSucursal
+*-- No controlar el Found por si es un medio de pago sin Inst. Financiera!
+*-- No debería fallar nunca esto.
+
+Select MedioPago
+Locate For IdMedioPago = OPMediosPago.IdMedioPago
+*-- No debería fallar nunca esto.
+
+With Thisform.pgfSolapa.Page1.ctnProveedor
+	Replace  															;
+		idEmpresa				with .idEmpresa							,;
+		idRegion				with .idRegion							,;
+		idb						with .idb								,;
+		Estado					with ESTADO_ASIGNADO_BANCO				,;
+		fhVencimiento			with Thisform.pgfSolapa.Page1.ctnDatosProveedor.txtFechaVencimiento.Value ,;
+		fhGeneracion			with Thisform.pgfSolapa.Page1.ctnDatosCabecera.txtfechaGeneracion.Value,;
+		fhPago					with Thisform.pgfSolapa.Page1.ctnDatosProveedor.txtfechaPago.Value ,;
+		TomaCotizacionMoneda	with MedioPago.TomaCotizacionMoneda		,;
+		Cotizacion				with MedioPago.Cotizacion				,;
+		idMoneda				with MedioPago.idMoneda					,;
+		UsaInstFinanciera		with MedioPago.UsaInstFinanciera		,;
+		CuentaContableMedioPago	with MedioPago.CuentaContable	,;
+		CuentaContableControlMedioPago	with MedioPago.CuentaContableControl,;
+		IdCuentaContableBanco			with EntFinSuc.IdCuenta,;
+		IdSubcuentaBanco				with EntFinSuc.IdSubcuenta,;
+		IdSubcuentaControlBanco			with EntFinSuc.IdSubcuentaControl,;
+		IdbAdminBanco 					with EntFinSuc.IdbAdmin, ;
+		AgregaDiasFinan					with MedioPago.AgregaDiasFinan, ;
+		CambiarInstFinEnIngContancia 	with MedioPago.CambiarInstFinEnIngContancia ;
+	In OPMediosPago
+Endwith
+
+ENDPROC
+PROCEDURE update
+Local lcXml, lcIdPago, lcAnticipo
+
+lcIdPago = 0
+lcXml = Thisform.resEntidad.Save("OrdenPago", "*")
+lcIdPago = Thisform.pxyEntidad.Invocar( , "Insertar", lcXml )
+If Not Empty(Thisform.pxyEntidad.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyEntidad.Err)
+	Return .F.
+Endif
+Thisform.idPago = Int(Val(lcIdPago))
+Return .T.
+
+ENDPROC
+PROCEDURE Init
+Lparameters lcCodAcc, tcNacionalRegional, tnIdEmpresa, tnIdRegion, tnIdAnticipo, tnIdB, tnIdPago, toFormPadre
+Local llFechaPagoValida
+Local lcApeyNom, lcTipoComp, lnCC, lcContador, lnIdEntFin, ldFechaVencimiento
+
+llFechaPagoValida = .T.
+With Thisform
+	.NacionalRegional	= tcNacionalRegional
+	.idB				= tnIdB			&& Se utiliza solo en una CONSULTA/ANULACION
+	.idPago				= tnIdPago		&& Se utiliza solo en una CONSULTA/ANULACION
+	.FormPadre			= toFormPadre
+Endwith
+
+If Not DoDefault(lcCodAcc, tnIdPago)
+	thisform.ErrWarning()
+	Return .F.
+Endif
+
+With Thisform
+	If .EsAlta
+		.idEmpresa	= tnIdEmpresa	&& Se utiliza solo en un ALTA
+		.idRegion	= tnIdRegion	&& Se utiliza solo en un ALTA
+		.idAnticipo	= tnIdAnticipo	&& Se utiliza solo en un ALTA
+	Else
+		.idEmpresa	= OrdenPago.IdEmpresa
+		.idRegion	= OrdenPago.IdRegion
+		.idAnticipo	= OrdenPago.IdAnticipo
+	EndIf
+EndWith
+
+With Thisform
+
+	*--------------------------------------------------
+	*-- Muestra el botón de Motivo solo en la consulta
+	*-- de una OPA anulada
+	*--------------------------------------------------
+	.cmdMotivoanulacion.Mostrar()
+	*--------------------------------------------------
+	
+	*--------------------------------------------------
+	*-- Cargar los medios de pago
+	*--------------------------------------------------
+	If Not .InvocarProxyMedioPago()
+		Return .F.
+	Endif
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Mostrar el estado de la OPA
+	*--------------------------------------------------
+	.MostrarEstadoOPA()
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	* Cargar las entidades financieras
+	*--------------------------------------------------
+	If Not .InvocarProxyEntidades()
+		Return .F.
+	EndIf
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Si no es un alta, muestra el Nº de OPA
+	*--------------------------------------------------
+	If Not .EsAlta
+		lcTipoComp = Padl(COMP_OP,2,'0')
+		lcCC       = Padl(OrdenPago.CC,4,'0')
+		lcContador = Padl(OrdenPago.idPago,8,'0')
+		.pgfSolapa.page1.txtNumeroOP.Value = lcTipoComp + lcCC + lcContador
+	EndIf
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Lee los datos del anticipo
+	*--------------------------------------------------
+	.pxyAnticipo.Invocar( .resAnticipo, "Leer", .IdEmpresa, .IdRegion, .IdAnticipo )
+	If Not Empty( .pxyAnticipo.Err.Value )
+		.Err.SetFrom( .pxyAnticipo.Err )
+		.ErrWarning()
+		Return .F.
+	Endif
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Muestra el usuario responsable
+	*--------------------------------------------------
+	If Not ThisForm.MostrarUsuarioResponsable()
+		Return .F.
+	Endif
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Completar los datos faltantes con los del anticipo
+	*--------------------------------------------------
+	If .EsAlta
+		.idB = Anticipo.IdB
+
+		*-- Insertar en los medios de pago los datos del Anticipo
+		Insert Into OPMediosPago(Estado, Importe ) ;
+			Values (ESTADO_ASIGNADO_BANCO,  Anticipo.MontoAnticipo)
+
+		*-- Pone la Fecha de Pago default
+		Replace OrdenPago.FhPago with Anticipo.FhPago in OrdenPago
+		llFechaPagoValida = Thisform.ValidarFechapago(TToD(OrdenPago.FhPago))
+	
+	EndIf
+	*-- Pone la descripción del estado de los medios de pago
+	Replace All OPMediosPago.Descrip_est with thisform.MostrarEstadoDOC(OPMediosPago.Estado) in OPMediosPago
+	Go top in OPMediosPago
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Inicializar los controles del form
+	*--------------------------------------------------
+	If Not ThisForm.InitControls() 
+		Return .F.
+	Endif
+	*--------------------------------------------------
+	
+	*--------------------------------------------------
+	*-- Inicializar los controles de los bancos
+	*--------------------------------------------------
+	If Not ThisForm.InitBancos() 
+		Return .F.
+	Endif
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Deshabilita los controles para la anulación
+	*--------------------------------------------------
+	If .Codacc = "I"
+		ThisForm.pgfSolapa.Page1.cntFechaPago.deshabilitar()
+		ThisForm.pgfSolapa.Page1.cntFechaVencimiento.deshabilitar()
+		ThisForm.cmdAceptar.Enabled = (OrdenPago.Estado = ESTADO_VIGENTE)
+	EndIf
+	*--------------------------------------------------
+	
+	*--------------------------------------------------
+	*-- Pone los Importes de la OPA en moneda nacional
+	*--------------------------------------------------
+	If .Codacc == "A"
+		.PasarImportesAMonedaNacional()
+	EndIf
+	TableUpdate(.T.,.F.,Thisform.Alias)
+	*--------------------------------------------------
+	
+	*--------------------------------------------------
+	*-- Actualiza la cabecera de la OP con todos los datos
+	*-- menos las fechas
+	*--------------------------------------------------
+	ThisForm.PasarDatosACabeceraOP() 
+	If This.Err.Value <> 0
+		Return .F.
+	Endif
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Muestra las retenciones
+	*--------------------------------------------------
+	ThisForm.MostrarRetenciones()
+	If This.Err.Value <> 0
+		This.Errwarning ()
+		This.Err.Reset
+		Return .F.
+	Endif
+	*--------------------------------------------------
+
+	*--------------------------------------------------
+	*-- Seteo el foco
+	*--------------------------------------------------
+	Do Case
+		Case .codacc == "C"
+			.cmdAceptar.SetFocus 
+		Case .codacc == "A"
+			If Not llFechaPagoValida
+				ThisForm.pgfSolapa.Page1.cntFechaPago.SetFocus 
+			Else
+				.pgfSolapa.Page1.cntFechaVencimiento.SetFocus 
+			Endif
+		otherwise
+			.pgfSolapa.Page1.grdDetalle.SetFocus
+	Endcase
+	*--------------------------------------------------
+Endwith
+
+
+ENDPROC
+PROCEDURE invocarleer
+Local lnIdB, lnIdPago
+lnIdB = Thisform.idB
+lnIdPago = Thisform.idPago
+
+With thisform
+	.pxyEntidad.Invocar( .resEntidad, "LeerCompleto", lnIdB, lnIdPago )
+	If Not Empty( .pxyEntidad.Err.Value )
+		.Err.SetFrom( .pxyEntidad.Err )
+	Else
+		.AliasDet = .resEntidad.GetAlias(1)
+		.pgfSolapa.Page1.grdDetalle.Bind()
+	Endif
+EndWith
+Return (Thisform.Err.Value=0)   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE valid
+Local lcMsg
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+lcMsg = ""
+
+Do Case
+	Case Empty( OPMediosPago.idMedioPago )
+		lcMsg = "Debe indicar el Medio de Pago"
+		ThisForm.pgfSolapa.Page1.grddetalle.Column1.cboMedioPago.SetFocus 
+	Case MedioPago.UsaInstFinanciera = "S"
+		Do Case
+			Case Empty( OPMediosPago.idEntidadFin ) or IsNull( OPMediosPago.idEntidadFin )
+				lcMsg = "Debe indicar el Banco asociado al Medio de Pago"
+				ThisForm.pgfSolapa.Page1.grddetalle.Column2.cboBanco.SetFocus 
+			Case Empty( OPMediosPago.idSucursal ) or IsNull( OPMediosPago.idSucursal )
+				lcMsg = "Debe indicar la Sucursal asociada al Banco"
+				ThisForm.pgfSolapa.Page1.grddetalle.Column3.cboSucursal.SetFocus 
+		Endcase
+EndCase
+
+If OrdenPago.FhVencimiento < OrdenPago.FhPago 
+	lcMsg = "La fecha de vencimiento de la OP no puede ser anterior a la fecha de pago"
+	ThisForm.pgfSolapa.Page1.cntFechaVencimiento.SetFocus 
+Endif
+
+If Not Empty( lcMsg )
+	goPresentador.mensaje(lcMsg, MB_ok + MB_IconExclamation, Informa )
+Endif
+
+Return Empty( lcMsg )
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+Do Case
+	Case Thisform.codacc = "A"
+		Local lcNuevaOP
+		If Not Thisform.Valid()
+			Return .F.
+		Endif
+		If Not Thisform.Grabar()
+			Return .F.
+		Endif
+		If Not DoDefault()
+			Return .F.
+		Endif
+
+*!*		Mostrar un mensaje indicando el Nro de la OP
+		lcNuevaOP = Padl(COMP_OP,2,'0')	;
+			+ Padl(OrdenPago.CC,4,'0')	;
+			+ Padl(Thisform.idPago,8,'0')
+		goPresentador.Mensaje("Se generó la Orden de Pago número " + lcNuevaOP	,;
+			MB_ok + MB_IconInformation, Informa)
+	Case Thisform.codacc = "C"
+	Case Thisform.codacc = "I"
+		Local lcMSG, llOk, lnMB
+		lcMSG = ""
+		llOk = .F.
+		If Not Thisform.OPADesconadaEnOP()
+			If goPresentador.Mensaje(CONFIRMAANULAOP, MB_YesNo+MB_IconQuestion+MB_DEF2, Informa) = 6
+*!*				Ingresar el motivo de la anulacion
+				If Thisform.cmdMotivoAnulacion.Click()
+*!*					Llamar a la anulacion op
+					If Not Thisform.AnularOPA()
+						lcMSG = "Se produjo un error al cancelar la Orden de Pago número " + Thisform.pgfSolapa.page1.txtNumeroOP.Value
+						lnMB = MB_Ok + MB_IconExclamation
+					Else
+						lcMSG = "Se anuló la Orden de Pago de anticipo número " + Thisform.pgfSolapa.page1.txtNumeroOP.Value
+						lnMB = MB_Ok + MB_IconInformation
+						llOk = .T.
+					Endif
+				Else
+					Return .F.
+				Endif	&& Thisform.cmdMotivoAnulacion.Click()
+			Else
+				Return .F.
+			Endif		&& goPresentador.Mensaje(CONFIRMAANULAOP...
+		Else
+			lcMSG = "No se puede anular la OPA, ya que ha sido incluida en una Orden de Pago"
+			lnMB = MB_Ok + MB_IconExclamation
+		Endif
+		If Not Empty( lcMSG )
+			goPresentador.Mensaje( lcMSG, lnMB, Informa)
+			If Not llOk
+				Return .F.
+			Endif
+		Endif
+Endcase
+
+Thisform.Release()
+If Vartype( Thisform.FormPadre ) = "O"
+	Thisform.FormPadre.Requery()
+Endif
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.AfterRowColChange
+Lparameters nColIndex
+
+If Not DoDefault(nColIndex)
+	Return .F.
+Endif
+This.Parent.ctnDatosProveedor.Refresh
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.bind
+Lparameters lcAlias
+
+Local llAlta
+llAlta = (thisform.codacc = "A")
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "OPMediosPago"
+	.ReadOnly			= Not llAlta
+
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1				&& Medio de Pago
+				lcCtrSrc = Iif( llAlta, "", "Descrip_med")
+			Case lnCount = 2				&& Banco
+				lcCtrSrc = Iif( llAlta, "", "Descrip_ent")
+			Case lnCount = 3				&& Sucursal
+				lcCtrSrc = Iif( llAlta, "", "Descrip_suc")
+			Case lnCount = 4				&& Monto
+				lcCtrSrc = "Importe"
+			Case lnCount = 5				&& Estado
+				lcCtrSrc = "Descrip_est"
+		Endcase
+		If Not Empty( lcCtrSrc )
+			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+		EndIf
+		.Columns( lnCount ).ControlSource	= lcCtrSrc
+		.Columns( lnCount ).ReadOnly		= (lnCount > 3)
+		If lnCount = 4
+			.Columns( lnCount ).InputMask	= "999999999999.99"
+		Endif
+	Next lnCount
+Endwith
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idanticipo Contiene el idAnticipo que se esta Consultado-Anulando.
+formpadre Formulario padre desde el cual ha sido llamado este formulario.
+nacionalregional
+idempresa
+idregion
+idb
+idpago
+subtotalapagar
+*anularopa Anula la Orden de pago de anticipo
+*invocarproxycc 
+*invocarproxyformapago 
+*invocarproxymediopago 
+*mostrarestadoopa 
+*limpiarcursores 
+*invocarproxyentidades 
+*crearcursorsucursales 
+*crearcursorbancos 
+*grabar 
+*mostrarestadodoc 
+*validarfechapago 
+*opadesconadaenop 
+*pasarimportesamonedanacional 
+*obtenercotizacion 
+*pasarimportemediopagoamonedamediopago 
+*validarfechavencimiento 
+*proximodiahabil 
+*calcularretenciones 
+*usuariont 
+*mostrarusuarioresponsable 
+*initcontrols 
+*initbancos 
+*pasardatosacabeceraop 
+*mostrarretenciones 
+*actualizarcursormediospago 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0N38YC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_Anticipo
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyAnticipo"
+Left = 81
+Top = 419
+TabIndex = 7
+claseent = Anticipo
+autoinvocmetodo = 
+Name = "pxy_Anticipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0X6FQN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_ListarxTipoCC
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyListarxTipoCC"
+Left = 153
+Top = 419
+TabIndex = 8
+sistema = MNL
+claseent = CC
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "pxy_ListarxTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0X6WJO
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_CtaCte
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyCtaCte"
+Left = 261
+Top = 419
+TabIndex = 9
+claseres = ResCtaCteLista
+claseent = CtaCte
+autoinvocmetodo = 
+sistema = FAC
+Name = "pxy_CtaCte"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0N38YC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_ProvPagoNac
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyProvPagoNac"
+Left = 9
+Top = 431
+TabIndex = 10
+sistema = MNP
+claseent = ProvPagoNac
+autoinvocmetodo = 
+claseres = ResProvPagoNacLista
+Name = "pxy_ProvPagoNac"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0X96YZ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_PagSetPago
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyPagSetPago"
+Left = 117
+Top = 431
+TabIndex = 11
+claseent = PagSetPago
+claseres = ResPagSetPagoLista
+autoinvocmetodo = 
+Name = "pxy_PagSetPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB10AQYD
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_MedioPago
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyMedioPago"
+Left = 9
+Top = 443
+TabIndex = 12
+claseent = MedioPago
+claseres = ResMedioPagoxERLista
+Name = "pxy_MedioPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0N38YC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_EntFin
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyEntFin"
+Left = 105
+Top = 443
+TabIndex = 13
+claseent = EntFin
+claseres = ResSucursalLista
+Name = "pxy_EntFin"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB14BFHH
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_ProvDivPagoReg
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyProvDivPagoReg"
+Left = 177
+Top = 443
+TabIndex = 15
+sistema = MNP
+claseent = ProvDivPagoReg
+autoinvocmetodo = 
+claseres = ResProvDivPagoRegLista
+Name = "pxy_ProvDivPagoReg"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NT0PEGYF
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyMonedas"
+Left = 504
+Top = 432
+TabIndex = 14
+claseent = Valoracion
+claseres = ResCOTTCValoracionLista
+sistema = BOF
+autoinvocmetodo = ListarVigente
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50LX72S
+[CLASS] cmdmotivoanulacion
+[CLASSLOC] ..\libs\cpagos.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdMotivoanulacion
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Top = 441
+Left = 659
+TabIndex = 4
+Name = "cmdMotivoanulacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PL0O9ACD
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_Ret
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyRetenciones"
+Left = 528
+Top = 444
+TabIndex = 16
+autoinvocmetodo = 
+claseent = OP
+claseres = ResRetencionesLista
+Name = "pxy_Ret"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _13I0N5FT3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmAnticipoOP
+[START PROPERTIES]
+Caption = "pxyGrupoPagoProv"
+Left = 338
+Top = 419
+TabIndex = 10
+claseent = GrupoPagoProv
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0P0ISL
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpMediosPago
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 148
+Left = 11
+Height = 102
+Width = 742
+ZOrderSet = 0
+pccaption = Medios de Pago
+Name = "shpMediosPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ88
+[CLASS] cntproveedor
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnProveedor
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 12
+Left = 203
+Width = 348
+Height = 84
+TabIndex = 4
+mostrardivision = .T.
+Name = "ctnProveedor"
+Clbl3.Name = "Clbl3"
+lblDivision.Name = "lblDivision"
+TXTPROV.Name = "TXTPROV"
+CmdBuscarProv.Name = "CmdBuscarProv"
+cboDivision.Name = "cboDivision"
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader1.Name = "Proxyloader1"
+Ccuit1.lblCuit.Name = "lblCuit"
+Ccuit1.txtCuit.Name = "txtCuit"
+Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+Ccuit1.Name = "Ccuit1"
+LblDescProv.Name = "LblDescProv"
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader4.Name = "Proxyloader4"
+PROXYLOADER5.Name = "PROXYLOADER5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE provprealcambiar
+*!*	Si bien no devuelve nada, hay que hacerlos ahora, y no despues
+If thisform.esalta 
+	thisform.limpiarcursores()
+EndIf
+
+ENDPROC
+PROCEDURE divprealcambiar
+With Thisform
+	If .EsAlta 
+		If Not .InvocarProxyFormaPago(This.idproveedor, This.iddivision)
+			Return .F.
+		EndIf
+*!*			If Not .InvocarProxySetPago()
+*!*				Return .F.
+*!*			Endif
+*!*			If Not .InvocarProxyCtaCte()
+*!*				Return .F.
+*!*			EndIf
+	EndIf
+Endwith
+Return .T.
+
+ENDPROC
+PROCEDURE divpostalcambiar
+*!*	Asigar descripciones al estado de los medios de pago de la OP
+This.cboDivision.Enabled = .F.
+With Thisform.pgfSolapa.page1.grddetalle
+	.Enabled = .T.
+	.SetAll( "Enabled", .T. )
+	.column2.cboBanco.Enabled		= .F.
+	.column3.cboSucursal.Enabled	= .F.
+	.Bind()
+	.Refresh
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8D
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnDatosCabecera
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 12
+Left = 563
+Width = 180
+Height = 84
+TabIndex = 5
+Name = "ctnDatosCabecera"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8E
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaGeneracion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosCabecera
+[START PROPERTIES]
+Caption = "Fh Gen:"
+Left = 23
+Top = 7
+Name = "lblFechaGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8F
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFechaGeneracion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosCabecera
+[START PROPERTIES]
+DateFormat = 11
+ControlSource = "OrdenPago.FhGeneracion"
+Enabled = .F.
+Height = 17
+Left = 64
+Top = 7
+Width = 60
+Name = "txtFechaGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8G
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblResponsable
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosCabecera
+[START PROPERTIES]
+Caption = "Resp:"
+Left = 32
+Top = 31
+Name = "lblResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8H
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtResponsable
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosCabecera
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 64
+Top = 31
+Width = 108
+Name = "txtResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8I
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEstado
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosCabecera
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 24
+Top = 55
+Name = "lblEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZPJ8J
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtEstado
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosCabecera
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 64
+Top = 55
+Width = 108
+Name = "txtEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBV9
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnRequerimientosAnticipo
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 281
+Left = 439
+Width = 314
+Height = 116
+TabIndex = 16
+pccaption = Requerimiento de Anticipo
+Name = "ctnRequerimientosAnticipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumero
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+Caption = "Número:"
+Left = 12
+Top = 12
+Name = "lblNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumero
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+ControlSource = "Anticipo.idAnticipo"
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 12
+Width = 36
+Name = "txtNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaAprobacion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+Caption = "Fh. Aprobación:"
+Left = 12
+Top = 36
+Name = "lblFechaAprobacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVD
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFechaAprobacion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+ControlSource = "Anticipo.FhAprobacion"
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 36
+Width = 60
+Name = "txtFechaAprobacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblResponsableAprobacion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+Caption = "Resp. Aprobación:"
+Left = 12
+Top = 60
+Name = "lblResponsableAprobacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVF
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtResponsableAprobacion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+ControlSource = "Anticipo.Desc_UserAprobacion"
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 61
+Width = 108
+Name = "txtResponsableAprobacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMoneda
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+Caption = "Moneda:"
+Left = 12
+Top = 84
+Name = "lblMoneda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtMoneda
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnRequerimientosAnticipo
+[START PROPERTIES]
+ControlSource = "Anticipo.Moneda"
+Enabled = .F.
+Height = 17
+Left = 108
+Top = 84
+Width = 108
+Name = "txtMoneda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVI
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnDatosProveedor
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 265
+Left = 11
+Width = 418
+Height = 84
+TabIndex = 14
+pccaption = Datos de Pago del Proveedor
+Name = "ctnDatosProveedor"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Refresh
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblBanco
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+Caption = "Banco:"
+Left = 12
+Top = 12
+Name = "lblBanco"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVK
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtBanco
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+ControlSource = "OPMediosPago.BancoProv"
+Enabled = .F.
+Height = 17
+Left = 84
+Top = 12
+Width = 108
+NullDisplay = " "
+Name = "txtBanco"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSusursal
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+Caption = "Sucursal:"
+Left = 12
+Top = 36
+Name = "lblSusursal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVM
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSucursal
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+ControlSource = "OPMediosPago.SucursalProv"
+Enabled = .F.
+Height = 17
+Left = 84
+Top = 36
+Width = 108
+NullDisplay = " "
+Name = "txtSucursal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaPago
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+Caption = "Fh. Pago:"
+Left = 12
+Top = 60
+Name = "lblFechaPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVO
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFechaPago
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+ControlSource = "OPMediosPago.FhPago"
+Enabled = .F.
+Height = 17
+Left = 84
+Top = 60
+Width = 60
+Name = "txtFechaPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCtaBancaria
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+Caption = "Cta. Bancaria:"
+Left = 209
+Top = 12
+Name = "lblCtaBancaria"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVQ
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCtaBancaria
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+ControlSource = "OPMediosPago.CtaBancariaProv"
+Enabled = .F.
+Height = 17
+Left = 293
+Top = 12
+Width = 108
+NullDisplay = " "
+Name = "txtCtaBancaria"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblChequeOrden
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+Caption = "Ch. a la Orden:"
+Left = 209
+Top = 36
+Name = "lblChequeOrden"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVS
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtChequeOrden
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+ControlSource = "OPMediosPago.AlaOrden"
+Enabled = .F.
+Height = 17
+Left = 293
+Top = 36
+Width = 108
+NullDisplay = " "
+Name = "txtChequeOrden"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaVencimiento
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+Caption = "Fh. Vencimiento:"
+Left = 209
+Top = 60
+Name = "lblFechaVencimiento"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVU
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFechaVencimiento
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnDatosProveedor
+[START PROPERTIES]
+ControlSource = "OPMediosPago.FhVencimiento"
+Enabled = .F.
+Height = 17
+Left = 293
+Top = 60
+Width = 60
+Name = "txtFechaVencimiento"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVV
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnMontosAPagar
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 361
+Left = 11
+Width = 418
+Height = 36
+TabIndex = 15
+pccaption = Montos a Pagar en Moneda Nacional
+Name = "ctnMontosAPagar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMontoREQ
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnMontosAPagar
+[START PROPERTIES]
+Caption = "Monto Req.:"
+Left = 7
+Top = 12
+Name = "lblMontoREQ"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0N38YC
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtMontoREQ
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnMontosAPagar
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+ControlSource = "OrdenPago.SubTotal"
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "9999999999.99"
+Left = 68
+Top = 11
+Width = 85
+Name = "txtMontoREQ"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRetencionGanancias
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnMontosAPagar
+[START PROPERTIES]
+Caption = "Ret. Gan.:"
+Left = 160
+Top = 12
+Name = "lblRetencionGanancias"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBVZ
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRetencionGanancias
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnMontosAPagar
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "999999999.99"
+Left = 212
+Top = 11
+Width = 78
+Name = "txtRetencionGanancias"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBW0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTotal
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnMontosAPagar
+[START PROPERTIES]
+Caption = "Total:"
+Left = 295
+Top = 12
+Name = "lblTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0ZYBW1
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTotal
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.ctnMontosAPagar
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+ControlSource = "OrdenPago.Total"
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "9999999999.99"
+Left = 324
+Top = 11
+Width = 85
+Name = "txtTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB13OLDJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumeroOP
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Nº OP:"
+Left = 21
+Top = 14
+TabIndex = 1
+Name = "lblNumeroOP"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB13OLDK
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumeroOP
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 66
+TabIndex = 2
+Top = 14
+Width = 118
+Name = "txtNumeroOP"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB13OLDL
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnEmpresaRegion
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 38
+Left = 11
+Width = 184
+Height = 57
+TabIndex = 3
+filtrarinactivas = .T.
+Name = "ctnEmpresaRegion"
+LblRegion.Left = 10
+LblRegion.Top = 30
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 8
+LblEmpresa.Top = 8
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 58
+cboEmpresa.Top = 7
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 96
+Proxyloader8.Top = 14
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 58
+cboRegion.Top = 30
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE regpostalcambiar
+Thisform.idempresa = this.idempresa 
+Thisform.idregion = this.idregion 
+*!*	Replace IdEmpresa With This.idempresa In (Thisform.Alias)
+*!*	Replace IdRegion With This.idregion In (Thisform.Alias)
+
+With This.Parent.ctnProveedor
+	.blanquearproveedor()
+	.IdEmpresa = This.idempresa
+	.IdRegion = This.idregion
+	.habilitarcontroles()	
+EndWith
+
+ENDPROC
+PROCEDURE emppostalcambiar
+If IsNull(this.idregion)
+	This.Parent.ctnProveedor.deshabilitarcontroles()
+EndIf
+
+ENDPROC
+PROCEDURE regprealcambiar
+If Not Thisform.invocarproxycc()
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0VLFBL
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Left = 539
+Top = 249
+TabIndex = 17
+Name = "Lbl_grilla_oblig1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0Y7NWC
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 104
+Left = 11
+Height = 36
+Width = 376
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0Y7NWD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechPago
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fh Pago:"
+Left = 20
+Top = 115
+TabIndex = 6
+Name = "lblFechPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0Y7NWE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechVencimiento
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fh Vencimiento:"
+Left = 188
+Top = 115
+TabIndex = 8
+Name = "lblFechVencimiento"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO0ZXIIT
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaPago
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 114
+Left = 68
+Width = 120
+Height = 18
+TabIndex = 7
+Name = "cntFechaPago"
+txtDate.ControlSource = "OrdenPago.FhPago"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 101
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+Local llRet
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Not Empty(This.Value)
+	llRet = Thisform.ValidarFechaPago(This.Value)
+	If Not Empty(ThisForm.Err.Value)
+		ThisForm.ErrWarning()
+		ThisForm.Err.Reset()
+		Return .F.
+	EndIf
+	If Not llRet
+		Return .F.
+	Endif
+EndIf
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO0ZXIIU
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaVencimiento
+[PARENT] frmAnticipoOP.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 114
+Left = 267
+Width = 120
+Height = 18
+TabIndex = 9
+Name = "cntFechaVencimiento"
+txtDate.ControlSource = "OrdenPago.FhVencimiento"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 101
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+Local llRet
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Not Empty(This.Value)
+	llRet = Thisform.ValidarFechaVencimiento(This.Value)
+	If Not Empty(ThisForm.Err.Value)
+		ThisForm.ErrWarning()
+		ThisForm.Err.Reset()
+		Return .F.
+	Endif
+	If Not llRet
+		Return .F.
+	Endif
+EndIf
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHPU
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Medio de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB10AQZ6
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMedioPago
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "160,0"
+RowSourceType = 2
+RowSource = "MedioPago.Descrip,IdMedioPago"
+Value = 0
+Enabled = .F.
+Height = 17
+ColumnLines = .F.
+Left = 90
+TabIndex = 2
+Top = 9
+Width = 222
+ReadOnly = .F.
+esobligatorio = .T.
+Name = "cboMedioPago"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Local lnImporte
+
+*!*	PONE EN OBLIGATORIO O NO LOS COMBOS DE BANCO SUCURSAL,
+*!*	DE ACUERDO A SI EL MEDIO DE PAGO USA INSTITUCION FINANCIERA
+With Thisform.pgfSolapa.page1.grddetalle
+	If MedioPago.UsaInstFinanciera = "S"
+		.column2.cboBanco.EsObligatorio		= .T.
+		.column2.cboBanco.Enabled			= .T.
+		.column3.cboSucursal.Enabled		= .F.
+	Else
+		.column2.cboBanco.Value 			= .Null.
+		.column2.cboBanco.DisplayValue		= ""
+		.column2.cboBanco.Enabled			= .F.
+		.column3.cboSucursal.EsObligatorio	= .F.
+		.column3.cboSucursal.Value 			= .Null.
+		.column3.cboSucursal.DisplayValue	= ""
+		.column3.cboSucursal.Enabled		= .F.
+	Endif
+	.column2.Refresh
+	.column3.Refresh
+Endwith
+
+lnImporte = ThisForm.PasarImporteMedioPagoAMonedaMedioPago(MedioPago.IdMoneda, (MedioPago.TomaCotizacionMoneda == "S"), MedioPago.Cotizacion)
+If Not Empty(ThisForm.err.Value)
+	Thisform.ErrWarning 
+	ThisForm.Err.Reset
+	This.Value = OPMediosPago.IdMedioPago
+	Return .F.
+EndIf
+
+
+Update OPMediosPago Set idMedioPago = This.Value										,;
+	Descrip_med = Alltrim(This.DisplayValue)											,;
+	BancoProv = Iif(MedioPago.UsaInstFinanciera=="S", AuxFormaPago.Banco, Null)			,;
+	SucursalProv = Iif(MedioPago.UsaInstFinanciera=="S", AuxFormaPago.Sucursal, Null)	,;
+	CtaBancariaProv = Iif(MedioPago.UsaInstFinanciera=="S", AuxFormaPago.CtaCte, Null)	,;
+	AlaOrden = Iif(MedioPago.UsaInstFinanciera=="S", AuxFormaPago.ChequeOrden, Null)	,;
+	Importe = lnImporte
+
+*!* AlaOrden = Iif(MedioPago.EmiteCheque=="S", AuxFormaPago.ChequeOrden, Null)			,;
+
+With Thisform.pgfSolapa.page1
+	.grdDetalle.Column4.Refresh 
+	.ctnDatosProveedor.Refresh
+	.ctnDatosProveedor.txtFechaVencimiento.Refresh
+EndWith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NC0IYLZK
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Height = 17
+Left = 72
+Top = 12
+Width = 60
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHPW
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Banco"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB10AQZ8
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboBanco
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "160,0"
+RowSourceType = 2
+RowSource = "AuxEntFin.Descrip,IdEntidadFin"
+Value = 0
+Enabled = .F.
+Height = 17
+ColumnLines = .F.
+Left = 90
+TabIndex = 4
+Top = 33
+Width = 120
+ReadOnly = .F.
+Name = "cboBanco"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.CrearCursorSucursales(This.Value)
+
+With Thisform.pgfSolapa.page1.grddetalle.Column3.cboSucursal
+	.Enabled = (Reccount("AuxEntFinSuc") > 1)
+
+	If Reccount("AuxEntFinSuc") = 1
+		.ListIndex = 1
+	Else
+		.ListIndex = 0
+	EndIf
+	.InteractiveChange
+	.Refresh
+	.Parent.Refresh
+EndWith
+Update OPMediosPago set idEntidadFin = this.Value	,;
+	descrip_ent = Alltrim(this.DisplayValue)
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NC0IYLZU
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Height = 17
+Left = 72
+Top = 12
+Width = 60
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHPY
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Sucursal"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB10AQZ9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSucursal
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "160,0"
+RowSourceType = 2
+RowSource = ""
+Value = 0
+Enabled = .F.
+FirstElement = 1
+Height = 17
+ColumnLines = .F.
+Left = 270
+NumberOfElements = 0
+TabIndex = 6
+Top = 33
+Width = 116
+ReadOnly = .F.
+Name = "cboSucursal"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Update OPMediosPago set idSucursal = this.Value	,;
+	descrip_suc = Alltrim(this.DisplayValue)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NC0IYLZV
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Height = 17
+Left = 72
+Top = 12
+Width = 60
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHQ0
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Monto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHQ1
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHQ2
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NB0NHHQ3
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NC0QC1Q7
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstado
+[PARENT] frmAnticipoOP.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+Left = 576
+Top = 0
+Name = "cboEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.h6(ñd(/ ..\generalint\libs\strings.h>)e(/ ..\libs\pagos.hF*2Nb0[END RESERVED1]
+[EOF]

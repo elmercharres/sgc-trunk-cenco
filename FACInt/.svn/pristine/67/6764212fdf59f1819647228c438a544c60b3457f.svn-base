@@ -1,0 +1,375 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N613C8RU
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N613C8S4
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmEmpRegmediopagoabm
+[START PROPERTIES]
+DataSession = 2
+Top = 5
+Left = 8
+Height = 300
+Width = 498
+DoCreate = .T.
+Caption = "Medios de Pago por Empresa - Región"
+alias = MedioPagoLista
+expclave = IdMedioPago
+formdat = forms\empregmediopagodat
+autoinvocmetodo = thisform.cmdtraer.click()
+entidaddefault = no tiene
+acciondefault = no tiene
+Name = "frmEmpRegmediopagoabm"
+grdSelec.ColumnCount = 1
+grdSelec.Column1.ControlSource = ""
+grdSelec.Column1.Width = 348
+grdSelec.Column1.Name = "Column1"
+grdSelec.Height = 205
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.Top = 84
+grdSelec.Width = 373
+grdSelec.Name = "grdSelec"
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 264
+cmdCerrar.Left = 408
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 120
+cntBot.cmdModif.Left = 12
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 12
+cntBot.cmdNuevo.Left = 12
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 48
+cntBot.cmdEliminar.Left = 12
+cntBot.cmdEliminar.Enabled = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 96
+cntBot.cmdConsultar.Left = 12
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 96
+cntBot.Left = 396
+cntBot.Width = 93
+cntBot.Height = 84
+cntBot.Name = "cntBot"
+proxyloader.claseres = ResMedioPagoEmpRegLista
+proxyloader.claseent = MedioPagoEmpReg
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 24
+cmdTraer.Left = 408
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE habilitarbotones
+Local CondAnular, CondReemplazar
+
+thisform.cntBot.cmdNuevo.Enabled	= .T.
+thisform.cntBot.cmdeliminar.Enabled	= (Reccount("MedioPagoLista")>0)
+
+ENDPROC
+PROCEDURE invocarproxy
+*!*	INVOCA AL PROXY DE MEDIOS DE PAGO
+Local lnIdEmpresa, lnIdRegion
+
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not Thisform.ValidarControles(Thisform)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_Ok+MB_ICONEXCLAMATION,Informa)
+	Return .F.
+Endif
+
+
+lnIdEmpresa	= thisform.ccboempresaregion1.idempresa 
+lnIdRegion	= thisform.ccboempresaregion1.idregion
+
+With thisform 
+	.pxyLista.Invocar( .ResLista, "ListarxEmpReg", lnIdEmpresa, lnIdRegion)
+	If !Empty(.pxyLista.Err.Value)
+		.Err.SetFrom( .pxyLista.Err)
+		Return .F.
+	Endif
+EndWith 
+
+This.cntBot.cmdNuevo.Enabled = .T.
+
+If Reccount("MedioPagoLista") = 0
+	goPresentador.mensaje("No se encontraron Medios de Pago para esta Empresa Región", MB_OK+MB_ICONEXCLAMATION, Informa)
+	Return .F.
+EndIf 
+
+Return .T.
+ENDPROC
+PROCEDURE Init
+LPARAMETERS tcAccion, tcRegion
+Local lnacceso
+
+If !DODEFAULT(tcAccion)
+	Return .f.
+EndIf
+
+thisform.entidaddefault		=  "MedioPagoEmpReg"
+thisform.acciondefault 		= "Pag_MedioPagoEmpReg_Consulta"    + tcRegion
+thisform.accionpost			= "Pag_MedioPagoEmpReg_Consulta"	+ tcRegion
+
+lnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", "Pag_MedioPagoEmpReg_Alta" + tcRegion )
+If not IsNull(lnacceso)
+  if lnacceso = 'S'
+ 	thisform.cntBot.cmdNuevo.visible = .T.
+  Else
+ 	thisform.cntBot.cmdNuevo.visible = .F.
+  endif  
+EndIf
+
+lnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", "Pag_MedioPagoEmpReg_Eliminar" + tcRegion )
+If not IsNull(lnacceso)
+  if lnacceso = 'S'
+ 	thisform.cntBot.cmdEliminar.visible = .T.
+  Else
+ 	thisform.cntBot.cmdEliminar.visible = .F.
+  endif  
+EndIf
+
+this.cntBot.cmdNuevo.Enabled = .F.
+
+Thisform.nacionalregional = tcRegion
+ThisForm.Ccboempresaregion1.invocarproxy(tcRegion)
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+With This
+	.RecordSourceType = 1
+	.RecordSource = "MedioPagoLista"
+	.Column1.ControlSource = "Descrip"	&& Descripción del medio de pago
+	.Refresh()
+EndWith 
+
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+If not DoDefault(nColIndex)
+	Return .F.
+EndIf 
+
+Thisform.habilitarbotones()
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+
+
+With Thisform
+	If Type("goPresentador") != "O"
+		Local lcFormDat, lcNacionalRegional, lcExpClave, lnIdEmpresa, lnIdRegion, loFormPadre
+		lcFormDat			= (.FormDat)
+		lcNacionalRegional	= .nacionalregional
+*		lcExpClave			= Eval(.ExpClave)
+		lnIdEmpresa			= Empresas.IdEmpresa
+		lnIdRegion			= Regiones.IdRegion
+		loFormPadre			= thisform
+
+*		Do Form (.FormDat) With "A", pcNacionalRegional, (pcExpClave), pnIdEmpresa, pnIdRegion, loFormPadre, Thisform
+		Do Form (.FormDat) With "A", pcNacionalRegional,  , pnIdEmpresa, pnIdRegion, loFormPadre, Thisform
+	Else
+
+		Private pcFormDat, pcNacionalRegional, pcExpClave, pnIdEmpresa, pnIdRegion, poFormPadre
+		pcFormDat			= (.FormDat)
+		pcNacionalRegional	= .nacionalregional
+*		pcExpClave			= Eval(.ExpClave)
+		pnIdEmpresa			= Empresas.IdEmpresa
+		pnIdRegion			= Regiones.IdRegion
+		poFormPadre			= thisform 
+
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With "A", pcNacionalRegional, , pnIdEmpresa, pnIdRegion, poFormPadre]	, Thisform, .F.)			
+*			([Do Form (pcFormDat) With "A", pcNacionalRegional, (pcExpClave), pnIdEmpresa, pnIdRegion, poFormPadre]	, Thisform, .F.)
+*               comando                    																		, form    , no modal
+	EndIf
+Endwith
+
+ENDPROC
+PROCEDURE cntBot.cmdEliminar.Click
+local llConf, lnEmpresa, lnRegion
+
+lnEmpresa	= thisform.ccboempresaregion1.idempresa 
+lnRegion	= thisform.ccboempresaregion1.idregion 
+
+
+ThisForm.DisableButtons(ThisForm)
+
+ThisForm.Err.Reset
+Select(ThisForm.Alias)
+If Not Eof()
+	llConf = ThisForm.ConfirmarElim()
+	do case
+	case isnull(llConf) && invocar FormDat
+		* No implementado, COMPLETAR!
+		* DO FORM (ThisForm.FormDat) WITH 'B',EVAL(ThisForm.ExpClave)
+	case llConf
+	ThisForm.pxyLista.Invocar(, "Eliminar", Eval(ThisForm.ExpClave), lnEmpresa, lnRegion )
+	If ThisForm.pxyLista.Err.Value # 0
+		ThisForm.ErrWarning("No se pudo eliminar el dato", ThisForm.pxyLista.Err)
+	Else
+		ThisForm.Requery
+	Endif
+		
+	endcase
+EndIf 
+
+ThisForm.Enablebuttons()
+
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+*!*	Select(Thisform.Alias)
+
+*!*	With Thisform
+*!*		If Not Eof()
+*!*			If Type("goPresentador") != "O"
+*!*				Local lnIdb, lnIdPago, lcNacionalRegional
+*!*				lnIdb				= Eval(.Alias + ".Idb")
+*!*				lnIdPago 			= Eval(.Alias + ".IdPago")
+*!*				lcNacionalRegional	= .nacionalregional
+
+*!*				Do Form (.FormDat) With "C", lcNacionalRegional, lnIdb, lnIdPago, Thisform
+*!*			Else
+*!*			
+*!*			Private pcFormDat, pcExpClave, pnIdEmpresa, pnIdRegion, pcEmpresa, pcRegion, pcNacionalRegional
+*!*			pcFormDat			= (.FormDat)
+*!*			pcExpClave			= eval(.ExpClave)
+*!*			pnIdEmpresa			= Empresas.IdEmpresa
+*!*			pnIdRegion			= Regiones.IdRegion
+*!*			pcEmpresa			= Empresas.Empresa
+*!*			pcRegion			= Regiones.Region
+
+*!*			pcNacionalRegional	= .nacionalregional
+
+*!*				goPresentador.EjecutarFormulario;
+*!*					([Do Form (pcFormDat) With "C", (pcExpClave), pnIdEmpresa, pnIdRegion, pcEmpresa, pcRegion, pcNacionalRegional ]	, Thisform, .F.)
+*!*	*               comando                    																		, form    , no modal
+*!*			Endif
+*!*		Endif
+*!*	Endwith
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+nacionalregional
+*habilitarbotones 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N613C8S5
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Ccboempresaregion1
+[PARENT] frmEmpRegmediopagoabm
+[START PROPERTIES]
+Top = 24
+Left = 12
+Name = "Ccboempresaregion1"
+LblRegion.Name = "LblRegion"
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE regpostalcambiar
+If Used('MedioPagoLista') And Reccount('MedioPagoLista')>0
+	Select MedioPagoLista
+	Delete All
+	thisform.grdSelec.Refresh
+EndIf
+
+thisform.cntBot.cmdNuevo.Enabled = .F.
+ENDPROC
+PROCEDURE emppostalcambiar
+If Used('MedioPagoLista') And Reccount('MedioPagoLista')>0
+	Select MedioPagoLista
+	Delete All
+	thisform.grdSelec.Refresh
+EndIf
+
+thisform.cntBot.cmdNuevo.Enabled = .F.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N613C8S6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEmpRegmediopagoabm.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Medios de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N613C8S7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmEmpRegmediopagoabm.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.hîêqSÒ, ..\generalint\libs\strings.höëkSÒ, ..\libs\pagos.hþìqSÒ,[END RESERVED1]
+[EOF]

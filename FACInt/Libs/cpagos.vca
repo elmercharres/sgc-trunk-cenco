@@ -1,0 +1,1571 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KI0QR8D2
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cempresa
+[START PROPERTIES]
+Width = 180
+Height = 17
+BackStyle = 0
+BorderWidth = 0
+Name = "cempresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Destroy
+*!*	IF USED("curComboEmpresas")
+*!*		USE IN curComboEmpresas
+*!*	EndIf
+
+*!*	IF USED("Empresas")
+*!*		USE IN Empresas
+*!*	EndIf
+Return DoDefault()
+
+
+ENDPROC
+PROCEDURE invocarproxy
+*-- Invoca al sistema de Accesos para recuperar la información de las Regiones
+
+THISFORM.pxyEmpresa.Invocar( THISFORM.resEmpresa, 'ListarxPaisAplicacion', goApp.IdPais, goApp.NomApp)
+IF !EMPTY(THISFORM.pxyEmpresa.Err.VALUE)
+	THISFORM.ErrWarning("Fallo de invocación", THISFORM.pxyEmpresa.Err)
+	RETURN .F.
+ENDIF
+
+*-- Setea las propiedades del combo
+THIS.SetearCombo()
+
+ENDPROC
+PROCEDURE setearcombo
+
+*THIS.cboEmpresas.CONTROLSOURCE = SPACE(0)
+THIS.cboEmpresas.ROWSOURCE = SPACE(0)
+
+IF USED("curComboEmpresas")
+	USE IN curComboEmpresas
+ENDIF
+
+* Crea el cursor a mostrar
+SELECT * FROM Empresas ;
+	WHERE Estado = Iif(this.FiltrarInactivas, "A", Estado) ;
+	INTO CURSOR curComboEmpresas readwrite
+
+*THIS.cboEmpresas.CONTROLSOURCE = "curComboEmpresas.idempresa"
+THIS.cboEmpresas.ROWSOURCE = "curComboEmpresas.Descrip,IdEmpresa"
+
+*-- Si solo existe una empresa, el combo esta deshabilitado
+IF RECCOUNT("curComboEmpresas") = 1
+	Goto Top
+	THIS.cboEmpresas.ListIndex = 1
+	THIS.cboEmpresas.ENABLED = .F.
+	THIS.IdEmpresa = curComboEmpresas.IdEmpresa
+ELSE
+	THIS.cboEmpresas.ListIndex = 0
+	THIS.cboEmpresas.ENABLED = .T.
+	THIS.IdEmpresa = 0
+ENDIF
+
+*THIS.cboEmpresas.VALUE = curComboEmpresas.IdEmpresa
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+idempresa Valor de retorno de la empresa seleccionada
+filtrarinactivas
+*invocarproxy Debe llamarse siempre desde el Init del formulario
+*setearcombo Setea el estado del combo
+*alcambiar Se ejecuta despues del InteractiveChange
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KO0NCYRL
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresas
+[PARENT] cempresa
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSourceType = 2
+Height = 17
+ColumnLines = .F.
+Left = 48
+Top = 0
+Width = 122
+esobligatorio = .T.
+Name = "cboEmpresas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+THIS.PARENT.IdEmpresa = curComboEmpresas.IdEmpresa
+THIS.PARENT.alcambiar()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KI0UQKGE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cempresa
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 0
+Top = 1
+TabIndex = 1
+ZOrderSet = 8
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KI0UQKGN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cempresa
+[START PROPERTIES]
+Caption = "pxyEmpresa"
+Left = 92
+Top = 1
+TabIndex = 14
+ZOrderSet = 25
+claseent = Empresa
+claseres = ResEmpresaLista
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cempresa
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0Y02SW
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] ctnentfinsuc
+[START PROPERTIES]
+Width = 350
+Height = 26
+BackStyle = 0
+BorderWidth = 1
+incluirinactivas = .F.
+Name = "ctnentfinsuc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+This.idEntidadFin		= Null
+This.idSucursal			= Null
+This.idMedioPago		= Null
+This.idEntidadFinAnt	= Null
+This.idSucursalAnt		= Null
+
+This.CreaCursorBancos()
+This.ReajustarObjetos()
+
+ENDPROC
+PROCEDURE bancocambiar
+Local lnCantReg, lbRet
+
+lbRet = Iif(this.EsConsulta, .T., This.BanPreAlCambiar())
+If lbRet
+	lbRet = This.CreaCursorSucursales(This.idEntidadFin)
+	If lbRet
+		lnCantReg = Reccount("AuxEntFinSuc")
+		Do Case
+			Case lnCantReg = 1
+				This.IdSucursal = AuxEntFinSuc.IdSucursal
+				lbRet = This.SucursalCambiar()
+			Case lnCantReg > 1
+				This.IdSucursalAnt = Null
+				If Not Isnull(This.IdSucursal )
+					lbRet = This.SucursalCambiar()
+				Endif
+		EndCase
+	EndIf
+Endif
+
+If lbRet
+	Select AuxEntidadesFin
+	Locate For idEntidadFin = This.idEntidadFin
+	If Found()
+		This.Descrip_idEntFin = AuxEntidadesFin.Descrip
+	Endif
+	This.cboBanco.Value  = This.idEntidadFin
+	This.idEntidadFinAnt = This.idEntidadFin
+
+	This.SetearComboSucursal()
+	Select AuxSucursales
+
+	Local lnIdSucursal
+	If Vartype( this.IdSucursal ) = "C"
+		lnIdSucursal = Int( Val( This.IdSucursal ) )
+	Else
+		lnIdSucursal = This.IdSucursal
+	EndIf
+	Locate For idSucursal  = lnIdSucursal
+	This.cboSucursal.value = lnIdSucursal  &&This.idSucursal
+
+	This.BanPostAlCambiar()
+Else
+	This.idEntidadFin = This.idEntidadFinAnt
+	Select AuxEntFin
+	Locate For idEntidadFin = This.idEntidadFin
+	This.cboBanco.Value = This.idEntidadFin
+Endif
+
+Return lbRet
+
+ENDPROC
+PROCEDURE banprealcambiar
+Return .T.
+
+ENDPROC
+PROCEDURE creacursorbancos
+If Used("EntFinSuc")
+*!*	Crear los cursores de bancos y sucursales
+	Select Descrip				,;
+		IdEntidadFin 			;
+		from EntFinSuc			;
+		group By IdEntidadFin	;
+		into Cursor AuxEntFin Readwrite
+EndIf
+Return Used( "AuxEntFin" )
+
+ENDPROC
+PROCEDURE creacursorsucursales
+Parameters pnIdEntidadFin
+
+If Used( "AuxEntFin" )
+	If Empty(pnIdEntidadFin) Or Isnull(pnIdEntidadFin)
+		pnIdEntidadFin = 0
+	Endif
+
+*!*	Tomo el primer banco y creo un cursor con estos datos
+	Select DescripSuc						,;
+		IdSucursal							;
+		from EntFinSuc						;
+		where IdEntidadFin = pnIdEntidadFin	;
+		into Cursor AuxEntFinSuc Readwrite
+
+*!* Modificado el 09/11/2005 para poder seleccionar todas las sucursales.
+*!* Cambio necesario para generación de Listas de Pago MultiSucursales.
+
+	Select AuxEntFinSuc
+	If Reccount() > 0 and This.Incluirtodas = .T.
+		Insert Into AuxEntFinSuc Values ('<Todas>', 0)
+	EndIf
+
+*!*			into Cursor AuxEntFinSuc Readwrite
+Endif
+Return Used( "AuxEntFinSuc" )
+
+ENDPROC
+PROCEDURE habilitarcontroles
+*!*	With this
+*!*		.cboBanco.Enabled		= .T.
+*!*		.cboSucursal.Enabled	= .T.
+*!*	EndWith
+
+With This
+	If Not Isnull(.idEntidadFin) And Not Isnull(.idSucursal) And Not .EsConsulta
+		.cboBanco.Enabled		= .T.
+		.cboSucursal.Enabled	= .T.
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE invocarproxy
+*!*	Este metodo se ejecuta cuando se llama en modo consulta.
+Parameters tnIdEntidadFin, tnIdSucursal
+Local lnCantBancos, lbRet
+
+If Not This.InvocarProxyEntidades()
+	Return .F.
+Endif
+
+lbRet = This.CreaCursorBancos()
+If lbRet
+	This.SetearComboBanco()
+Endif
+
+If lbRet
+	lnCantBancos = Reccount("AuxEntFin")
+	Do Case
+		Case lnCantBancos = 1
+			This.IdEntidadFin = AuxEntFin.IdEntidadFin
+			lbRet = This.BancoCambiar()
+		Case lnCantBancos > 1
+			If Not Isnull(This.IdEntidadFin)
+				lbRet = This.BancoCambiar()
+			Endif
+	Endcase
+
+	If This.Esconsulta
+		This.cboBanco.Enabled =.F.
+		This.cboSucursal.Enabled =.F.
+	Endif
+Endif
+
+Return lbRet
+
+ENDPROC
+PROCEDURE invocarproxyentidades
+*!*	Invocar al proxy de entidades financieras
+lnIdEmpresa	= This.IdEmpresa
+With Thisform
+	.pxyEntFin.Invocar( .resEntFin, "ListarSuc", lnIdEmpresa, This.IncluirInactivas)
+	If !Empty(.pxyEntFin.Err.Value)
+		.Err.SetFrom( .pxyEntFin.Err)
+		Return .F.
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE reajustarobjetos
+With This
+	If .AcomodarVertical
+		.Height				= 48
+		.lblBanco.Left		= 20
+		.lblBanco.Top		= 4
+		.cboBanco.Left		= 57
+		.cboBanco.Top		= 5
+
+		.lblSucursal.Left	= 10
+		.lblSucursal.Top	= 29
+		.cboSucursal.Left	= 57
+		.cboSucursal.Top	= 28
+		.cboSucursal.Width	= .cboBanco.Width
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE reinicializar
+With This
+	.idEntidadFin			= Null
+	.idSucursal				= Null
+	.idMedioPago			= Null
+	.idEntidadFinAnt		= Null
+	.idSucursalAnt			= Null
+	.cboBanco.ListIndex		= 0
+	.cboSucursal.ListIndex	= 0
+EndWith
+
+ENDPROC
+PROCEDURE setearcombobanco
+local lnCantReg
+With This.cboBanco
+	.RowSourceType 	= 0
+	.RowSource = Space(0)
+	
+	Select *			;
+		from AuxEntFin	;
+		into cursor AuxEntidadesFin
+
+	.RowSourceType 	= 2
+	.RowSource 	= "AuxEntidadesFin.Descrip,IdEntidadFin"
+	.BoundColumn = 2
+
+	lnCantReg = Reccount("AuxEntidadesFin")
+	Do Case
+		Case lnCantReg = 0
+			.Enabled = .F.
+		Case lnCantReg = 1
+			.Enabled = .F.
+			.ListIndex = 1
+		Case lnCantReg > 1
+			If Vartype( Thisform.codacc ) = "U"
+				.Enabled = .T.
+			Else
+				.Enabled = Iif( This.EsConsulta, .F., ( Thisform.codacc = "A" ) )
+			Endif
+			.ListIndex = 0
+	Endcase
+Endwith
+
+
+
+ENDPROC
+PROCEDURE setearcombosucursal
+With This.cboSucursal
+	.RowSourceType 	= 0
+	.RowSource = Space(0)	
+
+	Select *			;
+	From AuxEntFinSuc	;
+	into Cursor AuxSucursales
+	
+	.RowSourceType 	= 2
+	.RowSource		= "AuxSucursales.DescripSuc, idSucursal"
+	.BoundColumn	= 2
+
+	This.CantidadSucursales = reccount("AuxSucursales")
+
+	DO case
+		Case This.CantidadSucursales = 0
+			.Enabled = .F.
+		Case This.CantidadSucursales = 1
+			.Enabled = .F.
+			.listindex = 1
+		Case This.CantidadSucursales > 1
+			If vartype(Thisform.codacc) = "U"
+				.Enabled = .T.			
+			Else
+				.Enabled = Iif(this.EsConsulta,.F.,(Thisform.codacc = "A"))
+			EndIf
+			If IsNull(This.idSucursal)
+				.listindex = 0
+			Else
+				.value = This.idSucursal
+			EndIf
+	EndCase
+EndWith
+
+
+ENDPROC
+PROCEDURE sucprealcambiar
+Return .T.
+
+ENDPROC
+PROCEDURE sucursalcambiar
+Local lbRet
+
+lbRet = .T.
+If lbRet
+	lbRet = This.SucPreAlCambiar()
+	If lbRet
+		This.cboSucursal.Value = This.IdSucursal
+*		This.Descrip_idSucursal = AuxEntFinSuc.DescripSuc
+
+		Select AuxEntFinSuc
+		Local lnIdSucursal
+		If Vartype( this.IdSucursal ) = "C"
+			lnIdSucursal = Int( Val( This.IdSucursal ) )
+		Else
+			lnIdSucursal = This.IdSucursal
+		EndIf
+		Locate For idSucursal = lnIdSucursal
+		If Found()
+			This.Descrip_idSucursal = AuxEntFinSuc.DescripSuc
+		Endif
+		This.SucPostAlCambiar()
+		This.idSucursalAnt = This.idSucursal
+	Else
+		This.idSucursal = This.IdSucursalAnt
+		This.cboSucursal.Value = This.idSucursal
+	Endif
+Endif
+
+Return lbRet
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+6[END RESERVED2]
+[START RESERVED3]
+identidadfin
+idsucursal
+idmediopago
+esconsulta
+acomodarvertical Indica si autoajusta la clase para que quede la Sucursal debajo del Banco.
+identidadfinant
+idsucursalant
+idempresa
+cantidadsucursales
+descrip_identfin
+descrip_idsucursal
+incluirinactivas Indica si se incluyen los Bancos y Sucursales inactivos
+incluirtodas
+*banprealcambiar 
+*banpostalcambiar 
+*sucprealcambiar 
+*sucpostalcambiar 
+*sucursalcambiar 
+*bancocambiar 
+*creacursorsucursales 
+*creacursorbancos 
+*invocarproxy 
+*setearcombosucursal 
+*reajustarobjetos 
+*habilitarcontroles 
+*invocarproxyentidades 
+*setearcombobanco 
+*reinicializar Blanquear los combos y algunas propiedadesi
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0Y0U6R
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblBanco
+[PARENT] ctnentfinsuc
+[START PROPERTIES]
+AutoSize = .F.
+Caption = "Banco:"
+Height = 15
+Left = 13
+Top = 5
+Width = 35
+TabIndex = 3
+Name = "lblBanco"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0Y0U6S
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSucursal
+[PARENT] ctnentfinsuc
+[START PROPERTIES]
+Caption = "Sucursal:"
+Left = 178
+Top = 5
+TabIndex = 5
+Name = "lblSucursal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0Y0U71
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboBanco
+[PARENT] ctnentfinsuc
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSource = ""
+Value = 0
+Height = 17
+ColumnLines = .F.
+Left = 50
+TabIndex = 4
+Top = 4
+Width = 116
+Name = "cboBanco"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Empty(This.Value) or (this.value = this.Parent.idEntidadFin)
+	Return .t.
+EndIf
+
+This.Parent.idSucursal = Null
+
+This.Parent.idEntidadFin = This.value
+this.Parent.BancoCambiar()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0Y0U72
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSucursal
+[PARENT] ctnentfinsuc
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSource = ""
+Value = 0
+Enabled = .F.
+Height = 17
+ColumnLines = .F.
+Left = 227
+TabIndex = 6
+Top = 4
+Width = 116
+Name = "cboSucursal"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Empty(This.Value) Or (This.Value = This.Parent.idSucursalAnt)
+	Return .T.
+Endif
+
+This.Parent.idSucursal = This.Value
+This.Parent.SucursalCambiar()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NL0Y0U73
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_pxyEntFin
+[PARENT] ctnentfinsuc
+[START PROPERTIES]
+Caption = "pxyEntFin"
+Height = 15
+Left = 288
+Top = 0
+Width = 57
+TabIndex = 22
+claseent = EntFin
+claseres = ResSucursalLista
+Name = "pxy_pxyEntFin"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ctnentfinsuc
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50LHAH9
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdmotivoanulacion
+[START PROPERTIES]
+Height = 26
+Width = 120
+Picture = ..\media\b_motivoanulacion.jpg
+DownPicture = ..\media\b_motivoanulacion_over.jpg
+DisabledPicture = ..\media\b_motivoanulacion_off.jpg
+SpecialEffect = 0
+Name = "cmdmotivoanulacion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local llOk
+llOk = .T.
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Vartype( Thisform.CodAcc ) <> "C"
+	Return .F.
+Endif
+
+If Vartype( goPresentador ) <> "O"
+	Do Form Forms\_MotivoAnulacion With Thisform.CodAcc To llOk
+Else
+	Private pcCodAcc, pcTabla
+	pcCodAcc = Thisform.CodAcc
+	pcAlias  = Thisform.Alias
+	llOk = goPresentador.EjecutarFormulario	;
+		([ Do Form Forms\_MotivoAnulacion With pcCodAcc ], Thisform, .T. )
+Endif
+If Vartype( Thisform.CodAcc ) == "C"
+*!*	Mostrar el mensaje de error solo en la anulacion
+	If Thisform.CodAcc == "I"
+		If Not llOk
+			goPresentador.Mensaje( "No se puede anular sin ingresar el motivo "	;
+				+ "correspondiente.", MB_Ok + MB_IconExclamation, Informa )
+		Endif
+	Endif
+Endif
+
+Return llOk
+
+
+ENDPROC
+PROCEDURE mostrar
+If Vartype( Thisform.CodAcc ) == "C"
+*!*	El boton solo es Visible cuando se esta en modo consulta
+	This.Visible = ( Thisform.CodAcc == "C" )	;
+		And Evaluate( Thisform.Alias + ".Estado" ) == "A"
+Endif
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+*mostrar Mostrar u ocultar el boton de acuerdo segun corresponda
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cmdmotivoanulacion
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  pagstrings.hÖo…M6& ..\..\facint\generalint\libs\strings.hÞ¹‹Š4 ..\..\facint\libs\pagos.hæµy=6[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Y0ZKWSB
+[CLASS] cntproveedor
+[CLASSLOC] cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntproveedorgrupopago
+[START PROPERTIES]
+Width = 369
+Height = 115
+mostrardivisiongrupo = .T.
+Name = "cntproveedorgrupopago"
+Clbl3.Left = 57
+Clbl3.Top = 10
+Clbl3.Name = "Clbl3"
+lblDivision.Left = 39
+lblDivision.Top = 158
+lblDivision.Name = "lblDivision"
+txtProv.Left = 111
+txtProv.Top = 10
+txtProv.Name = "txtProv"
+CmdBuscarProv.Top = 6
+CmdBuscarProv.Left = 185
+CmdBuscarProv.Picture = ..\generalint\media\b_puntos.jpg
+CmdBuscarProv.DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+CmdBuscarProv.Name = "CmdBuscarProv"
+cboDivision.Left = 91
+cboDivision.Top = 156
+cboDivision.Name = "cboDivision"
+Proxyloader2.Left = 237
+Proxyloader2.Top = 10
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader1.Left = 276
+Proxyloader1.Top = 10
+Proxyloader1.Name = "Proxyloader1"
+Ccuit1.lblCuit.Name = "lblCuit"
+Ccuit1.txtCuit.Name = "txtCuit"
+Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+Ccuit1.Top = 34
+Ccuit1.Left = 52
+Ccuit1.Width = 158
+Ccuit1.Height = 24
+Ccuit1.Name = "Ccuit1"
+LblDescProv.Left = 239
+LblDescProv.Top = 14
+LblDescProv.Name = "LblDescProv"
+Proxyloader3.Left = 276
+Proxyloader3.Top = 22
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader4.Left = 276
+Proxyloader4.Top = 34
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader5.Left = 276
+Proxyloader5.Top = 46
+Proxyloader5.Name = "Proxyloader5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If Not DoDefault()
+	Return .F.
+Endif
+
+With This
+	.idgrupo = Null
+	.reubicarobjetos ()
+Endwith
+
+
+
+ENDPROC
+PROCEDURE armardivisiongrupo
+*!* Armo el cursor con las divisiones del Grupo
+
+With This.cmdVerDivisiones
+
+	If Used ("Divisiones")
+		Use In ("Divisiones")
+	Endif
+
+	Select a.Division, a.Denominacion, a.IdFormaPago, b.IdGrupo ;
+		From DivxProv a ;
+		Inner Join GrupoPago_ProvDiv b On a.Division = b.Division ;
+		Into Cursor Divisiones
+
+	This.cantidaddivisiones = Reccount("Divisiones")
+	Do Case
+	Case This.cantidaddivisiones = 0
+		.Enabled = .F.
+	Case This.cantidaddivisiones >= 1
+		.Enabled = .T.
+	Endcase
+Endwith
+
+
+ENDPROC
+PROCEDURE datosbasicosprovgrupo
+#include generalint\libs\strings.h
+Local lnCodigoProv
+
+* Se Obtiene el Codigo de Proveedor para el Idp
+lnCodigoProv = Thisform.pxyProv.Invocar( ,'LeerCodigo',This.idproveedor )
+If Not Empty(Thisform.pxyProv.err.Value)
+	Thisform.err.SetFrom(Thisform.pxyProv.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+If Empty (lnCodigoProv) or IsNull(lnCodigoProv)
+	goPresentador.Mensaje( "Proveedor inexistente!", MB_OK + MB_IconExclamation, Informa )
+	Return .F.
+EndIf
+
+Return Val(Alltrim(lnCodigoProv))
+
+
+
+ENDPROC
+PROCEDURE invocarproxy
+*!*	Este metodo se ejecuta cuando se llama en modo consulta.
+*!*	o cuando se cargan los datos introduciendo el numero de Doc.
+Parameters tnIdP, tnIdGrupo
+
+Local lbret
+lbret = .T.
+
+With This
+*	.EsConsulta = .T.
+	.IdProveedor	= tnIdP
+	.IdDivision		= 0
+	.idgrupo		= tnIdGrupo
+
+	lcCodigoProv = .DatosBasicosProvGrupo ()
+
+	If Not Empty (lcCodigoProv) Or Not Isnull(lcCodigoProv)
+		.CodigoProveedor = lcCodigoProv
+
+		Thisform.resProv.Reset()
+		If Used( "Prov")
+			Use In "Prov"
+		Endif
+
+		lbret = .ProveedorCambiar()
+		If lbret
+			.deshabilitarcontroles()
+		Endif
+		If lbret
+			If Not Empty(.idgrupo) And Not Isnull(.idgrupo)
+				This.Cgrupopago1.idgrupo = .idgrupo
+				If Used ("GrupoPago")
+					Select ("GrupoPago")
+					This.Cgrupopago1.grupocambiar()
+				Endif
+			Endif
+		Endif
+	Else
+		lbret = .F.
+	Endif
+
+Endwith
+Return lbret
+
+ENDPROC
+PROCEDURE invocarproxygrupodiv
+#include generalint\libs\strings.h
+
+*!*	Divisiones Asociadas al Grupo de Pagos
+Thisform.pxyGrupoPagoProv.Invocar(Thisform.ResGrupoPagoProv,"ListarXIdGrupo",This.cgrupopago1.idgrupo)
+If Not Empty(Thisform.pxyGrupoPagoProv.Err.Value)
+	Thisform.Err.SetFrom(Thisform.GrupoPagoProv.Err)
+Endif
+
+Select ("GrupoPago_ProvDiv")
+Count To lnCount
+If lnCount = 0
+	gopresentador.mensaje('No existen Divisiones para el Grupo de Pago',Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+Return .T.
+
+
+
+ENDPROC
+PROCEDURE invocarproxyprovdivi
+*!* Método traido de la Clase Base para evitar que realize las validaciones de División.
+*!* La Forma de Pago pertenece al Grupo --> Cursor = "GrupoPago".
+
+#include generalint\libs\strings.h
+
+Local lcFiltro, lcCursorLocal
+
+*!*	Valores predetermiandos
+lcFiltro		= ""
+lcCursorLocal	= "AuxDivxProv_"
+lcMensaje		= "la Empresa"
+
+*!* Utilizo el primero de los servicios para traer todas las divisiones del proveedor y compararlas con las del Grupo
+
+*!*	Los servicios invocados verifican que las divisiones tengan
+*!*	datos de pagos nacionales o regionales cargados en MNP, por eso
+*!*	hay que evaluar si esto no sera un inconveniente para poder utilizar
+*!*	la clase desde otro modulo, como Facturacion
+With Thisform
+*!*	If This.idRegion = 0 && NACIONAL
+	.pxyListarxEmpresa.Invocar( .ResListarxEmpresa, "ListarxEmpresa", This.idProveedor, This.IdEmpresa)
+	If Not Empty(.pxyListarxEmpresa.Err.Value) Then
+		.Err.SetFrom(.pxyListarxEmpresa.Err)
+		.ErrWarning()
+		Return .F.
+	Endif
+	lcCursorLocal = lcCursorLocal + "Nac"
+	lcFiltro	= "FormaPago = 'S'"
+
+*!*		Else
+*!*	*!*		En el caso de PAGOS se llama a un servicio que trae las divisiones
+*!*	*!*		con datos de pagos cargados en MNP
+*!*			If goApp.NomApp = "PAG"
+*!*				.pxyListarEstado.Invocar( .ResListarEstado, "ListarEstado", This.idProveedor, This.idRegion, This.IdEmpresa)
+*!*				If Not Empty(.pxyListarEstado.Err.Value) Then
+*!*					.Err.SetFrom(.pxyListarEstado.Err)
+*!*					.ErrWarning()
+*!*					Return .F.
+*!*				EndIf
+*!*				lcFiltro = "EstadoPagos = 'S' And IdAreaFunc = 14"
+*!*		Else
+
+*!*	*!*			FUNCTION i_ListarxEmpReg(lcCodProv, lnIdEmpresa, lnIdRegion)
+*!*			.pxyListarXEmpReg.Invocar( .resListarXEmpReg, "ListarXEmpReg", This.CodigoProveedor, This.IdEmpresa, This.idRegion)
+*!*			If Not Empty(.pxyListarXEmpReg.Err.Value) Then
+*!*				.Err.SetFrom(.pxyListarXEmpReg.Err)
+*!*				.ErrWarning()
+*!*				Return .F.
+
+*!*			Endif
+*!*			lcFiltro = " Division > 0 " &&Para que se ejecute la validacion.
+*!*		*Endif
+*!*		lcMensaje		= lcMensaje + " - Región"
+*!*		lcCursorLocal	= lcCursorLocal + "Reg"
+*!*	Endif
+
+*!*	Verificar si existe algun proveedor.
+	If Reccount(lcCursorLocal) = 0
+		goPresentador.Mensaje("El Proveedor No Tiene Divisiones para " + lcMensaje, MB_OK + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+
+*!*	*!*	Si es una consulta, no importa si actualmente la division tiene o no
+*!*	*!*	una forma de pago habilitada.
+*!*	*!*	Pablo van Diest / 24-04-2002
+*!*	*!*	Ciertas validaciones no se deben ejecutar si no es pagos, ya que son irrelevantes.
+*!*		If This.EsConsulta Or (goApp.NomApp <> "PAG")
+*!*			lcFiltro = " Division > 0 "
+*!*		Endif
+
+*!*	Verificar si el proveedor tiene divisiones habilitadas.
+	Count To lnTotal For &lcFiltro
+	If lnTotal = 0
+		goPresentador.Mensaje("El Proveedor No Tiene Divisiones con forma de pago "	;
+			+ "habilitadas para " + lcMensaje, MB_OK + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+
+*!*	Filtro los registros según el filtro.
+	Select Division, Denominacion, IdFormaPago	;
+		from (lcCursorLocal)					;
+		Into Cursor DivxProv Readwrite			
+*!*		where &lcFiltro && Sin Filtrar Divisiones porque se comparan con las del Grupo
+
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE proveedorcambiar
+*!* Método traido de la Clase Base para evitar que realize las validaciones de División.
+*!* La Forma de Pago pertenece al Grupo --> Cursor = "GrupoPago".
+
+Local lnCantDivisiones, lbret
+
+*!*		Llamar al servicio que trae los datos del Proveedor.
+*!*		Devuelve cursor PROV
+lbret = This.InvocarProxyProveedor()
+
+If lbret
+	This.idproveedor = Prov.idP
+*!*		Llamar a Invocar Divisiones del Proveedor
+*!*		Devuelve un Cursor DIVXPROV
+	lbret = This.invocarProxyProvDivi()
+	If lbret
+*!*		Verificar si hay validaciones en el form correspondiente
+*!*		Le muestra al Form las propiedades idproveedor y codigoproveedor
+*!*		para que realice validaciones, etc.
+		lbret = This.ProvPreAlCambiar()
+
+*!*			If lbret
+*!*				lnCantDivisiones = Reccount( "DivxProv" )
+*!*				Do Case
+*!*					Case lnCantDivisiones = 1
+*!*						This.Iddivision = DivXProv.Division
+*!*						lbret = This.DivisionCambiar()
+*!*					Case lnCantDivisiones > 1
+*!*						This.iddivisionant = null
+*!*						If not isnull(This.Iddivision)
+*!*							lbret = This.DivisionCambiar()
+*!*						EndIf
+*!*				EndCase
+*!*			EndIf
+
+	Endif
+Endif
+
+If lbret
+	This.txtProv.Value = This.codigoproveedor
+	This.razonsocial = Prov.razonsocial
+	This.cuit = Prov.NumeroIdent
+	This.codigoproveedorant = This.codigoproveedor
+	This.idproveedorant = This.idproveedor
+	This.lblDescProv.Caption = This.razonsocial
+	This.ccuit1.txtCuit.Value = This.cuit
+*!*	This.setearcombodivisiones()
+	This.ProvPostalcambiar()
+Else
+	This.idproveedor = This.idproveedorant
+	This.codigoproveedor = This.codigoproveedorant
+	This.txtProv.Value = Iif(Not Isnull(This.codigoproveedor),This.codigoproveedor,0)
+Endif
+Return lbret
+
+
+
+ENDPROC
+PROCEDURE provpostalcambiar
+*!* Seteo el Combo Grupo de Pago
+This.cgrupopago1.idempresa = This.idempresa
+This.cgrupopago1.idregion = This.idregion
+This.cgrupopago1.idp = This.idproveedor
+This.cgrupopago1.codigoproveedor = This.codigoproveedor
+This.cgrupopago1.lcnacreg = Iif(This.cgrupopago1.idregion = 0, "N", "R")
+This.cmdVerDivisiones.Enabled = .F.
+This.cgrupopago1.blanqueargrupo ()
+
+If Not This.cgrupopago1.invocarproxy()
+	Return .F.
+Endif
+
+
+
+
+
+ENDPROC
+PROCEDURE reubicarobjetos
+With This
+	.Height	= Iif(.MostrarDivisionGrupo, 115, 83)
+Endwith
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+idgrupo
+mostrardivisiongrupo
+*invocarproxygrupodiv 
+*armardivisiongrupo 
+*datosbasicosprovgrupo 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Z0OHXLM
+[CLASS] cgrupopago
+[CLASSLOC] cpagos.vcx
+[BASECLASS] container
+[OBJNAME] Cgrupopago1
+[PARENT] cntproveedorgrupopago
+[START PROPERTIES]
+Top = 42
+Left = 33
+Width = 430
+Height = 48
+Name = "Cgrupopago1"
+Clbl7.Name = "Clbl7"
+cboGrupoPago.Enabled = .F.
+cboGrupoPago.Height = 17
+cboGrupoPago.Left = 79
+cboGrupoPago.Top = 16
+cboGrupoPago.Width = 188
+cboGrupoPago.Name = "cboGrupoPago"
+CcmdBuscarGrupo.Top = 12
+CcmdBuscarGrupo.Left = 279
+CcmdBuscarGrupo.Name = "CcmdBuscarGrupo"
+Proxyloader6.Name = "Proxyloader6"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboGrupoPago.InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+This.Parent.Parent.idgrupo = This.Parent.idgrupo
+
+ENDPROC
+PROCEDURE grupoprealcambiar
+If Not DoDefault()
+	Return .F.
+Endif
+
+lbret = .T.
+
+If This.Parent.mostrardivisiongrupo
+	If Thisform.codacc = "A"
+		lbret = This.Parent.invocarproxygrupodiv ()
+	Else
+		lbret = .T.
+	Endif
+	If lbret
+		This.Parent.armardivisiongrupo ()
+	Else
+		This.Parent.cmdVerDivisiones.Enabled = .F.
+	Endif
+Endif
+
+Return lbret
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1250VZ47Y
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] cntproveedorgrupopago
+[START PROPERTIES]
+Caption = "pxyGrupoPagoProv"
+Height = 15
+Left = 218
+Top = 84
+Width = 111
+claseent = GrupoPagoProv
+claseres = ResGrupoPagoProvLista
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260K1VJX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cntproveedorgrupopago
+[START PROPERTIES]
+Caption = "Divisiones del Grupo: "
+Left = 11
+Top = 86
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260K672G
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdVerDivisiones
+[PARENT] cntproveedorgrupopago
+[START PROPERTIES]
+Top = 82
+Left = 113
+Height = 26
+Width = 44
+Enabled = .F.
+TabIndex = 12
+ZOrderSet = 42
+Name = "cmdVerDivisiones"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Private pcFormDat, pxExpClave, poFormPadre
+pcFormDat = ("forms\grupopagodivisiones")
+lcAcc = ""
+pxExpClave = ""
+poFormPadre = Thisform
+goPresentador.EjecutarFormulario;
+	([Do Form (pcFormDat) With lcAcc, pxExpClave, poFormPadre], Thisform, .F. )
+*               comando                    , form    , no modal
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cntproveedorgrupopago
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h&™e(/[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Y1140ZF
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cgrupopago
+[START PROPERTIES]
+Width = 430
+Height = 60
+BackStyle = 0
+BorderWidth = 0
+Name = "cgrupopago"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE blanqueargrupo
+This.cbogrupoPago.RowSource = ""
+
+If Used("GrupoPago")
+	Use In GrupoPago
+Endif
+
+This.idgrupo = Null
+This.cbogrupoPago.Value = ""
+
+ENDPROC
+PROCEDURE grupocambiar
+#include generalint\libs\strings.h
+
+Local lbret
+
+lbret = .T.
+
+This.cboGrupoPago.Value = Str(This.idgrupo)
+
+If lbret
+*!*	Si no es un alta, no importa si el grupo esta bloquedo para pagar
+	If Vartype(Thisform.codacc) = "U"
+		lbret = .T.
+	Else
+		If Thisform.codacc = "A"
+			If GrupoPago.BloqueoPagar = "S"
+				goPresentador.Mensaje("Este grupo esta bloqueado para el pago" ,;
+					MB_ok + MB_IconStop, Informa )
+				lbret = .F.
+			Endif
+		Else
+			If Thisform.codacc <> "C"
+				If GrupoPago.BloqueoPagar = "S"
+					If goPresentador.Mensaje("Este grupo esta bloqueado para el pago" ,;
+						MB_okCancel + MB_IconExclamation, Informa ) = 1
+						lbret = .T.
+					Else
+						lbret = .F.
+					EndIf
+				Endif
+			Endif
+		Endif
+	Endif
+	If lbret
+		lbret = This.grupoprealcambiar ()
+	Endif
+	If lbret
+		lbret = This.grupopostalcambiar()
+	Endif
+Endif
+
+Return lbret
+
+
+ENDPROC
+PROCEDURE grupopostalcambiar
+Return .T.
+
+ENDPROC
+PROCEDURE grupoprealcambiar
+Return .T.
+
+ENDPROC
+PROCEDURE habilitarboton
+#include generalint\libs\strings.h
+
+If Isnull(This.lcnacreg) Or Empty(This.lcnacreg)
+	goPresentador.Mensaje('No existe el parámetro Región',Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+*!* En caso que el usuario tenga accesos a Consultar los Grupos se habilita el botón
+lnAcceso = Thisform.pxyAcceso.invocar( , "AccederOP", "Pag_GrupoPago_Consulta" + This.lcnacreg )
+If Not Isnull(lnAcceso)
+	If lnAcceso = 'S'
+		If Vartype(Thisform.codacc) = "U"
+			This.ccmdBuscarGrupo.Visible = .F.
+			This.ccmdBuscarGrupo.Enabled = .F.
+			*!* Si el botón esta no visible agrando el combo de grupo
+			This.cboGrupoPago.Width = This.cboGrupoPago.Width + 40
+		Else
+			If Thisform.codacc = "A"
+				This.ccmdBuscarGrupo.Visible = .T.
+				This.ccmdBuscarGrupo.Enabled = .T.
+			Else
+				This.ccmdBuscarGrupo.Visible = .F.
+				This.ccmdBuscarGrupo.Enabled = .F.
+				*!* Si el botón esta no visible agrando el combo de grupo
+				This.cboGrupoPago.Width = This.cboGrupoPago.Width + 40
+			Endif
+		Endif
+
+	Else
+		This.ccmdBuscarGrupo.Visible = .F.
+		This.ccmdBuscarGrupo.Enabled = .F.
+		*!* Si el botón esta no visible agrando el combo de grupo
+		This.cboGrupoPago.Width = This.cboGrupoPago.Width + 40
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE invocarproxy
+#include generalint\libs\strings.h
+
+This.cboGrupoPago.RowSource = ""
+
+*!*	Combo Grupos de Pago
+If Used ("GrupoPago")
+	Use In GrupoPago
+Endif
+
+Thisform.ResGrupoPago.Reset
+Thisform.pxyGrupoPago.Invocar(Thisform.ResGrupoPago,"ListarXEmpRegProv",This.idempresa,This.idregion, This.idp)
+If Not Empty(Thisform.pxyGrupoPago.Err.Value)
+	Thisform.Err.SetFrom(Thisform.GrupoPago.Err)
+Endif
+
+If Reccount ("GrupoPago") = 0
+	gopresentador.mensaje('No existen Grupos de Pago para el Proveedor',Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+Else
+	This.cboGrupoPago.RowSource = "GrupoPago.Descrip,IdGrupo"
+	
+	This.cboGrupoPago.Enabled = .T.
+	If Not This.habilitarboton ()
+		Return .F.
+	Endif
+Endif
+
+Return .T.
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+idempresa
+idregion
+idp
+idgrupo
+lcnacreg
+codigoproveedor
+*invocarproxy 
+*habilitarboton 
+*blanqueargrupo 
+*grupopostalcambiar 
+*grupocambiar 
+*grupoprealcambiar 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Y118W9M
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl7
+[PARENT] cgrupopago
+[START PROPERTIES]
+Caption = "Grupo de Pago:"
+Left = 3
+Top = 16
+Name = "Clbl7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Y118W9N
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboGrupoPago
+[PARENT] cgrupopago
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+ColumnWidths = "250,0"
+RowSourceType = 2
+RowSource = "GrupoPago.Descrip,IdGrupo"
+Height = 17
+ColumnLines = .F.
+Left = 79
+Top = 16
+Width = 276
+Name = "cboGrupoPago"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+This.Parent.idgrupo = Iif(Vartype(This.Value)= "N", This.Value, Val(Alltrim(This.Value)))
+
+If Not Isnull(This.Parent.idgrupo)
+	lbret = This.Parent.grupocambiar()
+	If Not lbret
+		This.Parent.cboGrupoPago.ListIndex = 0
+	Endif
+Endif
+
+Return lbret
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Y118W9P
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CcmdBuscarGrupo
+[PARENT] cgrupopago
+[START PROPERTIES]
+Top = 11
+Left = 361
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+Enabled = .F.
+Name = "CcmdBuscarGrupo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+#include generalint\libs\strings.h
+
+If Not Empty(This.Parent.idgrupo) And Not Isnull(This.Parent.idgrupo)
+	Private lcAcc, paramNacReg, paramCodigoProv
+
+	lcAcc  = "C"
+	paramNacReg = This.Parent.lcnacreg
+
+* Se envia Codigo de Proveedor
+	paramCodigoProv = This.Parent.codigoproveedor
+
+** Llama al FormDat con 4 parametros
+	Select("GrupoPago")
+	If Not Eof()
+		Private pcFormDat, pxExpClave, poFormPadre
+		pcFormDat = ("forms\grupopagodat")
+		pxExpClave = This.Parent.idgrupo
+		*poFormPadre = Thisform
+		poFormPadre = .F.
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With lcAcc, pxExpClave, paramNacReg, poFormPadre, paramCodigoProv], Thisform, .F. )
+*               comando                    , form    , no modal
+	Endif
+Else
+	goPresentador.mensaje('Debe Seleccionar un Grupo de Pago',Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11Y118W9Q
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] cgrupopago
+[START PROPERTIES]
+Caption = "pxyGrupoPago"
+Left = 24
+Top = 36
+claseres = ResPAGGrupoPagoListaXEmpRegProv
+claseent = GrupoPago
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cgrupopago
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hîe(/[END RESERVED1]
+[EOF]

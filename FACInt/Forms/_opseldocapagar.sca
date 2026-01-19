@@ -1,0 +1,2129 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0LHONZ
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0LHOO0
+[CLASS] cformabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmOPSelDocAPagar
+[START PROPERTIES]
+DataSession = 1
+Height = 450
+Width = 710
+DoCreate = .T.
+AutoCenter = .T.
+Caption = "Seleccion de Documentos a Pagar"
+fechavencimiento = .F.
+acciondefault = no tiene
+expclave = 
+defaultaccion = S
+requeryinicial = .F.
+formdat = .F.
+Name = "frmOPSelDocAPagar"
+grdSelec.ColumnCount = 13
+grdSelec.Column1.ControlSource = ""
+grdSelec.Column1.Width = 16
+grdSelec.Column1.ReadOnly = .F.
+grdSelec.Column1.Sparse = .F.
+grdSelec.Column1.DynamicCurrentControl = "Thisform.mostrarcheckgrilla()"
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = ""
+grdSelec.Column2.Width = 35
+grdSelec.Column2.ReadOnly = .F.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ControlSource = ""
+grdSelec.Column3.Width = 79
+grdSelec.Column3.ReadOnly = .F.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 4
+grdSelec.Column4.ControlSource = ""
+grdSelec.Column4.Width = 98
+grdSelec.Column4.ReadOnly = .F.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 5
+grdSelec.Column5.ControlSource = ""
+grdSelec.Column5.Width = 21
+grdSelec.Column5.ReadOnly = .F.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ColumnOrder = 7
+grdSelec.Column6.ControlSource = ""
+grdSelec.Column6.Width = 78
+grdSelec.Column6.ReadOnly = .F.
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.ColumnOrder = 8
+grdSelec.Column7.ControlSource = ""
+grdSelec.Column7.Width = 70
+grdSelec.Column7.ReadOnly = .F.
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.ColumnOrder = 9
+grdSelec.Column8.ControlSource = ""
+grdSelec.Column8.Width = 80
+grdSelec.Column8.ReadOnly = .F.
+grdSelec.Column8.Name = "Column8"
+grdSelec.Column9.ColumnOrder = 10
+grdSelec.Column9.ControlSource = ""
+grdSelec.Column9.Width = 81
+grdSelec.Column9.ReadOnly = .F.
+grdSelec.Column9.Name = "Column9"
+grdSelec.Column10.ColumnOrder = 11
+grdSelec.Column10.Width = 74
+grdSelec.Column10.ReadOnly = .F.
+grdSelec.Column10.Name = "Column10"
+grdSelec.Column11.ColumnOrder = 12
+grdSelec.Column11.ReadOnly = .F.
+grdSelec.Column11.Name = "Column11"
+grdSelec.Column12.ColumnOrder = 13
+grdSelec.Column12.Width = 143
+grdSelec.Column12.ReadOnly = .F.
+grdSelec.Column12.Name = "Column12"
+grdSelec.Column13.ColumnOrder = 6
+grdSelec.Column13.Width = 21
+grdSelec.Column13.ReadOnly = .F.
+grdSelec.Column13.Name = "Column13"
+grdSelec.Height = 162
+grdSelec.Left = 16
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .F.
+grdSelec.RecordSource = ""
+grdSelec.RecordSourceType = 1
+grdSelec.ScrollBars = 3
+grdSelec.Top = 90
+grdSelec.Width = 680
+grdSelec.ZOrderSet = 4
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 312
+Proxyloader1.Top = 0
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 417
+cmdCerrar.Left = 372
+cmdCerrar.ZOrderSet = 2
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 96
+cntBot.cmdModif.Left = 0
+cntBot.cmdModif.ZOrderSet = 0
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 96
+cntBot.cmdNuevo.Left = 0
+cntBot.cmdNuevo.ZOrderSet = 1
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 0
+cntBot.cmdSeleccionar.Left = 0
+cntBot.cmdSeleccionar.ZOrderSet = 4
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 96
+cntBot.cmdEliminar.Left = 0
+cntBot.cmdEliminar.ZOrderSet = 2
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 96
+cntBot.cmdConsultar.Left = 0
+cntBot.cmdConsultar.ZOrderSet = 3
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 417
+cntBot.Left = 276
+cntBot.Width = 79
+cntBot.Height = 120
+cntBot.ZOrderSet = 12
+cntBot.Name = "cntBot"
+proxyloader.Left = 468
+proxyloader.Top = 0
+proxyloader.ZOrderSet = 3
+proxyloader.claseres = ResCtaCteLista
+proxyloader.claseent = CtaCte
+proxyloader.sistema = FAC
+proxyloader.Name = "proxyloader"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion, tdFechaVencimiento, tcNacionalRegional
+
+ThisForm.Cancelo = .F.
+If Not DoDefault(tcAccion)
+	Return .F.
+Endif
+Thisform.FechaVencimiento = tdFechaVencimiento
+
+*-- Controlo los acceso para desmarcar las Notas de Debito, las Notas de Credito Proveedor y las OPA
+Thisform.NdNcPermisos = (Thisform.pxyAcceso.Invocar( , "AccederOP", "PAG_DesmarcarNdNc_" + tcNacionalRegional ) = "S")
+Thisform.OPAPermisos = (Thisform.pxyAcceso.Invocar( , "AccederOP", "PAG_DesmarcarOPA_" + tcNacionalRegional ) = "S")
+
+With Thisform.cntEmpresaRegion
+	.txtEmpresa.Value = empresas.empresa
+	.txtRegion.Value  = empresaregion.Region
+Endwith
+
+With Thisform.cntProveedor
+	.LblCuit.Caption = Alltrim(InfoCuit.Descrip) + ": "
+	.txtCuit.Value = Prov.NumeroIdent
+	.txtProveedor.Value = Prov.CodigoProv
+	.txtRazonSocial.Value = Prov.RazonSocial
+	.txtGrupoPago.Value = Alltrim(GrupoPago.Descrip)
+Endwith
+
+Local lcSelect, lcOrder, lcSelectOrig, lcSelectOPA
+
+*------------------------------------------------------------------------------
+*-- Incluye los Docs a Pagar
+*-- En su grupo no debe haber ningún doc que no cumpla con la fecha de vencimiento
+*------------------------------------------------------------------------------
+Select *, ;
+	Padl(IdTipoCompInt,2,'0') + Padl(CC,4,'0') + Padl(IdMovInt,8,'0') as Secuencia ;
+	From CtaCteOriginal ;
+	Where Seleccion = 0 ;
+	And IdTipoCompExt <> COMPDET_OPA ;
+	And ThisForm.FechaVencimientoDoc(fhVto, IdTipoCompInt) <= tdFechaVencimiento ;
+	Order By Orden, Nivel, FhVto, FhGener, IdMovInt ;
+	Into Cursor CtaCte Readwrite
+
+Select Distinct IdNroRaiz ;
+	From CtaCteOriginal ;
+	Where Seleccion = 0 ;
+	And IdTipoCompExt <> COMPDET_OPA ;
+	And ThisForm.FechaVencimientoDoc(fhVto, IdTipoCompInt) > tdFechaVencimiento ;
+	Order By Orden, Nivel, FhVto, IdMovInt ;
+	Into Cursor _IdRaizASacar
+
+Select _IdRaizASacar
+Scan
+	Delete All For IdNroRaiz = _IdRaizASacar.IdNroRaiz In CtaCte
+EndScan
+
+Use in _IdRaizASacar
+
+*------------------------------------------------------------------------------
+
+*------------------------------------------------------------------------------
+*!*	COMPDET_OPA es el numero de comprobante de tipo "Anticipo"
+Select *, ;
+	Padl(IdTipoCompInt,2,'0') + Padl(CC,4,'0') + Padl(IdMovInt,8,'0') as Secuencia ;
+	From CtaCteOriginal ;
+	Where Seleccion = 0 ;
+	And IdTipoCompExt = COMPDET_OPA ;
+	Order By FhVto ;
+	Into Cursor tmp_anticipo Readwrite
+
+*------------------------------------------------------------------------------
+Thisform.InicializarSeleccion()
+
+Thisform.chkAnticipos.MarcarTodas()
+ThisForm.cntAnticipos.GridAnticipos.Column1.ccheckbox1.Enabled = Thisform.OPAPermisos
+ThisForm.chkAnticipos.Enabled = Thisform.OPAPermisos
+Goto Top In "tmp_anticipo"
+
+Thisform.chkDocumentos.MarcarTodas()
+Thisform.chkDocumentos.Enabled = (Reccount("CtaCte") > 0)
+Goto Top In "CtaCte"
+
+Thisform.grdSelec.bind()
+Thisform.cntAnticipos.GridAnticipos.bind()
+
+Thisform.CalcularSubtotal()
+
+ENDPROC
+PROCEDURE Unload
+*!*	Devolver la fecha mas alta entre los registros seleccionados
+If ThisForm.Cancelo
+	Return .F.
+Else
+	Return ( Thisform.FechaVencimiento )
+Endif
+ENDPROC
+PROCEDURE calcularcupo
+Local lnMontoAPAgar, ldFechaCupo, lnTotalCtaCte, lnAntNroRaiz, llPrimero, lnAuxMonto, lnRecno
+
+Thisform.InicializarSeleccion()
+Thisform.CalcularSubtotal()
+
+Select("CtaCte")
+
+*-- Si el monto esta vacio, le asigno un valor grande
+*-- para asegurarme que no seleccione por importe
+If Empty(Thisform.MontoCupo)
+	lnMontoAPAgar = -99999999999999.9999
+Else
+	*lnMontoAPAgar = Thisform.txtSubTotSeleccionado.Value + (Thisform.MontoCupo * -1)
+	* Modificado por seleccion de NDD y NDC
+	lnMontoAPAgar = Thisform.txtSubTotal.Value + (Thisform.MontoCupo * -1)
+EndIf
+*-- Si la fecha esta vacia le asigno la fecha de Vencimiento de la OP
+ldFechaCupo = Iif(Empty(Thisform.FechaCupo), Thisform.Fechavencimiento, Thisform.FechaCupo)
+
+llPrimero = .T.
+lnAuxMonto = 0
+Scan For Seleccion = 0
+	If llPrimero
+		llPrimero = .F.
+		lnAntNroRaiz = CtaCte.IdNroRaiz
+		If IdNro = IdNroRaiz AND FhVto > ldFechaCupo
+			Exit
+		EndIf
+	EndIf
+	If lnAntNroRaiz != CtaCte.IdNroRaiz
+		lnMontoAPAgar = lnMontoAPAgar + lnAuxMonto
+		If lnMontoAPAgar <= 0
+			lnRecno = Recno()
+			Update CtaCte Set Seleccion = 1 WHERE CtaCte.IdNroRaiz = lnAntNroRaiz
+			Go lnRecno
+			lnAuxMonto = 0
+			lnAntNroRaiz = CtaCte.IdNroRaiz
+			If IdNro = IdNroRaiz AND FhVto > ldFechaCupo
+				Exit
+			EndIf
+		Else
+			Exit
+		EndIf
+	EndIf
+	lnAuxMonto = lnAuxMonto + CtaCte.MontoActual
+EndScan
+
+If Eof() And (Not Bof())
+	lnMontoAPAgar = lnMontoAPAgar + lnAuxMonto
+	If lnMontoAPAgar <= 0 and Vartype(lnAntNroRaiz) = 'N'
+		Update CtaCte Set Seleccion = 1 WHERE CtaCte.IdNroRaiz = lnAntNroRaiz
+	EndIf
+EndIf
+
+Thisform.CalcularSubtotal()
+Go Top In CtaCte
+
+This.chkAnticipos.MarcarTodas()
+This.chkDocumentos.MarcarTodas()
+
+ENDPROC
+PROCEDURE calcularsubtotal
+Local lnAuxSubtotal1, lnAuxSubtotal2, lnAuxSubtotal3
+Local lnRecNoOPDoc, lnRecNoAnticipo, lnRecNoCtaCte
+
+lnSubtotal = 0
+
+lnRecNoOPDoc = Iif(Eof("OPDocAPagar"), Recno("OPDocAPagar")-1, Recno("tmp_Anticipo"))
+lnRecNoAnticipo = Iif(Eof("tmp_Anticipo"), Recno("tmp_Anticipo")-1, Recno("tmp_Anticipo"))
+lnRecNoCtaCte = Iif(Eof("CtaCte"), Recno("CtaCte")-1, Recno("CtaCte"))
+
+Go Top In OPDocAPagar
+Go Top In tmp_Anticipo
+Go Top In CtaCte
+
+Calculate SUM(MontoActual) To lnAuxSubtotal1 In OPDocAPagar
+Calculate SUM(MontoActual) For tmp_Anticipo.Seleccion = 1 To lnAuxSubtotal2 In tmp_Anticipo
+Calculate SUM(MontoActual) For CtaCte.Seleccion = 1 To lnAuxSubtotal3 In CtaCte
+
+Thisform.txtsubTotal.Value = lnAuxSubtotal1 + lnAuxSubtotal2 + lnAuxSubtotal3
+Thisform.txtsubTotal.Refresh
+
+Thisform.txtSubTotSeleccionado.Value = lnAuxSubtotal2 + lnAuxSubtotal3
+Thisform.txtSubTotSeleccionado.Refresh
+
+If lnRecNoOPDoc > 0
+	Go lnRecNoOPDoc In OPDocAPagar
+EndIf
+If lnRecNoAnticipo > 0
+	Go lnRecNoAnticipo In tmp_Anticipo
+EndIf
+If lnRecNoCtaCte > 0
+	Go lnRecNoCtaCte In CtaCte
+EndIf
+
+
+ENDPROC
+PROCEDURE cmdCerrar.Click
+ThisForm.Cancelo = .T.
+DoDefault()
+ENDPROC
+PROCEDURE cntBot.Click
+
+
+
+ENDPROC
+PROCEDURE cntBot.cmdSeleccionar.Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local llPrimeraVez
+llPrimeraVez = Empty( Thisform.FechaVencimiento )
+
+Select CtaCte
+Scan For Seleccion = 1
+*!*	Calcular la fecha maxima de Vencimiento
+*!*	Solo utilizada para calcular el primer lote
+	If llPrimeraVez
+		Thisform.FechaVencimiento = Iif( CtaCte.FhVto > Thisform.FechaVencimiento, CtaCte.FhVto , Thisform.FechaVencimiento )
+	Endif
+
+	*-- Notas de debito Disco, OPA, Notas de Crédito Proveedor
+	If CtaCte.IdTipoCompInt = 8 or	CtaCte.IdTipoCompInt = 38 ;
+					or CtaCte.IdTipoCompInt = 40
+					
+		*-- Borro el doc. marcado en del cursor de log de auditoria
+		Delete From OPDocDesmarca ;
+		 where  IdTipoComp = CtaCte.IdTipoCompInt and Idb = CtaCte.IdbCompInt ;
+		 and IdMov = CtaCte.IdMovInt
+	EndIf
+
+	Replace CtaCteOriginal.Seleccion With 1				;
+		For CtaCteOriginal.IdNroRaiz = CtaCte.IdNroRaiz	;
+		in CtaCteOriginal
+
+	Thisform.Insertar_enOP("CtaCte")
+Endscan
+
+Select tmp_anticipo
+Scan For Seleccion = 1
+*!*	No hay que tener el cuenta las OPAs!
+*	If llPrimeraVez
+*		Thisform.FechaVencimiento = Iif( tmp_anticipo.FhVto > Thisform.FechaVencimiento, tmp_anticipo.FhVto , Thisform.FechaVencimiento )
+*	Endif
+
+	*-- Notas de debito Disco, OPA, Notas de Crédito Proveedor
+	If tmp_anticipo.IdTipoCompInt = 8 or tmp_anticipo.IdTipoCompInt = 38 ;
+					or tmp_anticipo.IdTipoCompInt = 40
+
+		*-- Borro el doc. marcado en del cursor de log de auditoria
+		Delete From OPDocDesmarca ;
+		 where  IdTipoComp = tmp_anticipo.IdTipoCompInt and Idb = tmp_anticipo.IdbCompInt ;
+		 and IdMov = tmp_anticipo.IdMovInt
+
+	EndIf
+	
+	Replace CtaCteOriginal.Seleccion With 1						;
+		For CtaCteOriginal.IdNroRaiz = tmp_anticipo.IdNroRaiz	;
+		in CtaCteOriginal
+
+	Thisform.Insertar_enOP("tmp_anticipo")
+Endscan
+
+
+ENDPROC
+PROCEDURE fechavencimientodoc
+Lparameters tdFechaCtaCte, tnIdTipoComp
+******************************************************************************
+* Devuelve la fecha de vencimiento del documento a pagar que debe
+* considerar la OP.
+* Para los documentos con los que se paga, debe considerar los días financieros
+* Para los documentos que se pagan, no
+******************************************************************************
+If InList(tnIdTipoComp,TIPOCOMP_FACTURA, TIPOCOMP_NCEMPRESA, TIPOCOMP_NDPROVEEDOR)
+
+*-- Modificado el 09/06/2006 los Dias financieros no se tienen en cuenta al generar la OP. Forman parte de la FhVto de los BP.
+*--	Return tdFechaCtaCte + Nvl(AuxFormaPago.DiasFinancieros, 0)
+	
+	Return tdFechaCtaCte
+
+Else
+	Return tdFechaCtaCte
+Endif
+
+
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column10.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column2.MouseWheel
+LPARAMETERS nDirection, nShift, nXCoord, nYCoord
+	
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column3.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column4.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column5.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column6.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column7.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column8.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column9.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "CtaCte"
+	.ReadOnly			= .F.
+
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1				&& Check de Seleccion
+				lcCtrSrc = "Seleccion"
+			Case lnCount = 2				&& Tipo
+				lcCtrSrc = "Descrip3_Tipo"
+			Case lnCount = 3				&& Numero
+				lcCtrSrc = "NroCompExt"
+			Case lnCount = 4				&& Secuencia
+				lcCtrSrc = "Secuencia"
+			Case lnCount = 5				&& CC
+				lcCtrSrc = "CC"
+			Case lnCount = 6				&& fh Ingreso
+				* Modificado 14/04/2003 por Esteban Martínez
+				* Rollback 02/05/2003 por Esteban Martínez
+				lcCtrSrc = "FhGener"
+				* lcCtrSrc = "FhImpCont"
+			Case lnCount = 7				&& fh Venc.
+				lcCtrSrc = "FhVto"
+			Case lnCount = 8				&& Saldo
+				lcCtrSrc = "MontoActual"
+			Case lnCount = 9				&& Monto s/imp
+				lcCtrSrc = "MontoNeto"
+			Case lnCount = 10			&& Impuestos
+				lcCtrSrc = "Impuestos"
+			Case lnCount = 11				&& Total
+				lcCtrSrc = "MontoActual"
+			Case lnCount = 12
+				lcCtrSrc = "Descrip_Tipo"
+			Case lnCount = 13				&& Division del Comprobante
+				lcCtrSrc = "Division"	
+		Endcase
+		If Not Empty( lcCtrSrc )
+			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+		Endif
+		.Columns( lnCount ).ControlSource	= lcCtrSrc
+		.Columns( lnCount ).ReadOnly		= ( lnCount <> 1 )
+		.Columns( lnCount ).Sparse			= ( lnCount <> 1 )
+		If Inlist( lnCount, 8, 9, 10, 11 ) then
+			.Columns( lnCount ).InputMask	= "999999999999.99"
+		Endif
+	Next lnCount
+	.Refresh()
+Endwith
+
+ENDPROC
+PROCEDURE inicializarseleccion
+Local lsCursor
+*-- Primero pongo todas en cero
+Update CtaCte Set Seleccion = 0
+
+*-- Solo selecciono las Notas de Debito Empresa y las Notas de Credito Proveedor
+*-- 20/10/2005 Se seleccionan además las Facturas a Terceros.
+
+Update CtaCte Set Seleccion = 1 ;
+Where (IdTipoCompInt = TIPOCOMP_NDEMPRESA And IdNro = idNroRaiz) ;
+	Or (IdTipoCompInt = TIPOCOMP_NCPROVEEDOR And IdNro = idNroRaiz) ;
+	Or (IdTipoCompInt = TIPOCOMP_FACTERCEROS And IdNro = idNroRaiz)
+
+*-- Selecciono los comprobantes asociados a las Notas de Debito Empresa
+*-- y las Notas de Credito Proveedor
+lsCursor = Select()
+
+Select IdNro From CtaCte Where Seleccion = 1 Into Cursor Aux_Seleccion
+
+Select Aux_Seleccion
+Scan
+	Update CtaCte Set CtaCte.Seleccion = 1 Where CtaCte.IdNroRaiz = Aux_Seleccion.IdNro
+Endscan
+
+USE in Aux_Seleccion
+Select(lsCursor)
+
+*-- Selecciono los Anticipos
+Update tmp_anticipo set seleccion = 1
+
+ENDPROC
+PROCEDURE insertar_enop
+Lparameters pcTablaOrigen
+
+If Empty(pcTablaOrigen) Or Isnull(pcTablaOrigen)
+	Return .F.
+Endif
+
+Insert Into OPDocAPagar (				;
+	IdTipoComp						,;
+	IdTipoCompExt					,;
+	NroCompExt						,;
+	Descrip3_Tipo					,;
+	CC								,;
+	IdRegion						,;
+	Idb								,;
+	IdMov							,;
+	FhGener							,;
+	FhVto							,;
+	idNro							,;
+	idNroRaiz						,;
+	TS								,;
+	MontoActual						,;
+	MontoNeto						,;
+	Impuestos						,;
+	Monto 							,;
+	Descrip_Tipo 					,;
+	FhImpCont 						,;
+	Idp								,;
+	Division						);
+	values (							;
+	&pcTablaOrigen..IdTipoCompInt	,;
+	&pcTablaOrigen..IdTipoCompExt	,;
+	&pcTablaOrigen..NroCompExt		,;
+	&pcTablaOrigen..Descrip3_Tipo	,;
+	&pcTablaOrigen..CC				,;
+	&pcTablaOrigen..IdRegion		,;
+	&pcTablaOrigen..IdbCompInt		,;
+	&pcTablaOrigen..IdMovInt		,;
+	&pcTablaOrigen..FhGener			,;
+	&pcTablaOrigen..FhVto			,;
+	&pcTablaOrigen..idNro			,;
+	&pcTablaOrigen..idNroRaiz		,;
+	&pcTablaOrigen..TS				,;
+	&pcTablaOrigen..MontoActual		,;
+	&pcTablaOrigen..MontoNeto		,;
+	&pcTablaOrigen..Impuestos		,;
+	&pcTablaOrigen..MontoBruto		,;
+	&pcTablaOrigen..Descrip_Tipo	,;
+	&pcTablaOrigen..FhImpCont 		,;
+	&pcTablaOrigen..Idp		 		,;
+	&pcTablaOrigen..Division 		)
+
+
+
+ENDPROC
+PROCEDURE llamaropa
+Parameters tcAccion
+
+If Empty(tcAccion)
+	Return .F.
+Endif
+Local lcFormDat, lcNacionalRegional, lnIdB, lnIdPago
+lcFormDat			= "Forms\AnticipoOP"
+lnIdB				= tmp_anticipo.IdBCompInt
+lnIdPago			= tmp_anticipo.idMovInt
+lcNacionalRegional	= "R"
+
+With Thisform
+	If Type("goPresentador") != "O"
+		Local lcAccion, lcNacionalRegional, lcFormDat
+		lcFormDat			= lcFormDat
+		lcAccion			= tcAccion
+
+		Do Form (.FormDat) With lcAccion, lcNacionalRegional, Null, Null, Null, lnIdB, lnIdPago
+	Else
+		Private pcAccion, pcFormDat, pcNacionalRegional, pnIdB, pnIdPago
+		pcFormDat			= lcFormDat
+		pcAccion			= tcAccion
+		pcNacionalRegional	= lcNacionalRegional
+		pnIdB				= lnIdB
+		pnIdPago			= lnIdPago
+
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With pcAccion, pcNacionalRegional, null, null, null, pnIdB, pnIdPago], Thisform, .T.)
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE mostrarcheckgrilla
+*------------------------------------------------------------------------
+* Funcion llamada en la propiedad DynamicCurrentControl de la columna 1,
+* sirve para habilitar/deshabilitar y mostrar o no el checkbox
+*------------------------------------------------------------------------
+Return Iif(CtaCte.IdNroRaiz = CtaCte.IdNro, ;
+		Iif(InList(CtaCte.IdTipoCompInt, TIPOCOMP_NDEMPRESA, TIPOCOMP_NCPROVEEDOR, TIPOCOMP_FACTERCEROS), ;
+		Iif(Thisform.NdNcPermisos, 'chkSeleccion', 'chkDisabled'), 'chkSeleccion'), 'Text1')
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+fechavencimiento
+cancelo
+montocupo
+fechacupo
+ndncpermisos
+opapermisos
+*insertar_enop 
+*llamaropa 
+*fechavencimientodoc 
+*calcularsubtotal 
+*inicializarseleccion 
+*calcularcupo 
+*mostrarcheckgrilla 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME11RPKZ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDocAPagar
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 84
+Left = 9
+Width = 693
+Height = 173
+ZOrderSet = 0
+pccaption = Documentos a Pagar
+Name = "cntDocAPagar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROB4
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntProveedor
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 12
+Left = 192
+Width = 432
+Height = 60
+ZOrderSet = 5
+pccaption = Proveedor
+Name = "cntProveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROB5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtProveedor
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 67
+ReadOnly = .T.
+Top = 10
+Width = 60
+Name = "txtProveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROB6
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRazonSocial
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 216
+ReadOnly = .T.
+Top = 10
+Width = 204
+Name = "txtRazonSocial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBE
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCuit
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Enabled = .F.
+Left = 321
+ReadOnly = .T.
+Top = 33
+Name = "txtCuit"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBF
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtGrupoPago
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 66
+ReadOnly = .T.
+Top = 33
+Width = 204
+Name = "txtGrupoPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblProveedor
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Caption = "Proveedor:"
+Left = 10
+Top = 11
+Name = "lblProveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRazonSocial
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Caption = "Razón Social:"
+Left = 148
+Top = 11
+Name = "lblRazonSocial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBI
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblCuit
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = "xxxx"
+Height = 15
+Left = 275
+Top = 34
+Width = 43
+Name = "LblCuit"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblGrupoPago
+[PARENT] frmOPSelDocAPagar.cntProveedor
+[START PROPERTIES]
+Caption = "Grupo:"
+Left = 31
+Top = 34
+Name = "lblGrupoPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MF0XY21J
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpresaRegion
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 168
+Height = 60
+pccaption = Empresa
+Name = "cntEmpresaRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MF0XY21K
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtEmpresa
+[PARENT] frmOPSelDocAPagar.cntEmpresaRegion
+[START PROPERTIES]
+Enabled = .F.
+Left = 57
+Top = 9
+ZOrderSet = 6
+Name = "txtEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MF0XY21L
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRegion
+[PARENT] frmOPSelDocAPagar.cntEmpresaRegion
+[START PROPERTIES]
+Enabled = .F.
+Left = 57
+Top = 33
+ZOrderSet = 7
+Name = "txtRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MF0XY21T
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] frmOPSelDocAPagar.cntEmpresaRegion
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 10
+Top = 9
+ZOrderSet = 8
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MF0XY21U
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegion
+[PARENT] frmOPSelDocAPagar.cntEmpresaRegion
+[START PROPERTIES]
+Caption = "Región:"
+Left = 18
+Top = 33
+ZOrderSet = 9
+Name = "lblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O70XFSTZ
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkDocumentos
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 259
+Left = 19
+campo = Seleccion
+alias = CtaCte
+Name = "chkDocumentos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-------------------------------------------------------------------------------------
+* Este metodo esta sobreescrito para poder controlar los accesos sobre
+* las Notas de Debito y las Notas de Credito Proveedor, si no se tiene acceso
+* hay que dejar siempre marcados a estos comprobantes
+*-------------------------------------------------------------------------------------
+Local lnPos, lnValor, lcCursor
+
+If (Type('ThisForm.cntBot.cmdEliminar') = 'O')
+	ThisForm.cntBot.cmdEliminar.Enabled = .T.
+EndIf
+If Empty(This.alias)
+	ThisForm.ErrWarning('Falta Asignar la propiedad Alias al Check marcar todas' , 1)
+	Thisform.LockScreen = .F.
+	Return .F.
+EndIf
+Select (This.alias)
+lnPos = Iif(Eof(), NULL, Recno())
+
+If Empty(This.campo)
+	ThisForm.ErrWarning('Falta Asignar la propiedad Campo al Check marcar todas' , 2)
+	Thisform.LockScreen = .F.
+	Return .F.
+EndIf
+lcCampo = This.campo
+If Thisform.NdNcpermisos
+	*--De acuerdo a si el valor es de Tipo logico o Numerico pone un 1 o un 0 en el cursor.
+	lnValor = This.Value
+	IF TYPE("lnValor") != "N"
+		lnValor = Iif(This.Value = .T., 1, 0)
+	Else
+		lnValor = This.Value
+	EndIf
+	Update (This.Alias) ;
+		Set &lcCampo = lnValor
+Else
+	lcCursor = Select()
+
+	Select IdNro, IdNroRaiz, Seleccion From CtaCte ;
+	Where (Not ((IdTipoCompInt = TIPOCOMP_NDEMPRESA And IdNro = idNroRaiz) ;
+		Or (IdTipoCompInt = TIPOCOMP_NCPROVEEDOR And IdNro = idNroRaiz) ;
+		Or (IdTipoCompInt = TIPOCOMP_FACTERCEROS And IdNro = idNroRaiz))) ;
+		And IdNro = idNroRaiz ;
+	Into Cursor Aux_Seleccion
+
+	Select Aux_Seleccion
+	Go top
+	*--De acuerdo al primer valor de los registros que voy a modificar decido que valor ponerle
+	*--Si el valor es de Tipo logico o Numerico pone un 1 o un 0 en el cursor.
+	IF TYPE("Aux_Seleccion.Seleccion") != "N"
+		lnValor = Iif(Aux_Seleccion.Seleccion = .T., 0, 1)
+	Else
+		lnValor = Iif(Aux_Seleccion.Seleccion = 0, 1, 0)
+	EndIf
+	
+	Scan
+		Update CtaCte Set CtaCte.Seleccion = lnValor Where CtaCte.IdNroRaiz = Aux_Seleccion.IdNro
+	Endscan
+
+	USE in Aux_Seleccion
+	Select(lcCursor)
+EndIf
+
+If !IsNull(lnPos) Then
+	Go lnPos
+Else
+	Go bottom
+EndIf
+
+This.marcartodas()
+Thisform.calcularsubtotal()
+
+Thisform.LockScreen = .F.
+ENDPROC
+PROCEDURE InteractiveChange
+Thisform.LockScreen = .T.
+
+If Not DoDefault()
+	Return .F.
+	Thisform.LockScreen = .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O70XFSU9
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkAnticipos
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 390
+Left = 85
+campo = Seleccion
+alias = tmp_anticipo
+Name = "chkAnticipos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.calcularsubtotal()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNT
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntAnticipos
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 280
+Left = 72
+Width = 564
+Height = 108
+ZOrderSet = 10
+pccaption = Anticipos
+Name = "cntAnticipos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNU
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] GridAnticipos
+[PARENT] frmOPSelDocAPagar.cntAnticipos
+[START PROPERTIES]
+ColumnCount = 9
+Height = 95
+Left = 12
+Panel = 1
+ReadOnly = .F.
+RecordSource = ""
+RecordSourceType = 1
+ScrollBars = 3
+Top = 6
+Width = 540
+Name = "GridAnticipos"
+Column1.ControlSource = ""
+Column1.Width = 17
+Column1.ReadOnly = .F.
+Column1.Sparse = .F.
+Column1.Name = "Column1"
+Column2.ControlSource = ""
+Column2.Width = 38
+Column2.ReadOnly = .F.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.Width = 65
+Column3.ReadOnly = .F.
+Column3.Name = "Column3"
+Column4.ColumnOrder = 4
+Column4.ControlSource = ""
+Column4.Width = 22
+Column4.ReadOnly = .F.
+Column4.Name = "Column4"
+Column5.ColumnOrder = 6
+Column5.ControlSource = ""
+Column5.Width = 74
+Column5.ReadOnly = .F.
+Column5.Name = "Column5"
+Column6.ColumnOrder = 7
+Column6.ControlSource = ""
+Column6.ReadOnly = .F.
+Column6.Name = "Column6"
+Column7.ColumnOrder = 8
+Column7.ControlSource = ""
+Column7.ReadOnly = .F.
+Column7.Name = "Column7"
+Column8.ColumnOrder = 9
+Column8.Width = 125
+Column8.ReadOnly = .F.
+Column8.Name = "Column8"
+Column9.ColumnOrder = 5
+Column9.Width = 22
+Column9.ReadOnly = .F.
+Column9.Name = "Column9"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column2.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column3.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column4.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column5.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column6.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column7.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column8.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local lcCtrSrc
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "tmp_anticipo"
+	.ReadOnly			= .F.
+
+*!*		For lnCount = 1 To .ColumnCount
+*!*			Do Case
+*!*				Case lnCount = 1
+*!*					lcCtrSrc = "Seleccion"
+*!*				Case lnCount = 2
+*!*					lcCtrSrc = "IdTipoCompInt"
+*!*				Case lnCount = 3
+*!*					lcCtrSrc = "IdbCompInt"
+*!*				Case lnCount = 4
+*!*					lcCtrSrc = "IdMovInt"
+*!*				Case lnCount = 5
+*!*					lcCtrSrc = "FhGener"
+*!*				Case lnCount = 6
+*!*					lcCtrSrc = "FhVto"
+*!*				Case lnCount = 7
+*!*					lcCtrSrc = "MontoNeto"
+*!*			Endcase
+*!*			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+*!*			.Columns( lnCount ).ControlSource	= lcCtrSrc
+*!*			.Columns( lnCount ).ReadOnly		= ( lnCount <> 1 )
+*!*			.Columns( lnCount ).Sparse			= ( lnCount <> 1 )
+*!*			If lnCount = 7 then
+*!*				.Columns( lnCount ).InputMask	= "999999999999.99"
+*!*			Endif
+
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1				&& Check de Seleccion
+				lcCtrSrc = "Seleccion"
+			Case lnCount = 2				&& Tipo
+				lcCtrSrc = "Descrip3_Tipo"
+			Case lnCount = 3				&& Numero
+				lcCtrSrc = "IdMovInt"
+			Case lnCount = 4				&& CC
+				lcCtrSrc = "CC"
+			Case lnCount = 5				&& fh Pago
+				lcCtrSrc = ""
+			Case lnCount = 6				&& fh Vto.
+				lcCtrSrc = "FhVto"
+			Case lnCount = 7				&& fh Ingreso
+				lcCtrSrc = "FhGener"
+			Case lnCount = 8				&& Monto pendiente
+				lcCtrSrc = "MontoActual"
+		Endcase
+		If Not Empty( lcCtrSrc )
+			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+		Endif
+		.Columns( lnCount ).ControlSource	= lcCtrSrc
+		.Columns( lnCount ).ReadOnly		= ( lnCount <> 1 )
+		.Columns( lnCount ).Sparse			= ( lnCount <> 1 )
+		If Inlist(lnCount, 8) then
+			.Columns( lnCount ).InputMask	= "999999999999.99"
+		Endif
+	Next lnCount
+
+	.Refresh
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNW
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column1
+[START PROPERTIES]
+Top = 395
+Left = 422
+Caption = ""
+ReadOnly = .F.
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+This.Valid
+
+ENDPROC
+PROCEDURE Valid
+Thisform.chkAnticipos.marcartodas()
+Thisform.Calcularsubtotal()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNX
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column2
+[START PROPERTIES]
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNY
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNZ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column3
+[START PROPERTIES]
+Caption = "Nro"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO0
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO1
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column4
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO2
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO3
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column5
+[START PROPERTIES]
+Caption = "Fh Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column6
+[START PROPERTIES]
+Caption = "Fh Vto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MJ10KT70
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column7
+[START PROPERTIES]
+Caption = "Fh Ingreso"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MJ10KT71
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MQ0UNN9S
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column8
+[START PROPERTIES]
+Caption = "Monto Pendiente"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MQ0UNN9T
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12F0QI1RV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column9
+[START PROPERTIES]
+Caption = "Div"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12F0QI1RW
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.cntAnticipos.GridAnticipos.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0LHONZ
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSubTotal
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Alignment = 3
+Value = 0.00
+Enabled = .F.
+Format = ""
+InputMask = "999999999999.99"
+Left = 596
+TabIndex = 24
+Top = 421
+ZOrderSet = 16
+Name = "txtSubTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0LHOO0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubtotal
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Caption = "SubTotal a Pagar:"
+Left = 505
+Top = 422
+TabIndex = 23
+ZOrderSet = 12
+Name = "lblSubtotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RO0QI1V6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubTotSeleccionado
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Caption = "SubTotal Seleccionado:"
+Left = 479
+Top = 398
+TabIndex = 23
+ZOrderSet = 12
+Name = "lblSubTotSeleccionado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RO0PHW01
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCupo
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Top = 417
+Left = 12
+Picture = ..\media\b_cupo_u.jpg
+DownPicture = ..\media\b_cupo_over_u.jpg
+DisabledPicture = ..\media\b_cupo_off_u.jpg
+pnkeycode = 22
+Name = "cmdCupo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lcFormDat, llRetorno
+lcFormDat = "Forms\OpCupo"
+
+If Type("goPresentador") != "O"
+	Do Form (lcFormDat) With Thisform To llRetorno
+Else
+	Private pcFormDat, poFormPadre
+	pcFormDat = lcFormDat
+	poFormPadre = Thisform
+	llRetorno = goPresentador.EjecutarFormulario([Do Form (pcFormDat) With poFormPadre ], Thisform, .T.)
+EndIf
+
+If llRetorno
+	Thisform.CalcularCupo()
+EndIf
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RO0QI1V5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSubTotSeleccionado
+[PARENT] frmOPSelDocAPagar
+[START PROPERTIES]
+Alignment = 3
+Value = 0.00
+Enabled = .F.
+Format = ""
+InputMask = "999999999999.99"
+Left = 596
+TabIndex = 24
+Top = 398
+ZOrderSet = 16
+Name = "txtSubTotSeleccionado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0LHOO0
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+*this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME11RPKZ
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkSeleccion
+[PARENT] frmOPSelDocAPagar.grdSelec.Column1
+[START PROPERTIES]
+Top = 395
+Left = 422
+Caption = ""
+ReadOnly = .F.
+Name = "chkSeleccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+this.Valid()
+
+ENDPROC
+PROCEDURE Valid
+Local lnIdTipoCompRaiz, lnIdbCompRaiz, lnIdMovRaiz, lnSeleccion, lnRec
+
+Select CtaCte
+lnRec = Iif(Eof("CtaCte"), Recno("CtaCte")-1, Recno("CtaCte"))
+lnIdNroRaiz	= CtaCte.IdNroRaiz
+lnSeleccion			= CtaCte.Seleccion &&Valor de la seleccion actual
+
+Update CtaCte Set seleccion = lnSeleccion	;
+	where CtaCte.IdNroRaiz = lnIdNroRaiz
+Goto lnRec In CtaCte
+Thisform.grdSelec.Refresh
+
+Thisform.chkdocumentos.marcartodas()
+Thisform.Calcularsubtotal()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROB4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column1
+[START PROPERTIES]
+Height = 10
+Left = 60
+Top = 408
+Visible = .F.
+Width = 10
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T60PPMZ9
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkDisabled
+[PARENT] frmOPSelDocAPagar.grdSelec.Column1
+[START PROPERTIES]
+Top = 300
+Left = 12
+Caption = ""
+Enabled = .F.
+Name = "chkDisabled"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROB5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROB6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBE
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Nro"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBF
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBG
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column4
+[START PROPERTIES]
+Caption = "Secuencia"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBI
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column5
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0RROBJ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNT
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column6
+[START PROPERTIES]
+Caption = "Fh Ingreso"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNU
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column7
+[START PROPERTIES]
+Caption = "Fh Venc."
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNW
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNX
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column8
+[START PROPERTIES]
+Caption = "A Pagar"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNY
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QNZ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column9
+[START PROPERTIES]
+Caption = "Monto s/imp."
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+this.Parent.Parent.ordenar( this.Parent )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME104QO0
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MQ0S330Q
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column10
+[START PROPERTIES]
+Caption = "Impuestos"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MQ0S330R
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50UVTGA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column11
+[START PROPERTIES]
+Caption = "Total"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50UVTGB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column11
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PK0XPZIG
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column12
+[START PROPERTIES]
+Caption = "Comprobante"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PK0XPZIH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column12
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12F0QBHGX
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column13
+[START PROPERTIES]
+Caption = "Div"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12F0QBHGY
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmOPSelDocAPagar.grdSelec.Column13
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.hfÓRm<5 ..\generalint\libs\strings.hnÔ„m<5 ..\libs\pagos.hvÕSm<5[END RESERVED1]
+[EOF]

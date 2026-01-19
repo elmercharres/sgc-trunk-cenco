@@ -1,0 +1,1106 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HC0QBA2L
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 0
+Left = 0
+Width = 0
+Height = 0
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HC0QBA2M
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmrepdiapago
+[START PROPERTIES]
+DataSession = 1
+Top = 3
+Left = 17
+Height = 501
+Width = 597
+DoCreate = .T.
+Caption = "Reporte Días de Pago Proveedor"
+acciondefault = FAC_Reportes_Consulta
+accionform = FAC_Reportes_Consulta
+Name = "frmrepdiapago"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.ZOrderSet = 4
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*-- Datos combos Empresa / Región
+Thisform.ccontrep.ccontSel.ccboempresaregion1.invocarproxy()
+
+
+
+
+ENDPROC
+PROCEDURE exportar
+*-- Exportar Datos
+SELECT IdEmpresa, DesEmp, IdRegion, DesReg, CodigoProv, RazonSocial, Cuit, VAL(Sector) as Sector, DesSector, ;
+		VAL(Seccion) as Seccion, DesSeccion, CC, DesCC, FhImpContable, FhVto, PlazoReal, Participacion, PromedioDias, Monto ;
+FROM RptDiaPagoDatos ;
+INTO CURSOR Exportar
+
+
+
+
+
+														
+														
+
+
+ENDPROC
+PROCEDURE limpiar
+
+WITH Thisform.ccontrep.Ccontsel
+	.Ccboempresaregion1.cboEmpresa.Value = 0
+	.Ccboempresaregion1.cboRegion.Value = 0
+	.Ccontainer1.Cdatepickerfhdesde.txtDate.Value = {//}
+	.Ccontainer1.Cdatepickerfhhasta.txtDate.Value = {//}
+	.CoptFhPagoFhImpCont.Value = 1
+	.CoptProveedor.Value = 1
+	.cmdProv.Enabled = .F.
+	.lblTieneProv.Visible = .F.
+	.CoptSectorSeccion.Value = 1
+	.cmdSS.Enabled = .F.
+	.lblTieneSS.Visible = .F.
+	.CoptCC.Value = 1
+	.cmdCC.Enabled = .F.
+	.lblTieneCC.Visible = .F.
+ENDWITH
+
+ThisForm.Ccontrep.CoptSeleccion.Value = 1
+ThisForm.botonerarpt.Cmdoptions1.Enabled = .F.
+
+If Used('ResultaProv')
+	USE in ResultaProv
+EndIf
+
+If Used('ResSectSe')
+	USE in ResSectSe
+EndIf
+
+If Used('ResultaCC')
+	USE in ResultaCC
+EndIf
+
+ThisForm.Validacion()
+
+
+ENDPROC
+PROCEDURE preparardatos
+Local lnIdEmpresa, lnIdRegion, ldFhDesde, ldFhHasta, lcTipoFecha, ;
+		lcTipoProv, lcxmlProv, lcTagProv, lcTipoSS, lcxmlSS, lcTagSS, lcTipoCC, lcXmlCC, lcTagCC, lcTipoAgrup
+
+Local loRes
+loRes = CreateObject('CRes')
+
+If Used("RptDiaPagoDatosOut")
+	Use in RptDiaPagoDatosOut
+EndIf
+Sys(1104)
+
+Thisform.MousePointer = 11
+Wait Window "Cargando Reporte " Nowait
+
+*-- Parametros a pasar
+lnIdEmpresa = Thisform.ccontrep.ccontsel.Ccboempresaregion1.cboEmpresa.Value
+lnIdRegion  = IIF(Thisform.ccontrep.ccontsel.Ccboempresaregion1.cboregion.Value=999,0,;
+					Thisform.ccontrep.ccontsel.Ccboempresaregion1.cboregion.Value)
+ldFhDesde 	= Thisform.ccontrep.ccontsel.Ccontainer1.Cdatepickerfhdesde.txtDate.Value
+ldFhHasta 	= Thisform.ccontrep.ccontsel.Ccontainer1.cdatepickerfhhasta.txtDate.Value
+lcTipoFecha	= IIF(Thisform.ccontrep.ccontsel.coptFhPagoFhImpCont.Value = 1, "V", "I")
+lcTipoProv	= IIF(ThisForm.Ccontrep.Ccontsel.CoptProveedor.Value = 1, "T", "R")
+lcxmlProv	= '<LosProv></LosProv>'
+lcTagProv	= 'LosProv'	
+lcTipoSS	= IIF(ThisForm.Ccontrep.Ccontsel.CoptSectorSeccion.Value = 1, "T", "R")
+lcxmlSS		= '<LosSS></LosSS>'
+lcTagSS		= 'LosSS'
+lcTipoCC	=  IIF(ThisForm.Ccontrep.Ccontsel.CoptCC.Value = 1, "T", "R")
+lcXmlCC		= '<LosCC></LosCC>'
+lcTagCC		= 'LosCC'
+lcTipoAgrup = IIF(ThisForm.Ccontrep.CoptSeleccion.Value = 1, "E", ;
+					IIF(ThisForm.Ccontrep.CoptSeleccion.Value = 2, "P", ;
+					IIF(ThisForm.Ccontrep.CoptSeleccion.Value = 3, "S", "C")))
+
+
+*-- Si es por rango de Proveedores
+IF ThisForm.Ccontrep.Ccontsel.CoptProveedor.Value <> 1
+	IF USED('ResultaProv')
+		SELECT DISTINCT Idp as Idp ;
+		FROM ResultaProv ;
+		WHERE Idp <> 0 ;
+		INTO CURSOR LosProv
+		
+		*-- Xml Idp
+		loRes.AddCursor('LosProv')
+		loRes.ReqFormats = 'TS.ATT'
+		lcxmlProv = loRes.Save('LosProv')
+		lcTagProv = 'LosProv'
+		loRes.Reset
+		
+		IF USED('LosProv')
+			USE IN LosProv
+		ENDIF
+	ENDIF
+ENDIF
+
+*-- Si es por rango de Sector / Seccion
+IF ThisForm.Ccontrep.Ccontsel.CoptSectorSeccion.Value <> 1
+	IF USED('ResSectSe')
+		SELECT DISTINCT INT(VAL(Sectord)) as SS ;
+		FROM ResSectSe ;
+		WHERE IdSeccion <> 0 ;
+		INTO CURSOR LosSS
+		
+		*-- Xml SS
+		loRes.AddCursor('LosSS')
+		loRes.ReqFormats = 'TS.ATT'
+		lcxmlSS = loRes.Save('LosSS')
+		lcTagSS = 'LosSS'
+		loRes.Reset
+		
+		IF USED('LosSS')
+			USE IN LosSS
+		ENDIF
+	ENDIF
+ENDIF
+
+*-- Si es por rango de CC
+IF ThisForm.Ccontrep.Ccontsel.CoptCC.Value <> 1
+	IF USED('ResultaCC')
+		SELECT DISTINCT Idb as Idb ;
+		FROM ResultaCC ;
+		WHERE Idb <> 0 ;
+		INTO CURSOR LosCC
+	
+		*-- Xml Idb
+		loRes.AddCursor('LosCC')
+		loRes.ReqFormats = 'TS.ATT'
+		lcXmlCC = loRes.Save('LosCC')
+		lcTagCC = 'LosCC'
+		loRes.Reset
+		
+		IF USED('LosCC')
+			USE IN LosCC
+		ENDIF	
+	ENDIF
+ENDIF
+
+
+*-- Invoco el servicio que busca los datos y agrupa según selección
+ThisForm.ResDatos.Reset
+ThisForm.ResDatos.CreateFromStruct()
+ThisForm.pxyDatos.Invocar(ThisForm.ResDatos,"PrepararDatosListar", lnIdEmpresa, lnIdRegion, ldFhDesde, ldFhHasta, lcTipoFecha, ;
+							lcTipoProv, lcxmlProv, lcTagProv, lcTipoSS, lcxmlSS, lcTagSS, lcTipoCC, lcXmlCC, lcTagCC, lcTipoAgrup)
+
+IF  !Empty(ThisForm.pxyDatos.Err.Value)
+	IF ThisForm.pxyDatos.Err.Msg = "No se han encontrado datos"
+		GoPresentador.Mensaje("No se han encontrado datos",MB_OK+Mb_IconExclamation+MB_def2,INFORMA)
+		ThisForm.Err.SetFrom(ThisForm.pxyDatos.Err)
+		ThisForm.MousePointer = 0
+		Wait Clear
+		Return .F.
+	ELSE
+		ThisForm.Err.SetFrom(ThisForm.pxyDatos.Err)
+		Thisform.ErrWarning()
+		Return Null
+	ENDIF
+ENDIF
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+Return ThisForm.ResDatos
+
+
+ENDPROC
+PROCEDURE validacion
+*-- Prendo/Apago Botonera de Impresion segun datos obligatorios
+Thisform.MousePointer = 11
+Wait Window "Procesando..." Nowait
+Thisform.Enabled=.F.
+
+
+If !Empty(Thisform.ccontrep.ccontsel.Ccboempresaregion1.cboEmpresa.Value)	And ;
+	!Empty(Thisform.ccontrep.ccontsel.Ccboempresaregion1.cboRegion.Value)	And ;
+	!IsNull(Thisform.ccontrep.ccontsel.Ccboempresaregion1.cboRegion.Value) And ;
+	!Empty(Thisform.ccontrep.ccontsel.ccontainer1.Cdatepickerfhdesde.txtDate.Value) And ;	
+	!Empty(Thisform.ccontrep.ccontsel.ccontainer1.cdatepickerfhhasta.txtDate.Value)
+
+	Thisform.botonerarpt.cmdoptions1.Enabled = .T.
+
+	IF Thisform.ccontrep.ccontsel.coptProveedor.Value <> 1 AND NOT Thisform.ccontrep.ccontsel.lblTieneProv.Visible
+		Thisform.botonerarpt.cmdoptions1.Enabled = .F.
+	ENDIF
+
+	IF Thisform.ccontrep.ccontsel.coptSectorSeccion.Value <> 1 AND NOT Thisform.ccontrep.ccontsel.lblTieneSS.Visible
+		Thisform.botonerarpt.cmdoptions1.Enabled = .F.
+	ENDIF
+
+	IF Thisform.ccontrep.ccontsel.coptCC.Value <> 1 AND NOT Thisform.ccontrep.ccontsel.lblTieneCC.Visible
+		Thisform.botonerarpt.cmdoptions1.Enabled = .F.
+	ENDIF	
+Else
+	Thisform.botonerarpt.cmdoptions1.Enabled = .F.
+EndIf
+
+Wait clear
+ThisForm.MousePointer = 0
+Thisform.Enabled=.T.
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*validacion 
+*limpiar 
+*preparardatos 
+*exportar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0M65I1
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontrep
+[PARENT] frmrepdiapago
+[START PROPERTIES]
+Top = 9
+Left = 14
+Width = 560
+Height = 435
+ZOrderSet = 0
+Name = "Ccontrep"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64G5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontsel
+[PARENT] frmrepdiapago.Ccontrep
+[START PROPERTIES]
+Top = 10
+Left = 14
+Width = 532
+Height = 360
+ZOrderSet = 0
+pccaption = Selección
+Name = "Ccontsel"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64G6
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] CoptSectorSeccion
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Height = 60
+Left = 14
+Top = 215
+Width = 504
+TabIndex = 5
+ZOrderSet = 1
+pccaption = Sector / Sección
+Name = "CoptSectorSeccion"
+Option1.Caption = "Seleccionar Todos"
+Option1.Value = 1
+Option1.Height = 17
+Option1.Left = 65
+Option1.Top = 8
+Option1.Width = 121
+Option1.Name = "Option1"
+Option2.Caption = "Seleccionar Rango"
+Option2.Value = 0
+Option2.Height = 17
+Option2.Left = 65
+Option2.Top = 35
+Option2.Width = 121
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*-- Se oculta o muestra el botón según selección total o por Rango
+IF This.Value = 1
+	Thisform.ccontrep.ccontSel.cmdSS.Enabled = .F.
+	Thisform.ccontrep.ccontsel.lblTieneSS.Visible  = .F.
+	
+	IF USED('ResSectSe')
+		USE IN ResSectSe
+	ENDIF
+ELSE
+	Thisform.ccontrep.ccontSel.cmdSS.Enabled = .T.
+ENDIF
+
+Thisform.Validacion()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64G7
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] CoptCC
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Height = 60
+Left = 14
+Top = 286
+Width = 504
+TabIndex = 6
+ZOrderSet = 2
+pccaption = Centro de Costos
+Name = "CoptCC"
+Option1.Caption = "Seleccionar Todos"
+Option1.Height = 17
+Option1.Left = 64
+Option1.Top = 9
+Option1.Width = 121
+Option1.Name = "Option1"
+Option2.Caption = "Seleccionar Rango"
+Option2.Height = 17
+Option2.Left = 64
+Option2.Top = 36
+Option2.Width = 121
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*-- Se oculta o muestra el botón según selección total o por Rango
+IF This.Value = 1
+	Thisform.ccontrep.ccontSel.cmdCC.Enabled = .F.
+	Thisform.ccontrep.ccontsel.lblTieneCC.Visible = .F.
+	
+	IF USED('ResultaCC')
+		USE IN ResultaCC
+	ENDIF
+ELSE
+	Thisform.ccontrep.ccontSel.cmdCC.Enabled = .T.
+ENDIF
+
+Thisform.Validacion()
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64G8
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] CoptFhPagoFhImpCont
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Height = 35
+Left = 14
+Top = 55
+Width = 504
+TabIndex = 3
+ZOrderSet = 3
+Name = "CoptFhPagoFhImpCont"
+Option1.Caption = "Fecha de Vencimiento"
+Option1.Value = 1
+Option1.Height = 17
+Option1.Left = 42
+Option1.Top = 9
+Option1.Width = 144
+Option1.Name = "Option1"
+Option2.Caption = "Fecha de Contabilización"
+Option2.Value = 0
+Option2.Height = 17
+Option2.Left = 305
+Option2.Top = 9
+Option2.Width = 144
+Option2.Name = "Option2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64G9
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Ccboempresaregion1
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Top = 10
+Left = 15
+Width = 504
+Height = 35
+TabIndex = 1
+ZOrderSet = 4
+regmostrartodas = .T.
+Name = "Ccboempresaregion1"
+LblRegion.Left = 309
+LblRegion.Top = 9
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 43
+LblEmpresa.Top = 9
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 93
+cboEmpresa.Top = 8
+cboEmpresa.Width = 110
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 225
+Proxyloader8.Top = 8
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 349
+cboRegion.Top = 8
+cboRegion.Width = 110
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Validacion()
+
+
+ENDPROC
+PROCEDURE cboRegion.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Validacion()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GA
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] CoptProveedor
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Height = 60
+Left = 14
+Top = 143
+Width = 504
+TabIndex = 4
+ZOrderSet = 5
+pccaption = Proveedor
+Name = "CoptProveedor"
+Option1.Caption = "Seleccionar Todos"
+Option1.Height = 17
+Option1.Left = 65
+Option1.Top = 8
+Option1.Width = 121
+Option1.Name = "Option1"
+Option2.Caption = "Seleccionar Rango"
+Option2.Height = 17
+Option2.Left = 65
+Option2.Top = 35
+Option2.Width = 121
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*-- Se oculta o muestra el botón según selección total o por Rango
+IF This.Value = 1
+	Thisform.ccontrep.ccontSel.cmdProv.Enabled = .F.
+	Thisform.ccontrep.ccontsel.lblTieneProv.Visible = .F.
+	
+	IF Used ('ResultaProv')
+		USE IN ResultaProv
+	ENDIF
+ELSE
+	Thisform.ccontrep.ccontSel.cmdProv.Enabled = .T.
+ENDIF
+
+Thisform.Validacion()
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GL
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdProv
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Top = 171
+Left = 200
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 4
+ToolTipText = "Selección de Proveedor"
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "cmdProv"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lcAccion = thisform.acciondefault
+goPresentador.EjecutarFormulario("Do Form Forms\SeleProv With lcAccion", ThisForm, .T.)
+
+Thisform.Validacion()
+
+
+
+
+ENDPROC
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+If Used('ResultaProv')
+	If Reccount('ResultaProv') <> 0
+		This.Parent.lblTieneProv.Visible = .T.
+	Else
+		This.Parent.lblTieneProv.Visible = .F.
+	EndIf
+Else
+	This.Parent.lblTieneProv.Visible = .F.
+EndIf
+
+Thisform.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GM
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSS
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Top = 245
+Left = 199
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 6
+ToolTipText = "Selección de Sector / Sección"
+ZOrderSet = 7
+esobligatorio = .T.
+Name = "cmdSS"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lcAccion  = Alltrim(Thisform.acciondefault)
+
+GoPresentador.EjecutarFormulario("Do Form Forms\selss with lcAccion", ThisForm, .T.)
+
+Thisform.Validacion()
+
+
+
+
+ENDPROC
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+If Used('ResSectSe')
+	If Reccount('ResSectSe') <> 0
+		Thisform.ccontrep.ccontSel.lblTieneSS.Visible = .T.
+	Else
+		Thisform.ccontrep.ccontSel.lblTieneSS.Visible = .F.
+	EndIf
+Else
+	Thisform.ccontrep.ccontSel.lblTieneSS.Visible = .F.
+EndIf
+
+Thisform.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GN
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCC
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Top = 315
+Left = 199
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 6
+ToolTipText = "Selección de Centro de Costos"
+ZOrderSet = 8
+esobligatorio = .T.
+Name = "cmdCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lnEmpresa = Thisform.ccontrep.ccontSel.ccboempresaregion1.cboEmpresa.Value
+lnRegion  = Thisform.ccontrep.ccontSel.ccboempresaregion1.cboregion.Value
+lcAccion  = Alltrim(Thisform.acciondefault)
+
+IF EMPTY(lnEmpresa)
+	GoPresentador.Mensaje("Debe seleccionar una Empresa.",MB_OK+Mb_IconExclamation+MB_def2,INFORMA)
+	Return .F.
+ENDIF
+
+lnRegion = IIF(lnRegion <> 999, lnRegion, 0) && Si se eligen todas se envia cero
+
+GoPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarCC with lnEmpresa,lnRegion,lcAccion", ThisForm, .T.)
+
+Thisform.Validacion()
+
+
+
+
+
+
+ENDPROC
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+If Used('ResultaCC')
+	If Reccount('ResultaCC') <> 0
+		This.Parent.lblTieneCC.Visible = .T.
+	Else
+		This.Parent.lblTieneCC.Visible = .F.
+	EndIf
+Else
+	This.Parent.lblTieneCC.Visible = .F.
+EndIf
+
+Thisform.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GO
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneProv
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene Prov"
+Height = 15
+Left = 257
+Top = 178
+Visible = .F.
+Width = 62
+TabIndex = 7
+ForeColor = 255,0,0
+ZOrderSet = 9
+Name = "lblTieneProv"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneSS
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene Sector / Sección"
+Height = 15
+Left = 257
+Top = 251
+Visible = .F.
+Width = 128
+TabIndex = 7
+ForeColor = 255,0,0
+ZOrderSet = 10
+Name = "lblTieneSS"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GR
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer1
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+Top = 98
+Left = 14
+Width = 504
+Height = 35
+TabIndex = 2
+ZOrderSet = 12
+Name = "Ccontainer1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GS
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] Cdatepickerfhdesde
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel.Ccontainer1
+[START PROPERTIES]
+Top = 10
+Left = 93
+Width = 131
+Height = 18
+Name = "Cdatepickerfhdesde"
+txtDate.Height = 17
+txtDate.Left = 0
+txtDate.Top = 0
+txtDate.Width = 85
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 111
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Top = 0
+cmdPickDate.Left = 89
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.Parent.Cdatepickerfhhasta.txtDate.Value)
+		If This.Value > This.Parent.Parent.Cdatepickerfhhasta.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+			This.Value = {//}
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+Thisform.Validacion()
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GT
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] Cdatepickerfhhasta
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel.Ccontainer1
+[START PROPERTIES]
+Top = 8
+Left = 350
+Width = 121
+Height = 18
+Name = "Cdatepickerfhhasta"
+txtDate.Width = 85
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 109
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Top = 0
+cmdPickDate.Left = 88
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.Parent.cdatepickerfhdesde.txtDate.Value)
+		If This.Value < This.Parent.Parent.cdatepickerfhdesde.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+			This.Value = {//}
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+Thisform.Validacion()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblfhdesde
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel.Ccontainer1
+[START PROPERTIES]
+Caption = "Fecha Desde:"
+Left = 22
+Top = 9
+Name = "lblfhdesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblfhhasta
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel.Ccontainer1
+[START PROPERTIES]
+Caption = "Fecha Hasta:"
+Left = 283
+Top = 8
+Name = "lblfhhasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneCC
+[PARENT] frmrepdiapago.Ccontrep.Ccontsel
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene CC"
+Height = 15
+Left = 257
+Top = 322
+Visible = .F.
+Width = 50
+TabIndex = 7
+ForeColor = 255,0,0
+ZOrderSet = 11
+Name = "lblTieneCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0P64GW
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] CoptSeleccion
+[PARENT] frmrepdiapago.Ccontrep
+[START PROPERTIES]
+ButtonCount = 4
+Height = 38
+Left = 14
+Top = 386
+Width = 532
+TabIndex = 7
+ZOrderSet = 13
+pccaption = Tipo de Agrupamiento por: 
+Name = "CoptSeleccion"
+Option1.Caption = "Empresa / Región"
+Option1.Value = 1
+Option1.Height = 17
+Option1.Left = 34
+Option1.Top = 12
+Option1.Width = 119
+Option1.Name = "Option1"
+Option2.Caption = "Proveedor"
+Option2.Height = 17
+Option2.Left = 169
+Option2.Top = 12
+Option2.Width = 119
+Option2.Name = "Option2"
+Option3.FontName = "Tahoma"
+Option3.FontSize = 8
+Option3.BackStyle = 0
+Option3.Caption = "Sector / Sección"
+Option3.Height = 17
+Option3.Left = 279
+Option3.Top = 12
+Option3.Width = 105
+Option3.Name = "Option3"
+Option4.FontName = "Tahoma"
+Option4.FontSize = 8
+Option4.BackStyle = 0
+Option4.Caption = "Centro de Costos"
+Option4.Value = 0
+Option4.Height = 17
+Option4.Left = 404
+Option4.Top = 12
+Option4.Width = 105
+Option4.Name = "Option4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0LJFXR
+[CLASS] botonera
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] container
+[OBJNAME] Botonerarpt
+[PARENT] frmrepdiapago
+[START PROPERTIES]
+Top = 447
+Left = 136
+ZOrderSet = 14
+btn_imprimir = .F.
+btn_vistaprevia = .F.
+Name = "Botonerarpt"
+controlrpt.Name = "controlrpt"
+pxyConectados.Name = "pxyConectados"
+Cmdcleanup1.Name = "Cmdcleanup1"
+Cmdoptions1.Name = "Cmdoptions1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0LJFXS
+[CLASS] ccmdsalir
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdsalir1
+[PARENT] frmrepdiapago
+[START PROPERTIES]
+Top = 448
+Left = 346
+ZOrderSet = 15
+Name = "Ccmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HM0ZWXVC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmrepdiapago
+[START PROPERTIES]
+Caption = "pxyDatos"
+Left = 84
+Top = 0
+claseent = RPTDiaPago
+claseres = ResRPTDiasPago
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h¶ŽyÂ8 ..\generalint\libs\strings.h¾îyÂ8 ..\libs\_facturacion.hÆŽyÂ8 ..\libs\fac_shared.hÎŽyÂ8[END RESERVED1]
+[EOF]

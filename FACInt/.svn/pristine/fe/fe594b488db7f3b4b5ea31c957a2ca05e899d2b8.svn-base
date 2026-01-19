@@ -1,0 +1,934 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVL
+[CLASS] cformrpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] form
+[OBJNAME] Cformrpt12
+[START PROPERTIES]
+DataSession = 1
+Height = 264
+Width = 234
+DoCreate = .T.
+acciondefault = NO TIENE
+Name = "Cformrpt12"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 235
+Proxyloader1.ZOrderSet = 26
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.cmdVistaPrevia.Top = 0
+botonerarpt.cmdVistaPrevia.Left = 0
+botonerarpt.cmdVistaPrevia.ZOrderSet = 0
+botonerarpt.cmdVistaPrevia.Name = "cmdVistaPrevia"
+botonerarpt.cmdImprimir.Top = 0
+botonerarpt.cmdImprimir.Left = 0
+botonerarpt.cmdImprimir.ZOrderSet = 1
+botonerarpt.cmdImprimir.Name = "cmdImprimir"
+botonerarpt.controlrpt.ZOrderSet = 2
+botonerarpt.controlrpt.pathrpt = reports\Ctrl_Interfaces.rpt
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.cmdGenerarRpd.ZOrderSet = 3
+botonerarpt.cmdGenerarRpd.Name = "cmdGenerarRpd"
+botonerarpt.cmdLimpiar.Top = 0
+botonerarpt.cmdLimpiar.Left = 0
+botonerarpt.cmdLimpiar.ZOrderSet = 4
+botonerarpt.cmdLimpiar.Name = "cmdLimpiar"
+botonerarpt.cmdExportar.Top = 0
+botonerarpt.cmdExportar.Left = 0
+botonerarpt.cmdExportar.ZOrderSet = 6
+botonerarpt.cmdExportar.Name = "cmdExportar"
+botonerarpt.Proxyloader3.Left = 1
+botonerarpt.Proxyloader3.Top = 6
+botonerarpt.Proxyloader3.ZOrderSet = 5
+botonerarpt.Proxyloader3.Name = "Proxyloader3"
+botonerarpt.Top = 276
+botonerarpt.Left = 24
+botonerarpt.Width = 75
+botonerarpt.Height = 28
+botonerarpt.Visible = .F.
+botonerarpt.ZOrderSet = 35
+botonerarpt.Name = "botonerarpt"
+cmdCerrar.Top = 224
+cmdCerrar.Left = 142
+cmdCerrar.TabIndex = 9
+cmdCerrar.ZOrderSet = 28
+cmdCerrar.Name = "cmdCerrar"
+Proxyloader2.Caption = "pxyNoDevueltos"
+Proxyloader2.Left = 156
+Proxyloader2.Top = 43
+Proxyloader2.ZOrderSet = 27
+Proxyloader2.claseres = ResListarCompsProvNoDevueltos
+Proxyloader2.claseent = SAPCtaCteProv
+Proxyloader2.sistema = FAC
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+WITH THIS
+	.caption = "Control de interfaces"
+
+	IF !DODEFAULT()
+		RETURN .F.
+	ENDIF
+
+	*-Por ahora solo exportamos el informe
+	.BotoneraRpt.SetAll("Visible",.F.)
+	.BotoneraRpt.CmdExportar.Visible = .T.
+
+	.SetCboEstado()
+	.SetCmdExportar()
+
+	.cntRangoEnvio.cntFechaD.txtDate.Value = curRango.FhDesde	
+	.cntRangoEnvio.cntFechaH.txtDate.Value = curRango.FhHasta	
+ENDWITH
+
+
+
+ENDPROC
+PROCEDURE Unload
+USE IN SELECT("CurGrilla")
+USE IN SELECT("CompsNoDevueltos")
+USE IN SELECT("FaltanEnSgc")
+
+IF USED("ListaNroSap")
+	USE IN ListaNroSap
+ENDIF
+ENDPROC
+PROCEDURE actualizarrango
+LOCAL lcfechaD, lcFechaH
+
+WITH THIS
+	*-Transformamos las fechas a tsring
+	lcfechaD = IIF(!EMPTY(.cntRangoEnvio.cntFechaD.txtDate.Value),.cntRangoEnvio.cntFechaD.txtDate.Value,NULL)
+	lcfechaH = IIF(!EMPTY(.cntRangoEnvio.cntFechaH.txtDate.Value),.cntRangoEnvio.cntFechaH.txtDate.Value,NULL)
+
+	*--Invocamos el servicio
+	.pxyRangoEnvioCompSap.Invocar(,"ModificarRangoEnvioCompSap",lcfechaD, lcfechaH)
+	If Not Empty(.pxyRangoEnvioCompSap.Err.Value )
+		.Err.SetFrom(.pxyRangoEnvioCompSap.Err)
+		.ErrWarning()
+		RETURN .F.
+	Endif 				
+ENDWITH	
+
+goPresentador.Mensaje("Rango de fechas para el proceso de envío de comprobantes de proveedor a SAP se actualizó correctamente.",Mb_IconInformation,Informa)
+
+RETURN
+
+ENDPROC
+PROCEDURE controlclientes
+LOCAL lcPathControl, lcXMLParametro
+
+IF THIS.cntControl.cCheckbox3.Value
+	Wait "Procesando control clientes..." Window NOWAIT NOCLEAR
+	
+	Thisform.pxyControlCliente.Invocar(,"FaltanEnSgc")	
+	If Not Empty(Thisform.pxyControlCliente.Err.Value )
+		Thisform.Err.SetFrom(Thisform.pxyControlCliente.Err )
+		Thisform.ErrWarning()
+		Wait Clear
+		Return .F.
+	Endif
+
+	Wait Clear
+
+ENDIF
+
+RETURN .T.
+
+ENDPROC
+PROCEDURE exportar
+IF USED("curErrores")
+	SELECT numerosap,secuencia,ALLTRIM(descrip) AS Descrip,fechaerror,estado,iderror,idestado,idtipocomp,idb,idmov,origen ;
+	FROM curErrores INTO CURSOR Exportar
+ENDIF	
+
+ENDPROC
+PROCEDURE faltantesensgc
+LOCAL lcPathControl, lcXMLParametro
+
+IF THIS.cntControl.cCheckbox1.Value
+	Wait "Comprobando faltantes en SGC..." Window NOWAIT NOCLEAR
+	
+	Thisform.pxyFaltanEnSgc.Invocar(,"InsertarFaltantesEnSgc")	
+	If Not Empty(Thisform.pxyFaltanEnSgc.Err.Value )
+		Thisform.Err.SetFrom(Thisform.pxyFaltanEnSgc.Err )
+		Thisform.ErrWarning()
+		Wait Clear
+		Return .F.
+	Endif
+
+	Wait Clear
+
+ENDIF
+
+RETURN .T.
+
+
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lnIdError, ldFechaDesde,	ldFechaHasta, lcOrigen, lcNumeroSap, lcIdTipoComp, lcCC, lcIdMov, lnIdEstado
+
+With Thisform
+	.cgrid1.RecordSource = ""
+	.edtGlosa.Value = ""
+	USE IN SELECT("LogErrores")
+	USE IN SELECT("curErrores")
+
+	If Not .ValidarControles(Thisform)
+		goPresentador.Mensaje( FALTANDATOSOBLIG, Mb_IconExclamation, Informa )
+		.SetCmdExportar()
+		Return .F.
+	Endif
+
+	lnIdError 		 = IIF(EMPTY(.cntTipoError.cboError.value),Null,.cntTipoError.cboError.value)
+	ldFechaDesde	 = Iif(empty(.cntFechas.cntFechaD.txtDate.Value),Null,.cntFechas.CntFechaD.txtDate.Value)
+	ldFechaHasta	 = Iif(empty(.cntFechas.CntFechaH.txtDate.Value),Null,.cntFechas.CntFechaH.txtDate.Value)
+	lcOrigen 		 = IIF(.cntOrigen.chkCliente.value,'C','') + ;
+					  IIF(.cntOrigen.chkProveedor.value,'P','') + ;	
+					  IIF(.cntOrigen.chkOP.value,'O','') + ;
+					  IIF(.cntOrigen.chkNotif.value,'N','')
+	lcNumeroSap 	 = IIF(EMPTY(.cntNumeroSap.txtNumeroSap.value),Null,.cntNumeroSap.txtNumeroSap.value)
+	lcIdTipoComp 	 = IIF(EMPTY(.cntSecuencia.scanning1.txtTipoComp.Value),Null,.cntSecuencia.scanning1.txtTipoComp.Value)
+	lcCC 			 = IIF(EMPTY(.cntSecuencia.scanning1.txtCC.Value),Null,.cntSecuencia.scanning1.txtCC.Value)
+	lcIdMov 		 = IIF(EMPTY(.cntSecuencia.scanning1.txtIdMov.Value),Null,.cntSecuencia.scanning1.txtIdMov.Value)
+	lnIdEstado		 = IIF(EMPTY(.cntEstado.cboEstado.Value),Null,.cntEstado.cboEstado.Value)
+
+	xmlNumeroSap = .nroSapAxml(lcNumeroSap)
+	xmlSecuencia = .SecuenciaAxml(lcIdTipoComp, lcCC, lcIdMov)
+
+	DO CASE
+	CASE .optTipoBusqueda.Value = 1
+		.resListarLogErrxFhId.reset()
+		.pxyListarLogErrxFhId.invocar(.resListarLogErrxFhId, "ListarLogErrxFhIdError", ldFechaDesde, ldFechaHasta, lcOrigen, lnIdError,lnIdEstado)
+		If !Empty(.pxyListarLogErrxFhId.err.Value)
+			.err.SetFrom(.pxyListarLogErrxFhId.err)
+			.ErrWarning("Fallo de invocación", .pxyListarLogErrxFhId.Err)
+			.pxyListarLogErrxFhId.Err.Value = 0
+			.SetCmdExportar()
+			Return .F.
+		Endif
+	CASE .optTipoBusqueda.Value = 2
+		.resListarLogErrxFhNroSap.reset()
+		.pxyListarLogErrxFhNroSap.invocar(.resListarLogErrxFhNroSap, "ListarLogErrxFhNroSAP", ldFechaDesde, ldFechaHasta, lcOrigen, xmlNumeroSap, "curNumeroSap")
+		If !Empty(.pxyListarLogErrxFhNroSap.err.Value)
+			.err.SetFrom(.pxyListarLogErrxFhNroSap.err)
+			.ErrWarning("Fallo de invocación", .pxyListarLogErrxFhNroSap.Err)
+			.pxyListarLogErrxFhNroSap.Err.Value = 0
+			.SetCmdExportar()
+			Return .F.
+		Endif
+	OTHERWISE
+		.resListarLogErrxFhSecuencia.reset()
+		.pxyListarLogErrxFhSecuencia.invocar(.resListarLogErrxFhSecuencia, "ListarLogErrxFhSecuencia", ldFechaDesde, ldFechaHasta, lcOrigen, xmlSecuencia, "curSecuencia")
+		If !Empty(.pxyListarLogErrxFhSecuencia.err.Value)
+			.err.SetFrom(.pxyListarLogErrxFhSecuencia.err)
+			.ErrWarning("Fallo de invocación", .pxyListarLogErrxFhSecuencia.Err)
+			.pxyListarLogErrxFhSecuencia.Err.Value = 0
+			.SetCmdExportar()
+			Return .F.
+		Endif
+	ENDCASE
+	
+	If Reccount("LogErrores") = 0
+		goPresentador.Mensaje(SINDATOS,mb_ICONEXCLAMATION,Informa )
+	endif
+
+	SELECT * FROM LogErrores INTO CURSOR curErrores READWRITE
+	INDEX ON FechaError TAG FechaError DESCENDING
+
+	.cGrid1.Bind("curErrores")
+	THISFORM.SetCboEstado()
+	THISFORM.SetCmdExportar()
+ENDWITH
+
+ENDPROC
+PROCEDURE nodevueltos
+*---Verificamos si existen comprobantes enviados y no devueltos por SAP
+IF THIS.cntControl.cCheckbox2.Value
+	Wait "Comprobando enviados y no devueltos..." Window NOWAIT NOCLEAR
+
+	Thisform.pxyNoDevueltos.Invocar(,"InsertarCompsProvNoDevueltos")	&&, This.cntControl.spnDias.Value)
+	If Not Empty(Thisform.pxyNoDevueltos.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxyNoDevueltos.Err )
+		Thisform.ErrWarning()
+		Wait Clear
+		Return .F.
+	Endif
+	*------
+	Thisform.MousePointer = 0
+	Wait Clear
+ENDIF
+
+RETURN .T.	
+ENDPROC
+PROCEDURE setbotonrango
+WITH THIS.cntRangoEnvio
+	.cmdCambiar.Enabled = (!EMPTY(.cntFechaD.txtDate.Value) AND !EMPTY(.cntFechaH.txtDate.Value))
+ENDWITH
+
+ENDPROC
+PROCEDURE setcboestado
+IF USED("Estados") AND USED("EstadosErrores") AND USED("curErrores")
+	**Contamos los marcados
+	SELECT DISTINCT IdError FROM curErrores WHERE Marcado INTO CURSOR curCount
+	lnCount = _TALLY
+	USE IN SELECT("curCount")
+
+	IF lnCount > 0
+		SELECT Distinct a.IdError, b.IdEstado, .F. AS Borrar FROM curErrores a	;
+		INNER JOIN EstadosErrores b ON a.Iderror = b.IdError ;
+		WHERE a.Marcado INTO CURSOR curMarcados READWRITE
+
+		SELECT 	curMarcados
+		SCAN ALL
+			SELECT * FROM EstadosErrores ;
+			WHERE IdEstado = curMarcados.IdEstado AND IdError IN(SELECT DISTINCT IdError FROM curErrores WHERE Marcado) ;
+			INTO CURSOR curRes
+			IF lnCount != _TALLY
+				SELECT curMarcados
+				REPLACE Borrar WITH .T.
+			ENDIF
+			SELECT curMarcados
+		ENDSCAN
+		
+		DELETE FROM curMarcados WHERE Borrar
+				 		
+		*- DESASOCIAR CURSOR
+		SELECT DISTINCT a.IdEstado,a.Descripcion FROM Estados a ;
+		INNER JOIN curMarcados b ON a.IdEstado = b.IdEstado ;
+		INTO CURSOR curCboEstado
+	ENDIF
+ENDIF
+ENDPROC
+PROCEDURE setcmdexportar
+THIS.botonerarpt.cmdExportar.Enabled = (USED("curErrores") AND RECCOUNT("curErrores") > 0)
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*faltantesensgc Métdodo que obtiene la info para chequear la intregridad entre Sap y Sgc
+*nodevueltos Controla los enviados y no devueltos por SAP
+*setcboestado 
+*setcmdexportar 
+*exportar 
+*actualizarrango 
+*setbotonrango 
+*controlclientes 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QEP
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRangoEnvio
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Top = 136
+Left = 8
+Width = 208
+Height = 79
+TabIndex = 4
+ZOrderSet = 3
+Name = "cntRangoEnvio"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QEQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] Cformrpt12.cntRangoEnvio
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 9
+Top = 11
+TabIndex = 1
+ZOrderSet = 6
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QER
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] Cformrpt12.cntRangoEnvio
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 9
+Top = 32
+TabIndex = 3
+ZOrderSet = 7
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QES
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaD
+[PARENT] Cformrpt12.cntRangoEnvio
+[START PROPERTIES]
+Top = 9
+Left = 48
+TabIndex = 2
+ZOrderSet = 8
+Name = "cntFechaD"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaD.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.InteractiveChange
+THISFORM.SetBotonrango()
+ENDPROC
+PROCEDURE txtDate.ProgrammaticChange
+This.InteractiveChange()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QET
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaH
+[PARENT] Cformrpt12.cntRangoEnvio
+[START PROPERTIES]
+Top = 30
+Left = 48
+TabIndex = 4
+ZOrderSet = 9
+Name = "cntFechaH"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaH.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.InteractiveChange
+THISFORM.SetBotonrango()
+ENDPROC
+PROCEDURE txtDate.ProgrammaticChange
+This.InteractiveChange()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QEU
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCambiar
+[PARENT] Cformrpt12.cntRangoEnvio
+[START PROPERTIES]
+Top = 49
+Left = 7
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_modificar.jpg
+DownPicture = ..\generalint\media\b_modificar_over.jpg
+DisabledPicture = ..\generalint\media\b_modificar_off.jpg
+TabIndex = 5
+ToolTipText = "Cambiar estados a los registro marcados"
+Visible = .T.
+ZOrderSet = 29
+Name = "cmdCambiar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+THISFORM.ActualizarRango()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntControl
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Top = 16
+Left = 8
+Width = 208
+Height = 108
+TabIndex = 1
+ZOrderSet = 5
+Name = "cntControl"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+
+
+ENDPROC
+PROCEDURE Refresh
+WITH THIS
+	.cmdProcesar.Enabled = (.cCheckBox1.Value OR .cCheckBox2.Value OR .cCheckBox3.Value OR .cCheckBox4.Value)
+ENDWITH	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdProcesar
+[PARENT] Cformrpt12.cntControl
+[START PROPERTIES]
+Top = 76
+Left = 128
+Height = 26
+Width = 74
+Picture = ..\media\b_procesar.jpg
+DownPicture = ..\media\b_procesar_over.jpg
+DisabledPicture = ..\media\b_procesar_off.jpg
+Caption = ""
+TabIndex = 5
+Visible = .T.
+ZOrderSet = 29
+Name = "cmdProcesar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+WITH THISFORM
+	IF USED("CompsNoDevueltos")
+		ZAP IN CompsNoDevueltos
+	ENDIF	
+	IF USED("FaltanEnSgc")
+		ZAP IN FaltanEnSgc
+	ENDIF	
+
+	IF !.NoDevueltos()
+		RETURN .F.
+	ENDIF
+
+	IF !.FaltantesEnSgc()
+		RETURN .F.
+	ENDIF
+	
+	IF !.ControlClientes()
+		RETURN .F.
+	ENDIF
+
+	goPresentador.Mensaje("El proceso finalizó exitosamente.",Mb_IconInformation,Informa)
+
+ENDWITH
+
+WAIT Clear
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] Cformrpt12.cntControl
+[START PROPERTIES]
+Top = 10
+Left = 12
+Alignment = 0
+Caption = "Faltantes en SGC (Proveedor)"
+Value = .T.
+TabIndex = 1
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+This.Parent.refresh()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2FG0V7L6Q
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox2
+[PARENT] Cformrpt12.cntControl
+[START PROPERTIES]
+Top = 26
+Left = 12
+Alignment = 0
+Caption = "Enviados y no devueltos (Proveedor)"
+Value = .T.
+TabIndex = 2
+Name = "Ccheckbox2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+This.Parent.refresh()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IC0XLMUO
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox3
+[PARENT] Cformrpt12.cntControl
+[START PROPERTIES]
+Top = 43
+Left = 12
+Alignment = 0
+Caption = "Control Clientes"
+Value = .T.
+TabIndex = 1
+Name = "Ccheckbox3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+This.Parent.refresh()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IC0XLMUP
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox4
+[PARENT] Cformrpt12.cntControl
+[START PROPERTIES]
+Top = 60
+Left = 12
+Alignment = 0
+Caption = "Orden de pago"
+Value = .F.
+Enabled = .F.
+TabIndex = 3
+Name = "Ccheckbox4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+This.Parent.refresh()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyListarLogErrxFhSecuencia"
+Left = 256
+Top = 45
+ZOrderSet = 18
+claseent = SAPCtaCte
+sistema = FAC
+claseres = ResListarLogErrxFhSecuencia
+autoinvocmetodo = 
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0Z3QEW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl6
+[PARENT] Cformrpt12
+[START PROPERTIES]
+FontBold = .T.
+BackStyle = 1
+Caption = "Rango de envío de comps. a SAP"
+Height = 15
+Left = 15
+Top = 130
+Width = 184
+TabIndex = 1
+BackColor = 255,255,255
+ZOrderSet = 8
+Name = "Clbl6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyListarEstados"
+Left = 269
+Top = 56
+ZOrderSet = 21
+claseent = SAPCtaCte
+sistema = 
+claseres = ResListarEstados
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2FU10QEUU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl4
+[PARENT] Cformrpt12
+[START PROPERTIES]
+FontBold = .T.
+BackStyle = 1
+Caption = "Control de errores en interfaces"
+Height = 15
+Left = 13
+Top = 9
+Width = 182
+TabIndex = 1
+BackColor = 255,255,255
+ZOrderSet = 10
+Name = "Clbl4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyListarEstadosErr"
+Left = 256
+Top = 69
+ZOrderSet = 22
+claseent = SAPCtaCte
+sistema = 
+claseres = ResListarEstadosErr
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2FU0PUOZD
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader10
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyUpdateEstadoErr"
+Left = 252
+Top = 84
+ZOrderSet = 23
+claseent = SAPCtaCte
+sistema = 
+autoinvocmetodo = 
+Name = "Proxyloader10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyFaltanEnSgc"
+Left = 125
+Top = 26
+ZOrderSet = 13
+claseent = SAPCtaCteProv
+sistema = FAC
+claseres = ResFaltanEnSgc
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ID0YD6DS
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader12
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyControlCliente"
+Left = 115
+Top = 60
+ZOrderSet = 25
+claseent = SAPCtaCteCli
+sistema = FAC
+claseres = resControlCliente
+autoinvocmetodo = 
+Name = "Proxyloader12"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyErrores"
+Left = 256
+Top = 9
+ZOrderSet = 15
+claseent = SAPCtaCte
+sistema = 
+claseres = ResErrores
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyListarLogErrxFhId"
+Left = 256
+Top = 21
+ZOrderSet = 16
+claseent = SAPCtaCte
+sistema = FAC
+claseres = ResListarLogErrxFhId
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2GL0ZJNEU
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyRangoEnvioCompSap"
+Height = 15
+Left = 0
+Top = 223
+Width = 142
+ZOrderSet = 36
+claseent = SAPCtaCteProv
+autoinvocmetodo = LeerRangoEnvioCompSap
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ET0POPVI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] Cformrpt12
+[START PROPERTIES]
+Caption = "pxyListarLogErrxFhNroSap"
+Left = 256
+Top = 33
+ZOrderSet = 17
+claseent = SAPCtaCte
+sistema = FAC
+claseres = ResListarLogErrxFhNroSap
+autoinvocmetodo = 
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hÆ½¸L7@ ..\generalint\libs\strings.hÎ¾µL7@ ..\libs\_facturacion.hÖ¿¸L7@ ..\libs\fac_shared.hÞÀ¸L7@[END RESERVED1]
+[EOF]

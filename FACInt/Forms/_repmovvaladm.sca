@@ -1,0 +1,1966 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+ThisForm.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7U
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] Frm_Repmovvaladm
+[START PROPERTIES]
+Height = 470
+Width = 506
+DoCreate = .T.
+Caption = "Movimientos Stock Consolidados"
+grillaseleccionada = N
+acciondefault = No Tiene
+accionpost = 
+accionform = 
+idgrupodep = 4
+muestraerrorfechadep = .T.
+Name = "Frm_Repmovvaladm"
+Proxyloader1.Left = 348
+Proxyloader1.Top = 408
+Proxyloader1.TabIndex = 12
+Proxyloader1.ZOrderSet = 3
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.pxyConectados.Name = "pxyConectados"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 426
+botonerarpt.Left = 197
+botonerarpt.Width = 218
+botonerarpt.Height = 28
+botonerarpt.TabIndex = 10
+botonerarpt.ZOrderSet = 4
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.Left = 438
+Proxyloader2.Top = 408
+Proxyloader2.TabIndex = 14
+Proxyloader2.ZOrderSet = 6
+Proxyloader2.claseent = MoviStock
+Proxyloader2.claseres = ResMovxSSLista
+Proxyloader2.sistema = SGL
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 426
+cmdCerrar.Left = 416
+cmdCerrar.TabIndex = 11
+cmdCerrar.ZOrderSet = 5
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE validacion
+IF 	Thisform._cempreg1.cboEmpresa.Value<>0 And ;
+	!Empty(Thisform.cntFec.cntFecDesde.txtDate.Value) And;
+	!Empty(Thisform.cntFec.cntFecHasta.txtDate.Value) And;
+	Thisform._cempreg1.lblTieneCC.Visible= .T. And;
+	Thisform.grillaseleccionada='S' 
+	
+	Thisform.botonerarpt.cmdoptions1.Enabled= .T.
+		
+	If Thisform.cntFiltros.cboTiposMov.Value=2 or;
+		Thisform.cntFiltros.cboTiposMov.Value=3 && or Thisform.cntFiltros.cboTiposMov.Value=4
+	 
+		If Used('ResSectSe')
+			USE IN ResSectSe
+		EndIf
+		
+		*--Recupero los datos del arbol
+		Select Arbol
+		AFields(Resulta)
+		Create Cursor ResSectSe from array Resulta
+
+		Select Arbol
+		Scan
+			lcClave = "K"+Alltrim(Str(Arbol.IdClave))
+			If ThisForm.cntFiltros.cntSector.TrvCC.estaseleccionado(lcClave)
+				Insert INTO ResSectSe(IdClave,IdPadre,Nivel,IdSector,IdSeccion,SectorD) ;
+		  		 Values(Arbol.IdClave,Arbol.IdPadre,Arbol.Nivel,Arbol.IdSector,Arbol.IdSeccion,Alltrim(Str(Arbol.IdSector))+Alltrim(Str(Arbol.IdSeccion)))
+			EndIf
+		EndScan
+		*--Si no hay datos
+		If Reccount('ResSectSe')=0
+			Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+		EndIf
+	Endif
+Else
+	Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+
+EndIf
+
+
+ENDPROC
+PROCEDURE llenarcombos
+
+*-- Empresas y regiones donde el usuario tiene acceso
+Thisform.MousePointer = 11
+Wait Window "Cargando Empresas y Regiones según Accesos..." NoWait
+
+Thisform._cempreg1.invocarproxy()
+If !Empty(Thisform.Err.Value)
+	Thisform.ErrWarning( "No pudo armar la información de Empresa - Región", Thisform.Err)
+	Return .F.
+EndIf
+
+*--Cargo el Arbol
+Thisform.cargartree
+
+
+*-- Combo Tipos Mov
+With ThisForm.cntFiltros.cboTiposMov
+	.AddItem('Fecha / Tipo Movimiento',1,1)
+	.AddListItem('1',1,2)
+	.AddItem('Fecha / Tipo Movimiento / Sector / Sección',2,1)
+	.AddListItem('2',2,2)
+	.AddItem('Sector / Sección / Tipo Movimiento',3,1)
+	.AddListItem('3',3,2)
+	.AddItem('Tipo Movimiento',4,1)
+	.AddListItem('4',4,2)
+	.Value = 1
+EndWith
+
+ThisForm.cntFiltros.cboTiposMov.Valid 
+
+*--Borro los tipos de Comprobante que no debo tener en cuenta.
+Select * ;
+	From TipoCompDet;
+	Where Categoria # 'S' And Upper(Sip) # 'N';
+	Into Cursor TipoComp ReadWrite
+
+*-- Inicializo el TreeView de los distintos TipoComp
+*-- Primero busco los distintos tipos de IdTipoComp que van a hacer los distintos padres
+Select Distinct "P" + Alltrim(Str(IdTipoComp)) As CodPadre, Alltrim(DescripCab) As Descrip;
+	From TipoComp;
+	Into Cursor CargarTrV
+
+Select CargarTrV
+Scan
+	ThisForm.cntFiltros.cntTipoMov.trvTipoComp.AgregarItem(Alltrim(CargarTrV.CodPadre), Alltrim(CargarTrV.Descrip), Null)
+EndScan
+
+USE In CargarTrV
+
+*-- Ahora cargo todos los hijos
+Select TipoComp
+Scan
+	ThisForm.cntFiltros.cntTipoMov.trvTipoComp.AgregarItem('K' + Alltrim(Str(TipoComp.IdTipoCompDet)), Alltrim(TipoComp.Descrip), 'P' + Alltrim(Str(TipoComp.IdTipoComp)))
+EndScan
+
+Thisform.MousePointer = 0
+Wait Clear
+ENDPROC
+PROCEDURE cargartree
+WAIT WINDOW "Cargando Sectores / Secciones ..." NOWAIT 
+Thisform.MousePointer = 11
+
+*-- Traigo los articulos para los q el usuario tiene acceso
+*ThisForm.lcXmlAcc = 
+ThisForm.pxyArticulosAcc.Invocar( ThisForm.ResArticulosAcc, "ListarArticulosXPaisUsrOp", goApp.IdPais, ThisForm.accionpost ,goApp.Usuario)
+If !Empty(ThisForm.pxyArticulosAcc.Err.Value)					 
+	ThisForm.Err.SetFrom(ThisForm.pxyArticulosAcc.Err)
+	ThisForm.ErrWarning()
+	Thisform.MousePointer = 0
+	Wait clear
+	Return .F.
+EndIf
+
+*-- Cargo el 1er cursor de la estructura
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',1, Thisform.accionpost, goApp.IdPais)	
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Sectores'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+
+
+
+*-- cargo el 2do cursor
+
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',2, ThisForm.accionpost, goApp.IdPais)
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Secciones'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+	
+WAIT Clear
+Thisform.MousePointer = 0
+
+*-- A la descripcion le concateno el codigo
+Select Sectores
+Scan
+	Replace Descrip With Alltrim(Sector)+'-'+Alltrim(Descrip)
+EndScan
+
+*-- A la descripcion le concateno el codigo
+Select Secciones
+Scan
+	Replace Descrip With Alltrim(Seccion)+'-'+Alltrim(Descrip)
+EndScan
+
+
+*-- Armo el cursor final
+If Used('Arbol')
+	use in Arbol
+EndIf
+
+*-- Creo el cursor q va a llenar el arbol
+Create CURSOR Arbol (IdClave I(4), IdPadre I(4), Nivel I(4), IdSector I, SectorD c(30), IdSeccion I, SeccionD c(30))
+				 			 
+*-- Organizo los datos para q aparezcan en el TreeView 
+*-- Datos Del Padre
+Select Sectores
+lnIdClave = 0
+lnIdPadre = 0
+lnNivel = 1
+Scan
+	lnIdClave = lnIdClave + 1
+	Insert INTO Arbol (IdClave,IdPadre,Nivel,IdSector,SectorD) Values(lnIdClave, lnIdPadre, lnNivel, Val(Sectores.Sector), Alltrim(Sectores.Descrip))
+EndScan 
+
+*-- Rama Sectores segun Sección
+Select Secciones
+Scan
+	lnNivel 	=	2
+	lnIdClave 	=	lnIdClave + 1
+	lnIdSector	=	Int(Val(Secciones.Sector))
+	lnId 		=	Int(Val(Secciones.Seccion))
+	lcSec		=	Alltrim(Secciones.Descrip)
+	Select Sectores
+	Locate For Int(Val(Sectores.Sector)) = lnIdSector
+	If Found()
+		Select Arbol
+		Locate For Arbol.IdSector = lnIdSector
+		If Found()
+			lnIdPadre = Arbol.IdClave
+			Insert INTO Arbol(IdClave,IdPadre,Nivel,IdSeccion,SeccionD,IdSector) Values(lnIdClave, lnIdPadre, lnNivel,lnId , lcSec, lnIdSector )
+		EndIf
+	EndIf
+EndScan
+
+Select Arbol
+Index On IdPadre Tag IdPadre
+
+Scan
+	lcClave = "K"+Alltrim(Str(IdClave))
+	If Nivel = 1
+		lcDescrip = Alltrim(SectorD)
+	Else
+		lcDescrip = Alltrim(SeccionD)
+	EndIf 
+	lcPadre = Iif(IdPadre = 0,"","K"+Alltrim(Str(IdPadre)))
+	llok = ThisForm.cntFiltros.cntSector.trvCC.agregaritem (lcClave, lcDescrip, lcPadre)
+EndScan
+
+Return Empty(ThisForm.Err.Value)
+
+ENDPROC
+PROCEDURE marcartodos
+*--Marco/Desmarco el check que recibo como parametro, que me marca o desmarca todos
+Lparameters lcAlias, lcCheckBox
+Local lnCantTotal
+Select (lcAlias)
+lnPos = Iif(Eof(), NULL, Recno())
+Count to lnCantTotal
+Count For Chk = 1 To lnCant
+
+If !IsNull(lnPos) Then
+	Go lnPos
+EndIf
+
+Thisform.grillaseleccionada='S'
+DO Case
+	Case lnCant = 0
+		lcCheck = lcCheckBox + '.Value = 0'
+		Thisform.grillaseleccionada='N'		
+	Case lnCant < lnCantTotal
+		lcCheck = lcCheckBox + '.Value = 2'
+	Otherwise
+		lcCheck = lcCheckBox + '.Value = 1'
+EndCase
+
+&lcCheck
+
+Thisform.validacion()
+
+ENDPROC
+PROCEDURE calculatotalesxregion
+**
+** Calcula 
+**
+
+*!* MoviStockCab", "Idb I, IdRegion I, NroCC I, CC c(50)")
+*!* MoviStockReg", "IdRegion I, De c(50)")
+*!*	MoviSect", "Sector C(1), De c(50)")
+*!*	MoviSecc", "Sector C(1), Seccion C(1), De c(50)")
+
+*!*	MoviStockDet", 
+*!*		"IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1), "+;
+*!*		"CantMov I , TotalUMV n(15,3), TotalVal n(15,3)")
+
+
+if ThisForm.cntIncluir.chkRegion.Value  = 1
+	* Agrupo
+	Select 	IdRegion, ;
+			sum(CantMov) as CantMov, ;
+			sum(TotalUMV) as TotalUMV, ;
+			sum(TotalVal) as TotalVal ;	
+ 	From 	MoviStockDet ;
+	Group by IdRegion ;
+	Into Cursor cRegion
+Else
+	Create Cursor cRegion (IdRegion I, CantMov I, TotalUMV n(15,3), TotalVal n(15,3))
+EndIf
+
+ENDPROC
+PROCEDURE calculatotalesxcc
+**
+** Calcula 
+**
+
+*!* MoviStockCab", "Idb I, IdRegion I, NroCC I, CC c(50)")
+*!* MoviStockReg", "IdRegion I, De c(50)")
+*!*	MoviSect", "Sector C(1), De c(50)")
+*!*	MoviSecc", "Sector C(1), Seccion C(1), De c(50)")
+
+*!*	MoviStockDet", 
+*!*		"IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1), "+;
+*!*		"CantMov I , TotalUMV n(15,3), TotalVal n(15,3)")
+ 
+If ThisForm.cntIncluir.chkCC.Value = 1
+	* Agrupo
+	Select 	Idb, ;
+			sum(CantMov) as CantMov, ;
+			sum(TotalUMV) as TotalUMV, ;
+			sum(TotalVal) as TotalVal ;	
+ 	From 	MoviStockDet ;
+	Group by Idb ;
+	Into Cursor cCentroCosto
+else
+	Create Cursor cCentroCosto (Idb I, CantMov I, TotalUMV n(15,3), TotalVal n(15,3))
+endif	
+	
+ENDPROC
+PROCEDURE calculatotalesxempresa
+**
+** Calcula 
+**
+
+*!* MoviStockCab", "Idb I, IdRegion I, NroCC I, CC c(50)")
+*!* MoviStockReg", "IdRegion I, De c(50)")
+*!*	MoviSect", "Sector C(1), De c(50)")
+*!*	MoviSecc", "Sector C(1), Seccion C(1), De c(50)")
+
+*!*	MoviStockDet", 
+*!*		"IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1), "+;
+*!*		"CantMov I , TotalUMV n(15,3), TotalVal n(15,3)")
+
+
+If ThisForm.cntIncluir.chkEmpresa.Value  = 1
+	* Agrupo
+	lcEmpresa = ThisForm._cempreg1.cboEmpresa.DisplayValue 
+	
+	Select 	lcEmpresa as Empresa, ;
+			sum(CantMov) as CantMov, ;
+			sum(TotalUMV) as TotalUMV, ;
+			sum(TotalVal) as TotalVal ;	
+ 	From 	MoviStockDet ;
+	Into Cursor cEmpresa
+Else
+	Create Cursor cEmpresa (Empresa C(50), CantMov I , TotalUMV n(15,3), TotalVal n(15,3))
+endif
+
+	
+ENDPROC
+PROCEDURE exportarfechamov
+* MoviStockCab		Idb I, IdRegion I, NroCC I, CC c(50)
+* MoviStockReg		IdRegion I, De c(50)
+* MoviStockDet		IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1),
+*					CantMov I , TotalUMV n(15,3), TotalVal n(15,3)
+* MoviSect			Sector C(1), De c(50)
+* MoviSecc			Sector C(1), Seccion C(1), De c(50)
+* MoviStockTCD		IdTipoCompDet I, TCD c(50)
+
+	*-- x Fecha/Movimiento
+	*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPFhMov.rpt'
+	* Region, CC, Fecha, TipoMov
+
+	Select R.De as Region, C.CC, D.Fecha, T.TCD as TipoCompDet, ;
+			sum(D.CantMov) as CantMov, ;
+			sum(D.TotalUMV) as TotalUMV, ;
+			sum(D.TotalVal) as TotalVal ;
+	from MoviStockCab C;
+	Inner Join MoviStockReg R  on C.IdRegion = R.IdRegion ;
+	Inner Join MoviStockDet D on D.Idb = C.Idb and D.IdRegion = C.IdRegion ;
+	Inner Join MoviStockTCD T on T.IdTipoCompDet = D.IdTipoCompDet ;
+	Group By R.De, C.NroCC, D.Fecha, T.TCD ;
+	Order By R.De, C.NroCC, D.Fecha, T.TCD ;
+	into cursor exportar
+
+ENDPROC
+PROCEDURE exportarfechamovss
+* MoviStockCab		Idb I, IdRegion I, NroCC I, CC c(50)
+* MoviStockReg		IdRegion I, De c(50)
+* MoviStockDet		IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1),
+*					CantMov I , TotalUMV n(15,3), TotalVal n(15,3)
+* MoviSect			Sector C(1), De c(50)
+* MoviSecc			Sector C(1), Seccion C(1), De c(50)
+* MoviStockTCD		IdTipoCompDet I, TCD c(50)
+
+	*-- x Fecha/Movimiento/Sector/Seccion
+	*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPFhMovSS.rpt'
+	* Region, CC, Fecha, TipoMov, Sector, Seccion
+
+	Select R.De as Region, C.CC, D.Fecha, T.TCD as TipoCompDet, S1.De as Sector, S2.De as Seccion, ;
+			sum(D.CantMov) as CantMov, ;
+			sum(D.TotalUMV) as TotalUMV, ;
+			sum(D.TotalVal) as TotalVal ;
+	from MoviStockCab C;
+	Inner Join MoviStockReg R  on C.IdRegion = R.IdRegion ;
+	Inner Join MoviStockDet D on D.Idb = C.Idb and D.IdRegion = C.IdRegion ;
+	Inner Join MoviStockTCD T on T.IdTipoCompDet = D.IdTipoCompDet ;
+	Inner Join MoviSect S1 on S1.Sector = D.Sector ;
+	Inner Join MoviSecc S2 on S2.Sector = D.Sector and S2.Seccion = D.Seccion ;
+	Group By R.De, C.NroCC, D.Fecha, T.TCD, D.Sector, D.Seccion ;
+	Order By R.De, C.NroCC, D.Fecha, T.TCD, D.Sector, D.Seccion ;
+	into cursor exportar
+ENDPROC
+PROCEDURE exportarmovss
+* MoviStockCab		Idb I, IdRegion I, NroCC I, CC c(50)
+* MoviStockReg		IdRegion I, De c(50)
+* MoviStockDet		IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1),
+*					CantMov I , TotalUMV n(15,3), TotalVal n(15,3)
+* MoviSect			Sector C(1), De c(50)
+* MoviSecc			Sector C(1), Seccion C(1), De c(50)
+* MoviStockTCD		IdTipoCompDet I, TCD c(50)
+
+	*-- x Sector/Seccion/Movimiento
+	*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMovSS.rpt'
+	* Region, CC, TipoMov, Sector, Seccion
+	
+	Select R.De as Region, C.CC, S1.De as Sector, S2.De as Seccion, T.TCD as TipoCompDet, ;
+			sum(D.CantMov) as CantMov, ;
+			sum(D.TotalUMV) as TotalUMV, ;
+			sum(D.TotalVal) as TotalVal ;
+	from MoviStockCab C;
+	Inner Join MoviStockReg R  on C.IdRegion = R.IdRegion ;
+	Inner Join MoviStockDet D on D.Idb = C.Idb and D.IdRegion = C.IdRegion ;
+	Inner Join MoviStockTCD T on T.IdTipoCompDet = D.IdTipoCompDet ;
+	Inner Join MoviSect S1 on S1.Sector = D.Sector ;
+	Inner Join MoviSecc S2 on S2.Sector = D.Sector and S2.Seccion = D.Seccion ;
+	Group By R.De, C.NroCC, D.Fecha, D.Sector, D.Seccion, T.TCD ;
+	Order by R.De, C.NroCC, D.Fecha, D.Sector, D.Seccion, T.TCD ;
+	into cursor exportar
+ENDPROC
+PROCEDURE exportarmov
+* MoviStockCab		Idb I, IdRegion I, NroCC I, CC c(50)
+* MoviStockReg		IdRegion I, De c(50)
+* MoviStockDet		IdRegion I, Idb I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1),
+*					CantMov I , TotalUMV n(15,3), TotalVal n(15,3)
+* MoviSect			Sector C(1), De c(50)
+* MoviSecc			Sector C(1), Seccion C(1), De c(50)
+* MoviStockTCD		IdTipoCompDet I, TCD c(50)
+
+	*-- x Movimiento
+	*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMov.rpt'
+	* Region, CC, TipoMov
+	
+	Select R.De as Region, C.CC, T.TCD as TipoCompDet, ;
+			sum(D.CantMov) as CantMov, ;
+			sum(D.TotalUMV) as TotalUMV, ;
+			sum(D.TotalVal) as TotalVal ;
+	from MoviStockCab C;
+	Inner Join MoviStockReg R  on C.IdRegion = R.IdRegion ;
+	Inner Join MoviStockDet D on D.Idb = C.Idb and D.IdRegion = C.IdRegion ;
+	Inner Join MoviStockTCD T on T.IdTipoCompDet = D.IdTipoCompDet ;
+	Group By R.De, C.NroCC, D.Fecha, T.TCD ;
+	Order By R.De, C.NroCC, D.Fecha, T.TCD ;
+	into cursor exportar
+ENDPROC
+PROCEDURE exportarmovssde
+* MoviStockCab		Idb I, IdRegion I, NroCC I, CC c(50)
+* MoviStockReg		IdRegion I, De c(50)
+* MoviStockDet		IdRegion I, Idb I, IdbAsoc I, Fecha D, IdTipoCompDet I, Sector c(1), Seccion c(1),
+*					NroComprobante C(30), Idp I, Division I, CantMov I, 
+*					TotalUMV n(15,3), TotalVal n(15,3)
+* MoviSect			Sector C(1), De c(50)
+* MoviSecc			Sector C(1), Seccion C(1), De c(50)
+* MoviStockTCD		IdTipoCompDet I, TCD c(50)
+* MoviStockProv		Idp I, Division I, Prov C(50), Div C(50), CodigoProv I
+* MoviStockCCAsoc	IdbAsoc I, NroCC I, CC c(50)
+
+	*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMovSSDe.rpt'
+	* Sector, Seccion, TipoMov		&& Detallado
+
+	
+	Select 	C.CC, S1.De as Sector, S2.De as Seccion, T.TCD as TipoCompDet,  ;
+			Anulado, D.Fecha, D.NroComprobante, D.NroComp as NroCompProv, Ac.CC as CCOrgDest, ;
+			P.Prov as Proveedor, P.Div as Division, ;
+			sum(D.TotalUMV) as TotalUMV, ;
+			sum(D.TotalVal) as TotalVal  ;
+	from MoviStockCab C;
+	Inner Join MoviStockDet D on D.Idb = C.Idb and D.IdRegion = C.IdRegion ;
+	Inner Join MoviStockTCD T on T.IdTipoCompDet = D.IdTipoCompDet ;
+	Inner Join MoviSect S1 on S1.Sector = D.Sector ;
+	Inner Join MoviSecc S2 on S2.Sector = D.Sector and S2.Seccion = D.Seccion ;
+	Left Join MoviStockProv P on P.Idp = D.Idp and P.Division = D.Division ;
+	Left Join MoviStockCCAsoc Ac on Ac.IdbAsoc = D.IdbAsoc ;
+	Group By 	C.NroCC, S1.De, S2.De, T.TCD, D.Fecha, D.NroComprobante, P.Prov, P.Div ;
+	Order by 	C.NroCC, S1.De, S2.De, T.TCD, D.Fecha, D.NroComprobante, P.Prov, P.Div ;
+	into cursor Exportar
+ENDPROC
+PROCEDURE Init
+If !DODEFAULT()
+	Return .F.
+EndIf 
+
+If goapp.masterid = 'CIE' 
+	thisform.acciondefault = "CIE_FHCONTABLE_CONSULTA" 
+	thisform.accionpost = "CIE_FHCONTABLE_CONSULTA" 
+Else
+	thisform.acciondefault = "SGL_Consulta"
+	thisform.accionpost = "SGL_Consulta"
+EndIf
+
+Thisform._cempreg1.lblRegion.Visible= .F.
+Thisform._cempreg1.cboRegion.Visible= .F.
+
+*-- Cargo los datos de los cbo
+If !Thisform.LlenarCombos()
+	Return .F.
+EndIf
+
+
+Thisform.limpiar(.T.)
+ENDPROC
+PROCEDURE preparardatos
+ThisForm.MousePointer = 11
+Wait Window "Cargando Reporte..." NoWait
+*-- Detallado solo opcion 2 y 3 del combo SIPMoviStock_RPTListarMovxSSDe
+ldFechaD	  = Thisform.cntFec.cntFecDesde.txtDate.Value
+ldFechaH	  = Thisform.cntFec.cntfecHasta.txtDate.Value
+lcTagArtSS	  =	'LosArt'
+
+	*-- Xml de CC Destino seleccionados por el usuario
+	*-- Select para xml de cc
+	Select Distinc Idb, IdRegion From ResultaCC where Idb<>0  ;
+		Into Cursor LosCC
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('LosCC')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT' 
+	lxUpdagramCC   	= loRes.Save('LosCC')
+	loRes 			= Null
+	lcTagCC		   	= 'LosCC'
+
+	If Thisform.cntFiltros.cboTiposMov.Value = 2 or ;
+		Thisform.cntFiltros.cboTiposMov.Value = 3
+		
+		If Used('LosArt')
+			USE in LosArt
+		EndIf
+		
+		Create Cursor LosArt (Sector C(1), Seccion C(1))
+		
+		*-Xml de Sector / Sección concatenados
+		Select 	distinct Substr(sectorD,1,1) as Sector, Substr(sectorD,2,1) as Seccion;
+		from 	ResSectSe ;
+		where 	IdPadre<>0 ;
+		into cursor LosArt Readwrite
+
+		loRes = CreateObject('CRes')
+		loRes.Reset
+		loRes.AddCursor('LosArt')
+		*-- siempre que paso un xml
+		loRes.ReqFormats = 'TS.ATT' 
+		lxUpdagramArtSS  = loRes.Save('LosArt')
+		loRes = Null
+	Else
+		lxUpdagramArtSS  = '<LosArt></LosArt>'
+	EndIf
+
+
+	Select distinct IdTipoCompDet from TipoComp where chk=1 into cursor losComp
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('losComp')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT' 
+	lxUpdagramComp   = loRes.Save('losComp')
+	loRes = Null
+	lcTagComp = 'losComp'
+
+* ThisForm.cntFiltros.cboTiposMov.Value
+* 1 - x Fecha/Movimiento
+* 2 - x Fecha/Movimiento/Sector/Seccion
+* 3 - x Movimiento/Sector/Seccion
+* 4 - x Movimiento
+
+	lnTipoMov = ThisForm.cntFiltros.cboTiposMov.Value
+
+*-------------------------------------------------------------
+*         Invoco al Proxy del Reporte 
+*-------------------------------------------------------------
+If Thisform.cntFiltros.optTipoListado.Value=1 && Resumido
+	lcSp = "RPTListarMovxSS"
+Else && Detallado
+	lcSp = "RPTListarMovxSSDe"
+EndIf 
+
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+Thisform.pxyDatos.Invocar(Thisform.ResDatos,lcSp, ;
+			ldFechaD,ldFechaH,lxUpdagramCC,lcTagCC,;
+			lxUpdagramArtSS,lcTagArtSS,;
+			lxUpdagramComp,lcTagComp,lnTipoMov)
+
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDatos.Err)
+	ThisForm.errwarning ()
+	Return .F.
+EndIf
+
+Update movistockdet set NroComp = Left(Padl(Int(Val(NroComp)),12,'0'),4)+'-'+Right(Padl(Int(Val(NroComp)),12,'0'),8) Where not Empty(NroComp)
+
+loRetorno = Thisform.ResDatos
+
+*---------------------------------------------------------
+If Reccount('MoviStockDet') = 0
+	*Si no trajo datos para el reporte
+	ThisForm.MousePointer = 0
+	Wait Clear
+	This.Err.SetNew(,SinDatos)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+*************************************************************************************
+** Se agrupa en caso de ser necesario
+**
+If  lnTipoMov = 1
+	*-- x Fecha/Movimiento
+	Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPFhMov.rpt'
+Else
+	If  lnTipoMov = 2
+		*-- x Fecha/Movimiento/Sector/Seccion
+		Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPFhMovSS.rpt'
+	Else
+		If  lnTipoMov = 3
+			*-- x Movimiento/Sector/Seccion
+			If Thisform.cntFiltros.optTipoListado.Value=1 && Resumido
+				Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMovSS.rpt'
+			Else
+				*-- x Sector/Seccion/Movimiento 		&& Detallado
+				Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMovSSDe.rpt'
+			EndIf
+		Else
+			*-- x Movimiento
+			Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMov.rpt'
+		EndIf
+	EndIf
+EndIf 
+
+ThisForm.calculatotalesxcc 
+loRetorno.addcursor('cCentroCosto')
+
+ThisForm.calculatotalesxempresa
+loRetorno.addcursor('cEmpresa')
+
+ThisForm.calculatotalesxregion
+loRetorno.addcursor('cRegion')
+
+
+*************************************************************************************
+ThisForm.MousePointer = 0
+Wait Clear
+*--Devuelvo el Resource
+Return loRetorno
+
+
+
+
+
+ENDPROC
+PROCEDURE prepararlistafiltros
+If thisform.chkImpParametros.Value=1
+	With ThisForm.botonerarpt.controlrpt 
+		.agregarfiltro("Centro de Costo",Iif(Thisform.cntIncluir.chkCC.Value=1,'Si','No'))
+		.agregarfiltro("Región",Iif(Thisform.cntIncluir.chkRegion.Value=1,'Si','No'))
+		.agregarfiltro("Empresa",Iif(Thisform.cntIncluir.chkEmpresa.Value=1,'Si','No'))
+	EndWith
+EndIf 
+ENDPROC
+PROCEDURE limpiar
+Lparameters lcInicio
+
+If !lcInicio
+	With Thisform._cempreg1
+		.cboCC.value= 0
+		.cboEmpresa.value= 0
+		.cboRegion.value = 0
+		.cboEmpresa.Enabled = .T.
+		.cboRegion.Enabled = .T.
+		.lblTieneCC.Visible= .F.
+	EndWith
+EndIf
+
+
+Thisform.cntFec.cntFecDesde.txtDate.Value={//}
+Thisform.cntFec.cntFecHasta.txtDate.Value={//}
+Thisform.cntFiltros.cboTiposMov.Value = 1
+Thisform.cntFiltros.cntSector.Enabled= .F.
+Thisform.cntFiltros.cntSector.trvCC.Enabled= .F.
+Thisform.chkImpParametros.Value = 0
+
+
+Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+
+If Used('ResultaCC') 
+	USE in ('ResultaCC') 
+EndIf
+
+
+Thisform.cntFiltros.cntSector.TrvCC.Desseleccionartodo()
+Select 'TipoComp'
+lnPos = Iif(Eof(), NULL, Recno())
+Update 'TipoComp' Set Chk = 0
+
+If !IsNull(lnPos) Then
+	Go lnPos
+Else 
+	Go bottom
+EndIf
+Thisform.grillaseleccionada='N'
+ThisForm.cntFiltros.cntTipoMov.trvTipoComp.Desseleccionartodo()
+
+Thisform.cntFiltros.cntSector.chkMarca.Value=0
+Thisform.cntFiltros.cntTipoMov.chkTipoMov.Value=0
+
+With Thisform.cntIncluir
+	.chkRegion.Value=0
+	.chkEmpresa.Value=0
+	.chkCC.Value=0
+EndWith
+ENDPROC
+PROCEDURE prepararparametros
+lcEmpresa = ThisForm._cempreg1.cboEmpresa.DisplayValue 
+lcTitulo = "Movimientos Stock Consolidados"
+
+*!*	If  ThisForm.cntFiltros.cboTiposMov.Value = 1
+*!*		*-- x Fecha/Movimiento
+*!*		lcApertura = "Fecha / Tipo Movimiento"
+*!*	Else
+*!*		If  ThisForm.cntFiltros.cboTiposMov.Value = 2
+*!*			*-- x Fecha/Movimiento/Sector/Seccion
+*!*			lcApertura = "Fecha / Tipo Movimiento / Sector / Sección"
+*!*		Else
+*!*			If  ThisForm.cntFiltros.cboTiposMov.Value = 3
+*!*				*-- x Movimiento/Sector/Seccion
+*!*				lcApertura = "Tipo Movimiento / Sector / Sección"
+*!*			Else
+*!*				*-- x Movimiento
+*!*				lcApertura = "Tipo Movimiento"
+*!*			EndIf
+*!*		EndIf
+*!*	endif
+
+lcApertura = ThisForm.cntFiltros.cboTiposMov.DisplayValue 
+lcFhDesde = Thisform.cntFec.cntFecDesde.txtDate.Value
+lcFhHasta = Thisform.cntFec.cntFecHasta.txtDate.Value
+lcConCC = Iif(ThisForm.cntIncluir.chkCC.Value=1,'S','N')
+lcConEmpresa = Iif(ThisForm.cntIncluir.chkEmpresa.Value=1,'S','N')
+lcConRegion = Iif(ThisForm.cntIncluir.chkRegion.Value=1,'S','N')
+
+With ThisForm.botonerarpt.controlrpt
+	.agregarParametro("NombreEmpresa",Alltrim(lcEmpresa))
+	.agregarParametro("NombreListado",lcTitulo)
+	.agregarParametro("Apertura",lcApertura)
+	.agregarParametro("conCC",lcConCC)
+	.agregarParametro("conEmpresa",lcConEmpresa)
+	.agregarParametro("conRegion",lcConRegion)
+	.agregarParametro("FhDesde",lcFhDesde)
+	.agregarParametro("FhHasta",lcFhHasta)
+EndWith
+
+ENDPROC
+PROCEDURE exportar
+If  ThisForm.cntFiltros.cboTiposMov.Value = 1
+	*-- x Fecha/Movimiento
+	*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPFhMov.rpt'
+	* Region, CC, Fecha, TipoMov
+	ThisForm.exportarFechaMov 	
+Else
+	If  ThisForm.cntFiltros.cboTiposMov.Value = 2
+		*-- x Fecha/Movimiento/Sector/Seccion
+		*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPFhMovSS.rpt'
+		* Region, CC, Fecha, TipoMov, Sector, Seccion
+		ThisForm.exportarFechaMovSS 
+	Else
+		If  ThisForm.cntFiltros.cboTiposMov.Value = 3
+			*-- x Movimiento/Sector/Seccion
+			*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMovSS.rpt'
+			* Region, CC, TipoMov, Sector, Seccion
+			If Thisform.cntFiltros.optTipoListado.Value=1 && Resumido
+				ThisForm.exportarMovSS 
+			Else
+				*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMovSSDe.rpt'
+				* Sector, Seccion, TipoMov		&& Detallado
+				ThisForm.exportarMovSSDe 
+			EndIf
+		Else
+			*-- x Movimiento
+			*-- Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\_repMovSIPMov.rpt'
+			* Region, CC, TipoMov
+			ThisForm.exportarMov
+		EndIf
+	EndIf
+EndIf 
+
+
+ENDPROC
+PROCEDURE botonerarpt.Cmdoptions1.Click
+
+*-- Controles por Performance
+
+
+*--- CAMBIO DE PRECIO (Control)
+Local lcRet
+
+lcRet  = ThisForm.pxycotcbiopcio.Invocar(,'IsRunning',0,0)
+If not Empty(ThisForm.pxycotcbiopcio.Err.Value)
+	Thisform.Err.SetFrom(ThisForm.pxycotcbiopcio.Err,ThisForm.pxycotcbiopcio.Err.Value)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+If lcRet = 'S'
+	Thisform.Err.SetNew(2,'')
+	GoPresentador.Mensaje('Se está ejecutando el CAMBIO DE PRECIOS. El reporte se encuentra BLOQUEADO hasta la finalización del mismo.'+Chr(13)+'Reintente en unos minutos.',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+*-- Control de CC (Se vuelve a validar por si quedaron seleccionados de una hora anterior)
+Local wdatetime, wcantidb
+
+If Used('ResultaCC') and reccount('ResultaCC') >0
+		&& verifico si la cantidad de CCs seleccionados es menor o igual a 16 en el horario critico.
+	
+		Select ResultaCC
+		Count for not Empty(idb) to wcantidb
+		
+		wdatetime = goapp.getsvrdate('T')
+				
+		If wcantidb >16 and;
+		dow(wdatetime) <> 1 and Dow(wdatetime) <> 7 and ;
+		wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 8, 30, 0)   and ;
+		wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 18, 30, 0) 
+				
+				gopresentador.Mensaje('Ha seleccionado más de 16 Centros de Costo. Debe realizar esta consulta fuera del horario normal de trabajo para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+				Return .F.
+		EndIf
+		
+EndIf
+
+
+If !DoDefault()
+	Return .F.
+EndIf 
+
+ENDPROC
+PROCEDURE botonerarpt.preinvocacion
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+tipoform
+grillaseleccionada
+*validacion 
+*llenarcombos 
+*cargartree 
+*marcartodos 
+*calculatotalesxregion 
+*calculatotalesxcc 
+*calculatotalesxempresa 
+*exportarfechamov 
+*exportarfechamovss 
+*exportarmovss 
+*exportarmov 
+*exportarmovssde 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQR
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFec
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Top = 12
+Left = 322
+Width = 168
+Height = 72
+Enabled = .T.
+Visible = .T.
+TabIndex = 3
+ZOrderSet = 3
+pccaption = Período (Fh. Imputación)
+Name = "cntFec"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQS
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFecEntDesde
+[PARENT] Frm_Repmovvaladm.cntFec
+[START PROPERTIES]
+Caption = "Desde:"
+Height = 15
+Left = 10
+Top = 20
+Visible = .T.
+TabIndex = 1
+ZOrderSet = 15
+Name = "lblFecEntDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFecEntHasta
+[PARENT] Frm_Repmovvaladm.cntFec
+[START PROPERTIES]
+Caption = "Hasta:"
+Height = 15
+Left = 11
+Top = 44
+Visible = .T.
+TabIndex = 3
+ZOrderSet = 16
+Name = "lblFecEntHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQU
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecDesde
+[PARENT] Frm_Repmovvaladm.cntFec
+[START PROPERTIES]
+Top = 20
+Left = 47
+Visible = .T.
+TabIndex = 2
+Name = "cntFecDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .F.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	IF !EMPTY(this.value)
+		IF !EMPTY(Thisform.cntFec.cntFecHasta.txtDate.Value)
+			If This.Value => goApp.GetSvrDate('D') 
+				GoPresentador.Mensaje("'Desde' tiene que ser menor a hoy.",Mb_Ok+Mb_IconInformation,INFORMA)
+				This.Value =  {//}
+				Thisform.cntFec.cntFecHasta.txtDate.Value =  {//}
+				Return .F.
+			Else
+					IF this.value > Thisform.cntFec.cntFecHasta.txtDate.Value
+					GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+					this.value = {//}
+					Return .F.
+				Else
+					*--La Diferencia de Fechas no puede ser mayor a tres meses
+					If Thisform.cntFec.cntFecHasta.txtDate.Value-Thisform.cntFec.cntFecDesde.txtDate.Value>31
+						goPresentador.Mensaje("La diferencia entre fechas no puede ser mayor a un mes",MB_IconExclamation,INFORMA)
+						This.Value = {}
+						Return .F.
+					Endif
+				EndIf
+			Endif
+		Else
+			&& Si hasta está vacío, le copia el valor de Desde
+			Thisform.cntFec.cntFecHasta.txtDate.Value = this.value
+		EndIf
+	EndIf
+
+	Thisform.Validacion()
+Endif
+ENDPROC
+PROCEDURE cmdPickDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	IF !EMPTY(Thisform.cntFec.cntFecDesde.txtDate.Value)
+		IF !EMPTY(Thisform.cntFec.cntFecHasta.txtDate.Value)
+			IF Thisform.cntFec.cntFecDesde.txtDate.Value > Thisform.cntFec.cntFecHasta.txtDate.Value
+				GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				Thisform.cntFec.cntFecDesde.txtDate.Value = {//}
+				Return .F.
+			EndIf
+		Else
+			&& Si hasta está vacío, le copia el valor de Desde
+			Thisform.cntFec.cntFecHasta.txtDate.Value = Thisform.cntFec.cntFecDesde.txtDate.Value
+		EndIf
+	EndIf
+
+	Thisform.Validacion()
+EndIf 
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQV
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecHasta
+[PARENT] Frm_Repmovvaladm.cntFec
+[START PROPERTIES]
+Top = 44
+Left = 47
+Visible = .T.
+TabIndex = 4
+Name = "cntFecHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .F.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE valid
+Lparameters tdFecha
+
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+
+	IF !EMPTY(tdFecha)
+		IF !EMPTY(Thisform.cntFec.cntFecDesde.txtDate.Value)
+			IF tdFecha < Thisform.cntFec.cntFecDesde.txtDate.Value
+				GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				tdFecha = {//}
+				Return .F.
+			EndIf
+		EndIf 
+	EndIf 
+
+	Thisform.Validacion()
+EndIf 
+ENDPROC
+PROCEDURE txtDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		If !EMPTY(Thisform.cntFec.cntFecDesde.txtDate.Value)
+			If This.Value >= goApp.GetSvrDate('D') 
+				GoPresentador.Mensaje("'Hasta' no puede ser mayor o igual a hoy.",Mb_Ok+Mb_IconInformation,INFORMA)
+				This.Value = {//} 
+				Return .F.
+			Else
+				If This.Value < Thisform.cntFec.cntFecDesde.txtDate.Value
+					GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+					This.Value = {//}
+					Return .F.
+				Else
+					*--La Diferencia de Fechas no puede ser mayor a tres meses
+					If Thisform.cntFec.cntFecHasta.txtDate.Value-Thisform.cntFec.cntFecDesde.txtDate.Value>31
+						goPresentador.Mensaje("La diferencia entre fechas no puede ser mayor a un mes",MB_IconExclamation,INFORMA)
+						This.Value = {}
+						Return .F.
+					Endif
+				EndIf
+			EndIf 
+		EndIf 
+	EndIf 
+
+	Thisform.Validacion()
+EndIf 
+ENDPROC
+PROCEDURE cmdPickDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	IF !EMPTY(Thisform.cntFec.cntFecHasta.txtDate.Value)
+		IF !EMPTY(Thisform.cntFec.cntFecDesde.txtDate.Value)
+			IF Thisform.cntFec.cntFecHasta.txtDate.Value < Thisform.cntFec.cntFecDesde.txtDate.Value
+				GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				Thisform.cntFec.cntFecHasta.txtDate.Value = {//}
+				Return .F.
+			EndIf
+		EndIf 
+	EndIf 
+
+	Thisform.Validacion()
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBR1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblLeyenda1
+[PARENT] Frm_Repmovvaladm.cntFec
+[START PROPERTIES]
+Caption = "(Max. 1 mes)"
+Left = 49
+Top = 3
+TabIndex = 5
+ForeColor = 0,0,255
+Name = "lblLeyenda1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltros
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Top = 96
+Left = 10
+Width = 480
+Height = 264
+TabIndex = 5
+pccaption = Filtros
+Name = "cntFiltros"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7U
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntSector
+[PARENT] Frm_Repmovvaladm.cntFiltros
+[START PROPERTIES]
+Top = 56
+Left = 14
+Width = 228
+Height = 200
+TabIndex = 4
+pccaption = Sector / Sección
+Name = "cntSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQR
+[CLASS] ctreeview
+[CLASSLOC] ..\generalint\libs\ctreeview.vcx
+[BASECLASS] olecontrol
+[OBJNAME] TrvCC
+[PARENT] Frm_Repmovvaladm.cntFiltros.cntSector
+[START PROPERTIES]
+Top = 10
+Left = 9
+Height = 160
+Width = 210
+TabIndex = 1
+Name = "TrvCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+*** ActiveX Control Event ***
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.cntFiltros.cntSector.Enabled = .T.
+	If !This.estaseleccionado(This.SelectedItem.Key)
+		This.SeleccionarAncestros(This.SelectedItem.Key)
+		This.SeleccionarDescendientes(This.SelectedItem.Key)
+	Else
+		If !This.TieneHermanosSeleccionados(This.SelectedItem.Key)
+			This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+			This.DesSeleccionarAncestros(This.SelectedItem.Key)
+		Else
+			This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+		EndIf
+	EndIf
+
+	Local lnCant, lnCantSel
+	lnCantSel = This.contaritemsseleccionados()
+	If Empty(lnCantSel)
+		This.Parent.chkMarca.Value = 0
+	Else
+		lnCant = This.contaritems()
+		If lnCantSel = lnCant
+			This.Parent.chkMarca.Value = 1
+		Else
+			This.Parent.chkMarca.Value = 2
+		EndIf
+	EndIf
+	
+	ThisForm.Validacion()
+EndIf 
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=36918
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=47342
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQS
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarca
+[PARENT] Frm_Repmovvaladm.cntFiltros.cntSector
+[START PROPERTIES]
+Top = 179
+Left = 46
+Caption = "Marcar / Desmarcar todos"
+TabIndex = 2
+Name = "chkMarca"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Empty(This.Value)
+	This.Parent.TrvCC.Desseleccionartodo()
+Else
+	This.Parent.TrvCC.SeleccionarTodo()
+EndIf
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQT
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTiposMov
+[PARENT] Frm_Repmovvaladm.cntFiltros
+[START PROPERTIES]
+BoundColumn = 2
+Height = 17
+Left = 230
+TabIndex = 3
+Top = 24
+Width = 240
+Name = "cboTiposMov"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If This.Value=1 or This.Value=4 && M.Nievas
+	Thisform.cntFiltros.cntSector.Visible = .F.	&& M.Nievas
+	Thisform.cntFiltros.cntSector.trvCC.Visible = .F. && M.Nievas
+	
+	Thisform.cntFiltros.cntSector.Enabled= .F.
+	Thisform.cntFiltros.cntSector.trvCC.Enabled= .F.
+	Thisform.cntFiltros.cntSector.chkMarca.Value=0
+	Thisform.cntFiltros.cntSector.trvCC.desseleccionartodo
+Else
+	Thisform.cntFiltros.cntSector.Visible = .T.	&& M.Nievas
+	Thisform.cntFiltros.cntSector.trvCC.Visible = .T. && M.Nievas
+
+	Thisform.cntFiltros.cntSector.Enabled= .T.
+	Thisform.cntFiltros.cntSector.trvCC.Enabled= .T.
+EndIf
+
+Thisform.validacion
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblApertura
+[PARENT] Frm_Repmovvaladm.cntFiltros
+[START PROPERTIES]
+Caption = "Apertura por:"
+Left = 230
+Top = 10
+TabIndex = 2
+Name = "lblApertura"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQV
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntTipoMov
+[PARENT] Frm_Repmovvaladm.cntFiltros
+[START PROPERTIES]
+Top = 56
+Left = 252
+Width = 216
+Height = 200
+TabIndex = 5
+ZOrderSet = 13
+pccaption = Tipo de Movimiento
+Name = "cntTipoMov"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBR1
+[CLASS] ctreeview
+[CLASSLOC] ..\generalint\libs\ctreeview.vcx
+[BASECLASS] olecontrol
+[OBJNAME] TrvTipoComp
+[PARENT] Frm_Repmovvaladm.cntFiltros.cntTipoMov
+[START PROPERTIES]
+Top = 10
+Left = 6
+Height = 160
+Width = 204
+TabIndex = 1
+ZOrderSet = 0
+Name = "TrvTipoComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+*** ActiveX Control Event ***
+If !DoDefault()
+	Return .F.
+EndIf
+
+Local llSeleccionado
+llSeleccionado = Not This.estaseleccionado(This.SelectedItem.Key)
+
+*-- Actualizar el cursor
+If (This.nivelitem(This.SelectedItem.Key) = 1)
+	*-- Si es Padre, entonces reemplazo a todos los "hijos"
+	Update 'TipoComp' ;
+		Set Chk = Iif(llSeleccionado, 1, 0);
+		Where "P" + Alltrim(Str(TipoComp.IdTipoComp)) == This.SelectedItem.Key
+Else
+	*-- Actualizar solamente el item des/seleccionado
+	Local lnNodo
+	lnNodo = Val(Right(This.SelectedItem.Key, Len(This.SelectedItem.Key) - 1))
+	Replace TipoComp.Chk With Iif(llSeleccionado, 1, 0) For TipoComp.IdTipoCompDet = lnNodo In TipoComp
+EndIf
+
+If llSeleccionado
+	This.SeleccionarAncestros(This.SelectedItem.Key)
+	This.SeleccionarDescendientes(This.SelectedItem.Key)
+Else
+	If !This.TieneHermanosSeleccionados(This.SelectedItem.Key)
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+		This.DesSeleccionarAncestros(This.SelectedItem.Key)
+	Else
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+	EndIf
+EndIf
+
+ThisForm.Marcartodos('TipoComp', 'ThisForm.CntFiltros.cntTipoMov.chkTipoMov')
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=4836
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=47342
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] ChkTipoMov
+[PARENT] Frm_Repmovvaladm.cntFiltros.cntTipoMov
+[START PROPERTIES]
+Top = 179
+Left = 41
+Height = 15
+Width = 138
+Caption = "Marcar/Desmarcar Todos"
+TabIndex = 2
+ZOrderSet = 2
+Name = "ChkTipoMov"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnPos, INDICE, lnCant
+If !DoDefault()
+	Return .F.
+EndIf
+Select 'TipoComp'
+lnPos = Iif(Eof(), NULL, Recno())
+
+Update 'TipoComp' ;
+		Set Chk = This.Value
+
+If !IsNull(lnPos) Then
+	Go lnPos
+Else 
+	Go bottom
+EndIf
+
+lnCant = ThisForm.cntFiltros.cntTipoMov.trvTipoComp.contaritems()
+
+*-- Pinto o despinto todos los items
+For INDICE = 1 to lnCant
+	If This.Value = 1
+		*--Selecciono
+		ThisForm.cntFiltros.cntTipoMov.trvTipoComp.seleccionaritem(ThisForm.cntFiltros.cntTipoMov.trvTipoComp.Nodes(INDICE).Key)
+	Else
+		*--Desselecciono
+		ThisForm.cntFiltros.cntTipoMov.trvTipoComp.desseleccionaritem(ThisForm.cntFiltros.cntTipoMov.trvTipoComp.Nodes(INDICE).Key)
+	EndIf
+Next
+
+Thisform.grillaseleccionada=Iif(This.Value=1,'S','N')
+
+Thisform.validacion
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S10MSNY6
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoListado
+[PARENT] Frm_Repmovvaladm.cntFiltros
+[START PROPERTIES]
+Height = 36
+Left = 14
+Top = 12
+Width = 204
+TabIndex = 1
+Visible = .T.
+pccaption = Tipo de Listado
+Name = "optTipoListado"
+Option1.Caption = "Resumido"
+Option1.Left = 12
+Option1.Top = 12
+Option1.Name = "Option1"
+Option2.Caption = "Detallado"
+Option2.Left = 121
+Option2.Top = 12
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If This.Value=1
+	*-- Combo Tipos Mov
+	With ThisForm.cntFiltros.cboTiposMov
+		.clear
+		.AddItem('Fecha / Tipo Movimiento',1,1)
+		.AddListItem('1',1,2)
+		.AddItem('Fecha / Tipo Movimiento / Sector / Sección',2,1)
+		.AddListItem('2',2,2)
+		.AddItem('Sector / Sección / Tipo Movimiento',3,1)
+		.AddListItem('3',3,2)
+		.AddItem('Tipo Movimiento',4,1)
+		.AddListItem('4',4,2)
+		.Value = 1
+		.Valid()
+	EndWith
+Else
+	*-- Combo Tipos Mov
+	With ThisForm.cntFiltros.cboTiposMov
+		.clear
+		.AddItem('Sector / Sección / Tipo Movimiento',1,1)
+		.AddListItem('3',1,2)
+		.Value = 3
+		.Valid()
+	EndWith
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Caption = "pxyEstructura"
+Left = 156
+Top = 168
+TabIndex = 6
+claseent = Estructura
+sistema = MNA
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0RS4IX
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Caption = "pxyArticulosAcc"
+Left = 396
+Top = 396
+TabIndex = 13
+autoinvocmetodo = 
+claseent = ACCESO
+claseres = ResArticulosAccLista
+sistema = ACC
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0KXBQZ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Caption = "pxyTipoCompDet"
+Left = 366
+Top = 315
+TabIndex = 15
+ZOrderSet = 9
+sistema = MNO
+claseent = TipoCompDet
+claseres = ResTipoCompDetLista
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 396
+Top = 12
+TabIndex = 4
+ZOrderSet = 10
+claseres = ResCClista
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Caption = "pxyZonaComer"
+Left = 12
+Top = 408
+TabIndex = 8
+claseent = ZonaComerc
+claseres = ResZonaComercLista
+sistema = MNL
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NKEQC
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkImpParametros
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Top = 401
+Left = 162
+Caption = "Imprimir Parámetros de Selección"
+TabIndex = 9
+ZOrderSet = 12
+Name = "chkImpParametros"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7T
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntIncluir
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Top = 372
+Left = 10
+Width = 480
+Height = 26
+TabIndex = 7
+pccaption = Incluir Totales por...
+Name = "cntIncluir"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10ZJU7U
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkCC
+[PARENT] Frm_Repmovvaladm.cntIncluir
+[START PROPERTIES]
+Top = 6
+Left = 106
+Caption = "Centro de Costo"
+TabIndex = 1
+Name = "chkCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQR
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkRegion
+[PARENT] Frm_Repmovvaladm.cntIncluir
+[START PROPERTIES]
+Top = 6
+Left = 234
+Caption = "Región"
+TabIndex = 2
+Name = "chkRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OH0NDBQS
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkEmpresa
+[PARENT] Frm_Repmovvaladm.cntIncluir
+[START PROPERTIES]
+Top = 6
+Left = 329
+Caption = "Empresa"
+TabIndex = 3
+Name = "chkEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG13TB12
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\utilssgl.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Top = 12
+Left = 10
+Width = 300
+Height = 72
+TabIndex = 2
+Name = "_cempreg1"
+cboEmpresa.TabIndex = 2
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 72
+cboRegion.TabIndex = 6
+cboRegion.Top = 156
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 23
+lblEmpresa.Top = 12
+lblEmpresa.TabIndex = 1
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 31
+lblRegion.Top = 157
+lblRegion.TabIndex = 7
+lblRegion.Name = "lblRegion"
+cboCC.Left = 72
+cboCC.TabIndex = 8
+cboCC.Top = 178
+cboCC.Name = "cboCC"
+lblCC.Left = 12
+lblCC.Top = 84
+lblCC.TabIndex = 9
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If Used('ResultaCC') 
+		USE in ('ResultaCC') 
+	EndIf
+	Thisform._cempreg1.lblTieneCC.Visible= .F.
+
+	Thisform.validacion
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG13TB13
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCC
+[PARENT] Frm_Repmovvaladm._cempreg1
+[START PROPERTIES]
+Top = 39
+Left = 72
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 4
+ToolTipText = "Selección de Proveedor"
+ZOrderSet = 22
+esobligatorio = .T.
+Name = "cmdCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+
+wdatetime = goapp.getsvrdate('T')
+If !Thisform.estacancelando()
+	If Used('ResultaCC') 
+		If reccount('ResultaCC') >0
+			&& verifico si la cantidad de CCs seleccionados es menor o igual a 16.
+*			If Reccount('ResultaCC') <= 16
+			Select ResultaCC
+			Count for not Empty(idb) to wcantidb
+			If wcantidb <=16
+				Thisform._cempreg1.lblTieneCC.Visible= .T.				
+			Else
+				&& verifico dia y hora
+				If dow(wdatetime) <> 1 and Dow(wdatetime) <> 7 and ;
+					wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 8, 30, 0)   and ;
+					wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 18, 30, 0) 
+					
+					gopresentador.Mensaje('Ha seleccionado más de 16 Centros de Costo. Debe realizar esta consulta fuera del horario normal de trabajo para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+					USE in ResultaCC
+					Thisform._cempreg1.lblTieneCC.Visible= .F.
+				Else
+					Thisform._cempreg1.lblTieneCC.Visible= .T.
+				EndIf
+			EndIf
+		Else
+			Thisform._cempreg1.lblTieneCC.Visible= .F.				
+	 	EndIf
+	Else
+		Thisform._cempreg1.lblTieneCC.Visible= .F.				
+	EndIf
+	Thisform.validacion
+Endif
+
+		
+ENDPROC
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lnIdEmpresa=Thisform._cempreg1.cboEmpresa.Value
+lnIdRegion=0
+lcAccion = Alltrim(thisform.acciondefault)
+goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarCC with lnIdEmpresa,lnIdRegion,lcAccion", Thisform, .T.)
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG13TB14
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneCC
+[PARENT] Frm_Repmovvaladm._cempreg1
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene CC"
+Enabled = .T.
+Height = 15
+Left = 132
+Top = 45
+Visible = .F.
+Width = 50
+TabIndex = 5
+ForeColor = 255,0,0
+Name = "lblTieneCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG147PMY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCCbis
+[PARENT] Frm_Repmovvaladm._cempreg1
+[START PROPERTIES]
+Caption = "CC:"
+Left = 53
+Top = 46
+TabIndex = 3
+Name = "lblCCbis"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0XR0ZEHXC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] Frm_Repmovvaladm
+[START PROPERTIES]
+Caption = "pxyCOTCbioPcio"
+Height = 15
+Left = 201
+Top = 88
+Width = 92
+TabIndex = 22
+claseent = COTCbioPcio
+claseres = 
+autoinvocmetodo = 
+sistema= COT
+Name = "Proxyloader7"[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h.…äT•.[END RESERVED1]
+[EOF]

@@ -1,0 +1,168 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260K8WQI
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260KBRAS
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] grupopagodivisiones
+[START PROPERTIES]
+DataSession = 1
+Height = 195
+Width = 320
+DoCreate = .T.
+AutoCenter = .T.
+Caption = "Divisiones del Grupo"
+WindowType = 1
+acciondefault = NO TIENE
+Name = "grupopagodivisiones"
+Proxyloader1.Left = 396
+Proxyloader1.Top = 12
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAcc, tcExpClave, toFormPadre
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+*!* Thisform.FormPadre = toFormPadre
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260KH43B
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] Divisiones
+[PARENT] grupopagodivisiones
+[START PROPERTIES]
+ColumnCount = 2
+Height = 132
+Left = 12
+Panel = 1
+RecordSource = "Divisiones"
+Top = 12
+Width = 288
+Name = "Divisiones"
+Column1.ControlSource = ""
+Column1.Width = 22
+Column1.Name = "Column1"
+Column2.ControlSource = ""
+Column2.Width = 248
+Column2.Name = "Column2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260KH43C
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Codigo
+[PARENT] grupopagodivisiones.Divisiones.Column1
+[START PROPERTIES]
+Caption = "Div"
+Name = "Codigo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260KH43D
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] grupopagodivisiones.Divisiones.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260KH43E
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Denominacion
+[PARENT] grupopagodivisiones.Divisiones.Column2
+[START PROPERTIES]
+Caption = "Denominación"
+Name = "Denominacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260KH43F
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] grupopagodivisiones.Divisiones.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260Q7T6T
+[CLASS] ccmdsalir
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdsalir1
+[PARENT] grupopagodivisiones
+[START PROPERTIES]
+Top = 156
+Left = 203
+Name = "Ccmdsalir1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*Thisform.Alias = SPACE(0)
+Thisform.Release
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[EOF]

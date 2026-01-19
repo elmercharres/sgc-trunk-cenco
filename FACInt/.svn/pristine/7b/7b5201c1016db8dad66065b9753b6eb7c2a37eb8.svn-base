@@ -1,0 +1,1377 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7P
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] repstockcostohist
+[START PROPERTIES]
+Height = 295
+Width = 475
+DoCreate = .T.
+Caption = "Stock a Costo Historico"
+acciondefault = CIE_FHCONTABLE_CONSULTA
+accionpost = CIE_FHCONTABLE_CONSULTA
+Name = "repstockcostohist"
+Proxyloader1.Left = 72
+Proxyloader1.Top = 252
+Proxyloader1.TabIndex = 16
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.pxyConectados.Name = "pxyConectados"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 215
+botonerarpt.Left = 171
+botonerarpt.Width = 216
+botonerarpt.Height = 36
+botonerarpt.TabIndex = 17
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.Left = 12
+Proxyloader2.Top = 252
+Proxyloader2.TabIndex = 15
+Proxyloader2.sistema = SGL
+Proxyloader2.claseent = MoviStock
+Proxyloader2.claseres = ResRPTCierresLista
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 216
+cmdCerrar.Left = 384
+cmdCerrar.TabIndex = 14
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE invocar_sector
+Thisform.cntFiltros.cboSector.RowSource = ''
+
+*-- Cargo el 1er cursor de la estructura
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',1, 'SGL_Consulta', goApp.IdPais)	
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Sectores'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector I, Seccion I, Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+
+
+*-- A la descripcion le concateno el codigo
+Select Sectores
+Scan
+	Replace Descrip With str(Sector,1)+'-'+Alltrim(Descrip)
+EndScan
+Append Blank
+Replace Descrip With  '[Todos]', Sector with 0
+
+Thisform.cntFiltros.cboSector.RowSource = 'Sectores.Descrip, Sector'
+Thisform.cntFiltros.cboSector.Value = 0
+
+
+
+ENDPROC
+PROCEDURE invocar_seccion
+*-- cargo el 2do cursor
+
+Thisform.cntFiltros.cboSeccion.RowSource = ''
+
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',2, 'SGL_Consulta', goApp.IdPais)
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Secciones'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector I, Seccion I, Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+	
+
+*-- A la descripcion le concateno el codigo
+Select Secciones
+Scan
+	Replace Descrip With str(Seccion,1)+' - '+Alltrim(Descrip)
+EndScan
+*-- Si ne eligio Todos en Sector 
+If thisform.cntFiltros.cboSector.Value<>0
+	Select * from Secciones WHERE Sector = thisform.cntFiltros.cboSector.Value into cursor Secciones Readwrite 
+EndIf 
+Append Blank
+Replace Descrip With  '[Todos]', Seccion with 0
+
+Thisform.cntFiltros.cboSeccion.RowSource = 'Secciones.Descrip, Seccion'
+Thisform.cntFiltros.cboSeccion.Value = 0
+Thisform.cntFiltros.cboSeccion.Enabled= .T.
+
+ENDPROC
+PROCEDURE validacion
+If Thisform._cempreg1.cboEmpresa.Value<>0 ;
+ and Thisform._cempreg1.cboRegion.Value<>0;
+ and !Empty(Thisform.cntFechas.cntHasta.txtDate.Value) ;
+ and Thisform.lblTieneCC.Visible= .T.
+ 
+
+	Thisform.botonerarpt.cmdoptions1.Enabled = .T. 
+		
+
+	If thisform.tipoform = 'A' and Thisform.lblTieneArt.Visible= .F.
+		Thisform.botonerarpt.cmdoptions1.Enabled = .F. 
+	EndIf 
+Else
+	Thisform.botonerarpt.cmdoptions1.Enabled = .F. 
+EndIf
+
+
+ENDPROC
+PROCEDURE exportaxsectsecc
+* StockCostoCab
+*			"SFinal C(20), S1 C(20), S2 C(20), S3 C(20), S4 C(20), S5 C(20), "+ ;
+*			"S6 C(20), S7 C(20), S101 C(20), S102 C(20), S103 C(20), S104 C(20), "+ ;
+*			"S105 C(20), S106 C(20), S107 C(20)")
+*
+* StockCostoCostoHist
+*			"Idb I, Sector c(1), Seccion c(1), SFinal N(20,3), S1 N(20,3), S2 N(20,3), S3 N(20,3), S4 N(20,3), "+ ;
+*			"S5 N(20,3), S6 N(20,3), S7 N(20,3), S101 N(20,3), S102 N(20,3), S103 N(20,3), "+ ;
+*			"S104 N(20,3), S105 N(20,3), S106 N(20,3), S107 N(20,3)")
+*
+* StockCostoCC		Idb I, NroCC I, CC c(50)")
+* StockCostoSect	Sector c(1), De c(50)")
+* StockCostoSecc	Sector c(1), Seccion c(1), De c(50)")
+
+Select D.CC, B.De as Sector, C.De as Seccion, ;
+A.SFinal, A.S1, S101, S102, S103, S104, S105, S106, S107, (A.S1+S101+S102+S103+S104+S105+S106+S107) as TotStkApto, ;
+A.S2, A.S3, A.S4, A.S5, A.S6, A.S7, (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7) as TotStkNoApto, ; 
+(A.S1+S101+S102+S103+S104+S105+S106+S107) + (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7)  - A.SFinal as Diferencia ;
+From StockCostoCostoHist   A ;
+Inner Join StockCostoSect  B on A.Sector=B.Sector ;
+Inner Join StockCostoSecc  C on A.Sector=C.Sector and A.Seccion=C.Seccion;
+Inner Join StockCostoCC    D on A.Idb=D.Idb ;
+order by D.NroCC, B.De, C.De ;
+Into Cursor Exportar
+ENDPROC
+PROCEDURE exportaxsectseccagrup
+* StockCostoCab
+*			"SFinal C(20), S1 C(20), S2 C(20), S3 C(20), S4 C(20), S5 C(20), "+ ;
+*			"S6 C(20), S7 C(20), S101 C(20), S102 C(20), S103 C(20), S104 C(20), "+ ;
+*			"S105 C(20), S106 C(20), S107 C(20)")
+*
+* StockCostoCostoHist
+*			"Idb I, Sector c(1), Seccion c(1), SFinal N(20,3), S1 N(20,3), S2 N(20,3), S3 N(20,3), S4 N(20,3), "+ ;
+*			"S5 N(20,3), S6 N(20,3), S7 N(20,3), S101 N(20,3), S102 N(20,3), S103 N(20,3), "+ ;
+*			"S104 N(20,3), S105 N(20,3), S106 N(20,3), S107 N(20,3)")
+*
+* StockCostoCC		Idb I, NroCC I, CC c(50)")
+* StockCostoSect	Sector c(1), De c(50)")
+* StockCostoSecc	Sector c(1), Seccion c(1), De c(50)")
+
+Select B.De as Sector, C.De as Seccion,  ;
+A.SFinal, A.S1, S101, S102, S103, S104, S105, S106, S107, (A.S1+S101+S102+S103+S104+S105+S106+S107) as TotStkApto, ;
+A.S2, A.S3, A.S4, A.S5, A.S6, A.S7, (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7) as TotStkNoApto, ;
+(A.S1+S101+S102+S103+S104+S105+S106+S107) + (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7)  - A.SFinal as Diferencia ;
+From StockCostoCostoHist   A ;
+Inner Join StockCostoSect  B on A.Sector=B.Sector ;
+Inner Join StockCostoSecc  C on A.Sector=C.Sector and A.Seccion=C.Seccion;
+order by B.De, C.De ;
+Into Cursor Exportar
+ENDPROC
+PROCEDURE exportaxarticulo
+* StockCostoCab
+*			SFinal C(20), S1 C(20), S2 C(20), S3 C(20), S4 C(20), S5 C(20), "+ ;
+*			S6 C(20), S7 C(20), S101 C(20), S102 C(20), S103 C(20), S104 C(20), "+ ;
+*			S105 C(20), S106 C(20), S107 C(20)")
+*
+* StockCostoCostoHist
+*			Idb I, Id I, SFinal N(20,3), S1 N(20,3), S2 N(20,3), S3 N(20,3), S4 N(20,3), "+ ;
+*			S5 N(20,3), S6 N(20,3), S7 N(20,3), S101 N(20,3), S102 N(20,3), S103 N(20,3), "+ ;
+*			S104 N(20,3), S105 N(20,3), S106 N(20,3), S107 N(20,3)")
+*
+* StockCostoCC		Idb I, NroCC I, CC c(50)")
+* StockCostoArt		Id I, Sector c(1), Seccion c(1), Ar C(8), Re c(3), De c(50)")
+* StockCostoSect	Sector c(1), De c(50)")
+* StockCostoSecc	Sector c(1), Seccion c(1), De c(50)")
+
+Select D.CC, B.De as Sector, C.De as Seccion, ;
+	Ar.Ar as Articulo, Ar.Re as Referencia, Ar.De as Descripcion, ;
+	A.SFinal, A.S1, S101, S102, S103, S104, S105, S106, S107, (A.S1+S101+S102+S103+S104+S105+S106+S107) as TotStkApto, ;
+	A.S2, A.S3, A.S4, A.S5, A.S6, A.S7, (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7) as TotStkNoApto, ; 
+	(A.S1+S101+S102+S103+S104+S105+S106+S107) + (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7)  - A.SFinal as Diferencia ;
+From StockCostoCostoHist    A ;
+Inner join StockCostoArt   Ar on Ar.Id = A.Id ;
+Inner Join StockCostoSect   B on Ar.Sector=B.Sector ;
+Inner Join StockCostoSecc   C on Ar.Sector=C.Sector and Ar.Seccion=C.Seccion ;
+Inner Join StockCostoCC     D on A.Idb=D.Idb ;
+order by D.NroCC, B.De, C.De, Ar.Ar, Ar.Re ;
+Into Cursor Exportar
+
+ENDPROC
+PROCEDURE exportaxarticuloagrup
+* StockCostoCab
+*			"SFinal C(20), S1 C(20), S2 C(20), S3 C(20), S4 C(20), S5 C(20), "+ ;
+*			"S6 C(20), S7 C(20), S101 C(20), S102 C(20), S103 C(20), S104 C(20), "+ ;
+*			"S105 C(20), S106 C(20), S107 C(20)")
+*
+* StockCostoCostoHist
+*			"Idb I, Id I, SFinal N(20,3), S1 N(20,3), S2 N(20,3), S3 N(20,3), S4 N(20,3), "+ ;
+*			"S5 N(20,3), S6 N(20,3), S7 N(20,3), S101 N(20,3), S102 N(20,3), S103 N(20,3), "+ ;
+*			"S104 N(20,3), S105 N(20,3), S106 N(20,3), S107 N(20,3)")
+*
+* StockCostoCC		Idb I, NroCC I, CC c(50)")
+* StockCostoArt		Id I, Sector c(1), Seccion c(1), Ar C(8), Re c(3), De c(50)")
+* StockCostoSect	Sector c(1), De c(50)")
+* StockCostoSecc	Sector c(1), Seccion c(1), De c(50)")
+
+Select B.De as Sector, C.De as Seccion,  ;
+	Ar.Ar as Articulo, Ar.Re as Referencia, Ar.De as Descripcion, ;
+	A.SFinal, A.S1, S101, S102, S103, S104, S105, S106, S107, (A.S1+S101+S102+S103+S104+S105+S106+S107) as TotStkApto, ;
+	A.S2, A.S3, A.S4, A.S5, A.S6, A.S7, (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7) as TotStkNoApto, ;
+	(A.S1+S101+S102+S103+S104+S105+S106+S107) + (A.S2+A.S3+A.S4+A.S5+A.S6+A.S7)  - A.SFinal as Diferencia ;
+From StockCostoCostoHist    A ;
+Inner join StockCostoArt   Ar on Ar.Id = A.Id ;
+Inner Join StockCostoSect   B on Ar.Sector=B.Sector ;
+Inner Join StockCostoSecc   C on Ar.Sector=C.Sector and Ar.Seccion=C.Seccion;
+order by B.De, C.De, Ar.Ar, Ar.Re ;
+Into Cursor Exportar
+ENDPROC
+PROCEDURE agrupaxart
+* Crea
+*		MoviStockDet
+*		StockCostoCostoHist
+
+* StockCostoCab
+*			"SFinal C(20), S1 C(20), S2 C(20), S3 C(20), S4 C(20), S5 C(20), "+ ;
+*			"S6 C(20), S7 C(20), S101 C(20), S102 C(20), S103 C(20), S104 C(20), "+ ;
+*			"S105 C(20), S106 C(20), S107 C(20)")
+*
+* StockCostoCostoHist
+*			"Idb I, Id I, SFinal N(20,3), S1 N(20,3), S2 N(20,3), S3 N(20,3), S4 N(20,3), "+ ;
+*			"S5 N(20,3), S6 N(20,3), S7 N(20,3), S101 N(20,3), S102 N(20,3), S103 N(20,3), "+ ;
+*			"S104 N(20,3), S105 N(20,3), S106 N(20,3), S107 N(20,3)")
+*
+* StockCostoCC		Idb I, NroCC I, CC c(50)")
+* StockCostoArt		Id I, Sector c(1), Seccion c(1), Ar C(8), Re c(3), De c(50)")
+* StockCostoSect	Sector c(1), De c(50)")
+* StockCostoSecc	Sector c(1), Seccion c(1), De c(50)")
+
+	* Para subreporte
+	Select 	distinct Idb, NroCC, CC	;
+	from	StockCostoCC			;
+	Into Cursor CentrosCosto
+
+	* Para Detalle sumando por Sector, Seccion
+	Select 	A.Id, A.Sector, A.Seccion, sum(SFinal) as SFinal, ;
+			sum(S1) as S1, sum(S2) as S2, sum(S3) as S3, sum(S4) as S4, 	;
+			sum(S5) as S5, sum(S6) as S6, sum(S7) as S7, sum(S101) as S101, ;
+			sum(S102) as S102, sum(S103) as S103, sum(S104) as S104, 		;
+			sum(S105) as S105, sum(S106) as S106, sum(S107) as S107			;
+	from	StockCostoCostoHist	D ;
+	Inner join StockCostoArt A on A.Id = D.Id ;
+	Group by A.Id, A.Sector, A.Seccion ;
+	Into Cursor cAux
+	
+	Use in StockCostoCostoHist
+	
+	Select 	* ;
+	From 	cAux ;
+	Into Cursor StockCostoCostoHist
+
+	Use in cAux 
+		
+
+
+ENDPROC
+PROCEDURE agrupaxss
+* Crea
+*		MoviStockDet
+*		StockCostoCostoHist
+
+
+* StockCostoCab
+*			"SFinal C(20), S1 C(20), S2 C(20), S3 C(20), S4 C(20), S5 C(20), "+ ;
+*			"S6 C(20), S7 C(20), S101 C(20), S102 C(20), S103 C(20), S104 C(20), "+ ;
+*			"S105 C(20), S106 C(20), S107 C(20)")
+*
+* StockCostoCostoHist
+*			"Idb I, Sector c(1), Seccion c(1), SFinal N(20,3), S1 N(20,3), S2 N(20,3), S3 N(20,3), S4 N(20,3), "+ ;
+*			"S5 N(20,3), S6 N(20,3), S7 N(20,3), S101 N(20,3), S102 N(20,3), S103 N(20,3), "+ ;
+*			"S104 N(20,3), S105 N(20,3), S106 N(20,3), S107 N(20,3)")
+*
+* StockCostoCC		Idb I, NroCC I, CC c(50)")
+* StockCostoSect	Sector c(1), De c(50)")
+* StockCostoSecc	Sector c(1), Seccion c(1), De c(50)")
+
+	* Para subreporte
+	Select 	distinct Idb, NroCC, CC	;
+	from	StockCostoCC			;
+	Into Cursor CentrosCosto
+
+
+	* Para Detalle sumando por Sector, Seccion
+	Select 	Sector, Seccion, sum(SFinal) as SFinal, ;
+			sum(S1) as S1, sum(S2) as S2, sum(S3) as S3, sum(S4) as S4, 	;
+			sum(S5) as S5, sum(S6) as S6, sum(S7) as S7, sum(S101) as S101, ;
+			sum(S102) as S102, sum(S103) as S103, sum(S104) as S104, 		;
+			sum(S105) as S105, sum(S106) as S106, sum(S107) as S107			;
+	from	StockCostoCostoHist	 ;
+	Group by Sector, Seccion ;
+	Into Cursor cAux
+	
+	Use in StockCostoCostoHist
+	
+	Select 	* ;
+	From 	cAux ;
+	Into Cursor StockCostoCostoHist
+
+	Use in cAux 
+		
+
+
+ENDPROC
+PROCEDURE exportar
+If Thisform.tipoform = 'S' then
+	If ThisForm.optEstilo.Value = 1 then
+		* Seccion-Sector - Agrupa por CC Seleccionado
+		*Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepEcuacionxSSAgrup.rpt'
+		ThisForm.exportaxsectseccagrup 
+	Else
+		* Seccion-Sector - Corta por CC Seleccionado
+		*Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepEcuacionxSS.rpt'
+		ThisForm.exportaxsectsecc 
+	EndIf
+Else
+	If ThisForm.optEstilo.Value = 1 then
+		* Articulos - Agrupa por CC Seleccionado
+		*Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepEcuacionxArtAgrup.rpt'
+		ThisForm.exportaxarticuloagrup 
+	Else
+		* Articulos - Corta por CC Seleccionado
+		*Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepEcuacionxArt.rpt'
+		ThisForm.exportaxarticulo 
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE preparardatos
+Thisform.MousePointer = 11
+Wait Window "Cargando Reporte " Nowait
+
+ 
+*-- Destruyo cursores
+If Used('StockCostoCab')
+	USE in StockCostoCab
+EndIf 
+
+If Used('StockCostoCostoHist')
+	USE in StockCostoCostoHist
+EndIf 
+
+If Used('StockCostoCC')
+	USE in StockCostoCC
+EndIf 
+
+If Used('StockCostoArt')
+	USE in StockCostoArt
+EndIf 
+
+If Used('StockCostoSect')
+	USE in StockCostoSect
+EndIf 	
+
+If Used('StockCostoSecc')
+	USE in StockCostoSecc
+EndIf 
+
+If Used('StockCostoNA')
+	USE in StockCostoNA
+EndIf 
+
+*--------------------------------------------------
+* Parametros del Sp
+*--------------------------------------------------
+lnIdEmpresa				=	Thisform._cempreg1.cboEmpresa.Value 
+lnIdRegion				=	Thisform._cempreg1.cboRegion.Value 
+ldFhHasta				=	Thisform.cntFechas.cntHasta.txtDate.Value
+lcSector				=	Thisform.cntFiltros.cboSector.Value
+lcSeccion				=	Thisform.cntFiltros.cboSeccion.Value
+
+If ThisForm.optEstilo.Value = 1 then
+	* Agrupado
+	lcParam					=   'A'
+Else
+	* Cortado x CC
+	lcParam					=   'C'
+endif
+
+If USED('ResultaCC')
+	Select Distinc idb, idempresa, idregion where idb<>0 From ResultaCC Into Cursor LosCC
+	*-- Select para xml de CC
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('LosCC')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT' 
+	lxUpdagramCC     = loRes.Save('LosCC')
+	loRes 			 = null
+	lcTagCC			 = 'LosCC'
+Else
+	lxUpdagramCC     = '<LosCC></LosCC>'
+	lcTagCC  	     = 'LosCC'
+EndIf 
+
+If USED('ResultaArt')
+	Select Distinc Id From ResultaArt Into Cursor LosArt
+	*-- Select para xml de Articulos
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('LosArt')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT' 
+	lxUpdagram       = loRes.Save('LosArt')
+	loRes 			 = null
+	lcTag 			 = 'LosArt'
+Else
+	lxUpdagram = '<LosArt></LosArt>'
+	lcTag 	   = 'LosArt'
+EndIf 
+
+*-----------------------------------------------------------------------------------
+*								Segun Opcion del Menu
+*-----------------------------------------------------------------------------------	
+
+
+If Thisform.tipoform == 'A' 
+*=============================X FIFO DE
+	If ThisForm.optEstilo.Value = 1 then
+		* Articulos - Agrupa por CC Seleccionado
+		Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepStockCostoHistxArtAgrup.rpt'
+	Else
+		* Articulos - Corta por CC Seleccionado
+		Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepStockCostoHistxArt.rpt'
+	EndIf
+
+	*-------------------------------------------------------------
+	*         Invoco al Proxy del Reporte --pxyDatos
+	*-------------------------------------------------------------
+	
+	Thisform.ResDatos.Reset
+	Thisform.ResDatos.CreateFromStruct()
+	Thisform.pxyDatos.Invocar(Thisform.ResDatos,"RPTListarFIFODe", ;
+		lxUpdagramCC,lcTagCC,lxUpdagram, lcTag,ldFhHasta, lcParam)
+	If !Empty(Thisform.pxyDatos.Err.Value)
+		Thisform.Err.SetFrom(Thisform.pxyDatos.Err)
+		Thisform.errwarning()
+		Return Null
+	EndIf
+	ThisForm.goRetorno = ThisForm.ResDatos
+
+	*---------------------------------------------------------
+		*Si no trajo datos para el reporte
+	*---------------------------------------------------------
+	If Reccount('StockCostoCostoHist') = 0
+		Thisform.MousePointer = 0
+		Wait Clear
+		This.Err.SetNew(,SinDatos)
+		GoPresentador.Mensaje(ThisForm.Err.Msg,Mb_OK+Mb_IconExclamation,Informa)
+		Return .F.
+	EndIf
+
+		Select 	distinct Idb, NroCC, CC	;
+		from	StockCostoCC			;
+		Into Cursor CentrosCosto	
+	*
+	* Agrupo los cursores
+	*
+	If ThisForm.optEstilo.Value = 1 then
+		Select 	distinct Idb, NroCC, CC	;
+		from	StockCostoCC			;
+		Into Cursor CentrosCosto	
+*!*			ThisForm.agrupaxart  			&& Articulos - Agrupa por CC Seleccionado
+		ThisForm.goRetorno.AddCursor('CentrosCosto')
+*!*			ThisForm.goRetorno.AddCursor('StockCostoCostoHist')				
+	EndIf
+
+Else
+*=============================X FIFO 
+	If ThisForm.optEstilo.Value = 1 then
+		* Seccion-Sector - Agrupa por CC Seleccionado
+		Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepStockCostoHistxSSAgrup.rpt'
+	Else
+		* Seccion-Sector - Corta por CC Seleccionado
+		Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepStockCostoHistxSS.rpt'
+	EndIf
+
+
+	*-------------------------------------------------------------
+	*         Invoco al Proxy del Reporte --pxyDatos
+	*-------------------------------------------------------------
+
+		
+	Thisform.ResDatos.Reset
+	Thisform.ResDatos.CreateFromStruct()
+	Thisform.pxyDatos.Invocar(Thisform.ResDatos,"RPTListarFIFO", ;
+		lxUpdagramCC,lcTagCC,lcSector,lcSeccion,ldFhHasta, lcParam)
+		
+	If !Empty(Thisform.pxyDatos.Err.Value)
+		Thisform.Err.SetFrom(Thisform.pxyDatos.Err)
+		Thisform.ErrWarning()
+		Return .F.
+	EndIf
+	ThisForm.goRetorno = ThisForm.ResDatos
+
+	*---------------------------------------------------------
+		*Si no trajo datos para el reporte
+	*---------------------------------------------------------
+	If Reccount('StockCostoCostoHist') = 0
+		Thisform.MousePointer = 0
+		Wait Clear
+		This.Err.SetNew(,SinDatos)
+		GoPresentador.Mensaje(ThisForm.Err.Msg,Mb_OK+Mb_IconExclamation,Informa)
+		Return .F.
+	EndIf
+
+	*
+	* Agrupo los cursores
+	*
+	If ThisForm.optEstilo.Value = 1 then 	&& Seccion-Sector - Agrupa por CC Seleccionado
+		Select 	distinct Idb, NroCC, CC	;
+		from	StockCostoCC			;
+		Into Cursor CentrosCosto	
+*!*			ThisForm.agrupaxss 
+		ThisForm.goRetorno.AddCursor('CentrosCosto')
+*!*			ThisForm.goRetorno.AddCursor('StockCostoCostoHist')				
+	EndIf
+EndIf
+
+Thisform.MousePointer = 0
+Wait Clear
+
+Return Thisform.ResDatos
+
+
+
+
+ENDPROC
+PROCEDURE limpiar
+Lparameters lcInicio
+
+If !lcInicio
+	With Thisform._cempreg1
+		.cboEmpresa.value= 0
+		.cboRegion.value = 0
+		.cboEmpresa.Enabled = .T.
+		.cboRegion.Enabled = .T.
+	EndWith
+EndIf
+
+If Used('ResultaArt')
+	USE in ResultaArt
+EndIf 
+
+If Used('ResultaCC')
+	USE in ResultaCC
+EndIf 
+
+With Thisform
+	.lblTieneCC.Visible		= .F.
+	.lblTieneArt.Visible	= .F.
+EndWith 
+
+With Thisform.cntFechas
+	.cntHasta.txtDate.Value = {}
+EndWith 
+
+With Thisform.cntFiltros
+	.cboSeccion.Enabled= .F.
+	.cboSector.Value=0
+	.cboSeccion.Value=0
+EndWith 
+Thisform.optEstilo.Value        = 1
+Thisform.chkImpParametros.Value = 0
+
+Thisform.botonerarpt.cmdoptions1.Enabled = .F.
+	
+ENDPROC
+PROCEDURE Init
+Lparameters  lcTipoForm 
+ 
+*-- 'A' Articulos / 'S' Seccion-Sector
+Thisform.TipoForm = lcTipoForm
+
+
+If Thisform.TipoForm = 'S' then
+	ThisForm.proxyloader2.claseres = 'ResStockCostoHistxSSLista'	&& 'S' Seccion-Sector
+Else
+	ThisForm.proxyloader2.claseres = 'ResStockCostoHistxArtLista'	&& 'A' Articulos
+
+	Local wdatetime
+	wdatetime = goapp.getsvrdate('T') 
+	 
+	 && verifico dia y hora - Restriccion Horario Reportes
+	If wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 8, 30, 0)   and ;
+	wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 18, 30, 0) 
+			gopresentador.Mensaje('Debe realizar esta consulta fuera del horario normal de trabajo para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+	Return .F.
+EndIf 
+
+endif
+	
+
+If !DoDefault()
+	Return .F.
+EndIf
+ 
+Thisform.limpiar(.T.)
+
+If thisform.tipoform = 'A'
+	*-- No Muestro Sector/ Seccion
+	Thisform.cntFiltros.Visible = .F.
+Else
+	*-- No Muestro Artic.
+	Thisform.cmdArt.Visible= .F.
+	Thisform.lblArtic.Visible= .F.
+	*--Cargo Sectores
+	Thisform.invocar_sector
+	*--Cargo Secciones
+	Thisform.invocar_seccion
+EndIf 
+
+
+Thisform._cempreg1.invocarproxy()
+If !Empty(Thisform.Err.Value)
+	Thisform.ErrWarning( "No pudo armar la información de Empresa - Región ", Thisform.Err)
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE prepararparametros
+
+*-- 'A' Articulos / 'S' Seccion-Sector
+lcTipoForm = Thisform.TipoForm
+
+
+lcTitulo = "Stock a Costo Histórico [FIFO] "
+If lcTipoForm == 'A'
+	lcTitulo = lcTitulo + "por Artículo "
+Else
+	lcTitulo = lcTitulo + "por Sector/Sección "
+EndIf
+If ThisForm.optEstilo.Value = 1 then
+	* Articulos - Agrupa por CC Seleccionado
+	lcTitulo = lcTitulo + "(Agrupa por CC)"
+Else
+	* Articulos - Corta por CC Seleccionado
+	lcTitulo = lcTitulo + "(Corta por CC)"
+EndIf
+
+ldFhHasta		=	Thisform.cntFechas.cntHasta.txtDate.Value
+With Thisform.botonerarpt.controlrpt
+	.AgregarParametro ("Empresa",Alltrim(Thisform._cempreg1.cboEmpresa.DisplayValue))
+	.AgregarParametro ("Region",Alltrim(Thisform._cempreg1.cboRegion.DisplayValue))
+	.agregarParametro ("FhHasta",ldFhHasta)
+	.AgregarParametro ("Titulo",lcTitulo)
+EndWith
+
+ENDPROC
+PROCEDURE botonerarpt.Cmdoptions1.Click
+*-- Controles por Performance
+
+*--- CAMBIO DE PRECIO (Control)
+Local lcRet
+
+lcRet  = ThisForm.pxycotcbiopcio.Invocar(,'IsRunning',0,0)
+If not Empty(ThisForm.pxycotcbiopcio.Err.Value)
+	Thisform.Err.SetFrom(ThisForm.pxycotcbiopcio.Err,ThisForm.pxycotcbiopcio.Err.Value)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+If lcRet = 'S'
+	Thisform.Err.SetNew(2,'')
+	GoPresentador.Mensaje('Se está ejecutando el CAMBIO DE PRECIOS. El reporte se encuentra BLOQUEADO hasta la finalización del mismo.'+Chr(13)+'Reintente en unos minutos.',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+*-- Control de CC (Se vuelve a validar por si quedaron seleccionados de una hora anterior)
+Local wdatetime, wcantidb
+
+If Used('ResultaCC') and reccount('ResultaCC') >0
+		&& verifico si la cantidad de CCs seleccionados es menor o igual a 16 en el horario critico.
+	
+		Select ResultaCC
+		Count for not Empty(idb) to wcantidb
+		
+		wdatetime = goapp.getsvrdate('T')
+				
+		If wcantidb >16 and;
+		dow(wdatetime) <> 1 and Dow(wdatetime) <> 7 and ;
+		wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 8, 30, 0)   and ;
+		wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 18, 30, 0) 
+				
+				gopresentador.Mensaje('Ha seleccionado más de 16 Centros de Costo. Debe realizar esta consulta fuera del horario normal de trabajo para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+				Return .F.
+		EndIf
+		
+EndIf
+
+
+*=================================
+
+If !dodefault()
+	Return .F.
+Endif
+ENDPROC
+PROCEDURE botonerarpt.preinvocacion
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+tipoform
+goretorno
+preparadatoparaexportar
+*invocar_sector 
+*invocar_seccion 
+*validacion 
+*exportaxsectsecc 
+*exportaxsectseccagrup 
+*exportaxarticulo 
+*exportaxarticuloagrup 
+*exportaxsectseccagrupuni 
+*exportaxsectseccuni 
+*agrupaxart 
+*agrupaxss 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0PL8EE
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 204
+Height = 60
+TabIndex = 1
+usatodas = .F.
+Name = "_cempreg1"
+cboEmpresa.Left = 60
+cboEmpresa.TabIndex = 2
+cboEmpresa.Top = 12
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 60
+cboRegion.TabIndex = 4
+cboRegion.Top = 34
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 11
+lblEmpresa.Top = 13
+lblEmpresa.TabIndex = 1
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 19
+lblRegion.Top = 35
+lblRegion.TabIndex = 3
+lblRegion.Name = "lblRegion"
+cboCC.Left = 72
+cboCC.TabIndex = 5
+cboCC.Top = 84
+cboCC.Name = "cboCC"
+lblCC.Left = 7
+lblCC.Top = 85
+lblCC.TabIndex = 6
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Used('ResultaCC')
+	USE in ResultaCC
+EndIf 
+
+Thisform.lblTieneCC.Visible		= .F.
+
+Thisform.validacion
+ENDPROC
+PROCEDURE cboRegion.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Used('ResultaCC')
+	USE in ResultaCC
+EndIf 
+
+Thisform.lblTieneCC.Visible		= .F.
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0PR7IB
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optEstilo
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Height = 60
+Left = 12
+Top = 120
+Width = 204
+TabIndex = 10
+pccaption = Estilo
+Name = "optEstilo"
+Option1.Caption = "Agrupa por CC Seleccionados"
+Option1.Left = 12
+Option1.TabIndex = 1
+Option1.Top = 10
+Option1.AutoSize = .T.
+Option1.Name = "Option1"
+Option2.Caption = "Corta por CC Seleccionado"
+Option2.Left = 12
+Option2.TabIndex = 2
+Option2.Top = 36
+Option2.AutoSize = .T.
+Option2.Name = "Option2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0PSNY0
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkImpParametros
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Top = 192
+Left = 252
+Caption = "Imprimir Parámetros de Selección"
+TabIndex = 13
+Name = "chkImpParametros"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD0
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Top = 120
+Left = 228
+Width = 204
+Height = 60
+TabIndex = 11
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD3
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntHasta
+[PARENT] repstockcostohist.cntFechas
+[START PROPERTIES]
+Top = 10
+Left = 84
+TabIndex = 5
+Name = "cntHasta"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If This.Value >= GoApp.GetSvrDate('D')
+		gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+		This.Value = GoApp.GetSvrDate('D') - 1
+		Return .F.
+	EndIf
+	Thisform.Validacion()
+EndIf 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RDA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] repstockcostohist.cntFechas
+[START PROPERTIES]
+Caption = "Fecha hasta : "
+Left = 14
+Top = 12
+TabIndex = 4
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0QY4G2
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltros
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Top = 12
+Left = 228
+Width = 204
+Height = 60
+TabIndex = 2
+Name = "cntFiltros"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0QY4G3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSector
+[PARENT] repstockcostohist.cntFiltros
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Left = 60
+TabIndex = 2
+Top = 12
+esobligatorio = .T.
+Name = "cboSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+*--Cargo la secciones
+Thisform.invocar_seccion
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0QY4G4
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSeccion
+[PARENT] repstockcostohist.cntFiltros
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Left = 60
+TabIndex = 4
+Top = 36
+esobligatorio = .T.
+Name = "cboSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0QY4G5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSector
+[PARENT] repstockcostohist.cntFiltros
+[START PROPERTIES]
+Caption = "Sector:"
+Left = 17
+Top = 12
+TabIndex = 1
+Name = "lblSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0QY4G6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeccion
+[PARENT] repstockcostohist.cntFiltros
+[START PROPERTIES]
+Caption = "Sección:"
+Left = 12
+Top = 36
+TabIndex = 3
+Name = "lblSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Caption = "pxyEstructura"
+Left = 336
+Top = 12
+TabIndex = 3
+claseent = Estructura
+autoinvocmetodo = 
+sistema = MNA
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0RAS0V
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneArt
+[PARENT] repstockcostohist
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene Artículos"
+Left = 342
+Top = 91
+TabIndex = 9
+ForeColor = 255,0,0
+Name = "lblTieneArt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0RAS0W
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdArt
+[PARENT] repstockcostohist
+[START PROPERTIES]
+AutoSize = .F.
+Top = 84
+Left = 287
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+TabIndex = 8
+esobligatorio = .T.
+Name = "cmdArt"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+*-- Verifico q haya seleccionado datos
+If USED('ResultaArt')
+	If RECCOUNT('ResultaArt') <> 0
+		Thisform.lblTieneArt.Visible = .T.
+	Else 
+		Thisform.lblTieneArt.Visible = .F.
+	EndIf 
+Else 
+	Thisform.lblTieneArt.Visible = .F.
+EndIf
+
+Thisform.Validacion()
+ENDPROC
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+*-- Llamo la pantalla de seleccion
+lcScannUxb = .F.
+lcAccion = Alltrim(thisform.acciondefault)
+goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarArt with lcScannUxb,lcAccion", ThisForm, .T.)
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0RAS0X
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCC
+[PARENT] repstockcostohist
+[START PROPERTIES]
+AutoSize = .F.
+Top = 84
+Left = 41
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+TabIndex = 5
+esobligatorio = .T.
+Name = "cmdCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lnIdEmpresa=Thisform._cempreg1.cboEmpresa.Value
+lnIdRegion=Thisform._cempreg1.cboRegion.Value
+lcAccion = Alltrim(thisform.acciondefault)
+goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarCC with lnIdEmpresa,lnIdRegion,lcAccion", Thisform, .T.)
+
+wdatetime = goapp.getsvrdate('T')
+If !Thisform.estacancelando()
+	If Used('ResultaCC') 
+		If reccount('ResultaCC') >0
+			&& verifico si la cantidad de CCs seleccionados es menor o igual a 16.
+
+			Select ResultaCC
+			Count for not Empty(idb) to wcantidb
+			If wcantidb <=16
+				Thisform.lblTieneCC.Visible= .T.				
+			Else
+				&& verifico dia y hora
+				If dow(wdatetime) <> 1 and Dow(wdatetime) <> 7 and ;
+					wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 8, 30, 0)   and ;
+					wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 18, 30, 0) 
+					
+					gopresentador.Mensaje('Ha seleccionado más de 16 Centros de Costo. Debe realizar esta consulta fuera del horario normal de trabajo para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+					Thisform.lblTieneCC.Visible= .F.
+				Else
+					Thisform.lblTieneCC.Visible= .T.
+				EndIf
+			EndIf
+		Else
+			Thisform.lblTieneCC.Visible= .F.				
+	 	EndIf
+	Else
+		Thisform.lblTieneCC.Visible= .F.				
+	EndIf
+	Thisform.validacion
+Endif
+
+
+					
+
+ENDPROC
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0RAS0Y
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneCC
+[PARENT] repstockcostohist
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene CC"
+Left = 101
+Top = 91
+TabIndex = 6
+ForeColor = 255,0,0
+Name = "lblTieneCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0RAS0Z
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Caption = "CC:"
+Left = 18
+Top = 89
+TabIndex = 4
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0RAS10
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblArtic
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Caption = "Artículos:"
+Left = 232
+Top = 91
+TabIndex = 7
+Name = "lblArtic"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Caption = "pxyCostoHist"
+Height = 15
+Left = 384
+Top = 252
+Width = 77
+TabIndex = 20
+claseent = COTCostoHist
+claseres = ResCostoHistLista
+autoinvocmetodo = 
+sistema = MNA
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WK0LLR2Z
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Caption = "pxyBloquearPantalla"
+Height = 15
+Left = 270
+Top = 268
+Width = 119
+TabIndex = 20
+claseent = COTCbioPcio
+autoinvocmetodo = 
+sistema = MNA
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WK0P9C53
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] repstockcostohist
+[START PROPERTIES]
+Caption = "pxyCOTCbioPcio"
+Height = 15
+Left = 0
+Top = 0
+Width = 92
+TabIndex = 20
+claseent = COTCbioPcio
+claseres = 
+autoinvocmetodo = 
+sistema = COT
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.h¹”Œ*/ ..\generalint\libs\strings.hº’Œ*/	 cierres.h»‘Œ*/[END RESERVED1]
+[EOF]

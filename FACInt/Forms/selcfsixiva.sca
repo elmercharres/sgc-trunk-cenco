@@ -1,0 +1,516 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 0
+Top = 0
+Width = 0
+Height = 0
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] selcfsixiva
+[START PROPERTIES]
+DataSession = 1
+Top = 27
+Left = 19
+Height = 152
+Width = 260
+DoCreate = .T.
+Caption = "Costo Facturado sin Impuestos por IVA"
+WindowType = 1
+importeant = 0
+acciondefault = NO TIENE
+Name = "selcfsixiva"
+Proxyloader1.Left = 108
+Proxyloader1.Top = 108
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters lcAccion, lcalias, lctipoform
+
+this.Accion = lcAccion
+this.alias = lcalias
+this.tipoform = lctipoform
+
+If not DoDefault()
+	Return .f.
+EndIf
+
+If lctipoform = "F" && Factura
+*	Thisform.Left = 612
+	Thisform.Left = 475
+	Thisform.Top = 274
+Else
+	Thisform.Left = 480
+*	Thisform.Top = 395
+	Thisform.Top = 390
+EndIf
+
+Thisform.cgrid1.bind(null)
+
+If not This.invocarproxyimpuestos()
+	Return .F.
+EndIf
+
+If This.Accion = "A"
+	This.Crearcursorpantalla()
+	this.traeriva = 0
+Else
+	this.cgrid1.Enabled = .F.
+	This.GenerarCursorPantalla()
+Endif
+
+Thisform.cgrid1.bind("TipoIva")
+
+
+
+
+
+
+
+ENDPROC
+PROCEDURE KeyPress
+LPARAMETERS nKeyCode, nShiftAltCtrl
+
+** 07/08/2006 Alejandro Valente
+** Se sobreescribe el codigo de la clase porque esta pantalla se llama desde un evento Valid
+** y cuando hace setfocus da error
+
+IF nShiftAltCtrl = 4
+	IF nKeyCode = 30		&& ALT - A
+		Thisform.ccmdaceptar1.Click		
+	ENDIF
+ENDIF
+
+ENDPROC
+PROCEDURE aceptar
+Local ls_sql
+
+ls_sql = ""
+
+If CursorGetProp("Buffering",This.alias) > 0
+	Delete All In (This.alias)
+	=Tableupdate(0,.T.,This.alias)
+Else
+	Zap in (This.alias)
+EndIf
+
+ls_sql = ls_sql + "Insert Into " + This.alias + "(IdImp, Importe, Iva) " + ;
+			"Values (TipoIVA.IdImp, TipoIVA.CFSI, TipoIVA.Iva)"
+			
+Select TipoIVA
+Scan For CFSI > 0 or IVA > 0
+	&ls_sql
+EndScan
+
+ENDPROC
+PROCEDURE crearcursorpantalla
+
+If Not Used ("TipoIva")
+	Select IdImp, Descrip, Ntom(0) as CFSI, Ntom(0) as IVA ;
+	From ImpItem Into Cursor TipoIva Readwrite
+Else
+	Select TipoIVA
+	Go top
+EndIf
+
+
+ENDPROC
+PROCEDURE generarcursorpantalla
+Local ls_sql
+
+ls_sql = ""
+
+If Used ("TipoIVA")
+	USE in TipoIVA
+EndIf
+
+ls_sql = ls_sql + "Select a.IdImp, b.Descrip, a.Importe as CFSI, a.IVA as IVA " + ;
+					"From " + This.alias + " a , ImpItem b " + ;
+					"Where a.IdImp = b.IdImp "
+										
+ls_sql = ls_sql + " into cursor TipoIVA readwrite"
+
+&ls_sql
+
+
+
+ENDPROC
+PROCEDURE invocarproxyimpuestos
+
+Thisform.pxyImpuestos.invocar(Thisform.resImpuestos,"ListarxPais", GoApp.IdPais)
+If Not Empty(Thisform.pxyImpuestos.err.Value)
+	Thisform.err.setfrom( Thisform.pxyImpuestos.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyImpuestos.err)
+	Return .F.
+EndIf
+
+*-- Se Selecciona solo IVA Compras
+Select * From ImpItem Where IdImpTipo = 1 into Cursor ImpItem readwrite
+
+*-- Ordeno por Importancia
+Select * From ImpItem Where IdImp < 4 Order by Alicuota desc Into Cursor ImpItemAux1 ReadWrite
+Select * From ImpItem Where IdImp >= 4 Order by IdImp Into Cursor ImpItemAux2 ReadWrite
+Select * From ImpItemAux1 Into Cursor ImpItem ReadWrite
+
+Select ImpItemAux2
+Scan
+	Scatter memo memvar
+	Insert Into ImpItem From memvar
+EndScan
+
+If Used ("ImpItemAux1")
+	USE In ImpItemAux1
+EndIf
+
+If Used ("ImpItemAux2")
+	USE In ImpItemAux2
+EndIf
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+accion
+alias Specifies the name used to reference an object in VFP.
+tipoform
+traeriva
+importeant
+*aceptar 
+*cancelar 
+*invocarproxyimpuestos 
+*crearcursorpantalla 
+*generarcursorpantalla 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TL
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdaceptar1
+[PARENT] selcfsixiva
+[START PROPERTIES]
+Top = 116
+Left = 23
+TabIndex = 2
+Name = "Ccmdaceptar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+Thisform.Aceptar()
+Thisform.Release
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TM
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdcancelar1
+[PARENT] selcfsixiva
+[START PROPERTIES]
+Top = 120
+Left = 133
+Enabled = .F.
+Visible = .F.
+Name = "Ccmdcancelar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.Release
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TN
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] Cgrid1
+[PARENT] selcfsixiva
+[START PROPERTIES]
+ColumnCount = 3
+Height = 96
+Left = 12
+Panel = 1
+TabIndex = 1
+Top = 12
+Width = 235
+Name = "Cgrid1"
+Column1.ColumnOrder = 2
+Column1.CurrentControl = "Text1"
+Column1.Width = 81
+Column1.Name = "Column2"
+Column2.ColumnOrder = 3
+Column2.Width = 64
+Column2.Name = "Column3"
+Column3.ColumnOrder = 1
+Column3.Width = 68
+Column3.ReadOnly = .T.
+Column3.Name = "Column1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Refresh
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Vartype( This.Accion ) <> "U" And This.Accion == "A"
+	This.Enabled = .F.
+	This.ReadOnly = .T.
+EndIf
+
+
+
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+With This
+	If Not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = lcAlias + ".Descrip"
+		.column2.ControlSource = lcAlias + ".CFSI"
+		.column3.ControlSource = lcAlias + ".IVA"
+		.column2.Format = "999999999999.99"
+		.column2.InputMask = "999999999999.99"
+		.column3.Format = "999999999999.99"
+		.column3.InputMask = "999999999999.99"
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] selcfsixiva.Cgrid1.Column2
+[START PROPERTIES]
+Caption = "CFSI"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] selcfsixiva.Cgrid1.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.ImporteAnt = This.Value
+ENDPROC
+PROCEDURE Valid
+Local lcalicuota, llCambioImporte
+
+If not DoDefault()
+	Return .F.
+EndIf
+
+** 07/05/06 A. Valente
+** Si cambia el importe calcula el IVA
+llCambioImporte = .F.
+IF This.Value <> Thisform.ImporteAnt
+	llCambioImporte = .T.
+ENDIF
+**
+If This.Value < 0
+	This.Value = 0.00
+Else
+	If This.Parent.Parent.Parent.accion = "A"
+		Select ImpItem
+		Locate for IdImp = TipoIva.IdImp
+		If Found ()
+			lcalicuota = ImpItem.Alicuota
+			If lcAlicuota > 0 AND llCambioImporte
+				This.parent.parent.Column3.Text1.Value = Round(This.Value * lcalicuota / 100,2)
+			EndIf
+		EndIf
+	EndIf
+EndIf
+
+*!*	If This.Value < 0
+*!*		This.Value = 0.00
+*!*	Else
+*!*		If This.Parent.Parent.Parent.accion = "A"
+*!*			Select ImpItem
+*!*			Locate for IdImp = TipoIva.IdImp
+*!*			If Found ()
+*!*				lcalicuota = ImpItem.Alicuota
+*!*				If lcAlicuota > 0 and this.Parent.Parent.Parent.traeriva <> lcalicuota
+*!*					This.parent.parent.Column3.Text1.Value = Round(This.Value * lcalicuota / 100,2)
+*!*					This.Parent.Parent.Parent.traeriva = lcalicuota
+*!*				EndIf
+*!*			EndIf
+*!*		EndIf
+*!*	EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1RL0NBNLQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] selcfsixiva.Cgrid1.Column3
+[START PROPERTIES]
+Caption = "IVA"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1RL0NBNLR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] selcfsixiva.Cgrid1.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE KeyPress
+LPARAMETERS nKeyCode, nShiftAltCtrl
+
+Local lncant
+
+lncant = Reccount("TipoIVA")
+
+If nKeyCode = 13
+	If (Recno("TipoIva") <> lncant)
+		Keyboard '{DNARROW}'
+	Else
+		ThisForm.Ccmdaceptar1.Click()
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE Valid
+
+If not DoDefault()
+	Return .F.
+EndIf
+
+
+If This.Value < 0
+	This.Value = 0.00
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1RL0W1AKC
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] selcfsixiva.Cgrid1.Column1
+[START PROPERTIES]
+Caption = "Tipo de Iva"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1RL0W1AKD
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] selcfsixiva.Cgrid1.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1RL0OB4TC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] selcfsixiva
+[START PROPERTIES]
+Caption = "pxyImpuestos"
+Left = 180
+Top = 108
+TabIndex = 37
+ZOrderSet = 28
+claseent = ImpItem
+sistema = MNI
+autoinvocmetodo = 
+claseres = ResImpuestosxPais
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[EOF]

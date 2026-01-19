@@ -1,0 +1,1139 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 0
+Top = 0
+Width = 0
+Height = 0
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmnotasrentabilidad
+[START PROPERTIES]
+DataSession = 1
+Height = 452
+Width = 385
+DoCreate = .T.
+AutoCenter = .T.
+Caption = "Rentabilidad  de Notas"
+MousePointer = 0
+WindowType = 1
+codacc = 
+acciondefault = NO TIENE
+Name = "frmnotasrentabilidad"
+Proxyloader1.Left = 396
+Proxyloader1.Top = 12
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Destroy
+if USED("AuxRegiones")
+	USE IN AuxRegiones
+endif
+if USED("RegionesTodas")
+	USE IN RegionesTodas
+endif
+	
+ENDPROC
+PROCEDURE Init
+Lparameters tcCodAcc, tnIdEmpresaActiva, tnIdRegionActiva
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.CodAcc = tcCodAcc
+thisform.idempresaactiva = tnIdEmpresaActiva
+thisform.idregionactiva =  tnIdRegionActiva
+
+thisform.cargarregionestodas ()
+thisform.seteargrillaregiones ()
+
+If Thisform.CodAcc = "C"
+	Thisform.crearcursorrentabilidad ()
+	Thisform.SeleccionarRegionesPorConsulta ()
+Endif
+
+If Used('Rentabilidad')
+	Thisform.optrentabilidad.Value = Iif(Rentabilidad.AplicaPeriodo='A', 1,2)
+	Thisform.cestructura.cbosector.Value = Substr(Rentabilidad.SecSecc,1,1)
+	Thisform.crearcursorseccion()
+	Thisform.cestructura.cboseccion.Value = Substr(Rentabilidad.SecSecc, 2,1)
+	Thisform.TraerDatos(3) && GranFlia
+	Thisform.cestructura.cboGranflia.Value = Rentabilidad.GranFlia
+	Thisform.TraerDatos(4) && Flia
+	Thisform.cestructura.cboflia.Value = Rentabilidad.Flia
+	Thisform.TraerDatos(5) && SubFlia
+	Thisform.cestructura.cboSubflia.Value = Rentabilidad.SubFlia
+Endif
+
+IF USED('TempNotasRegiones')
+	Thisform.SeleccionarRegionesPorEdicion ()
+endif
+*!*	Si es una consulta, deshabilitar todos los campos y botones que correspondan
+If Thisform.CodAcc = "C"
+	Thisform.ModoConsulta()
+Endif
+
+
+ENDPROC
+PROCEDURE aceptar
+Local lcAplicaPeriodo, lcSecSecc, lcGranFlia, lcFlia, lcSubFlia
+
+If Thisform.CodAcc <> 'C'
+
+	lcAplicaPeriodo = Iif(Thisform.optrentabilidad.Value = 1, 'A', 'P')
+	lcSecSecc= Alltrim(Thisform.cestructura.cbosector.Value) + Alltrim(Thisform.cestructura.cboseccion.Value)
+	lcGranFlia = Alltrim(Thisform.cestructura.cbogranflia.Value)
+	lcFlia = Alltrim(Thisform.cestructura.cboflia.Value)
+	lcSubFlia = Alltrim(Thisform.cestructura.cbosubflia.Value)
+
+	If Used('Rentabilidad')
+		Use In Rentabilidad
+	Endif
+
+	Create Cursor Rentabilidad (IdTipoComp I, Idb I, IdNota I, AplicaPeriodo C(1), SecSecc C(2), ;
+		GranFlia C(1), Flia C(1), SubFlia C(2))
+
+	Insert Into Rentabilidad (IdTipoComp, Idb, IdNota, AplicaPeriodo, SecSecc, GranFlia, Flia, SubFlia) ;
+		Values (0,0,0,lcAplicaPeriodo, lcSecSecc, lcGranFlia, lcFlia, lcSubFlia)
+Endif
+
+
+
+ENDPROC
+PROCEDURE cargarcombos
+Lparameters lnCodigo
+
+Do Case
+Case lnCodigo = 3
+	If Used("GranFlia")
+		Use In GranFlia
+	Endif
+	Select (Estructura.GranFlia + " - " + Estructura.Descrip) As DescripCombo, Sector, Seccion, GranFlia, SubFlia ;
+		From Estructura Where ((Sector == Thisform.cestructura.cboSector.Value) And (Seccion == Thisform.cestructura.cboSeccion.Value)) ;
+		Order By GranFlia Into Cursor GranFlia
+	With Thisform.cestructura.cboGranFlia
+		.RowSource = "GranFlia.DescripCombo,GranFlia"
+		.RowSourceType	= 0
+		.RowSourceType	= 2
+		.ListIndex		= Iif( .Enabled, 0, Recno( "GranFlia" ) )
+		.BoundColumn 	= 2
+	Endwith
+	Thisform.cestructura.cboFlia.RowSource = ""
+	Thisform.cestructura.cboSubFlia.RowSource = ""
+Case lnCodigo = 4
+	If Used("Flia")
+		Use In Flia
+	Endif
+	Select (Estructura.Flia + " - " + Estructura.Descrip) As DescripCombo, Sector, Seccion, GranFlia, Flia, SubFlia ;
+		From Estructura Where ((Sector == Thisform.cestructura.cboSector.Value) And (Seccion == Thisform.cestructura.cboSeccion.Value) And (GranFlia == Thisform.cestructura.cboGranFlia.Value));
+		Order By Flia Into Cursor Flia
+	With Thisform.cestructura.cboFlia
+		.RowSource = "Flia.DescripCombo,Flia"
+		.RowSourceType	= 0
+		.RowSourceType	= 2
+		.ListIndex		= Iif( .Enabled, 0, Recno( "Flia" ) )
+		.BoundColumn 	= 2
+	Endwith
+	Thisform.cestructura.cboSubflia.Value = ""
+Case lnCodigo = 5
+	If Used("SubFlia")
+		Use In SubFlia
+	Endif
+	Select (Estructura.SubFlia + " - " + Estructura.Descrip) As DescripCombo, Sector, Seccion, GranFlia, Flia, SubFlia ;
+		From Estructura Where ((Sector == Thisform.cestructura.cboSector.Value) And (Seccion == Thisform.cestructura.cboSeccion.Value) And (GranFlia == Thisform.cestructura.cboGranFlia.Value) And (Flia == Thisform.cestructura.cboFlia.Value));
+		Order By SubFlia Into Cursor SubFlia
+	With Thisform.cestructura.cboSubflia
+		.RowSource = "SubFlia.DescripCombo,SubFlia"
+		.RowSourceType	= 0
+		.RowSourceType	= 2
+		.ListIndex		= Iif( .Enabled, 0, Recno( "SubFlia" ) )
+		.BoundColumn 	= 2
+	Endwith
+Endcase
+
+
+
+
+ENDPROC
+PROCEDURE cargarregionestodas
+*-* Taer regiones activas para la empresa seleccionada
+thisform.InvocarRegionesTodas ()
+thisform.CrearCursorRegionesTodas ()
+
+ENDPROC
+PROCEDURE completoobligatorios
+LOCAL lbDataIsOk as Boolean
+
+IF NOT DODEFAULT()
+	RETURN .f.
+ENDIF
+
+lbDataIsOk  = .f.
+
+*-* Recorremos cursor de regiones seleccionadas
+*-* Si no hay al menos una checkeada, puteamos.
+
+	SELECT AuxRegiones
+	SCAN
+		IF sel = 1 then
+			lbDataIsOk = .t.
+		endif
+	ENDSCAN
+
+IF NOT lbDataIsOk
+	goPresentador.Mensaje( "Debe seleccionar al menos una región.", MB_Ok + MB_IconExclamation, Informa )
+	thisform.cntRegiones.grdRegiones.SetFocus
+	RETURN lbDataIsOk
+endif
+
+RETURN lbDataIsOk
+ENDPROC
+PROCEDURE crearcursorregionestodas
+*-* Genero cursor Regiones
+*-* 20060209 : M.Villalba solicita forzar estas regiones por cambios circuito administrativo
+
+If Used('RegionesTodas') And Reccount('RegionesTodas') > 0
+	If this.idempresaactiva = 1 then
+		Select IDRegion, Descrip, 0 as Sel;
+			FROM RegionesTodas;
+			Where IDRegion in (1,3,5);
+			INTO Cursor AuxRegiones readWrite
+	Endif
+	If this.idempresaactiva = 15 then
+		Select IDRegion, Descrip, 0 as Sel;
+			FROM RegionesTodas;
+			Where IDRegion in (1);
+			INTO Cursor AuxRegiones readWrite
+	Endif
+Endif
+
+
+
+ENDPROC
+PROCEDURE crearcursorrentabilidad
+*!* Genero cursor Rentabilidad
+If Used('NotaRenta') And Reccount('NotaRenta') > 0
+	Select AplicaPeriodo, SecSecc, GranFlia, Flia, SubFlia ;
+		FROM NotaRenta ;
+		INTO Cursor Rentabilidad
+Endif
+
+
+ENDPROC
+PROCEDURE crearcursorseccion
+*-------------------------------------------------------------------
+* Crear el cursor con las Secciones del Sector
+*-------------------------------------------------------------------
+Select Alltrim(Secciones.Seccion) + '-' + Alltrim(Secciones.Descrip) as ComboDescrip, Sector, Seccion, SS, Descrip ;
+	from Secciones					;
+	where Sector = Sectores.Sector	;
+	into Cursor Aux_Secciones ;
+	order by sector, Seccion
+Goto Top
+
+If Reccount( "Aux_Secciones" ) = 0
+	goPresentador.Mensaje( "No se encontraron secciones disponibles para el sector.", MB_Ok + MB_IconExclamation, Informa )
+	Return .F.
+Endif
+Thisform.SetearComboSecciones()
+
+Return .T.
+
+ENDPROC
+PROCEDURE inicializarcarga
+*-------------------------------------------------------------------
+* Inicializar los campos y combos
+*-------------------------------------------------------------------
+With Thisform
+	.cboSector.ListIndex	= 0
+	.cboSeccion.ListIndex	= 0
+	.cboSeccion.Enabled		= .F.
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycombo
+Lparameters lnCodigo
+
+ThisForm.pxyMNA.Invocar(ThisForm.resMNA,"Listar",lnCodigo)
+If not Empty(ThisForm.pxyMNA.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyMNA.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE invocarregionestodas
+*-* Traer Regiones Activas
+*-* NOTA, debe traer TODAS LAS REGIONES, INDEPENDIENTEMENTE DE LOS ACCESOS DEL USR.
+
+Thisform.pxyListarxEmpresa.Invocar( Thisform.resListarxEmpresa, 'ListarXEmpresa', this.idempresaactiva )
+
+If !Empty(Thisform.pxyListarxEmpresa.Err.Value)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE modoconsulta
+*-------------------------------------------------------------------
+* En modo consulta la mayoria de los controles se deshabilitan.
+*-------------------------------------------------------------------
+
+Thisform.optRentabilidad.Enabled = .F.
+
+With Thisform.cestructura
+*!*	Deshabilitar los combos
+	.cboSector.Enabled		= .F.
+	.cboSeccion.Enabled		= .F.
+	.cboGranFlia.Enabled	= .F.
+	.cboFlia.Enabled		= .F.
+	.cboSubFlia.Enabled		= .F.
+Endwith
+
+With Thisform
+*!*	Dejar habilitado solo el boton de Aceptar
+	.cmdAceptar.Enabled			= .T.
+	.cmdCancelar.Enabled		= .F.
+	.cmdLimpiarDatos.Enabled 	= .F.
+
+		.cntRegiones .Enabled = .T.
+		With .cntRegiones.grdRegiones
+			.Enabled	= .T.
+			.ReadOnly	= .T.
+		Endwith
+		.cntregiones.chkMarcar.Enabled = .F.
+
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE resetearcheckboxesgrdregiones
+*-* des-selecciona todas y vuelve a setear la default.
+
+SELECT AuxRegiones
+	SCAN
+		replace Sel WITH 0
+		Thisform.cntRegiones.GrdRegiones.Refresh ()
+	ENDSCAN
+
+thisform.seleccionarregiondefault ()
+
+RETURN .t.
+ENDPROC
+PROCEDURE seleccionarregiondefault
+*-*	Seleccionamos region de la pantalla que invoca...
+SELECT AuxRegiones
+	SCAN FOR idRegion = this.idRegionActiva
+		replace Sel WITH 1
+		Thisform.cntRegiones.GrdRegiones.Refresh ()
+	ENDSCAN
+RETURN .t.
+ENDPROC
+PROCEDURE seleccionarregionesporconsulta
+*-*	MODO EDICION EN ALTA DE Nota
+*-*	Seleccionamos las regiones de la pantalla que invoca...
+
+IF USED("NotaRegiones")  And Reccount('NotaRegiones') > 0
+
+	SELECT AuxRegiones
+	SCAN
+		replace Sel WITH 0
+		Thisform.cntRegiones.GrdRegiones.Refresh ()
+	ENDSCAN
+
+
+	SELECT NotaRegiones
+	SCAN
+		SELECT AuxRegiones
+		SCAN
+			IF NotaRegiones.IdRegion = AuxRegiones.IDRegion
+				replace Sel WITH 1 IN  AuxRegiones
+			endif
+		ENDSCAN
+	ENDSCAN
+ENDIF
+
+Thisform.cntRegiones.GrdRegiones.Refresh ()
+RETURN .t.
+ENDPROC
+PROCEDURE seleccionarregionesporedicion
+*-*	MODO EDICION EN ALTA DE Nota
+*-*	Seleccionamos las regiones de la pantalla que invoca...
+
+IF USED("TempNotasRegiones")  And Reccount('TempNotasRegiones') > 0
+
+	SELECT AuxRegiones
+	SCAN
+		replace Sel WITH 0
+		Thisform.cntRegiones.GrdRegiones.Refresh ()
+	ENDSCAN
+
+
+	SELECT TempNotasRegiones
+	SCAN
+		SELECT AuxRegiones
+		SCAN
+			IF TempNotasRegiones.IdRegion = AuxRegiones.IDRegion
+				replace Sel WITH 1 IN  AuxRegiones
+			endif
+		ENDSCAN
+	ENDSCAN
+ENDIF
+
+Thisform.cntRegiones.GrdRegiones.Refresh ()
+RETURN .t.
+ENDPROC
+PROCEDURE setearcombosecciones
+*-------------------------------------------------------------------
+* Setear el combo de las Secciones del Sector.
+*-------------------------------------------------------------------
+With Thisform.Cestructura.cboSeccion
+	.RowSourceType	= 0
+	.RowSource		= "ComboDescrip, Seccion"
+	.RowSourceType	= 2
+	.Enabled		= Reccount( "Aux_Secciones" ) > 1
+	.ListIndex		= Iif( .Enabled, 0, Recno( "Aux_Secciones" ) )
+	.BoundColumn 	= 2
+Endwith
+
+*!* Limpio Otros combos
+With Thisform.Cestructura
+	.cboGranFlia.RowSource = ""
+	.cboFlia.RowSource = ""
+	.cboSubFlia.RowSource = ""
+Endwith
+
+
+ENDPROC
+PROCEDURE seteargrillaregiones
+*-* Asociamos a la grilla las regiones
+
+	With Thisform.cntRegiones.GrdRegiones
+		.ColumnCount = 2
+		.RecordSourceType = 1
+		.RecordSource = "AuxRegiones"
+&&Columna 1
+		.Column1.Header1.Caption = " "
+		.Column1.Sparse = .f.
+		.Column1.ControlSource = "AuxRegiones.Sel"
+&&Columna 2
+		.Column2.Header1.Caption = "Regiones"
+		.Column2.ControlSource = "AuxRegiones.Descrip"
+		.Column2.ReadOnly = .t.
+		.refresh()
+	ENDWITH
+
+IF NOT thisform.seleccionarregiondefault ()
+	RETURN .f.
+endif
+ENDPROC
+PROCEDURE traerdatos
+Lparameters lnCodigo
+
+Thisform.InvocarProxyCombo(lnCodigo)
+Thisform.CargarCombos(lnCodigo)
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+aliasgrd
+sector
+seccion
+granflia
+flia
+subflia
+codacc
+idempresaactiva
+idregionactiva
+*aceptar 
+*inicializarcarga 
+*setearcombosecciones 
+*crearcursorseccion 
+*modoconsulta 
+*cancelar 
+*traerdatos 
+*invocarproxycombo 
+*cargarcombos 
+*crearcursorrentabilidad 
+*invocarregionestodas 
+*seteargrillaregiones 
+*crearcursorregionestodas 
+*cargarregionestodas 
+*seleccionarregiondefault 
+*resetearcheckboxesgrdregiones 
+*seleccionarregionesporedicion 
+*seleccionarregionesporconsulta 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAceptar
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Top = 408
+Left = 24
+DownPicture = ..\generalint\media\b_aceptar_over.jpg
+DisabledPicture = ..\generalint\media\b_aceptar_off.jpg
+TabIndex = 3
+ZOrderSet = 2
+Name = "cmdAceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not Thisform.completoobligatorios()
+	Return .F.
+Endif
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+IF USED("TempNotasRegiones")
+	USE IN TempNotasRegiones
+ENDIF
+
+IF USED("AuxRegiones")
+	SELECT AuxRegiones
+
+	SELECT A.* ;
+	FROM AuxRegiones A ;
+	Where Sel = 1 ;
+	into cursor TempNotasRegiones
+endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TM
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCancelar
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Top = 408
+Left = 108
+Picture = ..\generalint\media\b_cancelar.jpg
+TabIndex = 4
+ZOrderSet = 3
+Name = "cmdCancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+IF USED("TempNotasRegiones")
+	USE IN TempNotasRegiones
+ENDIF
+
+Thisform.Release()
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Cestructura
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Top = 72
+Left = 24
+Width = 336
+Height = 144
+TabIndex = 2
+pccaption = Estructura
+Name = "Cestructura"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSector
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+Caption = "Sector:"
+Left = 40
+Top = 14
+Name = "lblSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeccion
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+Caption = "Seccion:"
+Left = 35
+Top = 40
+Name = "lblSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TM
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblGranflia
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+Caption = "Gran Familia: "
+Left = 13
+Top = 66
+Name = "lblGranflia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DC0PF0VG
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSector
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Alltrim(Sectores.Sector) + ' - ' + Alltrim(Sectores.Descrip), Sector"
+Height = 17
+Left = 84
+TabIndex = 1
+Top = 12
+Width = 240
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "cboSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.Sector = This.Value
+
+ENDPROC
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Not Thisform.CrearCursorSeccion()
+	This.Value = ""
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DC0VIM8D
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSeccion
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 84
+TabIndex = 2
+Top = 38
+Width = 240
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "cboSeccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.Seccion = This.Value
+
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Thisform.cestructura.cboGranFlia.Visible And Not Empty(This.Value)
+	Thisform.cestructura.cboGranFlia.Enabled = .T.
+	If  Thisform.Seccion # This.Value
+		Thisform.TraerDatos(3)
+	Endif
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboGranflia
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+BoundColumn = 2
+Enabled = .F.
+Height = 17
+Left = 84
+TabIndex = 3
+Top = 64
+Width = 240
+ZOrderSet = 6
+Name = "cboGranflia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.GranFlia = This.Value
+
+
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Thisform.cestructura.cboFlia.Visible And Not Empty(This.Value)
+	Thisform.cestructura.cboFlia.Enabled = .T.
+	If  Thisform.GranFlia # This.Value
+		Thisform.TraerDatos(4)
+	Endif
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DC0VIM8E
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSubflia
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+BoundColumn = 2
+Enabled = .F.
+Height = 17
+Left = 84
+TabIndex = 5
+Top = 114
+Width = 240
+ZOrderSet = 6
+Name = "cboSubflia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboFlia
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+BoundColumn = 2
+Enabled = .F.
+Height = 17
+Left = 84
+TabIndex = 4
+Top = 89
+Width = 240
+ZOrderSet = 6
+Name = "cboFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.Flia = This.Value
+
+
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Thisform.cestructura.cboSubFlia.Visible And Not Empty(This.Value)
+	Thisform.cestructura.cboSubFlia.Enabled = .T.
+	If  Thisform.Flia # This.Value
+		Thisform.TraerDatos(5)
+	Endif
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFlia
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+Caption = "Familia: "
+Left = 39
+Top = 90
+Name = "lblFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubFlia
+[PARENT] frmnotasrentabilidad.Cestructura
+[START PROPERTIES]
+Caption = "Sub Familia: "
+Left = 18
+Top = 115
+Name = "lblSubFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWB
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRegiones
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Top = 228
+Left = 24
+Width = 336
+Height = 168
+TabIndex = 3
+ZOrderSet = 5
+pccaption = Regiones
+Name = "cntRegiones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWC
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdRegiones
+[PARENT] frmnotasrentabilidad.cntRegiones
+[START PROPERTIES]
+ColumnCount = 2
+Height = 123
+Left = 5
+Panel = 1
+TabIndex = 1
+Top = 9
+Width = 319
+Name = "grdRegiones"
+Column1.CurrentControl = "Chkbox"
+Column1.Width = 18
+Column1.Sparse = .F.
+Column1.BackColor = 255,255,255
+Column1.Name = "Column1"
+Column2.Width = 280
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE bind
+Lparameters lcAlias
+
+IF NOT DODEFAULT()
+	RETURN .f.
+endif
+
+IF NOT Thisform.SetearGrillaRegiones()
+	RETURN .f.
+endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWD
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmnotasrentabilidad.cntRegiones.grdRegiones.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWE
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Chkbox
+[PARENT] frmnotasrentabilidad.cntRegiones.grdRegiones.Column1
+[START PROPERTIES]
+Top = 202
+Left = 69
+Caption = ""
+BackColor = 255,255,255
+Name = "Chkbox"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmnotasrentabilidad.cntRegiones.grdRegiones.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Regiones"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmnotasrentabilidad.cntRegiones.grdRegiones.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWH
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig_MC
+[PARENT] frmnotasrentabilidad.cntRegiones
+[START PROPERTIES]
+Left = 6
+Top = 131
+TabIndex = 3
+ZOrderSet = 50
+Name = "Lbl_grilla_oblig_MC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OEQWL
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarcar
+[PARENT] frmnotasrentabilidad.cntRegiones
+[START PROPERTIES]
+Top = 149
+Left = 12
+Height = 15
+alias = ("AuxRegiones")
+campo = ("SEL")
+Name = "chkMarcar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-* JJVB 20051101
+*-*Aunque desmarque todos, selecciono el default
+
+IF NOT DODEFAULT()
+	RETURN .f.
+ENDIF
+thisform.seleccionarregiondefault ()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DC0PF0VH
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] OptRentabilidad
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Height = 46
+Left = 24
+Top = 12
+Width = 336
+TabIndex = 1
+pccaption = Período de Rentabilidad
+Name = "OptRentabilidad"
+Option1.Caption = "Actual"
+Option1.Value = 1
+Option1.Left = 5
+Option1.Top = 5
+Option1.Name = "Option1"
+Option2.Caption = "Anterior"
+Option2.Value = 0
+Option2.Left = 5
+Option2.Top = 24
+Option2.Name = "Option2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DD0O1VHD
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Caption = "pxyMNA"
+Left = 396
+Top = 24
+ZOrderSet = 16
+claseent = Estructura
+claseres = ResEstructuraLista
+autoinvocmetodo = 
+sistema = MNA
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DE0O8G1U
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdLimpiarDatos
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Top = 408
+Left = 288
+Picture = ..\generalint\media\b_limpiardatos.jpg
+DownPicture = ..\generalint\media\b_limpiardatos_over.jpg
+DisabledPicture = ..\generalint\media\b_limpiardatos_off.jpg
+TabIndex = 5
+Name = "cmdLimpiarDatos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*!* Limpio datos
+
+Thisform.optrentabilidad.Value = 1
+Thisform.cestructura.cbosector.Value = ""
+Thisform.cestructura.cboseccion.RowSource = ""
+Thisform.cestructura.cboseccion.Enabled = .f.
+
+Thisform.cestructura.cbogranflia.RowSource = ""
+Thisform.cestructura.cbogranflia.Enabled = .f.
+
+Thisform.cestructura.cboFlia.RowSource = ""
+Thisform.cestructura.cboFlia.Enabled = .f.
+
+Thisform.cestructura.cboSubFlia.RowSource = ""
+Thisform.cestructura.cboSubFlia.Enabled = .f.
+
+thisform.ResetearCheckBoxesGrdRegiones ()
+
+Thisform.cestructura.cbosector.setFocus()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1NG0OY9L8
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] frmnotasrentabilidad
+[START PROPERTIES]
+Caption = "pxyListarxEmpresa"
+Left = 396
+Top = 36
+TabIndex = 7
+ZOrderSet = 15
+claseent = Region
+claseres = ResRegionListaTodas
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hîJ7^41 ..\generalint\libs\strings.höKO^41 ..\libs\_facturacion.hþL’€y3 ..\libs\fac_shared.hN’€y3[END RESERVED1]
+[EOF]

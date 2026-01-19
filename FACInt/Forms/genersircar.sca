@@ -1,0 +1,695 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAH
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] genersircar
+[START PROPERTIES]
+DataSession = 2
+Height = 315
+Width = 426
+DoCreate = .T.
+Caption = "Generación Archivo para SIRCAR"
+acciondefault = no tiene
+Name = "genersircar"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 209
+cmdAceptar.Left = 264
+cmdAceptar.Picture = ..\generalint\media\b_aceptar.jpg
+cmdAceptar.DownPicture = ..\generalint\media\b_aceptar_over.jpg
+cmdAceptar.DisabledPicture = ..\generalint\media\b_aceptar_off.jpg
+cmdAceptar.Enabled = .F.
+cmdAceptar.TabIndex = 4
+cmdAceptar.Visible = .F.
+cmdAceptar.ZOrderSet = 1
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 231
+cmdCancelar.Left = 242
+cmdCancelar.Enabled = .F.
+cmdCancelar.TabIndex = 6
+cmdCancelar.Visible = .F.
+cmdCancelar.ZOrderSet = 2
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.TabIndex = 7
+Proxyloader1.ZOrderSet = 3
+Proxyloader1.claseent = FacProv
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 40
+pgfSolapa.Left = 6
+pgfSolapa.Width = 414
+pgfSolapa.Height = 228
+pgfSolapa.TabIndex = 1
+pgfSolapa.ZOrderSet = 7
+pgfSolapa.pccaption = Generación Archivo para SIRCAR
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lccodacc, luclave, lnidparam, lnultimafhgen
+Local lnidempresa, lnidregion
+
+If !DoDefault(lccodacc, luclave)
+	Return .F.
+Endif
+
+*!*	Blanquea Empresa y Región
+With Thisform.pgfsolapa.page1.ccboempresaregion1
+	.idempresa=0
+	.idempresaant=0
+	.idregion=0
+	.idregion=0
+Endwith
+
+*!*	Empresa Región
+Thisform.pgfsolapa.page1.ccboempresaregion1.invocarproxy()
+
+ENDPROC
+PROCEDURE cargarcombojurisdiccion
+Local lnidempresa
+*!*	Combo Jurisdicción
+lnidempresa = Thisform.pgfsolapa.page1.ccboempresaregion1.idempresa
+
+If Thisform.invocarproxyjurisdiccion('ListarPciaxEmp',lnidempresa)
+	With Thisform.pgfsolapa.page1.cbojurisdiccion
+		.RowSourceType	= 2 && Alias
+		.BoundColumn	= 2
+		.RowSource		= "Empresa.Provincia, IdOrden"
+	Endwith
+Endif
+
+ENDPROC
+PROCEDURE creartxt
+Local larchivo, lnca, lcPath, lcnombrearchivo, lcPrefijoJuris, lnJurisdiccion, lcRuta
+Local lcLetraEmpresa, lnIdEmpresa
+Local lnCostoFac
+
+lnCostoFac		= 0
+lcLetraEmpresa	= ""
+lnIdEmpresa		= Thisform.pgfsolapa.page1.ccboempresaregion1.idempresa
+
+*!* Modificado el 21/06/2007 para agregar empresa Jumbo.
+Do Case
+Case lnIdEmpresa = 1		&& Disco
+	lcLetraEmpresa = 'D'
+Case lnIdEmpresa = 15		&& Ekono
+	lcLetraEmpresa = 'E'
+Case lnIdEmpresa = 2		&& Jumbo
+	lcLetraEmpresa = 'J'
+Otherwise
+	lcLetraEmpresa	= Left(Thisform.pgfsolapa.page1.ccboempresaregion1.cboEmpresa.DisplayValue,1)
+Endcase
+
+*--------------------------------------------------------------------------------
+* CREACION DEL ARCHIVO TXT														-
+*--------------------------------------------------------------------------------
+lnJurisdiccion = Alltrim(Thisform.pgfsolapa.page1.cboJurisdiccion.Value)
+Do Case
+Case lnJurisdiccion == "1"			&& "BUENOS AIRES"
+	lcPrefijoJuris	= "BA"
+Case lnJurisdiccion == "59650"		&& "CAPITAL FEDERAL"
+	lcPrefijoJuris	= "CF"
+Case lnJurisdiccion == "75095"		&& "CÓRDOBA"
+	lcPrefijoJuris	= "CB"
+Case lnJurisdiccion == "129510"		&& "MENDOZA"
+	lcPrefijoJuris	= "MZ"
+Case lnJurisdiccion == "161434"		&& "SAN JUAN"
+	lcPrefijoJuris	= "SJ"
+Case lnJurisdiccion == "165709"		&& "SAN LUIS"
+	lcPrefijoJuris	= "SL"
+Case lnJurisdiccion == "61982"		&& "CATAMARCA"
+	lcPrefijoJuris	= "CT"
+Case lnJurisdiccion == "155089"		&& "SALTA"
+	lcPrefijoJuris	= "SA"
+Case lnJurisdiccion == "188161"		&& "SANTIAGO DEL ESTERO"
+	lcPrefijoJuris	= "SE"
+Case lnJurisdiccion == "196758"		&& "TUCUMÁN"
+	lcPrefijoJuris	= "TU"
+Otherwise
+	lcPrefijoJuris	= ""
+Endcase
+
+*!*	Busca la ruta para el .txt
+Thisform.pxyParametrosPath.Invocar(Thisform.ResParametrosPath, "Leer", lnJurisdiccion)
+If Not Empty( Thisform.pxyParametrosPath.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyParametrosPath.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Reccount("ParametrosPath")=0
+	gopresentador.mensaje(SINDATOSPATH,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+lcRuta = Alltrim(ParametrosPath.Path)
+If !Directory(lcRuta)
+	gopresentador.mensaje(PATHINEXIST,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+lcnombrearchivo =	lcRuta + ;
+	lcLetraEmpresa + ;
+	lcPrefijoJuris + ;
+	'P' + Substr(Thisform.pgfsolapa.page1.txtFecha.Value,1,2) + ;
+	Right(Thisform.pgfsolapa.page1.txtFecha.Value,2) + ;
+	".txt"
+
+larchivo		=	lcnombrearchivo
+lnca			=	Fcreate(larchivo)
+
+If lnca = -1
+	gopresentador.mensaje(errortxt,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+
+*!* Modificado el 22/12/2005 para agregar el campo Region
+
+****************************
+*!*	PERCEPCIONES PROVEEDOR *
+****************************
+Select PercepcionesProv
+Scan
+	lnCostoFac = Iif(Alicuota=0,0,Abs(MontoPercibido) / Alicuota * 100)
+	lnCostoFac = Iif(TipoComp = 102, lnCostoFac * -1, lnCostoFac)
+	Fputs(lnca, ;
+		Padr(Allt(Padl(Day(FhTransaccion),2,'0')) + "/" + Allt(Padl(Month(FhTransaccion),2,'0')) + "/" + Right(Allt(Str(Year(FhTransaccion),4)),4),10,'0') +;
+		"," +;
+		Padl(Allt(Str(Cuit,11)),11,' ') +;
+		"," +;
+		Padl(Allt(Str(TipoComp)),3,'0') +;
+		"," +;
+		Padl(LetraComp,1,' ') +;
+		"," +;
+		Padl(Allt(Str(NroComp,12)),12,'0') +;
+		"," +;
+		Str(lnCostoFac,12,2) +;
+		"," +;
+		Str(Alicuota,6,2) +;
+		"," +;
+		Str(MontoPercibido,12,2) +;
+		"," +;
+		Padr(Allt(Padl(Day(FhImpContable),2,'0')) + "/" + Allt(Padl(Month(FhImpContable),2,'0')) + "/" + Right(Allt(Str(Year(FhImpContable),4)),4),10,'0') +;
+		"," +;
+		Alltrim(Region))
+	lnCostoFac = 0
+Endscan
+
+****************************
+*!*	PERCEPCIONES EMPRESA   *
+****************************
+Select PercepcionesEmp
+Scan
+	lnCostoFac = Iif(Alicuota=0,0,Abs(MontoPercibido) / Alicuota * 100)
+	lnCostoFac = Iif(TipoComp = 120, lnCostoFac * -1, lnCostoFac)
+	Fputs(lnca, ;
+		Padr(Allt(Padl(Day(FhTransaccion),2,'0')) + "/" + Allt(Padl(Month(FhTransaccion),2,'0')) + "/" + Right(Allt(Str(Year(FhTransaccion),4)),4),10,'0') +;
+		"," +;
+		Padl(Allt(Str(Cuit,11)),11,' ') +;
+		"," +;
+		Padl(Allt(Str(TipoComp)),3,'0') +;
+		"," +;
+		Padl(LetraComp,1,' ') +;
+		"," +;
+		Padl(Allt(Str(Prefijo,4)),4,'0') +;
+		Padl(Allt(Str(NroComp,8)),8,'0') +;
+		"," +;
+		Str(lnCostoFac,12,2) +;
+		"," +;
+		Str(Alicuota,6,2) +;
+		"," +;
+		Str(MontoPercibido,12,2) +;
+		"," +;
+		Padr(Allt(Padl(Day(FhImpContable),2,'0')) + "/" + Allt(Padl(Month(FhImpContable),2,'0')) + "/" + Right(Allt(Str(Year(FhImpContable),4)),4),10,'0')+;
+		"," +;
+		Alltrim(Region))
+	lnCostoFac = 0
+Endscan
+
+If lnca > 0
+	Fclose(lnca)
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE habilitagenerar
+Local lnidempresa, lnidjurisdiccion, lcfecha
+lnidempresa		= Thisform.pgfsolapa.page1.ccboempresaregion1.idempresa
+lnidjurisdiccion= Thisform.pgfsolapa.page1.cbojurisdiccion.Value
+lcfecha			= Thisform.pgfsolapa.page1.txtfecha.Value
+
+If !Empty(lnidempresa) And !Empty(lnidjurisdiccion) And !Empty(lcfecha)
+	Thisform.cmdgenerar.Enabled=.T.
+Else
+	Thisform.cmdgenerar.Enabled=.F.
+Endif
+
+ENDPROC
+PROCEDURE invocarproxyconceptos
+Parameters lcMetodo, lnIdOrden
+
+Thisform.pxyImpItem.Invocar(Thisform.ResImpItem, lcMetodo, lnIdOrden)
+If Not Empty( Thisform.pxyImpItem.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyImpItem.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyfacprov
+Parameters lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag
+
+Thisform.pxyFacProv.Invocar(Thisform.resFacProv, lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag)
+If Not Empty( Thisform.pxyFacProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyFacProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyjurisdiccion
+*!*	Lista las jurisdicciones para la empresa seleccionada
+*!*	MNO.Empresa.ListarPciaxEmp
+Parameters lcMetodo, lnIdEmpresa
+Thisform.pxyEmpresa.Invocar(Thisform.resEmpresa, lcMetodo, lnIdEmpresa)
+If Not Empty( Thisform.pxyEmpresa.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyEmpresa.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Select Empresa
+*!*	No muestra Cap. Fed., E. Rios
+*--Cambio
+*--Set Filter To IdOrden <> 59650 And IdOrden <> 107490
+Set Filter To IdOrden <> 107490
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyndncemp
+Parameters lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag
+
+Thisform.pxyNdNcEmp.Invocar(Thisform.resNdNcEmp, lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag)
+If Not Empty( Thisform.pxyNdNcEmp.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyNdNcEmp.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+resaux
+*invocarproxyjurisdiccion 
+*cargarcombojurisdiccion 
+*habilitagenerar 
+*invocarproxyfacprov 
+*invocarproxyndncemp 
+*invocarproxyconceptos 
+*creartxt 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0RC9C5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] genersircar
+[START PROPERTIES]
+Caption = "pxyEmpresa"
+Left = 156
+Top = 12
+TabIndex = 8
+ZOrderSet = 4
+claseent = Empresa
+autoinvocmetodo = 
+sistema = MNO
+claseres = ResEmpresaLista
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] genersircar
+[START PROPERTIES]
+Caption = "pxyNdNcEmp"
+Left = 60
+Top = 24
+TabIndex = 9
+ZOrderSet = 5
+claseent = NdNcEmp
+autoinvocmetodo = 
+claseres = ResNdNcEmpLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0N8IXZ
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] genersircar
+[START PROPERTIES]
+Top = 276
+Left = 346
+TabIndex = 3
+ZOrderSet = 6
+Name = "Cmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] genersircar
+[START PROPERTIES]
+Caption = "pxyFacProv"
+Left = 72
+Top = 12
+TabIndex = 9
+ZOrderSet = 5
+claseent = FacProv
+autoinvocmetodo = 
+claseres = ResFacProvLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0ZMVLI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] genersircar
+[START PROPERTIES]
+Caption = "pxyImpItem"
+Left = 156
+Top = 0
+TabIndex = 9
+ZOrderSet = 5
+claseent = ImpItem
+autoinvocmetodo = 
+claseres = ResImpItemLista
+sistema = MNI
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PY0OWYNR
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] genersircar
+[START PROPERTIES]
+Caption = "pxyParametrosPath"
+Left = 24
+Top = 0
+TabIndex = 9
+ZOrderSet = 5
+claseent = ParametrosPath
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0PLLTT
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdGenerar
+[PARENT] genersircar
+[START PROPERTIES]
+Top = 276
+Left = 264
+Picture = ..\media\b_generar.jpg
+DownPicture = ..\media\b_generar_over.jpg
+DisabledPicture = ..\media\b_generar_off.jpg
+Enabled = .F.
+TabIndex = 2
+Name = "cmdGenerar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnidempresa, lnIdOrden, lcPeriodo, lcArchivo
+
+lnidempresa	= Thisform.pgfsolapa.page1.ccboempresaregion1.idempresa
+lnIdOrden	= Thisform.pgfSolapa.page1.cboJurisdiccion.Value
+
+lcPeriodo	= Thisform.pgfSolapa.page1.txtFecha.Value
+
+*!*	Trae los conceptos para pasar como parámetro
+If !Thisform.invocarProxyConceptos("ListarxIdOrden",lnIdOrden)
+	Return .F.
+EndIf
+
+*!*	Arma un xml con los idConceptos
+Select IdImpTipo AS IdConcepto ;
+	From ImpItem a ;
+	Into Cursor curConceptos
+
+Thisform.resaux = Createobject('cRes')
+Thisform.resaux.reqformats = 'TS.ATT'
+Thisform.resaux.addcursor('curConceptos')
+lcxml = Thisform.resaux.Save('curConceptos')
+lcxmltag = 'curConceptos'
+Thisform.resaux.Reset
+
+*!*	Invoca Percepciones del proveedor
+If !Thisform.invocarproxyfacprov("Percepciones", lnidempresa, lnIdOrden, lcPeriodo, lcxml, lcxmltag)
+	Return .F.
+Endif
+
+*!*	Invoca Percepciones de la empresa
+If !Thisform.invocarproxyNdNcEmp("Percepciones", lnidempresa, lnIdOrden, lcPeriodo, lcxml, lcxmltag)
+	Return .F.
+Endif
+
+If !Thisform.creartxt()
+	Return .F.
+EndIf
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.Release()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CCBOEMPRESAREGION1
+[PARENT] genersircar.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 36
+Left = 105
+Width = 265
+Height = 48
+BorderWidth = 0
+TabIndex = 1
+Name = "CCBOEMPRESAREGION1"
+LblRegion.Left = 15
+LblRegion.Top = 28
+LblRegion.Visible = .F.
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 7
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 56
+cboEmpresa.Top = 4
+cboEmpresa.Width = 161
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 56
+cboRegion.Top = 27
+cboRegion.Visible = .F.
+cboRegion.Width = 161
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE emppostalcambiar
+*!*	Jurisdicción
+Thisform.cargarcombojurisdiccion()
+If !Empty(This.idempresa)
+	Thisform.pgfSolapa.page1.cboJurisdiccion.Enabled=.T.
+EndIF
+Thisform.habilitagenerar()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] genersircar.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Período a Generar (MMAAAA):"
+Left = 11
+Top = 123
+TabIndex = 4
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0MVQMO
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboJurisdiccion
+[PARENT] genersircar.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 161
+TabIndex = 2
+Top = 63
+Width = 161
+esobligatorio = .T.
+Name = "cboJurisdiccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.habilitagenerar()
+If !Empty(This.Value)
+	This.Parent.txtFecha.Enabled=.T.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0MVQMP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] genersircar.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Jurisdicción:"
+Left = 99
+Top = 64
+TabIndex = 5
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0RMY6I
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFecha
+[PARENT] genersircar.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Format = "ZR"
+Height = 17
+InputMask = "99/9999"
+Left = 161
+Top = 123
+Width = 84
+esobligatorio = .T.
+Name = "txtFecha"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE KeyPress
+lparameters nkeycode, nshiftaltctrl
+
+If Val(Left(This.Value,2)) > 12
+	This.Value = ""
+EndIf
+
+ENDPROC
+PROCEDURE Valid
+If !Empty(This.value)
+	If !Len(Alltrim(This.value)) = 6
+		goPresentador.Mensaje(PERIODINCOR, MB_Ok + MB_IconExclamation, Informa )
+		Return .F.
+	EndIf
+EndIf
+
+Thisform.habilitagenerar()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h¾õG~µ6 ..\generalint\libs\strings.hÆö‡~µ6 ..\libs\_facturacion.hÎ÷K~µ6 ..\libs\fac_shared.hÖøK~µ6[END RESERVED1]
+[EOF]

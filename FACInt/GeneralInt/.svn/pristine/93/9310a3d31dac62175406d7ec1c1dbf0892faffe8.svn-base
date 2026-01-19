@@ -1,0 +1,7780 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09F12XQYL
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbl
+[START PROPERTIES]
+AutoSize = .F.
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 10
+BackStyle = 0
+Caption = "agimenez"
+Height = 18
+Visible = .T.
+Width = 63
+Name = "lbl"
+[END PROPERTIES]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lbl
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09F12ZVR4
+[CLASS] cshape
+[CLASSLOC] cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shp
+[START PROPERTIES]
+Height = 17
+Width = 100
+BorderStyle = 6
+Enabled = .F.
+Visible = .T.
+SpecialEffect = 0
+BackColor = 192,192,192
+Name = "shp"
+[END PROPERTIES]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] shp
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09M07G7CR
+[CLASS] ccustom
+[CLASSLOC] cnativas.vcx
+[BASECLASS] custom
+[OBJNAME] img
+[START PROPERTIES]
+Name = "img"
+[END PROPERTIES]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] img
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AC0KHXCQ
+[CLASS] cgrid
+[CLASSLOC] cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] cactivegrid
+[START PROPERTIES]
+ccurrecbackcolor = (RGB(0,0,255))
+ccurrecforecolor = (RGB(255,255,0))
+lingrid = .T.
+activebackcolor = RGB(254,219,146)
+Name = "cactivegrid"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE AfterRowColChange
+LPARAMETERS nColIndex
+
+If this.coloractiverow
+	this.currentrecord=Recno()
+	this.refresh
+EndIf
+
+ENDPROC
+PROCEDURE Init
+* Invocado con AutoBind=.F., preserva y pone en blanco los record/control source
+
+Local loCol
+
+If Not This.AutoBind
+	For each loCol in This.Columns
+		loCol.Tag = loCol.ControlSource  && guarda en Tag el controlsource sin alias
+		If '.'$loCol.Tag
+			loCol.Tag = Substr(loCol.Tag,Rat('.',loCol.Tag)+1)
+		EndIf
+		loCol.ControlSource = ""
+	Next
+	This.OldRecordSource = This.RecordSource
+	This.RecordSource = ""
+EndIf
+
+
+IF TYPE("goPresentador") = "O"
+
+	*--- Establece el color de fondo de los Header
+	LOCAL loCol, loHeader
+	FOR EACH loCol in This.Columns
+		FOR EACH loHeader in loCol.Controls
+			IF UPPER(loHeader.Class) = "HEADER"
+				LOCAL lcColor
+				lcColor = "loHeader.BackColor = RGB(" + goPresentador.pcnColorSobreFondoBlanco + ")"
+				&lcColor
+			ENDIF
+		NEXT
+	NEXT
+
+	*--- Establece el color de lineas, una verde, otra blanca, etc.
+	This.SetAll("DynamicBackColor" , "Iif(Recno()=This.CurrentRecord, "+ This.ActiveBackColor +", IIF( MOD(RECNO(),2)=1, "+ This.InactiveBackColor +" ,RGB(239,239,239)))"  , "Column")
+	This.SetAll("DynamicForeColor" , "Iif(Recno()=This.CurrentRecord, "+ This.ActiveForeColor +", IIF( MOD(RECNO(),2)=1, "+ This.InactiveForeColor +" ,RGB(239,239,239) )"  , "Column")
+
+	*--- Si es de solo lectura, aparecera toda la linea seleccionada
+	IF This.ReadOnly = .T.
+		This.SetAll("SelectedForeColor",EVALUATE(This.ActiveForeColor),"TextBox")
+		This.SetAll("SelectedBackColor",EVALUATE(This.ActiveBackColor),"TextBox")
+		This.SetAll("SelectedForeColor",EVALUATE(This.ActiveForeColor),"EditBox")
+		This.SetAll("SelectedBackColor",EVALUATE(This.ActiveBackColor),"EditBox")
+		This.SetAll("SelectedForeColor",EVALUATE(This.ActiveForeColor),"ComboBox")
+		This.SetAll("SelectedBackColor",EVALUATE(This.ActiveBackColor),"ComboBox")
+		This.SetAll("SelectedForeColor",EVALUATE(This.ActiveForeColor),"Spinner")
+		This.SetAll("SelectedBackColor",EVALUATE(This.ActiveBackColor),"Spinner")
+	ENDIF
+
+	*--- Establece el Font de todas las columnas
+	This.SetAll("FontName","Tahoma","Column")
+	This.SetAll("FontSize",8       ,"Column")
+
+
+ENDIF
+
+
+
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+DODEFAULT(nButton, nShift, nXCoord, nYCoord)
+
+IF TYPE("THIS.PARENT") = "O"
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+ENDIF
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+ccurrecbackcolor
+ccurrecforecolor
+lingrid
+ncurrec
+*recchange 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cactivegrid
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BE102Y9J
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] ctextfecha
+[START PROPERTIES]
+Alignment = 3
+Value = {}
+SpecialEffect = 1
+Width = 77
+cquiensoy = 
+validarfechas = .T.
+Name = "ctextfecha"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Destroy
+If DoDefault()
+	This.formcontenedor = .Null.
+Endif
+
+ENDPROC
+PROCEDURE Init
+*-------------------------------
+*-- Clase para manejo de Fechas
+*-- porque SQL devuelve con hs
+*-- y minutos!!! Ariel Gimenez			
+*-------------------------------
+*-- Esta clase puede trabajar en varios escenarios:
+*-- FCA--->en form (con controlsource alias)
+*-- FCO--->en form (con controlsource objeto de datos)
+*-- FCS--->en form (sin controlsource) se le asigna un value programaticamente
+*------------------------------------------------------------------------------
+If Not DoDefault() then
+	*-- por si quiere heredar codigo
+	Return .F.
+Else
+	*-- averiguo mi escenario
+	This.quiensoy
+	*-- Configuro todo para que ande
+	This.seteos
+	*-- Guardo los datos sobre que es lo que voy a trabajar
+	This.guardadata
+Endif
+
+ENDPROC
+PROCEDURE Refresh
+If DoDefault() then
+	If 'O' $ This.cquiensoy
+		If Type('Thisform.datos') == 'O' then
+			lc = 'this.value = thisform.' + This.campo
+			&lc.
+		Endif
+	Else
+		IF not EMPTY(this.tabla) and not EMPTY(this.campo) then
+		SELECT (this.tabla)
+		this.Value = eval(this.campo)
+		endif
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault() then
+	Return .F.
+ELSE
+	*-- Fuerza la llamada al metodo value_assign
+	If Empty(This.Value)
+		This.Value = This.Value
+	EndIf
+	IF not thisform.estacancelando()
+		If not EMPTY(this.value) and not Empty(Thisform.idgrupodep) and not Empty(GoApp.FechaDepuracion) and This.Value <= GoApp.FechaDepuracion
+			If Thisform.muestraerrorfechadep
+				GoPresentador.Mensaje(FECHADEPERROR,MB_OK+MB_ICONINFORMATION,INFORMA)
+				This.Value = This.oldfec			
+				Return .F.
+			Else
+				GoPresentador.Mensaje(FECHADEPWARNING,MB_OK+MB_ICONINFORMATION,INFORMA)
+			EndIf
+		EndIf	
+		If not EMPTY(this.value) and This.validarfechas Then
+			If Not Between(This.Value,{^1901/01/01},{^2100/01/01}) then
+				gopresentador.mensaje(fechamal,mb_ok+mb_iconInformation,Informa)
+				This.Value = This.oldfec
+				Return .F.
+			ENDIF
+			If Not Empty(This.campo)
+				If This.oldfec <> This.Value then
+					If 'O' $ This.cquiensoy then
+						lcCmd = "Thisform."+This.campo + "=this.Value"
+						&lcCmd.
+					Else
+						Select (This.Tabla)
+						Replace (This.campo) With This.Value In (This.Tabla)
+					Endif
+				ENDIF
+			EndIf
+		EndIf
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE When
+If not dodefault() then
+	Return .f.
+Endif
+
+this.oldfec = this.value
+ENDPROC
+PROCEDURE borrarcontrolsource
+If Not Empty(This.ControlSource) then
+	This.Tag = This.ControlSource
+	If Not 'O' $ This.cquiensoy then
+		This.ControlSource = ''
+	Endif
+Endif
+
+
+ENDPROC
+PROCEDURE controlsource_assign
+Lparameters vNewVal
+
+*This.GuardaData
+
+*---------------------------------------------------------------------------------
+*-- SE - Parche para que funcione con controlsources del tipo FCO en el datepicker
+*   Pasaba que se ejecutaba en el datepicker el controlsource_assign ANTES
+*   que el Init, por lo tanto cQuienSoy quedaba como FCS por default.
+*   De este modo, asigno el controlsource, y luego se ejecuta el Init como siempre
+If Empty(This.cQuienSoy)
+	This.ControlSource = vNewVal
+	Return .T.
+EndIf
+*---------------------------------------------------------------------------------
+
+If Not Empty(vNewVal)
+	This.Tag = vNewVal
+*	This.BorrarControlSource
+Else
+	o = Createobject("Err")
+	o.Do("lvp1.ControlSource=''",This)
+	o = .Null.
+Endif
+This.GuardaData
+
+This.ControlSource = Space(0)
+
+If 'O' $ This.cquiensoy then
+	If Vartype(Thisform.datos) == 'O' then
+		This.Value = Eval(This.Tag)
+	Endif
+Else
+	If Not Empty(This.Tabla) And Used(This.Tabla) then
+		Select (This.Tabla)
+		This.Value = Eval(This.Campo)
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE errorprog
+*MESSAGEBOX('Algo anda mal con el txt ' + this.name)
+RETURN .f.
+ENDPROC
+PROCEDURE guardadata
+*-- Guardo datos relevantes en caso de que halla
+IF EMPTY(This.Campo)
+	This.Campo = Substr(This.Tag,Atc('.',This.Tag)+1)
+ENDIF
+	
+*-- Si es un grid debo ir a buscar la info de la tabla
+*-- al recordsource de la grilla correspondiente al txt
+If 'G' $ This.cquiensoy AND EMPTY(This.Tabla) Then
+	If Type('this.Parent.Parent') == 'O' And Lower(This.Parent.Parent.BaseClass) == 'grid' Then
+		This.Tabla = This.Parent.Parent.RecordSource
+	Else
+		Return This.errorprog()
+	Endif
+Else
+	This.Tabla = Left(This.Tag,Atc('.',This.Tag)-1)
+Endif
+
+This.formcontenedor = Thisform
+ENDPROC
+PROCEDURE quiensoy
+*------------------------------------------------------------------------------
+*-- Esta clase puede trabajar en varios escenarios:
+*-- FCA--->en form (con controlsource alias)
+*-- FCO--->en form (con controlsource objeto de datos)
+*-- FCS--->en form (sin controlsource) se le asigna un value programaticamente
+*------------------------------------------------------------------------------
+*-- Ubicacion (Grid o Form)
+
+If Lower(This.Parent.BaseClass) == 'column' then
+	*_Warning("No use la clase cTextFecha en grillas.|Use textbox, y asigne =TTOD(campo) como ControlSource")
+	gopresentador.mensaje("No use la clase cTextFecha en grillas.|Use textbox, y asigne =TTOD(campo) como ControlSource",mb_ok+MB_ICONEXCLAMATION,informa)
+Else
+	If Empty(This.ControlSource) then
+		This.cquiensoy = 'FCS'
+	ELSE
+		If ('this' $ Lower(This.ControlSource)) then
+			This.cquiensoy = 'FCO'
+		Else
+			This.cquiensoy = 'FCA'
+		Endif
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE seteos
+*-- si estoy en un grid
+IF 'G' $ this.cquiensoy Then
+	This.Parent.Sparse = .F.
+	This.BorderStyle = 0
+ENDIF
+This.BorrarControlSource
+
+ENDPROC
+PROCEDURE value_assign
+Lparameters vNewValor
+
+
+Local lcCmd, vNewVal, vOldVal
+*-- Si le quieren asignar un valor distinto
+*-- de date o datetime lo hecho a patadas
+If Not Vartype(vNewValor) $ 'DT' Then
+	Return This.Errorprog()
+Endif
+
+*-- Valor anterior de la fuente de datos
+If('O' $ This.cquiensoy)
+	If Not Empty(This.campo)
+		If This.usascatter
+			vOldVal = Evaluate('ThisForm.Datos' + This.campo)
+		Else
+				vOldVal = Evaluate(This.Tabla + '.' + This.campo)
+		Endif
+	Endif
+Else
+	If('S' $ This.cquiensoy)
+		vOldVal = This.Value
+	Else
+		If Not Empty(This.campo)
+			vOldVal = Evaluate(This.Tabla + '.' + This.campo)
+		Endif
+	Endif
+Endif
+vOldVal = Nvl(vOldVal, {})
+*vOldVal = Nvl(Iif('O' $ This.cquiensoy,;
+*	IIF(This.usascatter ,Evaluate('ThisForm.Datos' + This.campo ),Evaluate(This.Tabla + '.' + This.campo)),Iif('S' $ This.cquiensoy, This.Value ,Evaluate(This.Tabla + '.' + This.campo))),{})
+
+
+*-- Valor a asignar
+vNewVal = Iif(Nvl(vNewValor,{}) = {^1900/01/01},{},vNewValor)
+
+This.Value = Iif(Vartype(vNewVal)=='T',Ttod(vNewVal),vNewVal)
+
+If Not Empty(This.campo) And vOldVal <> vNewVal Then
+	If 'O' $ This.cquiensoy
+		If type('Thisform.datos') == 'O' then
+			lc = 'thisform.' + this.campo + ' = vNewVal'
+			&lc.
+		Endif
+	Else
+		Replace (This.campo) With vNewVal In (This.Tabla)
+	Endif
+Endif
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+tabla
+campo
+usascatter
+oldfec
+cquiensoy
+formcontenedor
+validarfechas
+*controlsource_assign 
+*quiensoy 
+*seteos 
+*guardadata 
+*errorprog 
+*borrarcontrolsource 
+*value_assign 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ctextfecha
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.hiŽ^;:[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0D70MOEGM
+[CLASS] label
+[BASECLASS] label
+[OBJNAME] lblobligatorio
+[START PROPERTIES]
+AutoSize = .T.
+FontBold = .F.
+FontName = "Symbol"
+FontSize = 8
+BackStyle = 0
+Caption = "Þ"
+Height = 15
+Left = 34
+Top = 84
+Width = 12
+ForeColor = 255,0,0
+Name = "Label4"
+[END PROPERTIES]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lblobligatorio
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0E40YNP2A
+[CLASS] cimage
+[CLASSLOC] cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgoblig
+[START PROPERTIES]
+Picture = ..\media\oblig.jpg
+Stretch = 1
+Height = 14
+Width = 13
+Name = "imgoblig"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+LPARAMETERS NEWLEFT,NEWTOP,NEWHEIGHT
+
+IF NOT EMPTY(NEWLEFT) THEN
+	THIS.LEFT = NEWLEFT
+ENDIF
+IF NOT EMPTY(NEWTOP) THEN
+	THIS.TOP = NEWTOP
+ENDIF
+IF NOT EMPTY(NEWHEIGHT) THEN
+	THIS.HEIGHT = NEWHEIGHT
+ENDIF
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] imgoblig
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0EF0L8LS6
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbloblig
+[START PROPERTIES]
+FontBold = .T.
+FontSize = 12
+Caption = "!"
+ForeColor = 255,0,0
+Name = "lbloblig"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters NEWLEFT,NEWTOP,NEWHEIGHT
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+If NOT EMPTY(NEWLEFT) THEN
+	This.LEFT = NEWLEFT
+Endif
+If NOT EMPTY(NEWTOP) THEN
+	This.TOP = NEWTOP
+Endif
+If NOT EMPTY(NEWHEIGHT) THEN
+	This.HEIGHT = NEWHEIGHT
+Endif
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lbloblig
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FE0OQ9SN
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbl_grilla_oblig
+[START PROPERTIES]
+AutoSize = .T.
+FontBold = .T.
+Caption = "! Esta grilla posee datos obligatorios"
+Width = 205
+ForeColor = 255,0,0
+Name = "lbl_grilla_oblig"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+*This.ForeColor = _Screen.colorsobrefondoblanco
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lbl_grilla_oblig
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FP0OASXL
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] ctextestado
+[START PROPERTIES]
+Name = "ctextestado"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE value_assign
+LPARAMETERS vNewVal
+*To do: Modify this routine for the Assign method
+
+SELECT (ThisForm.Alias)
+
+SCAN
+	Replace Estado WITH IIF(UPPER(ALLTRIM(EVALUATE(ThisForm.Alias+'.Estado'))) == 'A', 'Activo', 'Inactivo') IN ThisForm.Alias
+ENDSCAN
+
+
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+*value_assign 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ctextestado
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FQ0OULQK
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] ccombonum
+[START PROPERTIES]
+controlsourcenumtable = ''
+controlsourcenumfield = ''
+Name = "ccombonum"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Refresh
+Local nValue, oCursor
+
+oCursor = Evaluate(This.ControlSourceNumTable)
+nValue = Evaluate('oCursor.' + This.ControlSourceNumField)
+This.Value = Transform(nValue)
+DoDefault()
+ENDPROC
+PROCEDURE Valid
+Local sReplace
+
+If DoDefault()
+	If Empty(This.Value)
+		sReplace = This.ControlSourceNumTable + '.' + This.ControlSourceNumField  + '= 0'
+	Else
+		If Vartype(This.Value) = 'C'
+			sReplace = This.ControlSourceNumTable + '.' + This.ControlSourceNumField  + '=' + Alltrim(This.Value)
+		Else
+			sReplace = This.ControlSourceNumTable + '.' + This.ControlSourceNumField  + '=' + Transform(This.Value)
+		Endif
+	Endif
+	&sReplace
+Endif
+ENDPROC
+PROCEDURE isempty
+Return Empty(This.Value) or (Vartype(This.Value) = 'C' And This.Value == "0")
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+controlsourcenumtable ControlSource numérico, tabla
+controlsourcenumfield Control Source numérico, campo
+*isempty 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccombonum
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FR0X34V4
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cdatepickerold
+[START PROPERTIES]
+Width = 117
+Height = 17
+BackStyle = 0
+BorderWidth = 0
+cerrado = .T.
+monthheight = 157
+monthwidth = 173
+Name = "cdatepicker"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+
+
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+DODEFAULT(nButton, nShift, nXCoord, nYCoord)
+
+IF TYPE("THIS.PARENT") = "O"
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+ENDIF
+ENDPROC
+PROCEDURE abrirmonthview
+*-- Hago la apertura del MonthView
+
+If This.Cerrado
+
+	*-- Abro el container (una estimación no exacta pero útil del tamaño)
+	This.Height = This.Height + This.MonthHeight
+	This.Width  = This.Width  + This.MonthWidth
+
+	*-- Abro el monthview (también pongo el valor que tiene actualmente el textBox)
+	With This.MonthView
+		If Empty(This.txtDate.Value)
+			.Object.Value = Date()	&& Hoy
+		Else
+			.Object.Value = This.txtDate.Value	&& Fecha seleccionada
+		Endif
+		.Height = This.MonthHeight
+		.Width  = This.MonthWidth
+		.Visible = .T.
+		.SetFocus()
+	EndWith
+
+	This.Cerrado = .F.
+
+Endif
+
+ENDPROC
+PROCEDURE cerrarmonthview
+*-- Hago el cierre del MonthView
+
+If not This.Cerrado
+
+	*-- Cierro el monthview
+	With This.MonthView
+		.Visible = .F.
+		.Height = This.cmdPickDate.Height
+		.Width  = This.cmdPickDate.Width
+	EndWith
+
+	*-- Cierro el container
+	This.Height = This.Height - This.MonthHeight
+	This.Width  = This.Width  - This.MonthWidth
+	
+	This.Cerrado = .T.
+	
+	This.txtDate.SetFocus()
+
+Endif
+ENDPROC
+PROCEDURE dateclicked
+*-- Se ejecuta al seleccionarse una fecha del MonthView
+
+Lparameters tdFecha
+
+Local llOk
+
+*-- Cierro el MonthView
+This.Cerrarmonthview()
+
+*-- Se valida con método Valid
+llOk = This.Valid(tdFecha)
+
+If llOk
+	*-- Si está Ok (validada) asigna valor a fecha
+	This.txtDate.Value = tdFecha
+Else
+	*-- Si no está Ok, vuelve a abrir el MonthView con el último valor válido cargado
+	This.Abrirmonthview()
+Endif
+
+
+ENDPROC
+PROCEDURE deshabilitar
+*-- Deshabilita Controles del cDatePicker
+*-- Útil para no lidiar con enabled para cada control.
+
+This.txtDate.Enabled = .F.
+This.cmdPickDate.Enabled = .F.
+
+ENDPROC
+PROCEDURE habilitar
+*-- Habilita Controles del cDatePicker
+*-- Útil para no lidiar con enabled para cada control.
+
+This.txtDate.Enabled = .T.
+This.cmdPickDate.Enabled = .T.
+
+ENDPROC
+PROCEDURE reubicarimagenobligatorio
+*-- Reubica la imagen de obligatorio a la derecha del botón de selección
+
+Lparameters tcImagen
+
+If Type("This."+tcImagen) = "O"
+	This.&tcImagen..Left = This.cmdPickDate.Left + This.cmdPickDate.Width + 2
+Endif
+ENDPROC
+PROCEDURE valid
+*-- Valid
+*-- Este método debe ser sobreescrito por el programador para validar la fecha
+*-- seleccionada en el MonthView
+
+Lparameters tdFecha
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+cerrado -de uso interno- Indica si el MonthView está cerrado o abierto.
+monthheight Indica la altura del MonthView. Sólo habría que tocarlo si se cambia el font del mismo (ajustarlo de acuerdo a la necesidad).
+monthwidth Indica el ancho del MonthView. Sólo habría que tocarlo si se cambia el font del mismo (ajustarlo de acuerdo a la necesidad).
+*abrirmonthview -de uso interno- Abre la ventana de selección de fecha.
+*cerrarmonthview -de uso interno- Cierra la ventana de selección de fecha.
+*dateclicked -de uso interno- Se ejecuta al seleccionar una fecha de la ventana de selección.
+*valid Se ejecuta tras la selección de una fecha de la ventana de selección. DEBE ser sobreescrita por el programador para validar que la misma sea correcta (retornar .T.; o .F. en caso contrario).
+*habilitar Habilita controles.
+*deshabilitar Deshabilita controles.
+*reubicarimagenobligatorio -de uso interno- Reubica la imagen de obligatorio a la derecha del botón para selección.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FR0XLDJH
+[CLASS] ctextfecha
+[CLASSLOC] utils.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDate
+[PARENT] cdatepickerold
+[START PROPERTIES]
+Left = 0
+Top = 0
+Name = "txtDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If Not DoDefault() then
+	Return .F.
+Else
+	*-- Reubica el grafiquito de si es obligatorio o no
+	This.Parent.ReubicarImagenObligatorio(This.cImagen)
+	Return .T.
+Endif
+
+
+ENDPROC
+PROCEDURE esobligatorio_assign
+Lparameters vNewVal
+
+*--------------------------------------------------------------------------------
+* Si se pone txtDate.esobligatorio = .T. en tiempo de diseño sucede:
+*   - Al cargar el formulario se ejecuta primero el método esobligatorio_assign
+*     de txtDate (sin ejecutarse el Init previamente).
+*   - Esto causa que se rompa porque txtDate.cImagen, usado en el assign, recién
+*     se genera en el Init.
+* Solución empleada:
+*   - Ejecutar el assign sólo si cImagen ya contiene algún valor -y por lo tanto
+*     reubicar la imagen de obligatoriedad-.
+*   - Si cImagen no había sido generada, asignar simplemente el valor a
+*     esobligatorio.
+*--------------------------------------------------------------------------------
+
+If Not Empty(This.cImagen)
+	DoDefault(vNewVal)
+	This.Parent.ReubicarImagenObligatorio(This.cImagen)
+Else
+	This.Esobligatorio = vNewVal
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FR0XLDJR
+[CLASS] commandbutton
+[BASECLASS] commandbutton
+[OBJNAME] cmdPickDate
+[PARENT] cdatepickerold
+[START PROPERTIES]
+Top = 0
+Left = 77
+Height = 17
+Width = 20
+FontName = "Tahoma"
+FontSize = 8
+Caption = "..."
+Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Abre la ventana de selección (MonthView)
+This.Parent.AbrirMonthView()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+DODEFAULT(nButton, nShift, nXCoord, nYCoord)
+
+IF TYPE("THIS.PARENT") = "O"
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+ENDIF
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FR0XQE0W
+[CLASS] olecontrol
+[BASECLASS] olecontrol
+[OBJNAME] MonthView
+[PARENT] cdatepickerold
+[START PROPERTIES]
+Top = 0
+Left = 77
+Height = 2
+Width = 2
+Visible = .F.
+TabStop = .F.
+Name = "MonthView"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DateClick
+*** ActiveX Control Event ***
+LPARAMETERS dateclicked
+
+*-- Seleccionó una fecha y llama al método del container que gestione esto
+*-- Se elimina la hora, ya que el MonthView devuelve un DateTime
+This.Parent.DateClicked(Ttod(dateclicked))
+ENDPROC
+PROCEDURE KeyPress
+*** ActiveX Control Event ***
+LPARAMETERS keyascii
+
+*-- Si presionó Escape se cierra el MonthView cancelando la selección
+If keyascii = 27
+	This.Parent.CerrarMonthView()
+EndIf
+ENDPROC
+PROCEDURE LostFocus
+*-- Si pierde el foco se cierra el MonthView
+This.Parent.CerrarMonthView()
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=57510
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=24817
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cdatepickerold
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FR0X34V4
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cdatepicker
+[START PROPERTIES]
+Width = 111
+Height = 18
+BackStyle = 0
+BorderWidth = 0
+mvorientacion = 1
+Name = "cdatepicker"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+Endif
+If Empty(this.txtDate.tabla) Then
+	this.txtDate.value = Date()
+EndIf
+*--Hay un Label que se ve en tiempo de diseño que tiene la propiedad visible en .F.
+*--esto es para evitar confusiones con respecto al tamaño del contenedor de Fecha (el cual supera al tamaño del textbox)
+*--que tiene ese tamaño para mostrar el label de obligatorio en caso de que se le asigne esta propiedad
+*--al textbox dentro del contenedor.
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+DODEFAULT(nButton, nShift, nXCoord, nYCoord)
+
+IF TYPE("THIS.PARENT") = "O"
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+ENDIF
+ENDPROC
+PROCEDURE abrirmonthview
+*--------------------------------------------
+*-- Abre el MonthView
+*--------------------------------------------
+
+Private pdFecha, pnLeft, pnRight, pnOrientacion
+
+*--------------------------------------------
+* Obtiene Coordenadas y Setea Orientación
+*--------------------------------------------
+This.Getcoordinates()
+pnLeft = This.mvleft
+pnTop  = This.mvTop
+pnOrientacion = This.mvOrientacion
+*--------------------------------------------
+
+*--------------------------------------------
+* Preparo fecha inicial del MonthView
+*--------------------------------------------
+If Empty(This.txtDate.Value)
+	pdFecha = goApp.GetSvrDate('D')	&& Fecha del server, hoy
+Else
+	pdFecha = This.txtDate.Value	&& Fecha seleccionada
+Endif
+*--------------------------------------------
+
+*--------------------------------------------
+* Creo el MonthView y lo Muestro
+*--------------------------------------------
+Local loForm
+loForm = CreateObject("cFormMonthView",pdFecha,pnLeft,pnTop,pnOrientacion,this)
+loForm.Show()
+loForm = .Null.
+*--------------------------------------------
+
+*--------------------------------------------
+*-- Controlo el valor de retorno y acciono en consecuencia
+*--------------------------------------------
+If Type("This.Fecha") = 'D'			&& Retornó una fecha?
+	Local llOk
+	llOk = This.Valid(This.Fecha)	&& Valido
+	If llOk
+		*-- Si está Ok (validada) asigna valor al textbox de fecha
+		This.txtDate.Value = This.Fecha
+		This.txtDate.SetFocus()
+	Else
+		*-- Si no está, vuelve a abrir el MonthView con el último valor válido cargado
+		This.Abrirmonthview()
+	Endif
+Else								&& Si canceló, retorno el foco a fecha
+	This.txtDate.SetFocus()
+Endif
+ENDPROC
+PROCEDURE deshabilitar
+*-- Deshabilita Controles del cDatePicker
+*-- Útil para no lidiar con enabled para cada control.
+
+This.txtDate.Enabled = .F.
+This.cmdPickDate.Enabled = .F.
+
+ENDPROC
+PROCEDURE enabled_assign
+LPARAMETERS vNewVal
+
+THIS.Enabled = m.vNewVal
+
+IF m.vNewVal
+	THIS.Habilitar()
+ELSE
+	THIS.Deshabilitar()
+ENDIF
+	
+
+ENDPROC
+PROCEDURE getcoordinates
+*-- Calculo posición exacta del MonthView a mostrar
+Local lnLeft, lnTop
+Local lo
+lnLeft = 0
+lnTop  = 0
+lo     = This
+Do while (lo.BaseClass <> 'Form')	&& Recorre containers y pageframes, hasta el form
+	If (lo.BaseClass <> 'Page')		&& Evita pages
+		lnLeft = lnLeft + lo.Left
+		lnTop  =  lnTop + lo.Top
+	Endif
+	lo = lo.Parent
+Enddo
+lnLeft = lnLeft + lo.Left + This.cmdPickDate.Left
+lnTop  =  lnTop + lo.Top  + This.cmdPickDate.Top
+
+This.mvLeft = lnLeft
+This.mvTop  = lnTop
+
+ENDPROC
+PROCEDURE habilitar
+*-- Habilita Controles del cDatePicker
+*-- Útil para no lidiar con enabled para cada control.
+
+This.txtDate.Enabled = .T.
+This.cmdPickDate.Enabled = .T.
+
+ENDPROC
+PROCEDURE reubicarimagenobligatorio
+*-- Reubica la imagen de obligatorio a la derecha del botón de selección
+
+Lparameters tcImagen
+
+If Type("This."+tcImagen) = "O"
+	This.&tcImagen..Left = This.cmdPickDate.Left + This.cmdPickDate.Width + 2
+Endif
+ENDPROC
+PROCEDURE valid
+*-- Valid
+*-- Este método debe ser sobreescrito por el programador para validar la fecha
+*-- seleccionada en el MonthView
+
+Lparameters tdFecha
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+mvleft -de uso interno- Coordenada left calculada del MonthView.
+mvtop -de uso interno- Coordenada top calculada del MonthView.
+mvorientacion Orientación de la ventana del MonthView respecto al control: 1 - Abajo Derecha. 2 - Abajo Izquierda. 3 - Arriba Derecha. 4 - Arriba Izquierda.
+fecha -de uso interno- Contiene la fecha seleccionada en el MonthView; o .F. si canceló.
+*abrirmonthview -de uso interno- Abre la ventana de selección de fecha.
+*dateclicked -de uso interno- Se ejecuta al seleccionar una fecha de la ventana de selección.
+*valid Se ejecuta tras la selección de una fecha de la ventana de selección. DEBE ser sobreescrita por el programador para validar que la misma sea correcta (retornar .T.; o .F. en caso contrario).
+*habilitar Habilita controles.
+*deshabilitar Deshabilita controles.
+*reubicarimagenobligatorio -de uso interno- Reubica la imagen de obligatorio a la derecha del botón para selección.
+*getcoordinates -de uso interno- Obtiene coordenadas para el MonthView.
+*enabled_assign 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FR0XLDJH
+[CLASS] ctextfecha
+[CLASSLOC] utils.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDate
+[PARENT] cdatepicker
+[START PROPERTIES]
+Left = 0
+Top = 0
+Name = "txtDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If Not DoDefault() then
+	Return .F.
+Else
+	*-- Reubica el grafiquito de si es obligatorio o no
+	This.Parent.ReubicarImagenObligatorio(This.cImagen)
+	Return .T.
+Endif
+
+
+ENDPROC
+PROCEDURE esobligatorio_assign
+Lparameters vNewVal
+
+*--------------------------------------------------------------------------------
+* Si se pone txtDate.esobligatorio = .T. en tiempo de diseño sucede:
+*   - Al cargar el formulario se ejecuta primero el método esobligatorio_assign
+*     de txtDate (sin ejecutarse el Init previamente).
+*   - Esto causa que se rompa porque txtDate.cImagen, usado en el assign, recién
+*     se genera en el Init.
+* Solución empleada:
+*   - Ejecutar el assign sólo si cImagen ya contiene algún valor -y por lo tanto
+*     reubicar la imagen de obligatoriedad-.
+*   - Si cImagen no había sido generada, asignar simplemente el valor a
+*     esobligatorio.
+*--------------------------------------------------------------------------------
+
+If Not Empty(This.cImagen)
+	DoDefault(vNewVal)
+	This.Parent.ReubicarImagenObligatorio(This.cImagen)
+Else
+	This.Esobligatorio = vNewVal
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JL0XE7RQ
+[CLASS] lbloblig
+[CLASSLOC] utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbloblig1
+[PARENT] cdatepicker
+[START PROPERTIES]
+Left = 103
+Top = -2
+Visible = .F.
+Name = "Lbloblig1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MJ0P00L3
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdPickDate
+[PARENT] cdatepicker
+[START PROPERTIES]
+Top = 0
+Left = 79
+Height = 17
+Width = 20
+Caption = "..."
+TabStop = .F.
+Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Abre la ventana de selección (MonthView)
+This.Parent.AbrirMonthView()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+DODEFAULT(nButton, nShift, nXCoord, nYCoord)
+
+IF TYPE("THIS.PARENT") = "O"
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+ENDIF
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cdatepicker
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FS150G00
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformmonthview
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 157
+Width = 173
+DoCreate = .T.
+BorderStyle = 0
+Caption = "Seleccione Fecha"
+TitleBar = 0
+WindowType = 1
+acciondefault = No Tiene
+Name = "cformmonthview"
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tdFecha, tnLeft, tnTop, tnOrientacion, loDatePicker
+* Parámetros:
+* tdFecha : Fecha que inicialmente se mostrará seleccionada
+* tnLeft  : Posición izquierda del formulario
+* tnTop   : Posición 'arriba' del formulario
+* tnOrientación : Indica hacia dónde abrir el formulario (ver case de más abajo)
+* loDatePicker  : Referencia al cDatePicker llamador (útil para asignar propiedad
+*				  con la fecha que seleccionó)
+
+Do Case
+	Case tnOrientacion = 1	&& Abajo Derecha
+		ThisForm.Left = tnLeft
+		ThisForm.Top  = tnTop
+	Case tnOrientacion = 2	&& Abajo Izquierda
+		ThisForm.Left = tnLeft - This.Width
+		ThisForm.Top  = tnTop
+	Case tnOrientacion = 3	&& Arriba Derecha
+		ThisForm.Left = tnLeft
+		ThisForm.Top  = tnTop - This.Height
+	Case tnOrientacion = 4	&& Arriba Izquierda
+		ThisForm.Left = tnLeft - This.Width
+		ThisForm.Top  = tnTop - This.Height
+EndCase
+
+ThisForm.DatePicker = loDatePicker
+ThisForm.MonthView.OBJECT.Value = tdFecha
+
+ENDPROC
+PROCEDURE Unload
+* Comentado para que no se ejecute el metdod Unload de la clase padre (cForm)
+
+ENDPROC
+PROCEDURE cerrarmonthview
+*-- Se ejecuta al cancelar la selección
+
+ThisForm.DatePicker.Fecha = .F.
+ThisForm.Release
+
+ENDPROC
+PROCEDURE dateclicked
+*-- Se ejecuta al seleccionarse una fecha del MonthView
+
+lparameters tdFecha
+ThisForm.DatePicker.Fecha = tdFecha
+ThisForm.Release
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+2[END RESERVED2]
+[START RESERVED3]
+fecha
+datepicker -de uso interno- Referencia a DatePicker llamador.
+*dateclicked 
+*cerrarmonthview 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Formulario usado por cDatePicker.[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FS150G0A
+[CLASS] olecontrol
+[BASECLASS] olecontrol
+[OBJNAME] MonthView
+[PARENT] cformmonthview
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 157
+Width = 173
+Name = "MonthView"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DateClick
+*** ActiveX Control Event ***
+LPARAMETERS dateclicked
+
+*-- Seleccionó una fecha y llama al método del container que gestione esto
+*-- Se elimina la hora, ya que el MonthView devuelve un DateTime
+ThisForm.DateClicked(Ttod(dateclicked))
+ENDPROC
+PROCEDURE KeyPress
+*** ActiveX Control Event ***
+LPARAMETERS keyascii
+
+*-- Si presionó Escape se cierra el MonthView cancelando la selección
+If keyascii = 27
+	ThisForm.CerrarMonthView()
+EndIf
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=42555
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=45231
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformmonthview
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FW0KO4LQ
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ccuit
+[START PROPERTIES]
+Width = 176
+Height = 18
+BorderWidth = 0
+Name = "ccuit"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+This.OldCuit = ""
+ENDPROC
+PROCEDURE validacionargentina
+************************************************************************************
+* Valida que el CUIT esté bien formado para Argentina
+************************************************************************************
+Local lcCuit
+Local lnPrefijo, lnSufijo
+Local lnsuma, lnentero, lncompara
+
+lcCuit = AllTrim(This.txtCuit.Value)
+
+Do Case
+	Case Len(lcCuit) <> 13
+		goPresentador.Mensaje("Número de CUIT incompleto",Mb_Ok+Mb_IconInformation,INFORMA)
+		Return .F.
+	Case Len(Alltrim(Substr(lcCuit,4,8))) <> 8
+		goPresentador.Mensaje("La parte central del cuit es invalida",Mb_Ok+Mb_IconInformation,INFORMA)			
+		Return .F.
+EndCase
+
+lnPrefijo = Val(Left(lcCuit,2))
+lnSufijo  = Val(Substr(lcCuit,13,1))
+
+If lnprefijo <> 20 And lnprefijo <> 23 And lnprefijo <> 24 And lnprefijo <> 27 And lnprefijo <> 30 And;
+		lnprefijo <> 33 And lnprefijo <> 34 And lnprefijo <> 50 And lnprefijo <> 40 And lnprefijo <> 43 And;
+		lnprefijo <> 47 And lnprefijo <> 53
+   goPresentador.Mensaje("El prefijo del CUIT es inválido",Mb_Ok+Mb_IconInformation,INFORMA)							
+   Return .F.
+Endif
+
+lnsuma = Val(Substr(lcCuit,1,1)) * 5 + Val(Substr(lcCuit,2,1)) * 4 + Val(Substr(lcCuit,4,1)) * 3 + ;
+	Val(Substr(lcCuit,5,1)) * 2 + Val(Substr(lcCuit,6,1)) * 7 + Val(Substr(lcCuit,7,1)) * 6 + ;
+	Val(Substr(lcCuit,8,1)) * 5 + Val(Substr(lcCuit,9,1)) * 4 + Val(Substr(lcCuit,10,1)) * 3 + ;
+	Val(Substr(lcCuit,11,1)) * 2
+
+lnentero  = Int(lnsuma / 11)
+lncompara = lnsuma - ( lnentero * 11 )
+
+Do Case
+	Case lncompara = 0 And lnsufijo = 0
+		Return .T.
+	Case lncompara = 0 And lnsufijo <> 0
+	    goPresentador.Mensaje("CUIT inválido",Mb_Ok+Mb_IconInformation,INFORMA)	
+	    Return .F.									
+	Case (lncompara <> 0) And (lnsufijo <> 11 - lncompara)
+	    goPresentador.Mensaje("CUIT inválido",Mb_Ok+Mb_IconInformation,INFORMA)										
+		Return .F.
+Endcase
+
+Return .T.
+
+ENDPROC
+PROCEDURE validacionchile
+************************************************************************************
+* Valida que el CUIT esté bien formado para Chile
+************************************************************************************
+Local lcCuit, lcDigitoVerif
+Local lnAux, lnsuma, lcResultado, i, lnentero, lnresto, lcDigito
+
+lcCuit = Alltrim(This.txtCuit.Value)
+lcDigitoVerif = Right(lcCuit, 1)
+
+lcCuit = Left(lcCuit,8)
+lnAux = 2
+lnsuma = 0
+lcResultado=''
+For i = Len(lcCuit) To 1 Step -1
+	lnsuma = lnsuma + (Val(substr(lcCuit, i, 1)) * lnAux)
+	lnAux = lnAux + 1
+	If lnAux > 7
+		lnAux = 2
+	Endif
+Endfor
+
+lnentero = Int(lnsuma / 11)
+lnresto = 11 - (lnsuma - (lnentero * 11))
+
+If lnresto = 11 then
+	lcDigito = "0"
+Else
+	If lnresto = 10 then
+		lcDigito = "K"
+	Else
+		lcDigito = Str(lnresto)
+	Endif
+Endif
+
+lcResultado = Alltrim(lcDigito)
+If lcResultado # lcDigitoVerif
+	goPresentador.Mensaje("Digito Verificador incorrecto",Mb_Ok+Mb_IconInformation,INFORMA)												
+	Return .F.
+EndIf			
+
+Return .T.			
+
+
+ENDPROC
+PROCEDURE validacioncuit
+************************************************************************************
+* Valida que el CUIT esté bien formado
+************************************************************************************
+Local lcIDPais
+
+lcIDPais = goApp.IdPais
+
+Do Case
+	Case lcIDPais == 'ARG'
+		Return This.ValidacionArgentina()
+		
+	Case lcIDPais == 'CHI'
+		Return This.ValidacionChile()
+
+	Otherwise	
+		goPresentador.Mensaje("No está implementada la validación del CUIT para este país",MB_OK + MB_ICONSTOP, AVISO)		
+		Return .F.
+EndCase
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+oldcuit
+*leerinfocuit 
+*validacioncuit 
+*validacionargentina 
+*validacionchile 
+*cambiocuit 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FW0KTBJP
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCuit
+[PARENT] ccuit
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = "xxxxxxxx:"
+Height = 15
+Left = -2
+Top = 1
+Width = 61
+Name = "lblCuit"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FW0KTBJQ
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCuit
+[PARENT] ccuit
+[START PROPERTIES]
+Height = 17
+Left = 60
+Top = 0
+Width = 92
+esobligatorio = .T.
+Name = "txtCuit"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lcCuit, llExiste
+
+lcCuit = Alltrim(This.Value)
+
+*--------------------------------------------------------------------------
+*-- Si está vacío, Ok
+*--------------------------------------------------------------------------
+If Empty(Strtran(lcCuit,'-',''))
+	Return .T.
+Endif
+*--------------------------------------------------------------------------
+
+*--------------------------------------------------------------------------
+*-- Si no cambió el CUIT, no vuelvo a validar
+*--------------------------------------------------------------------------
+If lcCuit == This.Parent.OldCuit
+	Return .T.
+Endif
+*--------------------------------------------------------------------------
+
+*--------------------------------------------------------------------------
+*-- Valido que el CUIT ingresado sea válido
+*--------------------------------------------------------------------------
+If Not This.Parent.ValidacionCUIT()
+	This.Value = This.Parent.OldCuit
+	Return .F.
+Endif
+*--------------------------------------------------------------------------
+
+*--------------------------------------------------------------------------
+*-- Llamo al método CambioCUIT para que en la pantalla se puedan validar
+*-- cosas propias de ella, como por ej. si el CUIT ya existe para otro proveedor
+*--------------------------------------------------------------------------
+If Not This.Parent.CambioCUIT()
+	This.Value = This.Parent.OldCuit
+	Return .F.
+Endif
+*--------------------------------------------------------------------------
+
+This.Parent.OldCuit = lcCuit
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FW0L5XUV
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxyLoaderInfoCuit
+[PARENT] ccuit
+[START PROPERTIES]
+Caption = "pxyLeerInfoCuit"
+Left = 99
+Top = -4
+Width = 93
+TabIndex = 5
+claseent = Prov
+sistema = MNP
+Name = "pxyLoaderInfoCuit"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE invocarpxy
+LParameters loPxy, loRes
+*********************************************************************
+* Carga la descripción del CUIT, que varía según el país.
+* No mantiene el Alias que estaba seleccionado porque al momento de
+* ser invocada esta función, el alias del form todavía no existe
+*********************************************************************
+
+ThisForm.MousePointer = 99
+loPxy.Invocar(loRes, "LeerCUIT", goApp.IdPais)
+ThisForm.MousePointer = 0
+
+If Not Empty(loPxy.Err.Value)
+	ThisForm.Err.SetFrom(loPxy.Err)
+	Return .F.
+EndIf
+
+Select InfoCUIT
+
+This.Parent.lblCuit.Caption = Alltrim(InfoCUIT.Descrip) + ":"
+This.Parent.txtCuit.InputMask = InfoCUIT.Formato
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+*!*	Local lcOldAlias
+
+*!*	lcOldAlias = Select()
+
+*!*	ThisForm.MousePointer = 99
+*!*	ThisForm.pxyleerInfoCuit.Invocar(ThisForm.resLeerInfoCuit, "LeerCUIT", goApp.IdPais)
+*!*	ThisForm.MousePointer = 0
+
+*!*	If Not Empty(ThisForm.pxyleerInfoCuit.Err.Value)
+*!*		ThisForm.Err.SetFrom(ThisForm.pxyleerInfoCuit.Err)
+*!*	EndIf
+
+*!*	Select InfoCUIT
+
+*!*	This.lblCuit.Caption = Alltrim(InfoCUIT.Descrip) + ":"
+*!*	This.txtCuit.InputMask = InfoCUIT.Formato
+
+*!*	Select lcOldAlias
+
+*!*	Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccuit
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0G50R30RV
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbl_editbox_oblig
+[START PROPERTIES]
+AutoSize = .T.
+FontBold = .T.
+Caption = "! Este texto posee datos obligatorios"
+Width = 208
+ForeColor = 255,0,0
+Name = "lbl_editbox_oblig"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+This.ForeColor = _Screen.colorsobrefondoblanco
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lbl_editbox_oblig
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0GQ0W01VF
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] cemail
+[START PROPERTIES]
+Name = "cemail"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+*-------------------------------------------------------------------------
+*-- Valida que el e-mail ingresado sea válido
+*-------------------------------------------------------------------------
+Local lcValue
+
+lcValue = Alltrim(This.Value)
+
+If Not Empty(lcValue)
+	
+	*-- Que no haya espacios en medio del email
+	If Chr(32) $ lcValue
+		goPresentador.Mensaje('No puede haber espacios en blanco en el e-mail',Mb_Ok+Mb_IconExclamation, INFORMA)
+		Return .F.
+	EndIf
+
+	*-- El email tiene que tener el '@' y el '.'
+	If Not (('@' $ lcValue) And ('.' $ lcValue))
+		goPresentador.Mensaje('Formato de e-mail incorrecto',Mb_Ok+Mb_IconExclamation, INFORMA)
+		Return .F.
+	EndIf
+	
+EndIf	
+
+Return .T.	
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cemail
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h^sN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0GV0NYFCX
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] ctime
+[START PROPERTIES]
+Alignment = 2
+InputMask = "99:99"
+Width = 41
+Name = "ctime"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lnHora, lnMinuto, lcValue
+
+lcValue = Alltrim(This.Value)
+If Not (lcValue == ':')
+	lnHora   = Val(Left(lcValue,2))
+*	lnMinuto = Val(Right(lcValue,2))
+	lnMinuto = Val(Substr(lcValue,At(':',Alltrim(lcValue))+1,Len(Alltrim(lcValue))))
+	If lnHora > 23 Or lnHora < 0 Or lnMinuto > 59 Or lnMinuto < 0
+		goPresentador.Mensaje('Hora incorrecta.', Mb_ok+Mb_IconInformation, INFORMA)
+		This.Value = ''
+		Return .F.
+	Endif
+
+	This.Value = Padl(Alltrim(Str(lnHora)),2,'0')+':'+Padl(Alltrim(Str(lnMinuto)),2,'0')
+Endif
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ctime
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0H90O5QKT
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] cprecioventa
+[START PROPERTIES]
+InputMask = "9999999999.999"
+Name = "cprecioventa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE KeyPress
+************************************************************************************
+* Cuando está dentro de la grilla, a diferencia de lo que hace el CTextBox,
+* salta el KeyPress. Esto provoca que si tocan ESC el form de "Desea Cancelar?" se
+* muestre una vez porque lo llama el KeyPress y porque salta el botón de Cancel.
+************************************************************************************
+lparameters nkeycode, nshiftaltctrl
+
+If This.Parent.Class <> "Column"
+	DoDefault(nkeycode, nshiftaltctrl)
+Endif
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If This.Value < 0
+	gopresentador.Mensaje("El precio no puede ser menor que cero",MB_ICONEXCLAMATION+MB_OK,INFORMA)
+	Return .F.
+Endif
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cprecioventa
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HC0LNB6G
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cposgeo
+[START PROPERTIES]
+Width = 200
+Height = 200
+pais = ARG
+alias = PosGeos
+seleccionmultiple = .T.
+nivelseleccion = 1
+modoseleccion = 0
+modovisualizacion = 1
+colorseleccion = 255,0,0
+aliasseleccionados = 
+itemseleccionado = 0
+colordesseleccion = 0,0,0
+haycambios = .F.
+niveltope = 4
+Name = "cposgeo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cargaritem
+Lparameters lnKey
+Local lcKey, m_ColorSel
+
+If !This.ExisteClave(lnKey)
+	This.TraerItem(lnKey)
+EndIf
+lcKey = "K"+Alltrim(Str(lnKey))
+m_ColorSel = This.ColorSeleccion
+This.TreeView.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+This.TreeView.Nodes(lcKey).Bold = .T.
+This.TreeView.Nodes(lcKey).EnsureVisible
+This.ItemSeleccionado = lnKey
+ENDPROC
+PROCEDURE cargarseleccionados
+Local lcAlias, m_IdOrden, lcKey, m_ColorSel
+
+lcAlias = This.AliasSeleccionados
+m_IdOrden = lcALias+".IdOrden"
+Select (lcAlias)
+Go top
+Scan
+	If !This.ExisteClave(&m_IdOrden)
+		This.TraerItem(&m_IdOrden)
+	EndIf
+	lcKey = "K"+Alltrim(Str(&m_IdOrden))
+	m_ColorSel = This.ColorSeleccion
+	This.TreeView.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+	This.TreeView.Nodes(lcKey).Bold = .T. 	
+	This.TreeView.Nodes(lcKey).EnsureVisible
+EndScan
+
+ENDPROC
+PROCEDURE descripcionnivel
+Lparameters lnNivel
+
+DO case
+Case lnNivel = 1
+	Return "PAIS"
+Case lnNivel = 2	
+	Return "PROVINCIA"
+Case lnNivel = 3
+	Return "MUNICIPIO"
+Case lnNivel = 4
+	Return "LOCALIDAD"
+Otherwise
+	Return ""
+EndCase
+
+
+ENDPROC
+PROCEDURE dibujar
+** Agrega al TreeView los items del cursor.
+Local lcKey
+
+Select (This.Alias)
+Scan
+	** Si el nodo no exite, lo agrega al TreeView.
+	If !This.ExisteClave(IdOrden)
+		lcKey = "K"+AllTrim(Str(IdOrden))
+	 	If IdPrecedencia = 0
+			This.TreeView.Nodes.Add( , 1, lcKey, Alltrim(Descrip))
+		Else
+			This.TreeView.Nodes.Add("K"+Alltrim(Str(IdPrecedencia)), 4, lcKey, Alltrim(Descrip))
+		EndIf
+	EndIf
+
+EndScan
+
+** Expande el nodo 1 (pais)
+This.TreeView.Nodes(1).Expanded = .T.
+
+ENDPROC
+PROCEDURE existeclave
+Lparameters lnKey
+Local m_NoExiste, lcOldOnError, m_Temp, lcKey
+
+m_NoExiste = .F.
+lcOldOnError = ON("ERROR")
+On Error m_NoExiste = .T.
+lcKey = "K"+Alltrim(Str(lnKey))
+m_Temp = This.TreeView.Nodes(lcKey)
+ON ERROR &lcOldOnError
+
+Return !m_NoExiste
+ENDPROC
+PROCEDURE inicializar
+DO case
+Case This.ModoVisualizacion = 1
+	This.TreeView.Enabled = .T.
+	If This.SeleccionMultiple
+		Select (This.AliasSeleccionados)
+		Count to m_Rec
+		If m_Rec > 0
+			This.CargarSeleccionados()
+		Else
+			ThisForm.pxyPosGeo.Invocar(Thisform.ResPosGeo,"ListarNivelxPaisxPG",This.Pais,2)
+			If not Empty(ThisForm.pxyPosGeo.Err.Value)
+				ThisForm.Err.SetFrom(ThisForm.pxyPosGeo.Err)
+			EndIf
+			This.Dibujar()
+		EndIf
+	Else
+		If Empty(This.ItemSeleccionado)
+			ThisForm.pxyPosGeo.Invocar(Thisform.ResPosGeo,"ListarNivelxPaisxPG",This.Pais,2)
+			If not Empty(ThisForm.pxyPosGeo.Err.Value)
+				ThisForm.Err.SetFrom(ThisForm.pxyPosGeo.Err)
+			EndIf
+			This.Dibujar()
+		Else
+			This.CargarItem(This.ItemSeleccionado)
+		EndIf
+	EndIf
+Case This.ModoVisualizacion = 2
+	This.TreeView.Enabled = .F.
+	If This.SeleccionMultiple
+		This.CargarSeleccionados()
+	Else
+		If !Empty(This.ItemSeleccionado)		
+			This.CargarItem(This.ItemSeleccionado)
+		EndIf
+	EndIf
+Case This.ModoVisualizacion = 3
+	This.TreeView.Enabled = .T.
+	ThisForm.pxyPosGeo.Invocar(Thisform.ResPosGeo,"ListarNivelxPaisxPG",This.Pais,2)
+	If not Empty(ThisForm.pxyPosGeo.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyPosGeo.Err)
+	EndIf
+	This.Dibujar()
+EndCase
+
+
+
+
+ENDPROC
+PROCEDURE nivel
+Lparameters lnKey
+Local m_Nivel, lcKey
+
+lcKey = "K"+Alltrim(Str(lnKey))
+If !This.TienePadre(lnKey)
+	m_Nivel = 1
+Else
+	m_Nivel = 1 + This.Nivel(Val(Substr(This.TreeView.Nodes(lcKey).Parent.Key,2)))
+EndIf
+
+Return m_Nivel
+
+ENDPROC
+PROCEDURE nivelvalido
+Lparameters lnKey
+
+DO Case
+Case This.ModoSeleccion = 1
+	If This.Nivel(lnKey) != This.NivelSeleccion
+		goPresentador.Mensaje("Sólo se pueden elegir items de nivel "+This.DescripcionNivel(This.NivelSeleccion)+".", Mb_Ok+MB_ICONEXCLAMATION,INFORMA)
+		Return .F.
+	EndIf
+Case This.ModoSeleccion = 2
+	If This.Nivel(lnKey) < This.NivelSeleccion
+		goPresentador.Mensaje("Sólo se pueden elegir items de nivel "+This.DescripcionNivel(This.NivelSeleccion)+" y menores.", Mb_Ok+MB_ICONEXCLAMATION,INFORMA)
+		Return .F.
+	EndIf
+Case This.ModoSeleccion = 3
+	If This.Nivel(lnKey) > This.NivelSeleccion
+		goPresentador.Mensaje("Sólo se pueden elegir items de nivel "+This.DescripcionNivel(This.NivelSeleccion)+" o mayores.", Mb_Ok+MB_ICONEXCLAMATION,INFORMA)
+		Return .F.
+	EndIf
+EndCase
+
+Return .T.
+ENDPROC
+PROCEDURE tienepadre
+Lparameters lnKey
+Local m_NoExiste, lcOldOnError, m_Temp, lcKey
+
+m_NoExiste = .F.
+lcOldOnError = ON("ERROR")
+On Error m_NoExiste = .T.
+lcKey = "K"+Alltrim(Str(lnKey))
+m_Temp = This.TreeView.Nodes(lcKey).Parent.Key
+ON ERROR &lcOldOnError
+
+Return !m_NoExiste
+ENDPROC
+PROCEDURE traeritem
+Lparameters lnKey
+Local m_IdOrden, m_Precedencia, m_KeyPreced, m_Descrip, lcKey
+
+
+Thisform.ResPosGeo.Reset()
+ThisForm.pxyPosGeo.Invocar(Thisform.ResPosGeo,"Leer",lnKey)
+If not Empty(ThisForm.pxyPosGeo.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyPosGeo.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+Select (This.Alias)
+Go top
+If Eof()
+	Return
+EndIf
+
+lcKey = "K"+Alltrim(Str(lnKey))
+m_Precedencia = IdPrecedencia
+m_KeyPreced = "K"+Alltrim(Str(IdPrecedencia))
+m_Descrip = Alltrim(Descrip)
+
+** Compruebo que el nodo a agregar no exista ya en el TreeView
+** Surgió por el problema al intentar agregar una provincia.
+If This.ExisteClave(lnKey)
+	Return .T.
+EndIf
+
+** Carga los padres si no están
+If (m_Precedencia > 0) and !(This.ExisteClave(m_Precedencia))
+	This.TraerItem(m_Precedencia)
+EndIf
+
+** Cuando todo está Ok, agrega ek nodo.
+If m_Precedencia > 0
+	This.TreeView.Nodes.Add(m_KeyPreced, 4, lcKey, m_Descrip)
+Else
+	This.TreeView.Nodes.Add(, 1, lcKey, m_Descrip)
+EndIf
+
+
+ENDPROC
+PROCEDURE vaciar
+This.TreeView.Nodes.Clear
+
+
+ENDPROC
+PROCEDURE version
+Return "1.0"
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+3[END RESERVED2]
+[START RESERVED3]
+pais Código del país.
+alias Alias del cursor donde trae las posiciones geográficas (el mismo que el 4to parámetro del Res). Ante la duda dejar "PosGeos".
+seleccionmultiple .T. permite seleccionar varios items.
+nivelseleccion Nivel en el cual se pueden seleccionar items (1=Paises; 2=Provincias; 3=Municipios; 4=Localidades)
+modoseleccion Forma en que se pueden seleccionar items. Trabaja en conjunto con la propiedad "NivelSeleccion" (1=Sólo en ese nivel; 2=En ese nivel y niveles mayores; 3=En ese nivel y niveles menores; 0=Todos los niveles)
+modovisualizacion Forma en que se verá el TreeView (1=Selección; 2=Consulta; 3=ABM)
+colorseleccion Color de los items seleccionados.
+aliasseleccionados Alias del cursor que contiene los IdOrden de los elementos seleccionados (sólo para selección múltiple).
+itemseleccionado Clave del último nodo seleccionado.
+colordesseleccion Color de los item deseleccionados.
+haycambios Contiene .T. si se produjeron cambios en el árbol.
+niveltope Ultimo nivel en el cual se pueden insertar nodos.
+*inicializar Carga el cPosGeo por primera vez.
+*dibujar Arma el árbol con los datos del cursor.
+*existeclave Retorna .T. si la clave de un nodo ya existe en el TreeView.
+*nivel Retorna el nivel del nodo cuya clave fue pasada como parámetro.
+*tienepadre Retorna .T. si el nodo corrspondiente a la clave pasada como parámetro tiene padre.
+*cargarseleccionados Dado el alias de un cursor que contiene IdOrden, arma el TreeView para consulta o modificación.
+*traeritem Agrega al árbol el nodo cuya clave es pasada como parámetro, junto con sus padres.
+*nivelvalido Retorna .T. si el item seleccionado se puede seleccionar.
+*cargaritem Carga un item en el  árbol y lo marca como seleccionado (sólo para selección múltiple).
+*descripcionnivel Retorna la descripción para un nivel determinado (Pais, Provincia, Municipio o Localidad).
+*vaciar Vacía el árbol.
+*version Retorna el número de versión del control.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HC0LR3KU
+[CLASS] olecontrol
+[BASECLASS] olecontrol
+[OBJNAME] TreeView
+[PARENT] cposgeo
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 200
+Width = 200
+Name = "TreeView"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+*** ActiveX Control Event ***
+Local lcALiasSel, lnKey, m_ColorSel, lcKey
+
+If This.Parent.Modovisualizacion = 1
+	This.Parent.HayCambios = .T.
+
+	lcKey = This.SelectedItem.Key
+	lnKey = Val(Substr(This.SelectedItem.Key, 2))
+	lnItem = This.Parent.ItemSeleccionado
+	lcItem = "K"+Alltrim(Str(lnItem))
+
+	If !This.Parent.NivelValido(lnKey)
+		Return .F.
+	EndIf
+
+	If This.Parent.SeleccionMultiple
+		lcALiasSel = This.Parent.AliasSeleccionados
+		Select &lcAliasSel
+		Locate for IdOrden = lnKey
+		If !Found()
+			m_ColorSel = This.Parent.ColorSeleccion
+			This.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+			This.Nodes(lcKey).Bold = .T.
+			This.Nodes(lcKey).EnsureVisible
+			Insert into &lcAliasSel (IdOrden) values (lnKey)
+		Else
+			m_ColorSel = This.Parent.ColorDesSeleccion
+			This.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+			This.Nodes(lcKey).Bold = .F.
+			Delete for IdOrden = lnKey
+		EndIf
+	Else  && No seleccion multiple
+		If Empty(lnItem)
+			m_ColorSel = This.Parent.ColorSeleccion
+			This.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+			This.Nodes(lcKey).Bold = .T.
+			This.Nodes(lcKey).EnsureVisible
+			This.Parent.ItemSeleccionado = lnKey
+		Else   && ItemSeleccionado no está vacío
+			If lnItem = lnKey
+				m_ColorSel = This.Parent.ColorDesSeleccion
+				This.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+				This.Nodes(lcKey).Bold = .F.
+				This.Parent.ItemSeleccionado = 0
+			Else   && ItemSeleccionado <> clickeado
+				m_ColorSel = This.Parent.ColorDesSeleccion
+				This.Nodes(lcItem).ForeColor = Rgb(&m_ColorSel)
+				This.Nodes(lcItem).Bold = .F.
+				m_ColorSel = This.Parent.ColorSeleccion
+				This.Nodes(lcKey).ForeColor = Rgb(&m_ColorSel)
+				This.Nodes(lcKey).Bold = .T.
+				This.Nodes(lcKey).EnsureVisible
+				This.Parent.ItemSeleccionado = lnKey
+			EndIf
+		EndIf
+	EndIf
+EndIf
+
+
+ENDPROC
+PROCEDURE KeyPress
+*** ActiveX Control Event ***
+LPARAMETERS keyascii
+
+If keyascii = 32
+	This.DblClick()
+EndIf
+
+ENDPROC
+PROCEDURE NodeClick
+*** ActiveX Control Event ***
+LPARAMETERS node
+Local m_IdOrden
+
+** Si no es modo consulta...
+If This.Parent.ModoVisualizacion != 2
+	** Invoca el proxy con el pais y las provincias
+	m_IdOrden = Val(Substr(node.key,2))
+	ThisForm.pxyPosGeo.Invocar(Thisform.ResPosGeo,"ListarNivelxIdOrden",m_IdOrden)
+	If not Empty(ThisForm.pxyPosGeo.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyPosGeo.Err)
+	EndIf
+	** Pasa los datos del cursor al arbol
+	This.Parent.Dibujar()
+EndIf
+
+If This.Parent.ModoVisualizacion = 3   &&& ABM
+	This.Parent.ItemSeleccionado = Val(Substr(node.key,2))
+EndIf
+
+
+
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=16946
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=65216
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HC0R8VUJ
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader
+[PARENT] cposgeo
+[START PROPERTIES]
+Caption = "pxyPosGeo"
+Left = 132
+Top = 0
+claseent = PosGeo
+claseres = ResPosGeoLista
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cposgeo
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0IE0W8FE7
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbltreeposgeo
+[START PROPERTIES]
+FontBold = .T.
+Caption = "SPACE = Seleccionar/Des-Seleccionar"
+ForeColor = 255,0,0
+Name = "lbltreeposgeo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+This.ForeColor = _Screen.colorsobrefondoblanco
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lbltreeposgeo
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0LX7RQ
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntestructura
+[START PROPERTIES]
+Width = 376
+Height = 48
+Name = "cntestructura"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+*------------------------------------------------------------------------------------------
+
+*--Asi se debe invocar en el init del form a la estructura
+**	Thisform.cntestructura1.inicializar()
+**	If !Empty(ThisForm.Err.Value)
+**		ThisForm.ErrWarning( "No pudo armar la información Estructura", ThisForm.Err)
+**		Return .F.
+**	EndIf
+
+*------------------------------------------------------------------------------------------
+
+*--El res no hace falta definirlo ya que las estructuras estan definidas
+*--en el SetupTable2 de cada proxy dentro del contenedor
+*--En el caso de necesitar un res esto es lo que necesitaría.
+
+**	*============================================================
+**	Define Class ResEstructuraLista as CRes
+**		DefaultMethod = "Listar"
+**		Procedure SetupTables()
+**			This.SetTableDef( 0, , ,"EstructuraArti" , "Descrip C(30), Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2),IdFamilia C(6), IdEmpresa I,idRegion I")
+**		EndProc
+**	EndDefine
+**	*============================================================
+
+*------------------------------------------------------------------------------------------
+
+**	*============================================================
+**	Define Class ResSubFliaLista as CRes
+**		DefaultMethod = "ListarxJerarquia"
+**		Procedure SetupTables()
+**			This.SetTableDef( 0, , ,"SubFlia" , "IdFamilia C(6), Descrip C(30)")
+**		EndProc
+**	EndDefine
+**	*============================================================
+
+*------------------------------------------------------------------------------------------
+
+*--Esta es la clase que usa para obtener el rango de artículos
+**	Define Class ResAccesoLista as CRes
+**		DefaultMethod = "ListarEmpRegxPaisUsrOp"
+**		Procedure SetupTables()
+**			This.SetTableDef( 'rangosart', , , ,"Desde C(8),Hasta C(8)")
+**		Endproc
+**	EndDefine
+ENDPROC
+PROCEDURE abrirestructura
+Lparameters tnCodigo
+
+*-- Se leen los datos en forma parcial (invocando al proxydatos con # jerarquia)
+*-- hasta nivel de subflia
+
+Do Case
+	Case tnCodigo = 1
+		If !Used("CursorAux")
+			*-- Lee sectores
+			If !This.InvocarProxyDatos(1)
+				Return .F.
+			EndIf
+				
+			Select Sector, ;
+				(EstructuraArti.Sector + " - " + EstructuraArti.descrip) as DescripCombo ;
+				from EstructuraArti ;
+				order by Sector ;
+				Into Cursor CursorAux
+		EndIf	
+		
+	Case tnCodigo = 2
+		*-- Lee secciones
+		If !Used("CursorAux1")
+
+			If !This.InvocarProxyDatos(2)
+				Return .F.
+			EndIf
+
+			Select (EstructuraArti.Seccion + " - " + EstructuraArti.descrip) as DescripCombo,;
+				Sector, Seccion ;
+				from EstructuraArti ;
+				order by Seccion ;
+				Into Cursor CursorAux1
+		EndIf	
+
+	Case tnCodigo = 3
+		*-- Lee gran familia
+		If !Used("CursorAux2")
+
+			If !This.InvocarProxyDatos(3)
+				Return .F.
+			EndIf
+
+			Select (EstructuraArti.GranFlia + " - " + EstructuraArti.descrip) as DescripCombo,;
+					Sector, Seccion, GranFlia ;
+					from EstructuraArti ;
+					order by GranFlia ;
+					Into Cursor CursorAux2
+		EndIf	
+
+	Case tnCodigo = 4
+		*-- Lee familia
+		If !Used("CursorAux3")
+
+			If !This.InvocarProxyDatos(4)
+				Return .F.
+			EndIf
+
+*!*				Select (EstructuraArti.GranFlia + " - " + EstructuraArti.descrip) as DescripCombo,;
+*!*					Sector, Seccion, GranFlia, Flia ;
+*!*					from EstructuraArti ;
+*!*					order by Flia ;
+*!*					Into Cursor CursorAux3
+				
+				Select (EstructuraArti.Flia + " - " + EstructuraArti.descrip) as DescripCombo,;
+				Sector, Seccion, GranFlia, Flia ;
+				from EstructuraArti ;
+				order by Flia ;
+				Into Cursor CursorAux3				
+		EndIf	
+
+*!*		Case tnCodigo = 5
+*!*			*-- Lee Subfamilias
+*!*			If !Used("CursorAux4")
+*!*				If !This.InvocarProxyDatos(5)
+*!*					Return .F.
+*!*				EndIf
+*!*				Select (EstructuraArti.SubFlia + " - " + EstructuraArti.descrip) as DescripCombo,;
+*!*					Sector, Seccion, GranFlia, Flia, SubFlia ;
+*!*					from EstructuraArti ;
+*!*		x			order by SubFlia ;
+*!*					Into Cursor CursorAux4
+*!*			EndIf	
+EndCase
+
+ENDPROC
+PROCEDURE asignarcursores
+Lparameters tnCodigo, tcCual
+
+With This
+
+	If !This.AbrirEstructura(tnCodigo)
+		Return .F.
+	EndIf	
+
+	Do Case
+		Case tnCodigo = 1
+			If tcCual = 'D'
+				This.PasarTabla('CursorAux','SectorD')				
+			Else	
+				This.PasarTabla('CursorAux','SectorH')				
+			EndIf	
+			
+		Case tnCodigo = 2
+			If tcCual = 'D'		&& Combos Desde
+				*-- Filtra datos de Secciones segun sector
+				Select DescripCombo, Sector, Seccion ;
+					from CursorAux1 ;
+					Where (Sector = .cboSector.value);
+					order by Seccion ;
+					Into Cursor CSubAux1
+					
+				*-- Pasa los datos al cursor del combo
+				This.PasarTabla('CSubAux1','SeccionD')				
+				*-- Cierra cursor auxiliar
+				use in CSubAux1
+				
+				Select SeccionD
+				Go top
+				*-- Habilita combo seccion
+				.cboSeccion.Enabled = .T.
+			Else
+				*-- Filtra datos de Secciones segun sector
+				Select DescripCombo, Sector, Seccion ;
+					from CursorAux1 ;
+					Where (Sector = .cboSectorH.value);
+					order by Seccion ;
+					Into Cursor CSubAux1H
+
+				*-- Pasa los datos al cursor del combo
+				This.PasarTabla('CSubAux1H','SeccionH')				
+				*-- Cierra cursor auxiliar
+				use in CSubAux1H
+
+				Select SeccionH
+				Go top
+				*-- Habilita combo seccion
+				.cboSeccionH.Enabled = .T.
+			EndIf	
+
+		Case tnCodigo = 3
+			If tcCual = 'D'
+				*-- Filtra datos de Gran Flia segun Secciones , Sector
+				Select DescripCombo, Sector, Seccion, GranFlia ;
+					from CursorAux2 ;
+					Where ((Sector = .cboSector.value) and (Seccion = .cboSeccion.Value));
+					order by GranFlia ;
+					Into Cursor CSubAux2
+
+				This.PasarTabla('CSubAux2','GranFliaD')				
+				use in CSubAux2
+				
+				Select GranFliaD
+				Go top
+				.cboGranFlia.Enabled = .T.
+			Else
+				*-- Filtra datos de Gran Flia segun Secciones , Sector
+				Select DescripCombo, Sector, Seccion, GranFlia ;
+					from CursorAux2 ;
+					Where ((Sector = .cboSectorH.value) and (Seccion = .cboSeccionH.Value));
+					order by GranFlia ;
+					Into Cursor CSubAux2H
+
+				This.PasarTabla('CSubAux2H','GranFliaH')				
+				use in CSubAux2H
+
+				Select GranFliaH
+				Go top
+				.cboGranFliaH.Enabled = .T.
+			EndIf				
+
+		Case tnCodigo = 4
+			If tcCual = 'D'
+				Select DescripCombo, Sector, Seccion, GranFlia, Flia ;
+					from CursorAux3 ;
+					Where ((GranFlia = .cboGranFlia.value) and ;
+						  (Seccion = .cboSeccion.value) and (Sector = .cboSector.value));
+					order by Flia ;
+					Into Cursor CSubAux3
+
+				This.PasarTabla('CSubAux3','FliaD')				
+				use in CSubAux3
+
+				Select FliaD
+				Go top
+				.cboFlia.Enabled = .T.
+			Else
+				Select DescripCombo, Sector, Seccion, GranFlia, Flia ;
+					from CursorAux3 ;
+					Where ((GranFlia = .cboGranFliaH.value) and ;
+						  (Seccion = .cboSeccionH.value) and (Sector = .cboSectorH.value));
+					order by Flia ;
+					Into Cursor CSubAux3H
+
+				This.PasarTabla('CSubAux3H','FliaH')				
+				use in CSubAux3H
+
+				Select FliaH
+				Go top
+				.cboFliaH.Enabled = .T.
+			Endif	
+
+		Case tnCodigo = 5
+			If tcCual = 'D'
+				Select Descrip as DescripCombo, Right(Alltrim(idFamilia),2) as SubFlia ;
+					from SubFlia ; 	
+					order by IdFamilia ;
+					Into Cursor CSubAux4
+
+				This.PasarTabla('CSubAux4','SubFliaD')				
+				use in CSubAux4
+
+				Select SubFliaD
+				Go top
+				.cboSubFlia.Enabled = .T.
+			Else
+				Select Descrip as DescripCombo, Right(Alltrim(idFamilia),2) as SubFlia ;
+					from SubFlia  ;
+					order by IdFamilia Into Cursor CSubAux4H
+
+				This.PasarTabla('CSubAux4H','SubFliaH')				
+				use in CSubAux4H
+
+				Select SubFliaH
+				Go top
+				.cboSubFliaH.Enabled = .T.
+			EndIf	
+
+		Case tnCodigo = 6
+			If tcCual = 'D'
+				Select Right(Alltrim(Str(idArticulo)),2) as codart, descrip ;
+					from CodArt ;
+					order by Descrip ;
+					Into Cursor CSubAux5
+					
+				This.PasarTabla('CSubAux5','CodArtD')				
+				use in CSubAux5
+
+				Select CodArtD
+				Go top
+				.cboCodArt.Enabled = .T.
+			Else
+			
+				Select Right(Alltrim(Str(idArticulo)),2) as codart, descrip ;
+					from CodArt ;
+					order by Descrip ;
+					Into Cursor CSubAux5H
+
+				This.PasarTabla('CSubAux5H','CodArtH')				
+				use in CSubAux5H
+
+				Select CodArtH
+				Go top
+				.cboCodArtH.Enabled = .T.
+			Endif
+
+	EndCase
+EndWith
+
+
+ENDPROC
+PROCEDURE boundearcombos
+*-- Setea rowsource de combos
+This.cboSector.RowSource = "SectorD.Sector,DescripCombo"
+This.cboSeccion.RowSource = "SeccionD.Seccion,DescripCombo"
+This.cboGranFlia.RowSource = "GranFliaD.GranFlia,DescripCombo"
+This.cboFlia.RowSource = "FliaD.Flia,DescripCombo"
+This.cboSubFlia.RowSource = "SubFliaD.SubFlia,DescripCombo"
+*This.cboCodArt.RowSource = "CodArtD.codart,Descrip"
+ENDPROC
+PROCEDURE configcombos
+Lparameters tnCodigo, tcCual
+
+*Este procedimiento carga los combos desde un cursor auxiliar que creé cuando
+*cargue los combos filtrando por la seleccion del combo anterior
+
+If !This.asignarcursores(tnCodigo, tcCual)
+	Return .F.
+EndIf	
+
+With This
+	Do Case
+		Case tnCodigo = 1
+			.cboSeccion.Value = ""
+			.cboSeccion.ListIndex = 0
+			.cboSeccion.Enabled = .F.
+			*.txtSeccionD.Value = ""
+			
+			.cboGranFlia.Value = ""
+			.cboGranFlia.ListIndex = 0
+			.cboGranFlia.Enabled = .F.
+			*.txtGranFliaD.Value = ""
+			
+			.cboFlia.Value = ""
+			.cboFlia.ListIndex = 0
+			.cboFlia.Enabled = .F.
+			*.txtFliaD.Value = ""
+	
+			.cboSubFlia.Value = ""
+			.cboSubFlia.ListIndex = 0
+			.cboSubFlia.Enabled = .F.
+			*.txtSubFliaD.Value = ""
+			
+			*.cboCodArt.Value = ""
+			*.cboCodArt.Enabled = .F.
+			*.txtArticuloD.Value = ""
+				
+		Case tnCodigo = 2
+			*--
+			.cboSeccion.Value = ""
+			.cboSeccion.ListIndex = 0
+			*--
+			.cboSeccion.Enabled = .T.
+			
+			.cboGranFlia.Value = ""
+			.cboGranFlia.ListIndex = 0
+			.cboGranFlia.Enabled = .F.
+			*.txtGranFliaD.Value = ""
+			
+			.cboFlia.Value = ""
+			.cboFlia.ListIndex = 0
+			.cboFlia.Enabled = .F.
+			*.txtFliaD.Value = ""
+			
+			.cboSubFlia.Value = ""
+			.cboSubFlia.ListIndex = 0
+			.cboSubFlia.Enabled = .F.
+			*.txtSubFliaD.Value = ""
+			
+			*.cboCodArt.Value = ""
+			*.cboCodArt.Enabled = .F.
+			*.txtArticuloD.Value = ""
+				
+		Case tnCodigo = 3
+			*--
+			.cboGranFlia.Value = ""
+			.cboGranFlia.ListIndex = 0
+			*--
+			.cboGranFlia.Enabled = .T.
+			
+			.cboFlia.Value = ""
+			.cboFlia.ListIndex = 0
+			.cboFlia.Enabled = .F.
+			*.txtFliaD.Value = ""
+			
+			.cboSubFlia.Value = ""
+			.cboSubFlia.ListIndex = 0
+			.cboSubFlia.Enabled = .F.
+			*.txtSubFliaD.Value = ""
+			
+			*.cboCodArt.Value = ""
+			*.cboCodArt.Enabled = .F.
+			*.txtArticuloD.Value = ""
+
+		Case tnCodigo = 4
+			*--
+			.cboFlia.Value = ""
+			.cboFlia.ListIndex = 0
+			*--
+			.cboFlia.Enabled = .T.
+			
+			.cboSubFlia.Value = ""
+			.cboSubFlia.ListIndex = 0
+			.cboSubFlia.Enabled = .F.
+			*.txtSubFliaD.Value = ""
+			
+			*.cboCodArt.Value = ""
+			*.cboCodArt.Enabled = .F.
+			*.txtArticuloD.Value = ""
+
+		Case tnCodigo = 5
+			*--
+			.cboSubFlia.Value = ""
+			.cboSubFlia.ListIndex = 0
+			*--
+			.cboSubFlia.Enabled = .T.			
+			*.cboCodArt.Value = ""
+			*.cboCodArt.Enabled = .F.
+			*.txtArticuloD.Value = ""
+
+		Case tnCodigo = 6
+			*.cboCodArt.Value = ""
+			*.cboCodArt.Enabled = .T.
+			*.txtArticuloD.Value = ""
+	EndCase
+EndWith
+
+ENDPROC
+PROCEDURE crearcursorescombo
+*-- Crea cursores para boundear a los combos
+
+Create CURSOR SectorD (sector C(1), descripcombo c(35))
+Create CURSOR SeccionD (seccion C(1), sector C(1), descripcombo c(35))
+Create CURSOR GranFliaD (granflia C(1), seccion C(1), sector C(1), descripcombo c(35))
+Create CURSOR FliaD (flia C(1), granflia C(1), seccion C(1), sector C(1), descripcombo c(35))
+
+*!*	Create CURSOR SubFliaD (subflia C(2), flia C(1), granflia C(1), seccion C(1), sector C(1), descripcombo c(35))
+Create CURSOR SubFliaD (SubFlia C(2), descripcombo c(30))
+
+Create CURSOR CodArtD (codart C(2), Descrip C(50))
+ENDPROC
+PROCEDURE inicializar
+If Empty(ThisForm.AccionPost)
+	ThisForm.Err.SetNew(-1, "Falta asignar la propiedad ThisForm.AccionPost","")
+	Return .F.
+EndIf
+
+*Traigo el rango de articulos permitidos
+Thisform.pxyRangosArt.Invocar(ThisForm.ResRangosArt,'ListarArticulosXPaisUsrOp',goApp.IdPais,ThisForm.accionpost)
+If !Empty(ThisForm.pxyRangosArt.Err.Value)
+	ThisForm.Err.SetNew(-1, ThisForm.pxyRangosArt.Err.Msg,"")
+	Return .F.
+EndIf
+This.CrearCursoresCombo()
+
+*-- Asigna los cursores al control source de los combos
+This.BoundearCombos()
+
+*-- Configura combos de Sectores
+This.configcombos(1,'D')
+
+
+ENDPROC
+PROCEDURE invocarproxydatos
+Lparameters tnCodigo
+Local lcXml
+
+ThisForm.ResRangosArt.ReqFormats = 'TS.ATT'
+lcXml = ThisForm.ResRangosArt.Save('rangosart')
+*El servicio de accesos me trae los tags desde y hasta pero para los stores
+*que necesito este Xml preciso que se llamen articulodesde y articulohasta
+lcXml = Strtran(lcxml,'desde','articulodesde')
+lcXml = Strtran(lcxml,'hasta','articulohasta')
+
+*-- recupera info error
+If Asc(lcXml) = 255    && chr(255) indica que viene error a continuacion
+	ThisForm.Err.SetFrom( ThisForm.pxyAcceso.Err)
+	With CreateObject("wwXml")
+		.XmlToObject( Substr(lcXml,2),loErr)
+		If .lError
+			This.Err.SetNew( , "Error al recuperar XMLErr: "+.cErrorMsg+chr(13)+chr(10)+Substr(lcXml,2))
+		Else
+			This.Err.SetFrom( loErr, loErr.Value)
+		EndIf
+	EndWith
+	Return .F.
+EndIf
+ThisForm.pxyEstructura.Invocar(ThisForm.ResEstructura,"ListarxNivelRango", tnCodigo, lcXml)
+If not Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEstructura.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE obtenersubflia
+Lparameters tcCual
+
+*-- Invoca a proxy para leer las subfamilias de un sector-seccion-gflia-flia
+Local lcEstrFlia
+
+If tcCual = 'D'
+	lcEstrFlia = SectorD.sector + SeccionD.seccion + GranFliaD.GranFlia + FliaD.Flia
+Else
+	lcEstrFlia = SectorH.sector + SeccionH.seccion + GranFliaH.GranFlia + FliaH.Flia
+EndIf	
+
+ThisForm.pxySubFlia.Invocar(ThisForm.resSubFlia,"ListarxJerarquia",lcEstrFlia)
+*!*	If ThisForm.ctipo = 'M'
+*!*		ThisForm.pxySubFlia.Invocar(ThisForm.resSubFlia,"ListarxJerarquia",lcEstrFlia)
+*!*	Else
+*!*		If !Eof('RangoArtPM')
+*!*			ThisForm.pxySubFlia.Invocar(ThisForm.resSubFlia,"ListarSubFamiliaxRango", lcEstrFlia,ThisForm.xml)
+*!*		EndIf	
+*!*	Endif	
+
+If not Empty(ThisForm.pxySubFlia.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxySubFlia.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE pasartabla
+Lparameters tcOrigen, tcDestino
+
+Select (tcDestino)
+Delete ALL
+
+Select (tcOrigen)
+Scan
+	Scatter memvar
+	
+	Select (tcDestino)
+	
+	Append blank
+	Gather memvar
+endscan
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+14[END RESERVED2]
+[START RESERVED3]
+oldsector
+oldseccion
+oldgranflia
+oldflia
+oldsubflia
+*abrirestructura 
+*asignarcursores 
+*boundearcombos 
+*configcombos 
+*crearcursorescombo 
+*obtenersubflia 
+*invocarproxydatos 
+*pasartabla 
+*inicializar 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0OYECW
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSector
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "Sector"
+Left = 22
+Top = 7
+TabIndex = 1
+ZOrderSet = 17
+Name = "lblSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0OYECX
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeccion
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "Sección"
+Left = 89
+Top = 7
+TabIndex = 3
+ZOrderSet = 17
+Name = "lblSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0OYECY
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblGranFlia
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "Gran Familia"
+Left = 148
+Top = 7
+TabIndex = 5
+ZOrderSet = 17
+Name = "lblGranFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0OYECZ
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFlia
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "Familia"
+Height = 15
+Left = 237
+Top = 7
+Width = 34
+TabIndex = 7
+ZOrderSet = 17
+Name = "lblFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0LY3ME
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSector
+[PARENT] cntestructura
+[START PROPERTIES]
+ColumnCount = 2
+RowSourceType = 2
+Left = 11
+TabIndex = 10
+Top = 23
+Width = 60
+ZOrderSet = 5
+Name = "cboSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If !DoDefault()
+	Return .F.
+EndIf
+This.Parent.oldsector = This.Value
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf	
+
+If Empty(This.Parent.oldsector)
+	This.Parent.oldsector = "0"
+EndIf
+
+If not Empty(This.Value) and (This.Value <> This.Parent.oldsector)
+	This.Parent.ConfigCombos(2,'D')
+
+	If Used('SectorD')
+		*Thisform.cntEstructura.txtSectorD.Value = SectorD.DescripCombo
+		*Thisform.cntEstructura.datos.ArticuloDesde = This.Value
+	EndIf	
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0LY3MO
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSeccion
+[PARENT] cntestructura
+[START PROPERTIES]
+ColumnCount = 2
+RowSourceType = 2
+Left = 81
+TabIndex = 11
+Top = 23
+Width = 60
+ZOrderSet = 6
+esobligatorio = .F.
+Name = "cboSeccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If !DoDefault()
+	Return .F.
+EndIf
+This.Parent.oldseccion = This.Value
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf	
+
+If Empty (This.Parent.oldseccion)
+	This.Parent.oldseccion = "0"
+EndIf
+If not Empty(This.Value) and (This.Value <> This.Parent.oldseccion)
+
+	This.Parent.ConfigCombos(3,'D')
+
+	If Used('SeccionD')
+		*Thisform.cntEstructura.txtSeccionD.Value = SeccionD.DescripCombo
+		*Thisform.cntEstructura.datos.ArticuloDesde = SectorD.Sector+SeccionD.Seccion
+	EndIf	
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0LY3MP
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboGranFlia
+[PARENT] cntestructura
+[START PROPERTIES]
+ColumnCount = 2
+RowSourceType = 2
+RowSource = ""
+Left = 151
+TabIndex = 12
+Top = 23
+Width = 60
+ZOrderSet = 7
+esobligatorio = .F.
+Name = "cboGranFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If !DoDefault()
+	Return .F.
+EndIf
+This.Parent.oldgranflia = This.Value
+ENDPROC
+PROCEDURE Valid
+
+If Not DoDefault()
+	Return .F.
+EndIf	
+
+If Empty (This.Parent.oldGranflia)
+	This.Parent.oldGranflia = "0"
+EndIf
+
+If not Empty(This.Value) and (This.Value <> This.Parent.oldGranflia)
+
+	This.Parent.ConfigCombos(4,'D')
+
+	If Used('GranFliaD')
+		*Thisform.cntEstructura.txtGranFliaD.Value = GranFliaD.DescripCombo
+		*Thisform.cntEstructura.datos.ArticuloDesde = SectorD.Sector+SeccionD.Seccion+GranFliaD.GranFlia	
+	EndIf	
+Endif	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0LY3MQ
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboFlia
+[PARENT] cntestructura
+[START PROPERTIES]
+ColumnCount = 2
+RowSourceType = 6
+Left = 227
+TabIndex = 13
+Top = 23
+Width = 60
+ZOrderSet = 8
+esobligatorio = .F.
+Name = "cboFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If !DoDefault()
+	Return .F.
+EndIf
+This.Parent.oldflia = This.Value
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Empty (This.Parent.oldflia)
+	This.Parent.oldflia = "0"
+EndIf
+
+If not Empty(This.Value) and (This.Value <> This.Parent.oldflia)
+		
+	If !This.Parent.ObtenerSubFlia('D')
+		Return .F.
+	EndIf
+
+	This.Parent.ConfigCombos(5,'D')
+
+	If Used('FliaD')
+		*Thisform.cntEstructura.txtFliaD.Value = FliaD.DescripCombo
+		*Thisform.cntEstructura.datos.ArticuloDesde = SectorD.Sector+SeccionD.Seccion+GranFliaD.GranFlia+FliaD.Flia		
+	EndIf	
+Endif	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0OYED6
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubFlia
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "SubFamilia"
+Left = 305
+Top = 7
+TabIndex = 9
+ZOrderSet = 17
+Name = "lblSubFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JG0LY3MY
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSubFlia
+[PARENT] cntestructura
+[START PROPERTIES]
+ColumnCount = 2
+RowSourceType = 2
+Left = 304
+TabIndex = 14
+Top = 23
+Width = 60
+ZOrderSet = 9
+esobligatorio = .F.
+Name = "cboSubFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf	
+
+*!*	If not Empty(This.Value)
+
+*!*		If !Thisform.cntEstructura.ObtenerCodArt('D')
+*!*			Return .f.
+*!*		EndIf
+*!*			
+*!*		Thisform.cntEstructura.ConfigCombos(6,'D')
+
+*!*		If Used('SubFliaD')
+*!*			*Thisform.cntEstructura.txtSubFliaD.Value = SubFliaD.DescripCombo
+*!*			*Thisform.cntEstructura.datos.ArticuloDesde = SectorD.Sector+SeccionD.Seccion+GranFliaD.GranFlia+FliaD.Flia+SubFliaD.SubFlia			
+*!*		EndIf	
+
+*!*	endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JK0O709Q
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "pxyRangosArt"
+Height = 15
+Left = 24
+Top = 0
+Width = 83
+sistema = ACC
+autoinvocmetodo = 
+claseent = Acceso
+Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+LoRes.DefaultMethod = "ListarEmpRegxPaisUsrOp"
+Lores.SetTableDef( 'rangosart', , , ,"Desde C(8),Hasta C(8)")
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JK0PB1UA
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "pxyEstructura"
+Left = 24
+Top = 0
+TabIndex = 14
+claseent = Estructura
+sistema = MNA
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+LoRes.SetTableDef( 0, , ,"EstructuraArti" , "Descrip C(30), Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2),IdFamilia C(6), IdEmpresa I,idRegion I")
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JK0PB1UB
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] cntestructura
+[START PROPERTIES]
+Caption = "pxySubFlia"
+Left = 24
+Top = 0
+TabIndex = 13
+sistema = MNA
+claseent = Estructura
+Name = "Proxyloader4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+LoRes.DefaultMethod = "ListarxJerarquia"
+LoRes.SetTableDef( 0, , ,"SubFlia" , "IdFamilia C(6), Descrip C(30)")
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cntestructura
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JO0R516K
+[CLASS] ccheckbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] checkmarcar
+[START PROPERTIES]
+Caption = "Marcar / Desmarcar Todos"
+Name = "checkmarcar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnPos, lnValor
+If !DoDefault()
+	Return .F.
+EndIf
+If (Type('ThisForm.cntBot.cmdEliminar') = 'O')
+	ThisForm.cntBot.cmdEliminar.Enabled = .T.
+EndIf
+If Empty(This.alias)
+	ThisForm.ErrWarning('Falta Asignar la propiedad Alias al Check marcar todas' , 1)
+	Return .F.
+EndIf
+Select (This.alias)
+lnPos = Iif(Eof(), NULL, Recno())
+
+*--De acuerdo a si el valor es de Tipo logico o Numerico pone un 1 o un 0 en el cursor.
+lnValor = This.Value
+IF TYPE("lnValor") != "N"
+	lnValor = Iif(This.Value = .T., 1, 0)
+Else
+	lnValor = This.Value
+EndIf
+If Empty(This.campo)
+	ThisForm.ErrWarning('Falta Asignar la propiedad Campo al Check marcar todas' , 2)
+	Return .F.
+EndIf
+lcCampo = This.campo
+Update (This.Alias) ;
+		Set &lcCampo = lnValor
+
+If !IsNull(lnPos) Then
+	Go lnPos
+Else
+	Go bottom
+EndIf
+
+*/* PABLO: 20/12/01: Comentado para que sirva para otras grillas.
+*/* ThisForm.grdSelec.Refresh()
+
+ENDPROC
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+**	Esta clase tiene dos cosas:
+**	Por un lado en el click modifica el campo Chk del Thisform.alias a 1 y 0 o a .T. y .F.
+**	y por otro lado tiene un método MarcarTodas que recibe el nombre de un cursor y de Acuerdo a si tiene
+**	ningún, algunos o todos los Registros seleccionados pone el Check en 0 (blanco) 2(grisado) o 1(chequeado)
+**	Lo único que hay que hacer es tirar el Check en el Form y poner en el Valid del Checkbox de la columna de la grilla
+**	Thisform.CheckMarcar.marcartodas()
+**  el campo boundeado al Check en la grilla debe Estar en la propiedad Campo del checkbox o
+** mandarse como parametro al Marcartodas
+
+** Los parametros del MarcarTodas son opcionales de acuerdo a si se llenaron
+** las propiedades Campo y Alias del checkbox o no, de todos modos si se usa el default del Click de
+** este checkbox deberan llenarse de todas formas.
+
+
+ENDPROC
+PROCEDURE marcartodas
+*--Marco/Desmarco el check que recibo como parametro, que me marca o desmarca todos
+Lparameters lcAlias, lcCampo
+Local lnCantTotal,lnCant,lnPos, lcCampo
+
+If Type('lcAlias') <> 'C'
+	lcAlias = This.Alias
+EndIf
+
+If Type('lcCampo') <> 'C'
+	lcCampo = This.campo
+EndIf
+
+
+Select (lcAlias)
+lnPos = Iif(Eof(), NULL, Recno())
+Count to lnCantTotal
+Count For Eval(This.alias + '.' + lcCampo) = 1 To lnCant
+
+If !IsNull(lnPos) Then
+	Go lnPos
+EndIf
+
+DO Case
+	Case lnCant = 0
+		This.Value = 0
+	Case lnCant < lnCantTotal
+		This.Value = 2
+	Otherwise
+		This.Value = 1
+EndCase
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+campo
+alias Specifies the alias used for each table or view associated with a Cursor object.
+*marcartodas 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] checkmarcar
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KQ0KF8GA
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctextcomprob
+[START PROPERTIES]
+Width = 102
+Height = 26
+BorderWidth = 0
+tipocomprobante =  
+idb = 0
+intercompany =  
+conproveedorimp = N
+esmanualimp = N
+Name = "ctextcomprob"
+[END PROPERTIES]
+[START PROTECTED]
+numeroprivado^
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Init
+If not DoDefault()
+	Return .F.
+EndIf
+
+This.shpComprobante.BorderColor =0
+
+If This.prefijomanual
+	This.lblPrefijo.Visible = .F.
+	This.txtNroComp.Left = This.lblPrefijo.Left
+	This.txtNroComp.Width = This.txtnroComp.Width + This.lblPrefijo.Width - 5
+EndIf
+ENDPROC
+PROCEDURE idb_assign
+LPARAMETERS vNewVal
+
+Local llHuboCambios, lcPrefijoAnt, llArmarNro
+
+Store .F. To llHuboCambios, llArmarNro
+
+If m.vNewVal = 0
+	This.lblPrefijo.Caption = ''
+	This.Idb = 0
+	Return .T.
+EndIf
+
+If Vartype(THIS.TipoComprobante) # Vartype(m.vNewVal) or THIS.TipoComprobante # m.vNewVal
+	llHuboCambios = .T.
+EndIf
+
+If Empty(This.Idb) And Empty(This.Prefijo) And not Empty(This.numeroprivado) And not Empty(This.tipocomprobante)
+	llArmarNro = .T.
+EndIf
+
+*To do: Modify this routine for the Assign method
+THIS.Idb = m.vNewVal
+
+Local lcPrefijo
+
+If not Empty(This.tipocomprobante) And not Empty(This.intercompany) and not This.prefijomanual
+	Store Strtran(This.lblPrefijo.Caption,Strtran(This.mascara,'9','')) To lcPrefijoAnt
+
+	If !This.UtilizarMetodoIMP
+		lcPrefijo = ThisForm.pxyNroComp.Invocar( ,"ObtenerPrefijo",GoApp.IdPais, This.tipocomprobante, This.Idb, This.InterCompany)
+	Else
+		lcPrefijo = ThisForm.pxyNroComp.Invocar( ,"ObtenerPrefijoIMP",GoApp.IdPais, This.Idb,This.ConProveedorIMP,This.EsManualIMP)
+	EndIf
+
+	If !Empty(ThisForm.pxyNroComp.Err.Value)
+		GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+		This.txtNroComp.Value = ''
+		Return .F.
+	Else
+		This.lblPrefijo.Caption = lcPrefijo+Strtran(This.mascara,'9','')
+		If llHuboCambios and lcPrefijo <> lcPrefijoAnt
+			This.txtNroComp.Value = ''
+		EndIf
+		If llArmarNro
+			This.numero = This.numeroprivado
+			This.Numeroprivado = 0
+		EndIf
+	EndIf
+EndIf
+
+
+ENDPROC
+PROCEDURE intercompany_assign
+LPARAMETERS vNewVal
+
+Local llHuboCambios
+
+Store .F. To llHuboCambios
+
+If Vartype(THIS.InterCompany) # Vartype(m.vNewVal) or THIS.InterCompany # m.vNewVal
+	llHuboCambios = .T.
+EndIf
+
+If vNewVal = ' '
+	This.lblPrefijo.Caption = ' '
+	Return .T.
+EndIf
+
+*To do: Modify this routine for the Assign method
+THIS.InterCompany = m.vNewVal
+
+Local lcPrefijo
+
+If not Empty(This.idb) and not Empty(This.tipocomprobante) and not This.prefijomanual
+	If !This.UtilizarMetodoIMP
+		lcPrefijo = ThisForm.pxyNroComp.Invocar( ,"ObtenerPrefijo",GoApp.IdPais, This.tipocomprobante, This.Idb, This.InterCompany)
+	Else
+		lcPrefijo = ThisForm.pxyNroComp.Invocar( ,"ObtenerPrefijoIMP",GoApp.IdPais, This.Idb,This.ConProveedorIMP,This.EsManualIMP)
+	EndIf
+
+	If !Empty(ThisForm.pxyNroComp.Err.Value)
+		GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+		Return .F.
+	Else
+		This.lblPrefijo.Caption = lcPrefijo+Strtran(This.mascara,'9','')
+		If llHuboCambios
+			This.txtNroComp.Value = ''
+		EndIF
+	EndIf
+Else
+	If not This.prefijomanual
+		This.txtNroComp.Value = ''
+	EndIf
+EndIf
+	
+	
+ENDPROC
+PROCEDURE numero_access
+*To do: Modify this routine for the Access method
+Local lcPrefNumero
+
+If not Empty(This.txtNroComp.InputMask)
+	This.txtNroComp.Format = '9'
+	lcPrefNumero = ThisForm.pxyNroComp.Invocar( ,"DesarmarNro",GoApp.IdPais, Iif(not This.prefijomanual,Alltrim(This.lblPrefijo.Caption),'')+Alltrim(This.txtNroComp.Value))
+	This.txtNroComp.Format = 'Z'
+	If !Empty(ThisForm.pxyNroComp.Err.Value)
+		GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+		Return 0
+	Else
+		Return Val(StrExtract(lcPrefNumero,';'))
+	EndIf
+Else
+	Return  0
+EndIf
+	
+
+ENDPROC
+PROCEDURE numero_assign
+LPARAMETERS vNewVal
+*To do: Modify this routine for the Assign method
+
+THIS.numero = m.vNewVal
+
+Local lcNumero , lcPrefijo,lcPrefNew
+
+If not Empty(This.tipocomprobante)
+	If	not Empty(This.Idb) or not Empty(Strtran(This.lblPrefijo.Caption,Strtran(This.txtNroComp.InputMask,'9',''),''))
+		lnPrefijo = Val(Strtran(This.lblPrefijo.Caption,Strtran(This.mascara,'9','')))
+		lcNumero = ThisForm.pxyNroComp.Invocar( ,"ArmarNro",GoApp.IdPais, Int(lnPrefijo),m.vNewVal)
+		If !Empty(ThisForm.pxyNroComp.Err.Value)
+			GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+			Return .F.
+		Else
+			If lnPrefijo <> 0 And not Empty(Strtran(Strtran(lcNumero,Alltrim(This.lblPrefijo.Caption),''),'0',''))
+				This.txtNroComp.Value = Strtran(lcNumero,This.lblPrefijo.Caption,'')			
+			Else
+				This.numeroprivado = m.vNewVal
+			EndIf
+		EndIf
+	Else
+		GoPresentador.Mensaje('Falta especificar la propiedad idb',MB_OK+MB_ICONINFORMATION,INFORMA)
+		Return .F.
+	EndIf
+Else
+	GoPresentador.Mensaje('Falta especificar la propiedad tipocomprobante',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+	
+	
+ENDPROC
+PROCEDURE prefijo_access
+*To do: Modify this routine for the Access method
+Local lcPrefNumero
+
+If not Empty(This.txtNroComp.InputMask)
+	This.txtNroComp.Format = '9'
+	lcPrefNumero = ThisForm.pxyNroComp.Invocar( ,"DesarmarNro",GoApp.IdPais, Iif(not This.prefijomanual,Alltrim(This.lblPrefijo.Caption),'')+Alltrim(This.txtNroComp.Value))
+	This.txtNroComp.Format = 'Z'
+	If !Empty(ThisForm.pxyNroComp.Err.Value)
+		GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+		Return 0
+	Else
+		Return Val(StrExtract('&'+lcPrefNumero,'&',';'))
+	EndIf
+Else
+	Return 0
+EndIf
+
+
+
+ENDPROC
+PROCEDURE prefijo_assign
+LPARAMETERS vNewVal
+*To do: Modify this routine for the Assign method
+
+Local lcNumero, lcPrefijo, lcPrefijoAnt, llArmarNro, lnDesde
+
+Store .F. to llArmarNro
+
+If Empty(This.Idb) And Empty(This.Prefijo) And not Empty(This.numeroprivado) And not Empty(This.tipocomprobante)
+	llArmarNro = .T.
+EndIf
+
+THIS.prefijo = m.vNewVal
+
+If not Empty(This.tipocomprobante)
+	lcPrefijoAnt = Strtran(This.lblPrefijo.Caption,Strtran(This.txtNroComp.InputMask,'9',''))
+	If Empty(ThisForm.pxyNroComp.Err.Value)
+		lnDesde = At('-',This.Mascara)+1
+		lcPrefijo = Padl(m.vNewVal,lnDesde-2,'0')
+		If !Empty(ThisForm.pxyNroComp.Err.Value)
+			GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+			Return .F.
+		Else
+			If not Empty(lcPrefijoAnt) And lcPrefijoAnt # lcPrefijo
+				This.Idb = -99999
+				This.txtNroComp.Enabled = .F.
+				This.txtNroComp.Value = ''
+				This.lblPrefijo.Caption = lcPrefijo+Strtran(This.mascara,'9','')
+				If llArmarNro
+					This.numero = This.Numeroprivado
+					This.Numeroprivado = 0
+				EndIf
+				Return .T.
+			Else
+				This.lblPrefijo.Caption = lcPrefijo+Strtran(This.mascara,'9','')
+			EndIf
+		EndIf
+	EndIf
+Else
+	If Empty(This.tipocomprobante)
+		GoPresentador.Mensaje('Falta especificar la propiedad tipocomprobante',MB_OK+MB_ICONINFORMATION,INFORMA)
+		Return .F.
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE tipocomprobante_assign
+LPARAMETERS vNewVal
+
+Local llHuboCambios
+
+Store .F. To llHuboCambios
+
+If Vartype(THIS.TipoComprobante) # Vartype(m.vNewVal) or THIS.TipoComprobante # m.vNewVal
+	llHuboCambios = .T.
+EndIf
+
+*To do: Modify this routine for the Assign method
+THIS.TipoComprobante = m.vNewVal
+
+If m.vNewVal = ' '
+	This.lblprefijo.Caption = ''
+	Return .T.
+EndIf
+
+Local lcPrefijo
+
+If not Empty(This.idb) and not This.prefijomanual
+	If Empty(ThisForm.pxyNroComp.Err.Value) and not Empty(This.InterCompany)
+		If !This.UtilizarMetodoIMP
+			lcPrefijo = ThisForm.pxyNroComp.Invocar( ,"ObtenerPrefijo",GoApp.IdPais, This.tipocomprobante, This.Idb, This.InterCompany)
+		Else
+			lcPrefijo = ThisForm.pxyNroComp.Invocar( ,"ObtenerPrefijoIMP",GoApp.IdPais, This.Idb,This.ConProveedorIMP,This.EsManualIMP)
+		EndIf
+		
+		If !Empty(ThisForm.pxyNroComp.Err.Value)
+			GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+			Return .F.
+		Else
+			This.lblPrefijo.Caption = lcPrefijo+Strtran(This.Mascara,'9','')
+			If llHuboCambios
+				This.txtNroComp.Value = ''
+			EndIF
+		EndIf
+	EndIf
+Else
+	If not This.prefijomanual
+		This.txtNroComp.Value = ''
+	EndIf
+EndIf
+	
+	
+ENDPROC
+PROCEDURE traeridmov
+Lparameters lcTipoDoc, lnIdEmpresa, lnIdRegion, lnTipoOC
+If !(ThisForm.estacancelando())
+	If Empty(This.tipocomprobante)
+		GoPresentador.Mensaje('Falta especificar la propiedad tipocomprobante',MB_OK+MB_ICONINFORMATION,INFORMA)
+		Return .F.
+	EndIf
+	If Empty(This.idb)
+		GoPresentador.Mensaje('Falta especificar la propiedad idb',MB_OK+MB_ICONINFORMATION,INFORMA)
+		Return .F.
+	EndIf
+
+	If Empty(This.txtNroComp.Value)
+		GoPresentador.Mensaje('Falta especificar el nro de Comprobante',MB_OK+MB_ICONINFORMATION,INFORMA)
+		Return .F.
+	EndIf
+	
+	*--Recibe el Nro de Comprobante que se muestra al usuario y devuelve el Nro de Comprobante Legal (idMov).
+	lcNroLegal = ThisForm.pxyNroComp.Invocar( ,"TraerIdMov",Val(This.txtNroComp.Value), lcTipoDoc, lnIdEmpresa, lnIdRegion, This.idb, lnTipoOC)
+	If !Empty(ThisForm.pxyNroComp.Err.Value)
+		GoPresentador.Mensaje (ALLTRIM(ThisForm.pxyNroComp.Err.Msg), MB_Ok + Mb_IconStop, Aviso)
+		Return .F.
+	EndIf
+	Return lcNroLegal
+EndIf
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+tipocomprobante
+idb
+numero
+prefijo
+numeroprivado
+intercompany
+yacorrielobligatorio
+mascara
+prefijomanual
+conproveedorimp Si es con Proveedor, 'S', si no 'N'. Necesita que UtilizarMetodoIMP esté en .T.   .  DEFAULT = 'N'
+utilizarmetodoimp .T., o .F.... Indica si se utiliza el Metodo OBTENERPREFIJOIMP al momento de obtener el prefijo del Comprobante. Si no se especifica nada, se llama al método OBTENERPREFIJO
+esmanualimp 'S' o 'N'... por default en 'N'.. Solo funciona con UTILIZARMETODOIMP en .T.
+*tipocomprobante_assign 
+*idb_assign 
+*numero_access 
+*prefijo_access 
+*numero_assign 
+*prefijo_assign 
+*traeridmov Recibe el Nro de Comprobante que se muestra al usuario y devuelve el Nro de Comprobante Legal.
+*intercompany_assign 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KQ0MAHYS
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] ctextcomprob
+[START PROPERTIES]
+Caption = "pxyNroComp"
+Left = 0
+Top = 0
+TabIndex = 5
+autoinvocmetodo = 
+claseent = Comprobante
+sistema = MNO
+Name = "Proxyloader3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cargarpxy
+If not DoDefault()
+	Return .F.
+EndIf
+
+Local lnDesde, lcMascara
+
+lcMascara = ThisForm.pxyNroComp.Invocar( ,"LeerMascara",GoApp.IdPais)
+If not Empty(ThisFOrm.pxyNroComp.Err.Value)
+	ThisForm.Errwarning('Error al Recuperar la Máscara',ThisForm.pxyNrocomp.Err)
+	Return .F.
+EndIf
+
+This.Parent.Mascara = lcMascara
+
+If This.Parent.prefijomanual
+	This.Parent.txtNroComp.InputMask = This.Parent.Mascara
+Else
+	This.Parent.lblprefijo.Caption = Strtran(This.Parent.Mascara,'9','')
+	lnDesde = At('-',This.Parent.Mascara)+1
+	This.Parent.txtNroComp.MaxLength = Len(Substr(This.Parent.Mascara,lnDesde))
+	This.Parent.txtNroComp.InputMask = Substr(This.Parent.Mascara,lnDesde)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KQ10KEAZ
+[CLASS] cshape
+[CLASSLOC] cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpComprobante
+[PARENT] ctextcomprob
+[START PROPERTIES]
+Top = 3
+Left = 5
+Height = 17
+Width = 89
+BackStyle = 1
+Name = "shpComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KQ110HMI
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroComp
+[PARENT] ctextcomprob
+[START PROPERTIES]
+Alignment = 0
+BorderStyle = 0
+Enabled = .F.
+Height = 15
+Left = 37
+Top = 4
+Width = 56
+Name = "txtNroComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If not DoDefault()
+	Return .F.
+EndIf
+
+If This.Enabled = .T.
+	If Empty(This.Parent.tipocomprobante)
+		If not This.Parent.prefijomanual
+			This.Enabled = .F.
+			GoPresentador.Mensaje('Falta especificar la propiedad tipocomprobante',MB_OK+MB_ICONINFORMATION,INFORMA)
+		EndIf
+	Else
+		This.Parent.tipocomprobante = This.Parent.tipocomprobante
+	EndIf
+	If Empty(This.Parent.idb)
+		This.Enabled = .F.
+		GoPresentador.Mensaje('Falta especificar la propiedad idb',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Else
+		This.Parent.idb = This.Parent.Idb
+	EndIf
+	If Empty(This.Parent.intercompany)
+		If not This.Parent.prefijomanual
+			This.Enabled = .F.
+			GoPresentador.Mensaje('Falta especificar la propiedad intercompany',MB_OK+MB_ICONINFORMATION,INFORMA)
+		EndIf
+	Else
+		This.Parent.intercompany = This.Parent.intercompany
+	EndIf
+EndIf
+
+If This.Enabled = .T.
+	This.Parent.shpComprobante.BackColor = This.BackColor
+Else
+	This.Parent.shpComprobante.BackColor = This.DisabledBackColor
+	This.Enabled = .F.
+EndIf
+ENDPROC
+PROCEDURE Valid
+If not ThisForm.estacancelando()
+	If Not Empty(This.Value)
+		If Len(Alltrim(Strtran(This.Value,' ',''))) # Len(This.InputMask)
+			GoPresentador.Mensaje('Debe Ingresar el Número de Comprobante Completo.',MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.ResetToDefault('Value')
+			Return .F.
+		EndIf
+		lcPrefijoValido = ThisFOrm.pxyNroCOmp.Invocar(,'ValidarPrefijo',This.Parent.idb,This.Parent.prefijo)
+		If not Empty(ThisForm.pxyNroComp.Err.Value)
+			ThisForm.ErrWarning('Error al Validar Prefijo',ThisForm.pxyNroComp.Err)
+			This.ResetToDefault('Value')
+			Return .F.
+		EndIf
+		If lcPrefijoValido # 'S'
+			GoPresentador.mensaje('El Prefijo no es válido para el CC',MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.ResetToDefault('Value')
+			Return .F.
+		EndIF
+	EndIf		
+EndIf
+ENDPROC
+PROCEDURE enabled_assign
+Lparameters vnewval
+
+If vnewval = .T.
+	If Empty(This.Parent.tipocomprobante)
+		If not This.Parent.prefijomanual	
+			GoPresentador.Mensaje('Falta especificar la propiedad tipocomprobante',MB_OK+MB_ICONINFORMATION,INFORMA)
+			Return .F.
+		EndIf
+	EndIf
+	If Empty(This.Parent.idb)
+		GoPresentador.Mensaje('Falta especificar la propiedad idb',MB_OK+MB_ICONINFORMATION,INFORMA)
+		Return .F.
+	EndIf
+	If Empty(This.Parent.Intercompany)
+		If not This.Parent.prefijomanual	
+			GoPresentador.Mensaje('Falta especificar la propiedad intercompany',MB_OK+MB_ICONINFORMATION,INFORMA)
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+If not DoDefault(vnewval)
+	Return .F.
+EndIf
+
+If vnewval = .T.
+	This.Parent.shpComprobante.BackColor = This.BackColor
+Else
+	This.Parent.shpComprobante.BackColor = This.DisabledBackColor
+EndIf
+ENDPROC
+PROCEDURE esobligatorio_assign
+Lparameters vNewVal
+Local llExisteImagen
+
+*-- Verifico si la imagen de es obligatorio ya existía
+If Vartype(This.cImagen) <> 'L'
+	llExisteImagen = Type('this.parent.'+This.cImagen) <> 'O'
+EndIf
+
+If not DoDefault(vNewVal)
+	Return .F.
+EndIf
+
+If PemStatus(This.Parent,'obligtxtnrocomp',5)
+	*-- Si la imagen no existia y fue agregada, la ubico
+	If (llExisteImagen)
+		This.Parent.obligtxtnrocomp.Left = This.Parent.obligtxtnrocomp.Left + 2
+		This.Parent.obligtxtnrocomp.Top  = This.Parent.obligtxtnrocomp.top - 2
+		This.Parent.yacorrielobligatorio = .T.
+	EndIf
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KQ110HMS
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblPrefijo
+[PARENT] ctextcomprob
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = ""
+Height = 15
+Left = 7
+Top = 4
+Width = 31
+Name = "lblPrefijo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ctextcomprob
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LU11YZ9V
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] ccmdbuscargrilla
+[START PROPERTIES]
+Height = 24
+Width = 24
+Picture = ..\media\lupa.jpg
+ToolTipText = "Buscar"
+oformbuscar = NULL
+nombregrilla = 
+Name = "ccmdbuscargrilla"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local loCntBuscarGrilla, lcAlias
+
+&& Valida que esté bien configurada la propiedad NombreGrilla
+If Empty( This.nombregrilla )
+	Thisform.Err.SetNew( -1, "Falta configurar el nombre de la grilla a buscar", .F., This.Name + ".Init()" )
+	Thisform.ErrWarning("Se debe indicar el nombre de la grilla en donde se buscarán los datos")
+	Return .F.
+EndIf
+
+&& Chequea si la grilla es un objeto, y si contiene la propiedad ColumnCount (pa'validar que es una grilla)
+If Type( This.nombregrilla ) <> "O" OR not PemStatus( Evaluate( This.nombregrilla ), "ColumnCount", 5 )
+	Thisform.Err.SetNew( -1, "El nombre de la grilla indicada para buscar datos es incorrecto, o bien el objeto indicado no es tipo grilla", .F., This.Name + ".Init()" )
+	Thisform.ErrWarning("La grilla indicada es incorrecta")
+	Return .F.
+EndIf
+
+&& Se fija si la grilla tiene columnas, o si tiene RecordSource asignado.
+If Evaluate(This.nombregrilla + ".ColumnCount" ) = 0 OR Evaluate(This.nombregrilla + ".RecordSource" ) == ""
+	goPresentador.Mensaje( "No se puede realizar búsqueda porque la grilla no contiene datos", 64, INFORMA)
+	Return .F.
+EndIf
+
+*-- FRZ - Luk - 12-09-2002
+*-- Verifica si la tabla está en uso
+lcAlias = Evaluate(This.nombregrilla + ".RecordSource" )
+If not Used(lcAlias)
+	goPresentador.Mensaje( "No se puede realizar búsqueda porque la grilla no contiene datos", 64, INFORMA)
+	Return .F.
+EndIf
+
+&& Verifica si la tabla tiene datos
+If Reccount( lcAlias ) = 0
+	goPresentador.Mensaje( "No se puede realizar búsqueda porque la grilla no contiene datos", 64, INFORMA)
+	Return .F.
+EndIf
+*-- FIN FRZ - Luk - 12-09-2002
+
+&& Chequea si existe la propiedad refBuscarGrilla que contiene la referencia
+&& al container de clase ccntBuscarGrilla
+If not PemStatus( Thisform,"refBuscarGrilla",5 )
+
+	&& Si no existe lo crea
+	Thisform.AddObject( "cntBuscarGrilla", "cCntBuscarGrilla", eval(This.nombregrilla))
+	
+	&& Inicialmente, coloca el container arriba al centro
+	Thisform.cntBuscarGrilla.top  = 0
+*	Thisform.cntBuscarGrilla.left = Thisform.Left + (Thisform.Width / 2) - (Thisform.cntBuscarGrilla.Width / 2 )
+	Thisform.cntBuscarGrilla.left = Thisform.Left + (Thisform.Width / 2) - Thisform.cntBuscarGrilla.Width
+EndIf
+
+loCntBuscarGrilla= Thisform.refBuscarGrilla
+
+loCntBuscarGrilla.Activar()
+
+
+*!*		&& Cambia la imagen del botón
+*!*		If not This.formbuscarvisible
+*!*			This.Picture = "GENERALINT\MEDIA\LUPANO.JPG"
+*!*			If IsNull(This.oformbuscar)
+*!*				This.oformbuscar = CreateObject( "cBuscarGrilla", eval(This.nombregrilla) )
+*!*				This.oformbuscar.AlwaysOnTop = .T.
+*!*			ENDIF
+*!*			This.oformbuscar.visible = .T.
+*!*		Else
+*!*			This.Picture = "GENERALINT\MEDIA\LUPA.JPG"
+*!*			This.oformbuscar.visible = .F.
+*!*			This.Parent.Refresh()
+*!*		EndIf
+
+*!*		&& Cambia la propiedad que permite saber si el form BuscarGrilla está visible o no
+*!*		This.formbuscarvisible = not This.formbuscarvisible
+
+
+ENDPROC
+PROCEDURE enabled_assign
+Lparameters vNewVal
+
+*-- Se subclasa para que no se deshabilite el control en el caso ser consulta
+*-- Si el Form Contenedor tiene la propiedad Codigo de Acción
+If (PemStatus(Thisform,'CodAcc',5))
+	*-- Si es una consulta
+	If (Thisform.CodAcc = 'C')
+		If not(DoDefault(.T.))
+			Return .F.
+		EndIf
+	Else
+		If not(DoDefault(vNewVal))
+			Return .F.
+		EndIf
+	EndIf
+Else
+	*-- Si el form contenedor no tiene la propiedad Codigo de Acción hago el Default
+	If not(DoDefault(vNewVal))
+		Return .F.
+	EndIf
+EndIf
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+formbuscarvisible Devuelve .T. si el form de Buscar Grilla está visible, o .F. si está oculto.
+oformbuscar Contiene la referencia del form que sirve para buscar en la grilla
+nombregrilla Nombre de la grilla que se utilizará para realizar la búsqueda.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccmdbuscargrilla
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0NGMJI
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ccntbuscargrilla
+[START PROPERTIES]
+Width = 284
+Height = 114
+BackStyle = 1
+BorderWidth = 2
+SpecialEffect = 2
+Visible = .F.
+BackColor = 227,228,201
+BorderColor = 192,192,192
+grilla = 
+nx = 0
+ny = 0
+ntopant = 0
+nleftant = 0
+campoant = 
+Name = "ccntbuscargrilla"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters toGrilla
+
+&& Agrega una propiedad en el form "contenedor" con una referencia de este objeto
+Thisform.AddProperty( "refBuscarGrilla", This )
+
+&& Se guarda en una propiedad la referencia de la grilla
+This.Grilla = toGrilla
+
+&& Invoca al método Preparar
+This.preparar()
+
+&& Copia el color de fondo del form contenedor
+This.BackColor = This.Parent.BackColor
+
+
+
+ENDPROC
+PROCEDURE LostFocus
+
+&& Se puede perder el foco, Oculta el container.
+If not This.noperderfoco
+	This.ocultar()
+EndIf
+
+ENDPROC
+PROCEDURE activar
+*-- Hace visible el container y setea el foco. --*
+
+*-- Cuando se hacía un ENTER sobre el ocultar, haciendo que se oculte el container
+*-- y después otro enter en la pantalla quedaba medio trabado este botón.. para eso, deshabilito
+*-- y habilito los controles en este form, para que el foco vuelva a la pantalla.
+this.cboCampos.Enabled    = .T.
+this.txtValor.Enabled     = .F.
+this.datepicker.Enabled   = .T.
+this.cmdBuscar.Enabled    = .T.
+this.cmdbuscarsig.Enabled = .F.
+this.cmdocultar.Enabled   = .T.
+
+This.cboCampos.ListIndex = -1
+This.limpiavalor()
+
+This.Visible = .T.
+
+This.cboCampos.SetFocus()
+
+*!*	*-- Hace SetFocus en el control que convenga.
+*!*	If this.cboCampos.ListIndex = - 1
+*!*		&& Si el combo no tiene seleccionado datos, focaliza en el combo
+*!*		this.cboCampos.SetFocus
+*!*	Else
+*!*		&& Si el combo está seleccionado, focaliza el control
+*!*		this.txtValor.SetFocus
+*!*	EndIf
+
+
+
+ENDPROC
+PROCEDURE actualizargrilla
+**	Local lcTipoDatos, lcNombreControl
+
+**	lcTipoDatos = This.cboCampos.ListItem(This.cboCampos.ListIndex,2)
+**	lcNombreControl = This.getcontrolvalor( lcTipoDatos )
+
+This.noperderfoco = .T.
+
+&& Refresca la grilla a través de la referencia que tiene el container
+This.grilla.refresh()
+This.grilla.SetFocus()
+
+&& Ahora vuelve a setear foco en el container y refresca
+This.SetFocus()
+
+&& Sube y baja el container 1 pixel para que se redibuje por si está arriba de la grilla
+This.Top = THIS.Top - 1
+This.Top = THIS.Top + 1
+This.Refresh()
+
+This.noperderfoco = .F.
+
+&& setea el foco en el control que corresponda
+**	DO CASE
+**		Case lcNombreControl = "txtvalor"
+**			This.txtValor.SetFocus()
+**		Case lcNombreControl = "datepicker"
+**			This.datepicker.SetFocus()
+**	EndCase
+
+ENDPROC
+PROCEDURE getcontrolvalor
+*-- Obtiene el nombre del control que guarda un valor, de acuerdo al tipo de datos --*
+
+Lparameters tcTipoDatos
+
+Local lcNombreControl
+
+DO CASE
+	Case tcTipoDatos $ "CNIY"
+		lcNombreControl = "txtValor"
+	Case tcTipoDatos $ "DT"
+		lcNombreControl = "DatePicker"
+	Otherwise
+		lcNombreControl = ""
+EndCase
+
+Return lcNombreControl
+ENDPROC
+PROCEDURE limpiavalor
+*-- Limpia el valor de los controles de ingreso de valor a buscar. --*
+
+Local lcLocate, lcAlias, lcTipoDatos, lcValor
+
+lcTipoDatos = This.cboCampos.ListItem(This.cboCampos.ListIndex,2)
+lcNombreControl = This.getcontrolvalor( lcTipoDatos )
+
+&& Limpia el valor de acuerdo al tipo de datos. 	
+DO CASE
+	Case Lower(lcNombreControl) = "txtvalor"
+		If lcTipoDatos $ "INY"
+			This.txtValor.Value = 0
+		Else				
+			This.txtValor.Value = ""
+		EndIf
+	Case Lower(lcNombreControl) = "datepicker"
+		This.DatePicker.txtDate.Value = {//}
+EndCase
+
+ENDPROC
+PROCEDURE ocultar
+*-- Ocultar el container --*
+
+*-- Cuando se hacía un ENTER sobre el ocultar, haciendo que se oculte el container
+*-- y después otro enter en la pantalla quedaba medio trabado este botón.. para eso, deshabilito
+*-- y habilito los controles en este form, para que el foco vuelva a la pantalla.
+this.cboCampos.Enabled    = .F.
+this.txtValor.Enabled     = .F.
+this.datepicker.Enabled   = .F.
+this.cmdBuscar.Enabled    = .F.
+this.cmdbuscarsig.Enabled = .F.
+this.cmdocultar.Enabled   = .F.
+
+This.Visible = .F.
+This.limpiavalor()
+ENDPROC
+PROCEDURE preparar
+&& Prepara el objeto, rellena el combo de campos para buscar
+Local i, lcObjHeader, lnFila, lcTipoDatos, lcCampo, lcCurrentControl, lcBaseClass
+
+**		If NOT Empty( .RecordSource )
+**			For i = 1 TO .ColumnCount
+**			
+**				lcCampo = "this.Grilla.column" + Alltrim(str(i)) + ".ControlSource"
+**				lcTipoDatos = Type( Evaluate(lcCampo) )
+
+**				&& Recupera la clase base del control actual de la columna
+**				lcCurrentControl = Alltrim( Evaluate( "this.Grilla.column" + Alltrim(str(i)) + ".CurrentControl" ) )
+**				lcBaseClass = Evaluate( "this.Grilla.column" + Alltrim(str(i)) + "." + lcCurrentControl + ".BaseClass" )
+
+**				&& Verifica que el campo no sea lógico (no se busca por campos lógicos)
+**				&& y que la columna no esté usando un checkbox.
+**				If lcTipoDatos <> "L" and Lower(lcBaseClass) <> "checkbox"
+
+**					&& Agrega una nueva fila en el combo de Campos de la grilla
+**					lnFila = This.cboCampos.ListCount + 1
+
+**					&& Agrega la columna de caption del campo
+**					lcObjHeader = "this.Grilla.column" + Alltrim(str(i)) + ".Controls[1].Caption"
+**					This.cboCampos.AddItem( Evaluate(lcObjHeader), lnFila, 1 )
+
+**					&& Agrega la columna para manejar tipos de datos de cada campo.
+**					This.cboCampos.ListItem( lnFila, 2 ) = lcTipoDatos
+**					&& Agrega la columna que guarda el nombre del campo
+**					This.cboCampos.ListItem( lnFila, 3 ) = Evaluate(lcCampo)
+**					&& Agrega columna con el ancho máximo del campo
+**					This.cboCampos.ListItem( lnFila, 4 ) = Str( Fsize( Evaluate( lcCampo) ) )
+**				EndIf	
+**			Next
+**		EndIf
+With This.grilla
+	If NOT Empty( .RecordSource )
+		For Each columna In .columns
+			lcCampo = "columna.ControlSource"
+			lcTipoDatos = Type(Evaluate(lcCampo))
+			&& Recupera la clase base del control actual de la columna
+			*lcCurrentControl = Alltrim( columna.CurrentControl )
+			lcBaseClass = 'This.Grilla' + "." + columna.name + "." + columna.CurrentControl
+			lcBaseClass = Evaluate(lcBaseClass + '.BaseClass')
+
+			&& Verifica que el campo no sea lógico (no se busca por campos lógicos)
+			&& y que la columna no esté usando un checkbox.
+			If lcTipoDatos <> "L" and Lower(lcBaseClass) <> "checkbox"
+
+				&& Agrega una nueva fila en el combo de Campos de la grilla
+				lnFila = This.cboCampos.ListCount + 1
+
+				&& Agrega la columna de caption del campo
+				lcObjHeader = "columna.Controls[1].Caption"
+				This.cboCampos.AddItem( Evaluate(lcObjHeader), lnFila, 1 )
+
+				&& Agrega la columna para manejar tipos de datos de cada campo.
+				This.cboCampos.ListItem( lnFila, 2 ) = lcTipoDatos
+				&& Agrega la columna que guarda el nombre del campo
+				This.cboCampos.ListItem( lnFila, 3 ) = Evaluate(lcCampo)
+				&& Agrega columna con el ancho máximo del campo
+				This.cboCampos.ListItem( lnFila, 4 ) = Str( Fsize( Evaluate( lcCampo) ) )
+			EndIf
+		Next
+	EndIf
+EndWith
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+13[END RESERVED2]
+[START RESERVED3]
+grilla Contiene la referencia a la grilla en donde se buscan los datos.
+nx (uso interno) coordenada X para mover el container
+ny (uso interno) coordenada Y para mover el container
+ntopant (uso interno) Top anterior a mover el container
+nleftant (uso interno) Left anterior a mover el container
+campoant (uso interno) contiene el nombre del último campo seleccionado.
+noperderfoco (Uso Interno). Devuelve .T. si se no desea perder foco, por ejemplo cuando se están refrescando objetos externos a este container, o si se muestran mensajes con el presentador. 
+mantenerhabilitadobuscarsiguiente
+*activar Muestra y activa el container para buscar datos en grillas.
+*ocultar Oculta el container para buscar datos en grillas.
+*preparar Prepara el container con los datos necesarios para realizar las búsquedas.
+*getcontrolvalor Devuelve el nombre del control utilizado para señalar el dato a buscar, de acuerdo al tipo de datos del campo.
+*actualizargrilla Actualiza la grilla para que el puntero aparezca correctamente, y el foco siga en el control de valor correspondiente.
+*limpiavalor Limpia los controles de ingreso de valor a buscar
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0X4FYB
+[CLASS] cshape
+[CLASSLOC] cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpBarra
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 18
+Width = 288
+BackStyle = 1
+BackColor = 0,64,128
+ZOrderSet = 0
+Name = "shpBarra"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseDown
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+this.Parent.nX = nXCoord
+this.Parent.nY = nYCoord
+
+this.Parent.nTopAnt = this.Parent.Top
+this.Parent.nLeftAnt = this.Parent.Left
+
+ENDPROC
+PROCEDURE MouseMove
+Lparameters nButton, nShift, nXCoord, nYCoord
+
+Local lnTop, lnLeft
+
+lnTop = THIS.Parent.nTopAnt + ( nYCoord -  THIS.Parent.NY)
+lnLeft = THIS.Parent.nLeftAnt + ( nXCoord -  THIS.Parent.NX)
+
+&& Primero verifica que se haya presionado el clic
+If THIS.Parent.NY <> 0 OR THIS.Parent.NX <> 0
+
+	&& Luego verifica que el container no se vaya de los márgenes del form
+	If lnLeft + this.Parent.Width < THISFORM.Left + THISFORM.WIDTH AND lnLeft >= 0 AND ;
+	   lnTop + this.Parent.Height < THISFORM.Top + THISFORM.Height AND lnTop >= 0
+
+		THIS.Parent.Top = lnTop
+		THIS.Parent.Left = lnLeft
+	endif
+EndIf
+
+ENDPROC
+PROCEDURE MouseUp
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+THIS.Parent.NY = 0
+THIS.Parent.NX = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0X6CBC
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCaption
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+FontBold = .T.
+FontName = "MS Sans Serif"
+Caption = "Búsqueda de datos"
+Left = 4
+Top = 2
+ForeColor = 255,255,255
+ZOrderSet = 1
+Name = "lblCaption"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseDown
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+this.Parent.nX = nXCoord
+this.Parent.nY = nYCoord
+
+this.Parent.nTopAnt = this.Parent.Top
+this.Parent.nLeftAnt = this.Parent.Left
+
+ENDPROC
+PROCEDURE MouseMove
+Lparameters nButton, nShift, nXCoord, nYCoord
+
+Local lnTop, lnLeft
+
+lnTop = THIS.Parent.nTopAnt + ( nYCoord -  THIS.Parent.NY)
+lnLeft = THIS.Parent.nLeftAnt + ( nXCoord -  THIS.Parent.NX)
+
+&& Primero verifica que se haya presionado el clic
+If THIS.Parent.NY <> 0 OR THIS.Parent.NX <> 0
+
+	&& Luego verifica que el container no se vaya de los márgenes del form
+	If lnLeft + this.Parent.Width < THISFORM.Left + THISFORM.WIDTH AND lnLeft >= 0 AND ;
+	   lnTop + this.Parent.Height < THISFORM.Top + THISFORM.Height AND lnTop >= 0
+
+		THIS.Parent.Top = lnTop
+		THIS.Parent.Left = lnLeft
+	endif
+EndIf
+
+ENDPROC
+PROCEDURE MouseUp
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+THIS.Parent.NY = 0
+THIS.Parent.NX = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0NSKS5
+[CLASS] ccombobox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCampos
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+ColumnCount = 4
+ColumnWidths = "70,0,0,0"
+ColumnLines = .F.
+Left = 96
+TabIndex = 2
+Top = 36
+ZOrderSet = 2
+Name = "cboCampos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lcNombreControl
+
+If This.ListIndex <> -1
+	lcNombreControl = This.Parent.getcontrolvalor( This.ListItem(This.ListIndex,2) )
+
+	&& Habilita o deshabilita controles de acuerdo al tipo de datos. 	
+	DO Case
+		Case Lower(lcNombreControl) = "txtvalor"
+			&& Muestra y habilita txtValor
+			This.parent.txtValor.Visible = .T.
+			This.parent.txtValor.Enabled = .T.
+			This.Parent.lblobligTxt.Visible = .T.
+
+			&& Asigna valor por defecto (vacío) al control de dato a buscar
+			If NOT Lower(This.ListItem(This.ListIndex,1)) == This.Parent.campoant
+				DO Case
+					Case This.ListItem(This.ListIndex,2) $ "IY"
+						This.parent.txtValor.value = 0.00
+					Case This.ListItem(This.ListIndex,2) = "N"
+						This.parent.txtValor.value = 0
+					Otherwise
+						This.parent.txtValor.value = ""
+				EndCase
+			EndIf
+
+			&& Setea el ancho máximo del campo
+			This.Parent.txtValor.MaxLength = Val(This.ListItem(This.ListIndex,4))
+
+			&& Oculta el control datePicker
+			This.Parent.DAtePicker.Visible = .F.
+			This.Parent.lblobligFecha.Visible = .F.
+			
+		Case Lower(lcNombreControl) = "datepicker"
+			This.parent.txtValor.Visible = .F.
+			This.Parent.lblobligTxt.Visible = .F.
+
+			&& Asigna valor por defecto (vacío) al control de dato a buscar
+			If NOT Lower(This.ListItem(This.ListIndex,1)) == This.Parent.campoant
+				This.parent.datePicker.txtDate.value = {}
+			EndIf
+
+			This.Parent.DAtePicker.Visible = .T.
+			This.Parent.lblobligFecha.Visible = .T.
+
+		Otherwise
+			This.parent.txtValor.Visible = .F.
+			This.Parent.DAtePicker.Visible = .F.
+			This.Parent.lblobligTxt.Visible = .F.
+			This.Parent.lblobligFecha.Visible = .F.
+
+	EndCase
+	
+	This.Parent.campoant = Lower(This.ListItem(This.ListIndex,1))
+EndIf
+
+If not this.Parent.mantenerhabilitadobuscarsiguiente
+	This.Parent.CMDBuscarSig.Enabled = .f.
+EndIf
+
+this.Parent.mantenerhabilitadobuscarsiguiente = .F.
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0NSKSG
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Caption = "Campo a buscar:"
+Left = 12
+Top = 36
+TabIndex = 1
+ZOrderSet = 3
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0NSKSP
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Caption = "Valor a buscar:"
+Left = 21
+Top = 60
+TabIndex = 3
+ZOrderSet = 4
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0NSKSQ
+[CLASS] ctextbox
+[CLASSLOC] cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtValor
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 96
+TabIndex = 4
+Top = 60
+Visible = .T.
+Width = 168
+ZOrderSet = 5
+Name = "txtValor"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+THIS.Parent.CMDBuscarSig.Enabled = .f.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV0YUVJ3
+[CLASS] cdatepicker
+[CLASSLOC] utils.vcx
+[BASECLASS] container
+[OBJNAME] datePicker
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Top = 60
+Left = 96
+Visible = .F.
+TabIndex = 4
+ZOrderSet = 6
+Name = "datePicker"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+This.Parent.Parent.noperderfoco = .T.
+If Not(DoDefault())
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE txtDate.InteractiveChange
+This.Parent.Parent.cmdBuscarSig.Enabled = .F.
+ENDPROC
+PROCEDURE txtDate.LostFocus
+This.Parent.Parent.noperderfoco = .F.
+If Not(DoDefault())
+	Return .F.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RE50IFUEZ
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdBuscar
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Top = 84
+Left = 5
+Picture = ..\media\b_buscar.jpg
+DownPicture = ..\media\b_buscar_over.jpg
+DisabledPicture = ..\media\b_buscar_off.jpg
+Default = .F.
+TabIndex = 5
+ToolTipText = "Buscar"
+ZOrderSet = 7
+pnkeycode = 48
+Name = "cmdBuscar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Busca en la grilla a medida que va buscando --*
+
+Local lcLocate, lcAlias, lcTipoDatos, lcValor, lnReg
+
+lcTipoDatos = This.Parent.cboCampos.ListItem(This.Parent.cboCampos.ListIndex,2)
+lcNombreControl = This.Parent.getcontrolvalor( lcTipoDatos )
+
+&& toma el valor de acuerdo al tipo de datos. 	
+DO CASE
+	Case Lower(lcNombreControl) = "txtvalor"
+		If lcTipoDatos $ "INY"
+			&& Testea si no es cero
+			If This.parent.txtValor.Value <> 0
+				lcValor = Str(This.parent.txtValor.Value)
+			Else
+				lcValor = ""
+			EndIf
+		else				
+			lcValor = This.parent.txtValor.Value
+		EndIf
+	Case Lower(lcNombreControl) = "datepicker"
+		lcValor = Dtoc(This.Parent.DatePicker.txtDate.Value)
+	Otherwise
+		lcValor = ""
+EndCase
+
+*-- Si hay algún valor ingresado, realiza la búsqueda sobre el cursor de la grilla
+If Empty( lcValor )
+	&& Si no encuentra datos, muestra un mensaje
+	This.Parent.noperderfoco = .t.
+	goPresentador.Mensaje( FALTANDATOS, 64,INFORMA)
+	This.Parent.noperderfoco = .f.	
+Else
+	&& Armar expresión de búsqueda
+	lcAlias = This.Parent.grilla.RecordSource
+
+	&& Guarda la posición del registro actual por si no encuentra datos. 	
+	lnReg = Recno( lcAlias )
+	
+	DO CASE
+		Case lcTipoDatos $ "CM"
+			lcLocate = "LOCATE FOR Lower(" + This.parent.cboCampos.ListItem( This.parent.cboCampos.ListIndex,3) + ") = '" + Lower(Alltrim( lcValor )) + "'"
+		Case lcTipoDatos $ "INY"
+			lcLocate = "LOCATE FOR " + This.parent.cboCampos.ListItem( This.parent.cboCampos.ListIndex,3) + " = " + Alltrim( lcValor )
+		Case lcTipoDatos $ "TD"
+			lcLocate = "LOCATE FOR " + This.parent.cboCampos.ListItem( This.parent.cboCampos.ListIndex,3) + " = {" + Alltrim( lcValor ) + "}"
+	EndCase
+		
+	&& Selecciona Alias y hace la búsqueda
+	Select( lcAlias )
+	&lcLocate
+	
+	If NOT Found()
+		&& Si no encuentra datos, muestra un mensaje
+		This.Parent.noperderfoco = .t.
+		goPresentador.Mensaje( SINDATOS, 64,INFORMA)
+		This.Parent.noperderfoco = .f.
+
+		&& Reposiciona el puntero del cursor donde estaba.
+		If Reccount( lcAlias ) >= lnReg
+			Go lnReg IN ( lcAlias )
+		EndIf
+
+		&& Limpia valores de los controles
+		This.Parent.limpiavalor()
+	Else
+		&& Si encuentra datos, activa botón "Buscar Siguiente"
+		This.Parent.cmdBuscarSig.Enabled = .T.
+		This.Parent.mantenerhabilitadobuscarsiguiente = .T.
+	EndIf
+EndIf
+
+&& Refresca la grilla para ver el puntero correctamente
+This.Parent.actualizargrilla()
+This.SetFocus()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LV11PMYX
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdOcultar
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Top = 84
+Left = 204
+Picture = ..\media\b_ocultar.jpg
+DownPicture = ..\media\b_ocultar_over.jpg
+DisabledPicture = ..\media\b_ocultar_off.jpg
+TabIndex = 7
+ToolTipText = "Ocultar"
+ZOrderSet = 8
+pnkeycode = 24
+Name = "cmdOcultar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+This.Parent.Ocultar()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M10QM6NB
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdBuscarSig
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Top = 84
+Left = 82
+Height = 26
+Width = 120
+Picture = ..\media\b_buscarsiguiente.jpg
+DownPicture = ..\media\b_buscarsiguiente_over.jpg
+DisabledPicture = ..\media\b_buscarsiguiente_off.jpg
+Default = .T.
+Enabled = .F.
+MouseIcon = ..\media\hand.cur
+TabIndex = 6
+ToolTipText = "Buscar siguiente"
+ZOrderSet = 9
+pnkeycode = 31
+Name = "cmdBuscarSig"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Continue
+
+If NOT Found()
+	This.Parent.noperderfoco = .T.
+	goPresentador.Mensaje( "No hay más ocurrencias", 64,INFORMA)
+	This.Parent.noperderfoco = .F.
+
+	This.Enabled = .F.
+Else
+	This.Parent.mantenerhabilitadobuscarsiguiente = .T.
+EndIf
+
+This.Parent.actualizargrilla()
+This.SetFocus()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RE50IFUEZ
+[CLASS] lbloblig
+[CLASSLOC] utils.vcx
+[BASECLASS] label
+[OBJNAME] lblObligTxt
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Left = 266
+Top = 58
+Visible = .F.
+ZOrderSet = 10
+Name = "lblObligTxt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M20QSU3Q
+[CLASS] lbloblig
+[CLASSLOC] utils.vcx
+[BASECLASS] label
+[OBJNAME] lblObligFecha
+[PARENT] ccntbuscargrilla
+[START PROPERTIES]
+Left = 194
+Top = 58
+Visible = .F.
+ZOrderSet = 11
+Name = "lblObligFecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccntbuscargrilla
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h.wsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0RPYPN
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cntscanningvegetal
+[START PROPERTIES]
+Width = 125
+Height = 63
+BackStyle = 0
+Visible = .F.
+Name = "cntscanningvegetal"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE crearscanning
+Lparameters lcScanningUnidad, lcUxb, lcAlias, lcCampo, lcArticulo, lcTipo
+
+*-- lcScanningUnidad  = Skanning de la Unidad
+*-- lcUxb             = UxB de la Unidad
+*-- lcAlias           = Alias de la grilla (si existiera en la pantalla)
+*-- lcCampo           = Campo del Cursor (Alias) que corresponde al skanning
+*-- lcArticulo/lcTipo = Codigo del Artikulo y Tipo ke me van a servir para validar si requiere Skanning Interno o no
+*--					    Requieren Skanning: Articulos de Vegetales ('2'), de Rotiseria ('4') y de Konsumo ('C').
+
+*-- Valido ke por lo menos me pasen el Skanning,la Uxb, el Articulo y el Tipo, ya ke el 'Alias' y el 'Campo' son
+*-- opcionales y segun la pantalla los voy a utilizar para checkear la existencia del skanning en una grilla..
+If Empty(lcScanningUnidad) or Empty(lcUxb) or Empty(lcArticulo) or Empty(lcTipo)
+	goPresentador.Mensaje('Cantidad de parámetros incorrecta para generar el Scanning Interno.', Mb_OK+Mb_IconStop, INFORMA)
+	Return .F.
+EndIF
+
+*--Genera Scanning Internos Para todos los tipos
+*!*	*-- Valido si genera Skann o no
+*!*	If Not This.generaskasino(lcArticulo, lcTipo)
+*!*		Return ('-1') && Devuelvo '-1' (No rekiere Skann) para diferenciarme del .F. kuando se genera un ERROR
+*!*	EndIf	
+
+Local lnTamañoScan, lcComodin, lnTamañoUxB, lnTotal
+
+This.Alias   = lcAlias
+This.Campo   = lcCampo
+lnTamañoScan = Len(lcScanningUnidad)
+lnTamañoUxb  = Len(lcUxb)
+lnTotal      = lnTamañoScan+lnTamañoUxb
+lcComodin    = '0'
+
+*-- Si el Scann de la Unidad es de hasta 6 posiciones, genero un Scann Interno de 10 pos.
+*-- Si el Scann de la Unidad tiene + de 6 posiciones, genero un Scann Interno de 16 pos.
+DO Case
+	Case lnTamañoScan <= 6
+		lcRet =	This.Scan10Pos(lcScanningUnidad, lcUxb, lcComodin)
+	Case lnTamañoScan > 6
+		lcRet = This.Scan16Pos(lcScanningUnidad, lcUxb, lcComodin)
+	Otherwise
+		goPresentador.Mensaje('Scanning de Bulto incorrecto.', Mb_OK+Mb_IconStop, INFORMA)				
+		Return .F.
+EndCase
+
+Return Iif(Empty(lcRet), 0, lcRet)			
+ENDPROC
+PROCEDURE existescan
+Lparameters lcScanningVegetal, lcAlias, lcCampo
+
+*-- Valido si existe el Skanning en la base
+lcExiste = ThisForm.pxyExisteScan.Invocar(,'ExisteScan',lcScanningVegetal)
+
+If not Empty(ThisForm.pxyExisteScan.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyExisteScan.Err)
+	ThisForm.MousePointer = 0
+	Return .f.
+EndIf
+
+*-- Valido si existiera el Skann en una grilla (opcional segun pantalla)
+If Not Empty(lcAlias) and not Empty(lcCampo)
+	Select (lcAlias)
+	Scan for Alltrim(&lcAlias..&lcCampo) == lcScanningVegetal
+		lcExiste = 'S'
+	EndScan	
+Else
+	If Empty(lcCampo) and Not Empty(lcAlias)	
+		goPresentador.Mensaje('Falta pasar el campo del cursor correspondiente al Scanning como parámetro.', Mb_OK+Mb_IconStop, INFORMA)
+		lcExiste = .F.
+		Return .F.
+	EndIf		
+EndIf			
+
+Return Iif(Empty(lcExiste), .F., lcExiste)
+
+
+	
+ENDPROC
+PROCEDURE generaskasino
+Lparameters lcArticulo, lcTipoArt
+
+Local lcDevol
+
+lcDevol = ''
+
+*-- Valido si el Artikulo es de Tipo Vegetal o no
+lcDevol = ThisForm.pxyLeerClasif.Invocar(,'LeerClasif',lcArticulo)
+
+If not Empty(ThisForm.pxyLeerClasif.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyLeerClasif.Err)
+	ThisForm.MousePointer = 0
+	Return .f.
+EndIf
+
+This.EsFaenaRes  = .F.
+This.EsVegetal   = .F.					
+This.EsFaena     = .F.
+This.EsRotiseria = .F.		
+This.EsCarne 	 = .F.		
+
+If Not Empty(lcDevol)
+	DO Case
+		Case lcDevol == '1'
+			This.EsFaenaRes  = .T.
+		Case lcDevol == '2'
+			This.EsVegetal   = .T.
+		Case lcDevol == '3'
+			This.EsFaena     = .T.
+		Case lcDevol == '4'		
+			This.EsRotiseria = .T.												
+		Case lcDevol == '5'		
+			This.EsCarne 	 = .T.												
+	EndCase		
+EndIf	
+	
+*-- Si no es Vegetal ('2') o no es Rotiseria ('4'), no genero nada
+If lcDevol == '2' or lcDevol == '4' or lcDevol == '5'
+	Return .T.
+Else	
+	*-- Si no es Artikulo de konsumo ('C'), no genero nada
+*Daniel*		If lcTipoArt == 'C'
+*Daniel*			Return .T.
+*Daniel*		Else
+		Return .F.			
+*Daniel*		EndIf	
+EndIf
+
+ENDPROC
+PROCEDURE scan10pos
+Lparameters lcScanningUnidad, lcUxb, lcComodin
+
+
+Local lcCeros, lnTamañoScan, lnTamañoUxB, lnTotal, lcScanningVegetal, lnControl, lnExisteScan
+
+lcCeros      = ''
+lnTamañoScan = Len(lcScanningUnidad)
+lnTamañoUxB  = Len(lcUxb)
+lnTotal      = lnTamañoScan + lnTamañoUxB
+
+*-- Si el tamaño es menor a 10, kompleto kon komodines
+If lnTotal < 10
+	For i = 1 to (10-(lnTotal))
+		lcCeros = lcCeros + lcComodin
+	EndFor
+Else
+	*-- Si el tamaño es mayor a 10, le kito digitos al skanning de modo ke sumando la Uxb dé 10
+	If lnTotal > 10
+		lcScanningUnidad = Substr(lcScanningUnidad,1,Len(lcScanningUnidad)-(lnTamañoScan-(10-lnTamañoUxb)))	
+	EndIf		
+EndIf
+
+*-- '*' Signifika ke ya se repitieron los 10 komodines iniciales, por lo tanto le kito un digito al Skanning y
+*-- komienzo de nuevo kon los komodines (esta vez kon un digito más)
+If '*' $ lcCeros
+	lcScanningVegetal = This.Scan10pos(Substr(lcScanningUnidad,1,Len(lcScanningUnidad)-1), lcUxb, '0')
+Else
+	lcScanningVegetal = Alltrim(lcScanningUnidad+lcCeros+lcUxb)
+EndIf
+
+*-- Kompruebo el tamaño del skanning
+lnControl = Len(lcScanningVegetal)
+
+If lnControl # 10
+	goPresentador.Mensaje('No se pudo generar el Scanning Interno.', Mb_OK+Mb_IconStop, INFORMA)
+	Return .F.
+EndIf	
+
+*-- Valido si existe el skanning
+lnExisteScan = This.existescan(lcScanningVegetal, This.Alias, This.Campo)
+
+If Not Empty(lnExisteScan)
+	*-- Si existe, lo genero de nuevo kon un nuevo komodin
+	If lnExisteScan == 'S'
+		lcComodin = Iif(Val(lcComodin) >= 9, '*', Alltrim(Str(Val(lcComodin)+1)))
+		lcScanningVegetal = This.Scan10pos(lcScanningUnidad, lcUxb, lcComodin)
+	EndIf
+Else
+	*-- Por si hubo algun error al checkear la existencia del skanning
+	goPresentador.Mensaje('No se pudo corroborar la existencia del Scanning Interno.', Mb_OK+Mb_IconStop, INFORMA)	
+	Return .F.
+EndIf
+	
+Return Iif(Empty(lcScanningVegetal),.F.,lcScanningVegetal)
+ENDPROC
+PROCEDURE scan16pos
+Lparameters lcScanningUnidad, lcUxb, lcComodin
+
+
+Local lcCeros, lnTamañoScan, lnTamañoUxB, lnTotal, lcScanningVegetal, lnControl, lnExisteScan
+
+lcCeros      = ''
+lnTamañoScan = Len(lcScanningUnidad)
+lnTamañoUxB  = Len(lcUxb)
+lnTotal      = lnTamañoScan + lnTamañoUxB
+
+*-- Si el tamaño es menor a 16, kompleto kon komodines
+If lnTotal < 16
+	For i = 1 to (16-(lnTotal))
+		lcCeros = lcCeros + lcComodin
+	EndFor
+Else
+	*-- Si el tamaño es mayor a 16, le kito digitos al skanning de modo ke sumando la Uxb dé 16
+	If lnTotal > 16
+		lcScanningUnidad = Substr(lcScanningUnidad,1,Len(lcScanningUnidad)-(lnTamañoScan-(16-lnTamañoUxb)))	
+	EndIf			
+EndIf
+
+*-- '*' Signifika ke ya se repitieron los 10 komodines iniciales, por lo tanto le kito un digito al Skanning y
+*-- komienzo de nuevo kon los komodines (esta vez kon un digito más)
+If '*' $ lcCeros
+	lcScanningVegetal = This.Scan16pos(Substr(lcScanningUnidad,1,Len(lcScanningUnidad)-1), lcUxb, '0')
+Else
+	lcScanningVegetal = Alltrim(lcScanningUnidad+lcCeros+lcUxb)
+EndIf	
+
+*-- Kompruebo el tamaño del skanning
+lnControl = Len(lcScanningVegetal)
+
+If lnControl # 16
+	goPresentador.Mensaje('No se pudo generar el Scanning Interno.', Mb_OK+Mb_IconStop, INFORMA)
+	Return .F.
+EndIf	
+
+*-- Valido si existe el skanning
+lnExisteScan = This.existescan(lcScanningVegetal, This.Alias, This.Campo)
+
+If Not Empty(lnExisteScan)
+	*-- Si existe, lo genero de nuevo kon un nuevo komodin
+	If lnExisteScan == 'S'
+		lcComodin = Iif(Val(lcComodin) >= 9, '*', Alltrim(Str(Val(lcComodin)+1)))
+		lcScanningVegetal = This.Scan16pos(lcScanningUnidad, lcUxb, lcComodin)
+	EndIf
+Else
+	*-- Por si hubo algun error al checkear la existencia del skanning
+	goPresentador.Mensaje('No se pudo corroborar la existencia del Scanning Interno.', Mb_OK+Mb_IconStop, INFORMA)	
+	Return .F.
+EndIf
+
+Return Iif(Empty(lcScanningVegetal),.F.,lcScanningVegetal)
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+alias Specifies the alias used for each table or view associated with a Cursor object.
+campo
+esfaenares
+esvegetal
+esfaena
+esrotiseria
+escarne
+*existescan 
+*crearscanning 
+*scan10pos 
+*scan16pos 
+*generarnuevocomodin 
+*generaskasino 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0RS7VW
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxyExisteScan
+[PARENT] cntscanningvegetal
+[START PROPERTIES]
+Caption = "pxyExisteScan"
+Height = 15
+Left = 24
+Top = 36
+Width = 84
+autoinvocmetodo = 
+claseent = ScanningUxB
+Name = "pxyExisteScan"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0VMWZ8
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cntscanningvegetal
+[START PROPERTIES]
+AutoSize = .F.
+FontBold = .T.
+WordWrap = .T.
+Alignment = 2
+Caption = "Generación de Scanning Interno (Vegetales)"
+Height = 40
+Left = 7
+Top = 0
+Visible = .F.
+Width = 113
+ForeColor = 0,0,255
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NKE0O
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cntscanningvegetal
+[START PROPERTIES]
+Caption = "pxyLeerClasif"
+Height = 15
+Left = 24
+Top = 48
+Width = 78
+autoinvocmetodo = 
+claseent = Arti
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cntscanningvegetal
+[START RESERVED1]
+ 	 strings.hÆšsN1[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1040YIX0L
+[CLASS] label
+[BASECLASS] label
+[OBJNAME] lbllnk
+[START PROPERTIES]
+FontUnderline = .T.
+BackStyle = 0
+Caption = "lblLnk"
+Height = 17
+Width = 40
+Name = "lbllnk"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseLeave
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+this.FontBold = .f.
+thisform.MousePointer= 0
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+this.FontBold = .t.
+thisform.MousePointer= 2
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] lbllnk
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYQ24
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] _progressbar
+[START PROPERTIES]
+Width = 333
+Height = 17
+iprogress = 0
+ipercentage = 0
+ibasis = 0
+Name = "_progressbar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+DECLARE INTEGER GetSysColor IN Win32API INTEGER
+this.shpThermBar.FillColor = GetSysColor(13)  &&COLOR HIGHLIGHT
+this.shape5.FillColor = this.parent.backcolor
+
+ENDPROC
+PROCEDURE complete
+local iSeconds
+this.Update(iif(this.iBasis <> 0, this.iBasis, 100))
+m.iSeconds=seconds() + .5
+do while seconds() < m.iSeconds
+	&& wait half a sec
+enddo
+
+ENDPROC
+PROCEDURE reset
+parameters iBasis
+this.iBasis = iif(type('m.iBasis') = 'N', m.iBasis, 0)
+this.Update(0)
+
+ENDPROC
+PROCEDURE update
+* m.iProgress is the percentage complete, or, if this.iBasis
+* is non-zero, is used to calculate the percentage complete.
+
+parameters m.iProgress
+
+LOCAL iPercentage,iAvgCharWidth
+this.iProgress = max(0, m.iProgress)
+
+if !empty(this.iBasis)
+	m.iPercentage = int(this.iProgress/this.iBasis*100)
+else
+	m.iPercentage = this.iProgress
+endif
+m.iPercentage = min(100,max(0,m.iPercentage))
+if m.iPercentage <> this.iPercentage
+	if len(alltrim(str(m.iPercentage,3)))<>len(alltrim(str(this.iPercentage,3)))
+		iAvgCharWidth=fontmetric(6,this.lblPercentage.FontName, ;
+			this.lblPercentage.FontSize, ;
+			iif(this.lblPercentage.FontBold,'B','')+ ;
+			iif(this.lblPercentage.FontItalic,'I',''))
+		this.lblPercentage.Width=txtwidth(alltrim(str(m.iPercentage,3)) + '%', ;
+			this.lblPercentage.FontName,this.lblPercentage.FontSize, ;
+			iif(this.lblPercentage.FontBold,'B','')+ ;
+			iif(this.lblPercentage.FontItalic,'I','')) * iAvgCharWidth
+			
+		this.lblPercentage.Left=int((this.Shape5.Width - ;
+			this.lblPercentage.Width) / 2)+this.shpThermBar.Left-1
+		this.lblPercentage2.Left=this.lblPercentage.Left
+	endif
+	this.iPercentage = m.iPercentage
+
+	this.shpThermBar.Width = int((this.Shape5.Width)*this.iPercentage/100)
+
+	this.lblPercentage.Caption = alltrim(str(m.iPercentage,3)) + '%'
+	this.lblPercentage2.Caption = this.lblPercentage.Caption
+	if this.shpThermBar.Left + this.shpThermBar.Width -1 >= ;
+		this.lblPercentage2.Left
+		if this.shpThermBar.Left + this.shpThermBar.Width - 1 >= ;
+			this.lblPercentage2.Left + this.lblPercentage.Width - 1
+			this.lblPercentage2.Width = this.lblPercentage.Width
+		else
+			this.lblPercentage2.Width = ;
+				this.shpThermBar.Left + this.shpThermBar.Width - ;
+				this.lblPercentage2.Left - 1
+		endif
+	else
+		this.lblPercentage2.Width = 0
+	endif
+endif
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+9[END RESERVED2]
+[START RESERVED3]
+iprogress
+ipercentage
+ibasis
+*complete 
+*update 
+*reset Property Description will appear here.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPLF
+[CLASS] shape
+[BASECLASS] shape
+[OBJNAME] Shape5
+[PARENT] _progressbar
+[START PROPERTIES]
+Top = 1
+Left = 1
+Height = 16
+Width = 332
+BackStyle = 0
+BorderWidth = 0
+FillStyle = 0
+FillColor = 192,192,192
+Name = "Shape5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPNX
+[CLASS] shape
+[BASECLASS] shape
+[OBJNAME] shpThermBar
+[PARENT] _progressbar
+[START PROPERTIES]
+Top = 1
+Left = 1
+Height = 17
+Width = 0
+BorderStyle = 0
+FillStyle = 0
+BackColor = 128,128,128
+FillColor = 128,128,128
+Name = "shpThermBar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPPV
+[CLASS] label
+[BASECLASS] label
+[OBJNAME] lblPercentage
+[PARENT] _progressbar
+[START PROPERTIES]
+FontName = "MS Sans Serif"
+FontSize = 8
+BackStyle = 0
+Caption = "0%"
+Height = 13
+Left = 159
+Top = 2
+Width = 16
+Name = "lblPercentage"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPS3
+[CLASS] label
+[BASECLASS] label
+[OBJNAME] lblPercentage2
+[PARENT] _progressbar
+[START PROPERTIES]
+FontName = "MS Sans Serif"
+FontSize = 8
+BackStyle = 0
+Caption = "Label1"
+Height = 13
+Left = 159
+Top = 2
+Width = 0
+ForeColor = 255,255,255
+BackColor = 0,0,255
+Name = "lblPercentage2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPU1
+[CLASS] shape
+[BASECLASS] shape
+[OBJNAME] shape1
+[PARENT] _progressbar
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 16
+Width = 1
+BorderColor = 128,128,128
+Name = "shape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPVZ
+[CLASS] shape
+[BASECLASS] shape
+[OBJNAME] shape2
+[PARENT] _progressbar
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 1
+Width = 332
+BorderColor = 128,128,128
+Name = "shape2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPXX
+[CLASS] shape
+[BASECLASS] shape
+[OBJNAME] Shape3
+[PARENT] _progressbar
+[START PROPERTIES]
+Top = 16
+Left = 0
+Height = 1
+Width = 333
+BorderColor = 255,255,255
+Name = "Shape3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _QX60WYPZW
+[CLASS] shape
+[BASECLASS] shape
+[OBJNAME] Shape4
+[PARENT] _progressbar
+[START PROPERTIES]
+Top = 0
+Left = 332
+Height = 17
+Width = 1
+BorderColor = 255,255,255
+Name = "Shape4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] _progressbar
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RE50IFUEZ
+[CLASS] ccustom
+[CLASSLOC] cnativas.vcx
+[BASECLASS] custom
+[OBJNAME] numletras
+[START PROPERTIES]
+Height = 45
+Width = 122
+Name = "numletras"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE convertir
+LParameters Numero
+
+Local cDecimal,nEntero,nCont,nVarAux,nCentena,nDecena,nUnidad
+Dimension aUnidad(10),aDecena1(10),aDecena(10),aCentena(10)
+
+aUnidad(1)='UN'
+aUnidad(2)='DOS'
+aUnidad(3)='TRES'
+aUnidad(4)='CUATRO'
+aUnidad(5)='CINCO'
+aUnidad(6)='SEIS'
+aUnidad(7)='SIETE'
+aUnidad(8)='OCHO'
+aUnidad(9)='NUEVE'
+
+aDecena1(1)='DIEZ'
+aDecena1(2)='ONCE'
+aDecena1(3)='DOCE'
+aDecena1(4)='TRECE'
+aDecena1(5)='CATORCE'
+aDecena1(6)='QUINCE'
+aDecena1(7)='DIECISEIS'
+aDecena1(8)='DIECISIETE'
+aDecena1(9)='DIECIOCHO'
+aDecena1(10)='DIECINUEVE'
+
+aDecena(2)='VEINTI'
+aDecena(3)='TREINTA '
+aDecena(4)='CUARENTA '
+aDecena(5)='CINCUENTA '
+aDecena(6)='SESENTA '
+aDecena(7)='SETENTA '
+aDecena(8)='OCHENTA '
+aDecena(9)='NOVENTA '
+
+aCentena(1)='CIEN'
+aCentena(2)='DOSCIENTOS'
+aCentena(3)='TRESCIENTOS'
+aCentena(4)='CUATROCIENTOS'
+aCentena(5)='QUINIENTOS'
+aCentena(6)='SEISCIENTOS'
+aCentena(7)='SETECIENTOS'
+aCentena(8)='OCHOCIENTOS'
+aCentena(9)='NOVECIENTOS'
+
+
+
+cDecimal=Str(Mod(numero*100,100),2,0)
+nEntero=Abs(Int(numero))
+numero="con " + Ltrim(cDecimal) + "/100"
+
+*-- Si numero=0
+if nEntero=0
+	numero="cero" + numero
+	Return numero
+endif
+
+*-- Cálculo
+nCont=1
+Do while nEntero#0
+	wLetras=""
+	nVarAux=Mod(nEntero,1000)
+	nCentena=Val(Substr(Str(nVarAux,3),1,1))
+	nDecena=Val(Substr(Str(nVarAux,3),2,1))
+	nUnidad=Val(Substr(Str(nVarAux,3),3,1))
+
+	*--Armo la centena
+	If nCentena#0
+		wLetras=aCentena(nCentena)
+		if nCentena=1 and nVarAux#100
+			wLetras=wLetras+'TO'
+		Endif
+		wLetras=wLetras+' '
+	Endif			
+	
+	*--Armo la decena
+	If nDecena#0
+		Do Case
+			Case nDecena=1
+				wLetras=wLetras + aDecena1(nUnidad +1) + ' '
+			Case nDecena=2 and nUnidad=0
+				wLetras=wLetras + 'VEINTE '
+			Other	
+				wLetras=wLetras + aDecena(nDecena)
+				If nDecena # 2 and nUnidad # 0
+					wLetras=wLetras + 'Y '
+				Endif	
+		EndCase
+	EndIf	
+	
+	*--Armo la unidad
+	If nUnidad # 0 and nDecena # 1
+		If nUnidad=1
+			If nCont=1
+				wLetras=wLetras + 'UNO '
+			Else
+				*-- En el caso 1000, se escribe mil y ni un mil
+				If NOT (nDecena=0 and nCentena=0 and (nCont=2 or nCont=4))
+					wLetras=wLetras + "UN "
+				EndIf
+			EndIf	
+		Else
+			wLetras=wLetras + aUnidad(nUnidad) + ' '
+		EndIf
+	EndIf
+	
+	*--Agrego si es mil o millón
+	Do Case
+		Case nCont=2 or nCont=4
+			If nUnidad #0 or nDecena # 0 or nCentena # 0
+				wLetras=wLetras + 'MIL '
+			EndIf
+		Case nCont=3
+			If nVarAux=1
+				wLetras=wLetras + 'MILLON '
+			Else
+				wLetras=wLetras + 'MILLONES '
+			EndIf
+	EndCase
+		
+	nEntero=Int(nEntero/1000)
+	nCont=nCont + 1
+	numero=wLetras + numero
+Enddo
+
+If Substr(Alltrim(numero),1,4)=='MIL '
+	numero='UN ' + Alltrim(numero)
+EndIf
+
+numero='PESOS ' + numero
+
+Return numero
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+*convertir Convierte una expresión numerica a un string
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Convierte un numero a letras[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] numletras
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _REC0KR1NO
+[CLASS] ccustom
+[CLASSLOC] cnativas.vcx
+[BASECLASS] custom
+[OBJNAME] nombrefecha
+[START PROPERTIES]
+Height = 36
+Width = 119
+Name = "nombrefecha"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+This.FechaDeHoy = This.Convertir(Date())
+This.FechaDeImpresion = Strtran(Str(Day(Date()),2),' ','0') + '.' + Strtran(Str(Month(Date()),2),' ','0') + '.' + Str(Year(Date()),4)
+
+ENDPROC
+PROCEDURE convertir
+Lparameters QueFecha
+
+Local Meses
+Meses = "enero     febrero   marzo     abril     mayo      junio" + ;
+	"     julio     agosto    septiembre octubre   noviembre diciembre"
+
+Do Case
+Case Dow(QueFecha)=1
+	El_Dia='Domingo '
+Case Dow(QueFecha)=2
+	El_Dia='Lunes '
+Case Dow(QueFecha)=3
+	El_Dia='Martes '
+Case Dow(QueFecha)=4
+	El_Dia='Miércoles '
+Case Dow(QueFecha)=5
+	El_Dia='Jueves '
+Case Dow(QueFecha)=6
+	El_Dia='Viernes '
+Case Dow(QueFecha)=7
+	El_Dia='Sábado  '
+Endcase
+
+La_Fecha = Substr(Meses,(Month(QueFecha) - 1) * 10 + 1,10)
+La_Fecha = El_Dia + Ltrim(Str(Day(QueFecha))) + " de " + Trim(La_Fecha) + " de " + ;
+	Ltrim(Str(Year(QueFecha)))
+
+Return La_Fecha
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+fechadehoy
+fechadeimpresion
+*convertir 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Coloca la fecha completa.[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] nombrefecha
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RMO1AOKN2
+[CLASS] olecontrol
+[BASECLASS] olecontrol
+[OBJNAME] _webbrowser4
+[START PROPERTIES]
+Height = 100
+Width = 100
+TabStop = .F.
+csourcehtml = 
+csourcefile = 
+curl = 
+clasturl = 
+cbeforeurl = 
+ctempfilename = 
+ohost = .NULL.
+uvalue = .T.
+cnewurl = 
+csourceurl = 
+csourcefilename = 
+cvfpscripttable = 
+cvfpscript = 
+csourcefilepath = 
+cparsefileext = htm;html;asp
+nscriptcount = 0
+osource = .NULL.
+uresult = .T.
+oaction = .NULL.
+cvfpsprotocol = vfps:
+ctempfileprefix = _temp
+ureturn = .T.
+cblankhtmlfile = Blank.htm
+cprogrampath = 
+cparam = 
+cfilename = 
+calias = 
+cparamdelimiter = &
+cfilepath = 
+nrecno = 0
+ndatasessionid = 0
+cdbf = 
+ouser = .NULL.
+nhistorycount = 0
+cversion = Web Browser 04.01.0016
+cdbfpath = 
+nuserlevel = 0
+cuserid = 
+cusername = 
+ldhtml = .T.
+Name = "_webbrowser4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeNavigate2
+*** OLE Control Event ***
+LPARAMETERS pdisp, url, flags, targetframename, postdata, headers, cancel
+
+RETURN this.BeforeNavigate(@url,@flags,@targetframename,@postdata,@headers,@cancel)
+
+ENDPROC
+PROCEDURE Commandstatechange
+*** OLE Control Event ***
+LPARAMETERS command, enable
+LOCAL llEnabled
+
+IF this.lRelease
+	RETURN .F.
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "Command: "+ALLTRIM(STR(command))
+	? "Enable: "+IIF(enable,"ON","OFF")
+ENDIF
+llEnable=enable
+DO CASE
+	CASE command=1
+		IF TYPE("thisform.cmdGoForward")=="O"
+			thisform.cmdGoForward.Enabled=llEnable
+		ENDIF
+	CASE command=2
+		IF this.nHistoryCount=0
+			llEnable=.F.
+		ENDIF
+		IF TYPE("thisform.cmdGoBack")=="O"
+			thisform.cmdGoBack.Enabled=llEnable
+		ENDIF
+ENDCASE
+
+ENDPROC
+PROCEDURE Destroy
+this.EraseTempFile
+this.lRelease=.T.
+this.cSourceFile=""
+this.cSourceHTML=""
+this.oAction=.NULL.
+this.oSource=.NULL.
+this.oUser=.NULL.
+this.oHost=.NULL.
+IF USED("vfpscript")
+	USE IN vfpscript
+ENDIF
+
+ENDPROC
+PROCEDURE Downloadcomplete
+*** OLE Control Event ***
+
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+ENDIF
+IF TYPE("this.LocationURL")=="C"
+	this.cURL=LOWER(this.ValidURL(this.LocationURL))
+ENDIF
+this.NavigateComplete(this.cURL)
+this.RunScript("OnLoad")
+
+ENDPROC
+PROCEDURE Error
+LPARAMETERS nError, cMethod, nLine
+LOCAL lcMessage,lcMethod,lcErrorMsg,lcCodeLineMsg
+
+#DEFINE	RUNCODE_RUNTIME_ERROR_LOC	"RunCode Runtime Error"
+#DEFINE	TAB		CHR(9)
+#DEFINE	LF		CHR(10)
+#DEFINE	CR		CHR(13)
+#DEFINE CR_LF	CR+LF
+
+IF this.lIgnoreErrors OR INLIST(nError,1113,1426,1429,2012)
+	RETURN
+ENDIF
+IF NOT EMPTY(GETPEM(thisform,"Error"))
+	RETURN thisform.Error(nError,cMethod,nLine)
+ENDIF
+lcMethod=LOWER(ALLTRIM(cMethod))
+IF INLIST(LOWER(lcMethod),"goback","gofoward") OR RIGHT(lcMethod,9)==".navigate"
+	RETURN
+ENDIF
+lcErrorMsg=MESSAGE()+CR+CR+thisform.Caption+":  "+this.Name+CR+ ;
+		"Object:        "+this.Name+CR+ ;
+		"Error:           "+ALLTRIM(STR(nError))+CR+ ;
+		"Method:       "+lcMethod
+lcCodeLineMsg=MESSAGE(1)
+IF BETWEEN(nLine,1,10000) AND NOT lcCodeLineMsg="..."
+	lcErrorMsg=lcErrorMsg+CR+"Line:            "+ALLTRIM(STR(nLine))
+	IF NOT EMPTY(lcCodeLineMsg)
+		lcErrorMsg=lcErrorMsg+CR+CR+lcCodeLineMsg
+	ENDIF
+ENDIF
+IF this.Msgbox(lcErrorMsg,17)#1
+	this.ReleaseHost
+ENDIF
+
+ENDPROC
+PROCEDURE GOHOME
+*** OLE Control Method ***
+
+DOEVENTS
+
+ENDPROC
+PROCEDURE GoBack
+*** OLE Control Method ***
+LOCAL lcURL,lcSourceFileName
+
+IF this.nHistoryCount<2
+	NODEFAULT
+	RETURN .F.
+ENDIF
+lcURL=this.aHistory[this.nHistoryCount-1,1]
+lcSourceFileName=this.aHistory[this.nHistoryCount-1,2]
+this.nHistoryCount=this.nHistoryCount-1
+IF this.nHistoryCount>0
+	DIMENSION this.aHistory[this.nHistoryCount,2]
+ELSE
+	this.aHistory=""
+ENDIF
+this.lHistoryEnabled=.F.
+IF NOT EMPTY(lcSourceFileName)
+	NODEFAULT
+	this.Navigate(lcSourceFileName)
+	RETURN .F.
+ENDIF
+IF NOT EMPTY(lcURL) AND NOT EMPTY(this.cSourceFileName) AND	NOT lcURL==lcSourceFileName
+	NODEFAULT
+	this.Navigate(lcURL)
+	RETURN .F.
+ENDIF
+
+ENDPROC
+PROCEDURE GoForward
+*** OLE Control Method ***
+
+DOEVENTS
+
+ENDPROC
+PROCEDURE Gosearch
+*** OLE Control Method ***
+
+DOEVENTS
+
+ENDPROC
+PROCEDURE Init
+LPARAMETERS tcVFPScript
+
+DIMENSION this.aHistory[1,2]
+this.aHistory=""
+this.oHost=thisform
+this.oUser=CREATEOBJECT("Custom")
+this.oUser.Name="oCustom"
+this.nDataSessionID=thisform.DataSessionID
+this.cProgramPath=IIF(TYPE("this.oHost.cProgramPath")=="C",this.oHost.cProgramPath, ;
+		this.ClassLibrary)
+IF NOT "\"$this.cBlankHTMLFile AND NOT ":"$this.cBlankHTMLFile
+	this.cBlankHTMLFile=LOWER(this.cProgramPath+this.cBlankHTMLFile)
+ENDIF
+DO CASE
+	CASE ISNULL(tcVFPScript)
+		this.cVFPScript=""
+	CASE EMPTY(tcVFPScript) OR TYPE("tcVFPScript")#"C"
+		this.cVFPScript=LOWER(FULLPATH(this.cVFPScriptTable,this.cProgramPath))
+	OTHERWISE
+		this.cVFPScript=LOWER(ALLTRIM(tcVFPScript))
+ENDCASE
+IF EMPTY(this.cVFPScript)
+	this.lVFPScript=.F.
+ENDIF
+this.OpenVFPScript
+SELECT 0
+IF this.lBlankHTMLStartup AND NOT EMPTY(this.cBlankHTMLFile) AND FILE(this.cBlankHTMLFile)
+	this.Navigate(this.cBlankHTMLFile)
+ENDIF
+SELECT 0
+
+ENDPROC
+PROCEDURE LostFocus
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+ENDIF
+this.RefreshDeactivate
+
+ENDPROC
+PROCEDURE Navigate
+*** OLE Control Method ***
+LPARAMETERS url, flags, targetframename, postdata, headers
+LOCAL lcURL,lcNewURL
+
+IF this.lRelease
+	NODEFAULT
+	url=""
+	RETURN .F.
+ENDIF
+IF TYPE("url")#"C"
+	RETURN
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "URL: "+url
+	IF NOT EMPTY(targetframename)
+		?? "  Frame: "+targetframename
+	ENDIF
+ENDIF
+lcURL=ALLTRIM(url)
+IF LEFT(lcURL,LEN(this.cVFPSProtocol))==LOWER(this.cVFPSProtocol)
+	NODEFAULT
+	RETURN this.BeforeNavigate(@url,@flags,@targetframename,@postdata,@headers)
+ENDIF
+IF RIGHT(url,16)==SPACE(16)
+	this.cBeforeURL=ALLTRIM(lcURL)
+	this.cSourceFile=""
+	this.cSourceHTML=""
+	RETURN
+ENDIF
+IF NOT this.ParseSource(lcURL) OR EMPTY(this.cNewURL)
+	RETURN
+ENDIF
+NODEFAULT
+url=""
+RETURN this.Navigate(this.cNewURL,12,@targetframename)
+
+ENDPROC
+PROCEDURE Navigate2
+*** OLE Control Method ***
+LPARAMETERS url, flags, targetframename, postdata, headers
+
+NODEFAULT
+RETURN this.Navigate(@url,@flags,@targetframename,@postdata,@headers)
+
+ENDPROC
+PROCEDURE NavigateComplete2
+*** OLE Control Event ***
+LPARAMETERS pdisp, url
+
+RETURN this.NavigateComplete(url)
+
+ENDPROC
+PROCEDURE NewWindow2
+*** OLE Control Event ***
+LPARAMETERS ppdisp, cancel
+
+RETURN this.NewWindow(@cancel)
+
+ENDPROC
+PROCEDURE Refresh
+*** OLE Control Method ***
+
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+ENDIF
+IF this.lRefresh AND NOT this.lDesign
+	this.RunScript("OnRefresh")
+ENDIF
+this.lRefresh=.T.
+NODEFAULT
+
+ENDPROC
+PROCEDURE Refresh2
+*** OLE Control Method ***
+LPARAMETERS level
+
+IF this.lRelease OR NOT this.lRefresh
+	NODEFAULT
+	RETURN .F.
+ENDIF
+IF NOT EMPTY(this.cSourceFileName)
+	RETURN this.RefreshMode()
+ENDIF
+
+ENDPROC
+PROCEDURE Statustextchange
+*** OLE Control Event ***
+LPARAMETERS text
+
+IF this.lRelease OR this.lBusy OR NOT this.oHost.Visible
+	RETURN .F.
+ENDIF
+IF TYPE("text")=="C" AND NOT EMPTY(text)
+	SET MESSAGE TO LEFT(text,254)
+ELSE
+	SET MESSAGE TO
+ENDIF
+
+ENDPROC
+PROCEDURE addprop
+LPARAMETERS toObject,tcProperty,tuValue
+LOCAL lcFileName,llAddPropLibSet,lvResult
+
+lcFileName=this.cProgramPath+"AddProp5.fll"
+IF NOT FILE(lcFileName)
+	RETURN .F.
+ENDIF
+llAddPropLibSet=(ATC(lcFileName,SET("LIBRARY"))>0)
+IF NOT llAddPropLibSet
+	SET LIBRARY TO (lcFileName) ADDITIVE
+ENDIF
+lvResult=AddProp(toObject,tcProperty,tuValue)
+IF NOT llAddPropLibSet
+	RELEASE LIBRARY (lcFileName)
+ENDIF
+RETURN lvResult
+
+ENDPROC
+PROCEDURE beforenavigate
+*** OLE Control Event ***
+PARAMETERS url, flags, targetframename, postdata, headers, cancel
+LOCAL lcURL,lcNewURL,lcSource,llJump,llMailTo,lcFileExt,lnAtPos,lnHistory
+
+IF this.lRelease OR this.lBusy
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "Busy"
+	? "URL: "+url
+	IF NOT EMPTY(targetframename)
+		?? "  Frame: "+targetframename
+	ENDIF
+	cancel=.T.
+	RETURN .F.
+ENDIF
+this.SetBusyState(.T.)
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "URL: "+url
+	IF NOT EMPTY(targetframename)
+		?? "  Frame: "+targetframename
+	ENDIF
+ENDIF
+lcURL=ALLTRIM(url)
+this.SetParam(lcURL)
+llVisible=this.Visible
+llMailTo=(LOWER(LEFT(lcURL,7))=="mailto:")
+IF NOT llMailTo
+	this.cBeforeURL=lcURL
+ENDIF
+lnAtPos=RAT(".",lcURL)
+lcFileExt=IIF(lnAtPos=0,CHR(0),ALLTRIM(SUBSTR(lcURL,lnAtPos+1)))
+IF NOT this.lParseSource OR ATC(";"+lcFileExt+";",";"+this.cParseFileExt+";")=0 OR ;
+		CHR(1)$lcURL OR NOT FILE(lcURL)
+	IF NOT this.lParseSource
+		this.cFileName=""
+	ENDIF
+	this.cSourceURL=""
+	this.BeforeRetrieval(@url,@flags,@targetframename,@postdata, ;
+			@headers,@cancel)
+	IF NOT cancel
+		this.cFileName=""
+		this.cSourceFile=""
+		this.cSourceFileName=""
+		this.cSourceHTML=""
+	ENDIF
+	this.SetBusyState(.F.)
+	RETURN
+ENDIF
+IF NOT this.BeforeRetrieval(@url,@flags,@targetframename,@postdata, ;
+		@headers,@cancel) OR cancel
+	IF NOT cancel
+		this.cSourceURL=""
+		this.cSourceFile=""
+		this.cSourceHTML=""
+	ENDIF
+	this.SetBusyState(.F.)
+	RETURN .F.
+ENDIF
+IF llMailTo OR (NOT EMPTY(this.cTempFileName) AND LOWER(url)==LOWER(this.cTempFileName))
+	this.SetBusyState(.F.)
+	RETURN .F.
+ENDIF
+IF NOT cancel
+	this.cSourceFile=""
+	this.cSourceHTML=""
+ENDIF
+IF NOT this.ParseSource(lcURL) OR EMPTY(this.cNewURL)
+	this.SetBusyState(.F.)
+	RETURN
+ENDIF
+cancel=.T.
+this.cSourceFile=""
+this.cSourceHTML=""
+this.Navigate(this.cNewURL,12,@targetframename)
+this.SetBusyState(.F.)
+
+ENDPROC
+PROCEDURE beforeretrieval
+PARAMETERS url, flags, targetframename, postdata, headers, cancel
+LOCAL lcURL,lcLowerURL,lcNewURL,lnAtPos,lnLastSelect
+
+IF TYPE("this.oHost")#"O" OR ISNULL(this.oHost)
+	RETURN .F.
+ENDIF
+SET DATASESSION TO (this.oHost.DataSessionID)
+lcURL=ALLTRIM(url)
+this.uResult=.T.
+IF this.lRelease OR NOT this.Enabled
+	cancel=.T.
+	RETURN .F.
+ENDIF
+lnAtPos=AT("?",lcURL)
+IF lnAtPos>0
+	lcURL=ALLTRIM(LEFT(lcURL,lnAtPos-1))
+ENDIF
+this.cLastURL=this.cURL
+lcLowerURL=LOWER(lcURL)
+IF LOWER(LEFT(lcLowerURL,LEN(this.cVFPSProtocol)))==LOWER(this.cVFPSProtocol)
+	cancel=.T.
+	this.VFPS(lcURL)
+	RETURN .F.
+ENDIF
+lnLastSelect=SELECT()
+IF NOT this.lVFPScript OR NOT this.OpenVFPScript()
+	IF USED("vfpscript")
+		USE IN vfpscript
+	ENDIF
+	SELECT (lnLastSelect)
+	RETURN
+ENDIF
+this.Enabled=.F.
+SELECT vfpscript
+SCAN ALL FOR BeforeNav
+	IF NOT EMPTY(URLMatch) AND NOT this.WildCardMatch(ALLTRIM(MLINE(URLMatch,1)),lcURL)
+		LOOP
+	ENDIF
+	IF NOT EMPTY(URLEval) AND (TYPE(URLEval)#"L" OR NOT EVALUATE(URLEval))
+		LOOP
+	ENDIF
+	IF URLCancel
+		cancel=.T.
+	ENDIF
+	IF NOT EMPTY(Script)
+		this.RunScript(ALLTRIM(Name))
+	ENDIF
+	IF NOT USED("vfpscript")
+		EXIT
+	ENDIF
+	SELECT vfpscript
+	IF NOT EMPTY(URLJump)
+		lcNewURL=ALLTRIM(URLJump)
+		this.cURL=LOWER(this.ValidURL(lcNewURL))
+		cancel=.T.
+		this.Navigate(lcNewURL,@flags,@targetframename,@postdata,@headers)
+	ENDIF
+	IF NOT Continue
+		EXIT
+	ENDIF
+ENDSCAN
+SELECT (lnLastSelect)
+this.Enabled=.T.
+
+ENDPROC
+PROCEDURE browsetable
+LPARAMETERS tcAlias,tcClauses
+LOCAL lcAlias,lnLastSelect,lcCommand
+
+lcAlias=IIF(EMPTY(tcAlias),this.cAlias,ALLTRIM(tcAlias))
+IF EMPTY(lcAlias) OR NOT USED(lcAlias)
+	RETURN .F.
+ENDIF
+lnLastSelect=SELECT()
+SELECT (lcAlias)
+IF BETWEEN(this.nRecNo,1,RECCOUNT())
+	GO this.nRecNo
+ELSE
+	LOCATE
+ENDIF
+ACTIVATE SCREEN
+lcCommand="BROWSE"
+IF NOT EMPTY(tcClauses)
+	lcCommand=lcCommand+" "+tcClauses
+ENDIF
+&lcCommand
+SELECT (lnLastSelect)
+
+ENDPROC
+PROCEDURE closetable
+LPARAMETERS tcAlias
+LOCAL lcAlias
+
+SET DATASESSION TO (this.nDataSessionID)
+lcAlias=IIF(EMPTY(tcAlias),this.cAlias,ALLTRIM(tcAlias))
+IF NOT EMPTY(lcAlias) AND USED(lcAlias)
+	USE IN (lcAlias)
+ENDIF
+SET DATASESSION TO (this.oHost.DataSessionID)
+
+ENDPROC
+PROCEDURE editscript
+LPARAMETERS tcScriptName
+LOCAL lcScriptName,lcOldScriptCode,lcNewScriptCode,lnScriptNum,lcScriptNameSearch
+LOCAL lcFileName,lcOldHTML,lcNewHTML,llResult,llMatch,llNoEdit,lcCR_LF
+
+#DEFINE SCRIPT_LOC					"Script"
+#DEFINE NOT_FOUND_IN_FILE_LOC		"not found in file"
+#DEFINE IN_FILE_LOC					"in file"
+#DEFINE UPDATED_LOC					"updated"
+#DEFINE	UNABLE_TO_UPDATE_SCRIPT_LOC	"Unable to update script"
+
+IF EMPTY(tcScriptName)
+	RETURN .F.
+ENDIF
+lcCR_LF=CHR(13)+CHR(10)
+lcScriptName=ALLTRIM(tcScriptName)
+lcFileName=this.cFileName
+llMatch=.F.
+FOR lnScriptNum = 1 TO this.nScriptCount
+	IF LOWER(lcScriptName)==LOWER(this.aScripts[lnScriptNum,1])
+		lcScriptName=this.aScripts[lnScriptNum,1]
+		lcOldScriptCode=this.aScripts[lnScriptNum,3]
+		llMatch=.T.
+		EXIT
+	ENDIF
+ENDFOR
+IF NOT llMatch
+	this.MsgBox(SCRIPT_LOC+[ (]+lcScriptName+[) ]+NOT_FOUND_IN_FILE_LOC+[ "]+lcFileName+[".],16)
+	RETURN .F.
+ENDIF
+lcScriptNameSearch=" "+lcScriptName+lcCR_LF
+lcOldHTML=this.FileToString(lcFileName)
+llNoEdit=(NOT lcScriptNameSearch$lcOldHTML)
+lcNewScriptCode=this.EditString(lcOldScriptCode,lcScriptName,llNoEdit)
+IF llNoEdit OR lcOldScriptCode==lcNewScriptCode
+	RETURN
+ENDIF
+IF NOT RIGHT(lcNewScriptCode,2)==lcCR_LF
+	lcNewScriptCode=lcNewScriptCode+lcCR_LF
+ENDIF
+this.aScripts[lnScriptNum,3]=lcNewScriptCode
+lcNewHTML=STRTRAN(lcOldHTML,lcScriptNameSearch+lcOldScriptCode, ;
+		lcScriptNameSearch+lcNewScriptCode)
+IF lcOldHTML==lcNewHTML
+	llResult=.F.
+ELSE
+	llResult=this.StringToFile(lcNewHTML,lcFileName)
+ENDIF
+IF NOT llResult
+	this.MsgBox(UNABLE_TO_UPDATE_SCRIPT_LOC+[ (]+lcScriptName+[) ]+IN_FILE_LOC+[ "]+lcFileName+[".],16)
+	RETURN .F.
+ENDIF
+this.WaitWindow(SCRIPT_LOC+[ (]+lcScriptName+[) ]+IN_FILE_LOC+[ "]+lcFileName+[" ]+UPDATED_LOC+[.])
+
+ENDPROC
+PROCEDURE editstring
+LPARAMETERS tcString,tcTitle,tlNoEdit
+LOCAL lcString,lcTitle,lcTempFileName
+
+lcString=IIF(TYPE("tcString")=="C",tcString,"")
+lcTitle=IIF(TYPE("tcTitle")=="C",ALLTRIM(tcTitle),LOWER(SYS(2015)))
+lcTempFileName=SYS(2023)+"\"+"~_  "+lcTitle+".htm"
+IF NOT this.StringToFile(lcString,lcTempFileName)
+	RETURN .F.
+ENDIF
+ACTIVATE SCREEN
+IF tlNoEdit
+	MODIFY FILE (lcTempFileName) NOEDIT RANGE 1,1
+ELSE
+	MODIFY FILE (lcTempFileName) RANGE 1,1
+	lcString=this.FileToString(lcTempFileName)
+ENDIF
+ERASE (lcTempFileName)
+RETURN lcString
+
+ENDPROC
+PROCEDURE erasetempfile
+IF NOT EMPTY(this.cTempFileName)
+	ERASE (this.cTempFileName)
+	this.cTempFileName=""
+ENDIF
+
+ENDPROC
+PROCEDURE filetostring
+LPARAMETERS tcFileName
+LOCAL lcFileName,lnLastSelect,lcAlias,lcText
+
+IF PARAMETERS()#1  OR TYPE("tcFileName")#"C" OR EMPTY(tcFileName)
+	RETURN ""
+ENDIF
+lcFileName=ALLTRIM(tcFileName)
+IF NOT "."$lcFileName
+	lcFileName=lcFileName+".txt"
+ENDIF
+lnLastSelect=SELECT()
+lcAlias=LOWER(SYS(2015))
+CREATE CURSOR (lcAlias) (Text M)
+APPEND BLANK
+APPEND MEMO Text FROM (tcFileName) OVERWRITE
+lcText=Text
+USE IN (lcAlias)
+SELECT (lnLastSelect)
+RETURN lcText
+
+ENDPROC
+PROCEDURE framebeforenavigate
+*** OLE Control Event ***
+LPARAMETERS url, flags, targetframename, postdata, headers, cancel
+
+IF TYPE("url")#"C"
+	RETURN
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "URL: "+url
+	IF NOT EMPTY(targetframename)
+		?? "  Frame: "+targetframename
+	ENDIF
+ENDIF
+this.BeforeNavigate(@url,flags,@targetframename,@postdata,@headers,@cancel)
+
+ENDPROC
+PROCEDURE gethtml
+LPARAMETERS tcName,tcAlias
+LOCAL lcHTML,llResult
+
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "Name: "+tcName
+ENDIF
+lcHTML=this.VFPScript(tcName,tcAlias,1)
+llResult=(TYPE("lcHTML")=="C")
+IF NOT llResult
+	lcHTML=""
+ENDIF
+IF this.lDebug AND NOT llResult
+	ACTIVATE SCREEN
+	? "Name: "+tcName+"  (not found)"
+ENDIF
+RETURN lcHTML
+
+ENDPROC
+PROCEDURE getsourcefile
+IF this.lRelease
+	RETURN .F.
+ENDIF
+IF EMPTY(this.cSourceFile)
+	this.RefreshSource
+ENDIF
+RETURN this.cSourceFile
+
+ENDPROC
+PROCEDURE getsourcehtml
+IF this.lRelease
+	RETURN .F.
+ENDIF
+IF EMPTY(this.cSourceHTML)
+	this.RefreshSource
+ENDIF
+RETURN this.cSourceHTML
+
+ENDPROC
+PROCEDURE msgbox
+LPARAMETERS tcMessage,tnType,tcTitle
+LOCAL lcMessage,lnType,lcTitle,lnResult
+
+lcMessage=IIF(TYPE("tcMessage")#"C","",tcMessage)
+lnType=IIF(TYPE("tnType")#"N",48,tnType)
+lcTitle=IIF(TYPE("tcTitle")#"C",thisform.Caption,tcTitle)
+ACTIVATE SCREEN
+lnResult=MESSAGEBOX(lcMessage,lnType,lcTitle)
+RETURN lnResult
+
+ENDPROC
+PROCEDURE navigatecomplete
+*** OLE Control Event ***
+LPARAMETERS url
+LOCAL lcURL,lcLocationURL,lcSourceFileName
+
+IF TYPE("url")#"C"
+	RETURN
+ENDIF
+lcSourceFileName=this.cSourceFileName
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "URL: "+url
+	? "Location URL: "+this.LocationURL
+	? "Source file name: "+lcSourceFileName
+ENDIF
+IF EMPTY(lcSourceFileName)
+	lcURL=LOWER(ALLTRIM(url))
+ELSE
+	lcURL=lcSourceFileName
+ENDIF
+IF EMPTY(lcURL) OR (SUBSTR(lcURL,5,1)==":" AND NOT LEFT(lcURL,5)=="file:" AND ;
+		NOT LEFT(lcURL,4)=="http") OR RIGHT(lcURL,11)=="about:blank"
+	RETURN
+ENDIF
+this.cLastURL=this.cURL
+this.cURL=LOWER(this.ValidURL(lcURL))
+lcLocationURL=LOWER(this.ValidURL(this.LocationURL))
+IF this.lRefreshMode
+	this.lRefreshMode=.F.
+	this.lHistoryEnabled=.T.
+	RETURN
+ENDIF
+IF NOT this.lHistoryEnabled
+	this.lHistoryEnabled=.T.
+	RETURN
+ENDIF
+lcURL=lcLocationURL
+IF this.nHistoryCount>0 AND (this.aHistory[this.nHistoryCount,1]==lcURL OR ;
+		(NOT EMPTY(lcSourceFileName) AND this.aHistory[this.nHistoryCount,2]==lcSourceFileName))
+	RETURN
+ENDIF
+this.nHistoryCount=this.nHistoryCount+1
+DIMENSION this.aHistory[this.nHistoryCount,2]
+this.aHistory[this.nHistoryCount,1]=lcURL
+this.aHistory[this.nHistoryCount,2]=lcSourceFileName
+
+ENDPROC
+PROCEDURE newwindow
+*** OLE Control Event ***
+LPARAMETERS url, flags, targetframename, postdata, headers, processed
+
+IF TYPE("url")#"C"
+	RETURN
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "URL: "+url
+	IF NOT EMPTY(targetframename)
+		?? "  Frame: "+targetframename
+	ENDIF
+ENDIF
+processed=.T.
+this.Navigate(@url,@flags,@targetframename,@postdata,@headers)
+
+ENDPROC
+PROCEDURE opentable
+LPARAMETERS tcFileName,tcAlias,tlExclusive,tcFilter
+LOCAL lcFileName,lcAlias,lnLastSelect
+
+this.nRecNo=0
+this.cAlias=""
+this.cDBF=""
+this.cDBFPath=""
+IF EMPTY(tcFileName)
+	RETURN .F.
+ENDIF
+lcFileName=ALLTRIM(tcFileName)
+IF NOT "."$lcFileName
+	lcFileName=lcFileName+".dbf"
+ENDIF
+IF NOT FILE(lcFileName)
+	RETURN .F.
+ENDIF
+SET DATASESSION TO (this.nDataSessionID)
+lcAlias=STRTRAN(IIF(EMPTY(tcAlias),this.TrimPath(lcFileName,.T.),ALLTRIM(tcAlias))," ","_")
+this.cAlias=lcAlias
+IF USED(lcAlias)
+	this.nRecNo=RECNO(lcAlias)
+	this.cDBF=LOWER(DBF(lcAlias))
+	this.cDBFPath=this.TrimFile(this.cDBF)
+	SET DATASESSION TO (this.oHost.DataSessionID)
+	RETURN
+ENDIF
+lnLastSelect=SELECT()
+SELECT 0
+IF tlExclusive
+	USE (lcFileName) EXCLUSIVE ALIAS (lcAlias)
+ELSE
+	USE (lcFileName) AGAIN SHARED ALIAS (lcAlias)
+ENDIF
+IF NOT USED(lcAlias)
+	this.nRecNo=0
+	this.cAlias=""
+	this.cDBF=""
+	this.cDBFPath=""
+	SELECT (lnLastSelect)
+	RETURN .F.
+ENDIF
+this.cDBF=LOWER(DBF(lcAlias))
+this.cDBFPath=this.TrimFile(this.cDBF)
+IF NOT EMPTY(tcFilter)
+	SET FILTER TO &tcFilter
+ENDIF
+LOCATE
+SELECT (lnLastSelect)
+SET DATASESSION TO (this.oHost.DataSessionID)
+
+ENDPROC
+PROCEDURE openvfpscript
+LOCAL lcFileName,lnLastSelect,lcLastSetSafety
+
+SET DATASESSION TO (this.oHost.DataSessionID)
+IF USED("vfpscript")
+	RETURN
+ENDIF
+IF this.lRelease OR NOT this.lVFPScript OR EMPTY(this.cVFPScript)
+	RETURN .F.
+ENDIF
+lcLastSetSafety=SET("SAFETY")
+SET SAFETY OFF
+lnLastSelect=SELECT()
+lcFileName=this.cVFPScript
+IF NOT EMPTY(SYS(2000,lcFileName))
+	SELECT 0
+	USE (lcFileName) SHARED ALIAS vfpscript AGAIN
+	IF NOT USED()
+		SELECT (lnLastSelect)
+		IF lcLastSetSafety=="ON"
+			SET SAFETY ON
+		ELSE
+			SET SAFETY OFF
+		ENDIF
+		RETURN .F.
+	ENDIF
+	IF FCOUNT()<9
+		USE
+		ERASE (lcFileName)
+	ENDIF
+ENDIF
+IF EMPTY(SYS(2000,lcFileName)) OR TYPE("BeforeNav")#"L"
+	IF USED("vfpscript")
+		USE IN vfpscript
+	ENDIF
+	ERASE (lcFileName)
+	SELECT 0
+	CREATE TABLE (lcFileName) ;
+			(IndexValue C(10), Name C(24), HTML M, Script M, BeforeNav L, URLMatch M, ;
+			URLEval M, URLJump M, URLCancel L, ;
+			Continue L, Comment M, LastAccess T, ExecCount N(8))
+	USE (lcFileName) SHARED ALIAS vfpscript AGAIN
+ENDIF
+IF TYPE("LastAccess")#"T" OR TYPE("ExecCount")#"N"
+	IF USED("vfpscript")
+		USE IN vfpscript
+	ENDIF
+	SELECT 0
+	USE (lcFileName) EXCLUSIVE ALIAS vfpscript
+	IF NOT USED()
+		SELECT (lnLastSelect)
+		IF lcLastSetSafety=="ON"
+			SET SAFETY ON
+		ELSE
+			SET SAFETY OFF
+		ENDIF
+		RETURN .F.
+	ENDIF
+	IF TYPE("LastAccess")#"T"
+		ALTER TABLE (lcFileName) ADD COLUMN LastAccess T NULL
+	ENDIF
+	IF TYPE("ExecCount")#"N"
+		ALTER TABLE (lcFileName) ADD COLUMN ExecCount N(8) NULL
+	ENDIF
+	USE (lcFileName) SHARED ALIAS vfpscript AGAIN
+ENDIF
+IF NOT USED("vfpscript")
+	SELECT (lnLastSelect)
+	IF lcLastSetSafety=="ON"
+		SET SAFETY ON
+	ELSE
+		SET SAFETY OFF
+	ENDIF
+	RETURN .F.
+ENDIF
+SELECT vfpscript
+IF KEY(1)=="INDEXVALUE"
+	SET ORDER TO IndexValue
+ELSE
+	INDEX ON IndexValue TAG IndexValue ASCENDING ADDITIVE
+ENDIF
+SET FILTER TO NOT DELETED()
+LOCATE
+SELECT 0
+
+ENDPROC
+PROCEDURE parsesource
+*** OLE Control Event ***
+PARAMETERS url, flags, targetframename, postdata, headers, cancel
+PRIVATE oTHIS
+LOCAL lcURL,lcSource,lcNewURL,lcFileName,lnAtPos,llHTMLFile,llBusy
+EXTERNAL ARRAY VFPScrpt
+
+IF this.lRelease OR NOT this.lParseSource OR TYPE("url")#"C" OR EMPTY(url)
+	RETURN .F.
+ENDIF
+lcURL=ALLTRIM(url)
+lcFileName=STRTRAN(lcURL,"/","\")
+lnAtPos=RAT("\",lcFileName)
+IF lnAtPos>0 AND LOWER(SUBSTR(lcFileName,lnAtPos+1, ;
+		LEN(this.cTempFilePrefix)))==this.cTempFilePrefix
+	RETURN .F.
+ENDIF
+this.cFileName=""
+this.cFilePath=""
+this.cSourceURL=""
+this.cSourceFileName=""
+llHTMLFile=.F.
+lnAtPos=RAT(".",lcURL)
+llHTMLFile=(lnAtPos>0 AND INLIST(LOWER(ALLTRIM(SUBSTR(lcURL,lnAtPos+1))), ;
+		"htm","html","asp"))
+IF NOT llHTMLFile OR LOWER(lcFileName)==LOWER(this.cTempFileName) OR ;
+		LOWER(ALLTRIM(lcFileName))==LOWER(ALLTRIM(this.cBlankHTMLFile))
+	this.cFileName=lcFileName
+	this.cFilePath=this.TrimFile(this.cFileName)
+	RETURN .F.
+ENDIF
+lnAtPos=RAT(":",lcFileName)
+IF lnAtPos#2
+	RETURN .F.
+ENDIF
+IF lnAtPos>2
+	lcFileName=ALLTRIM(SUBSTR(lcFileName,lnAtPos-1))
+ENDIF
+IF EMPTY(SYS(2000,lcFileName))
+	RETURN .F.
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "URL: "+lcURL
+ENDIF
+llBusy=this.lBusy
+this.SetBusyState(.T.)
+IF NOT ":"$lcURL OR AT(":",lcURL)=2
+	lcURL="file://"+STRTRAN(STRTRAN(STRTRAN(lcURL,"\","/"),"///","//"),"//","/")
+ENDIF
+lcNewURL=""
+oTHIS=this
+this.cSourceURL=lcURL
+this.cFileName=LOWER(lcFileName)
+this.cFilePath=this.TrimFile(this.cFileName)
+this.cSourceFileName=this.cFileName
+this.cSourceFilePath=this.TrimFile(this.cFileName)
+IF VFPScrpt(this)
+	lcNewURL=this.cTempFileName
+ELSE
+	this.cSourceURL=""
+	this.cSourceFileName=""
+	this.cSourceFilePath=""
+ENDIF
+oTHIS=.NULL.
+this.SetBusyState(llBusy)
+IF TYPE("this.oHost.lRelease")=="L" AND this.oHost.lRelease
+	this.Visible=.F.
+	RETURN .F.
+ENDIF
+this.cURL=LOWER(this.ValidURL(lcURL))
+this.cNewURL=lcNewURL
+
+ENDPROC
+PROCEDURE refreshdeactivate
+IF this.lRelease OR NOT this.Visible
+	RETURN
+ENDIF
+IF this.lRefreshDeactivate
+	this.Visible=.F.
+	this.Visible=.T.
+	RETURN
+ENDIF
+
+ENDPROC
+PROCEDURE refreshmode
+LOCAL llBusy
+
+IF this.lRelease OR EMPTY(this.cSourceFileName)
+	this.lRefreshMode=.F.
+	RETURN .F.
+ENDIF
+llBusy=this.lBusy
+this.SetBusyState(.T.)
+this.lRefreshMode=.T.
+this.lHistoryEnabled=.F.
+this.Navigate(this.cSourceFileName)
+this.SetBusyState(llBusy)
+
+ENDPROC
+PROCEDURE refreshsource
+LOCAL lcFileName,lcFileName2,lnLastSelect,lcSource,lcAlias
+
+IF this.lRelease
+	RETURN .F.
+ENDIF
+this.cSourceFile=""
+this.cSourceHTML=""
+IF EMPTY(this.cFileName)
+	RETURN .F.
+ENDIF
+lcFileName=this.cFileName
+IF EMPTY(SYS(2000,lcFileName))
+	RETURN .F.
+ENDIF
+lcFileName2=this.TrimPath(lcFileName)
+IF WEXIST(lcFileName2)
+	RELEASE WINDOW (lcFileName2)
+ENDIF
+lnLastSelect=SELECT()
+lcAlias=LOWER(SYS(2015))
+CREATE CURSOR (lcAlias) (Source M)
+APPEND BLANK
+APPEND MEMO Source FROM (lcFileName) OVERWRITE
+lcSource=Source
+USE
+SELECT (lnLastSelect)
+this.cSourceFile=lcFileName
+this.cSourceHTML=lcSource
+
+ENDPROC
+PROCEDURE releasehost
+IF this.lRelease
+	RETURN .F.
+ENDIF
+IF TYPE("this.oHost.tmrHost")#"O"
+	RETURN .F.
+ENDIF
+this.oHost.tmrHost.RunCode("oTHIS.oHost.Release")
+
+ENDPROC
+PROCEDURE runaction
+LPARAMETERS tcMethod
+LOCAL lcMethod,llResult,llBusy
+
+this.uResult=.T.
+IF this.lRelease OR EMPTY(tcMethod) OR TYPE("this.oAction")#"O" OR ISNULL(this.oAction)
+	RETURN .F.
+ENDIF
+lcMethod=LOWER(ALLTRIM(tcMethod))
+IF EMPTY(lcMethod) OR NOT PEMSTATUS(this.oAction,lcMethod,5) OR ;
+		PEMSTATUS(this.oAction,lcMethod,2) OR ;
+		NOT PEMSTATUS(this.oAction,lcMethod,3)=="Method"
+	RETURN .F.
+ENDIF
+llBusy=this.lBusy
+this.SetBusyState(.T.)
+llResult=EVALUATE("this.oAction."+lcMethod+"()")
+llBusy=this.lBusy
+this.SetBusyState(llBusy)
+RETURN llResult
+
+ENDPROC
+PROCEDURE runcode
+LPARAMETERS tcCode
+PRIVATE oTHIS
+LOCAL lnDataSessionID,lnLastSelect,llBusy
+
+IF this.lRelease OR EMPTY(tcCode) OR TYPE("tcCode")#"C" OR ISNULL(tcCode)
+	RETURN .F.
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+ENDIF
+llBusy=this.lBusy
+this.SetBusyState(.T.)
+lnLastSelect=SELECT()
+lnDataSessionID=this.oHost.DataSessionID
+SET DATASESSION TO (lnDataSessionID)
+ACTIVATE SCREEN
+oTHIS=this
+this.lRunCodeMode=.T.
+DO RunCode WITH (tcCode)
+this.lRunCodeMode=.F.
+oTHIS=.NULL.
+SET DATASESSION TO (lnDataSessionID)
+SELECT (lnLastSelect)
+this.SetBusyState(llBusy)
+
+ENDPROC
+PROCEDURE runscript
+LPARAMETERS tcScript,tcAlias
+LOCAL llResult
+
+IF this.lRelease OR EMPTY(tcScript)
+	RETURN .F.
+ENDIF
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "Script: "+tcScript
+ENDIF
+llResult=this.VFPScript(tcScript,tcAlias,0)
+IF this.lDebug AND NOT llResult
+	ACTIVATE SCREEN
+	? "Script: "+tcScript+"  (not found)"
+ENDIF
+RETURN llResult
+
+ENDPROC
+PROCEDURE setbusystate
+LPARAMETERS tlBusy
+
+IF this.lBusy=tlBusy
+	RETURN
+ENDIF
+this.lBusy=tlBusy
+
+ENDPROC
+PROCEDURE setparam
+LPARAMETERS tcParam
+LOCAL lcParam,lcParameter,lcParamDelimiter,lnParamTotal,lnCount,lnAtPos
+
+lcParam=IIF(EMPTY(tcParam),"",ALLTRIM(tcParam))
+lnAtPos=AT("?",lcParam)
+IF lnAtPos=0
+	lcParam=""
+ELSE
+	lcParam=ALLTRIM(SUBSTR(lcParam,lnAtPos+1))
+ENDIF
+this.nParamCount=0
+DIMENSION this.aParam[128]
+this.aParam=.F.
+IF EMPTY(lcParam)
+	this.cParam=""
+	RETURN
+ENDIF
+IF RIGHT(lcParam,1)=="/"
+	lcParam=ALLTRIM(LEFT(lcParam,LEN(lcParam)-1))
+ENDIF
+lcParam=STRTRAN(lcParam,"%20"," ")
+this.cParam=lcParam
+lcParamDelimiter=this.cParamDelimiter
+lnParamTotal=MIN(OCCURS(lcParamDelimiter,lcParam)+1,128)
+FOR lnCount = 1 TO lnParamTotal
+	this.nParamCount=this.nParamCount+1
+	lnAtPos=AT(lcParamDelimiter,lcParam)
+	IF lnAtPos=0
+		lcParameter=ALLTRIM(lcParam)
+	ELSE
+		lcParameter=ALLTRIM(LEFT(lcParam,lnAtPos-1))
+		lcParam=ALLTRIM(SUBSTR(lcParam,lnAtPos+1))
+	ENDIF
+	this.aParam[lnCount]=lcParameter
+ENDFOR
+
+ENDPROC
+PROCEDURE skiprecord
+LPARAMETERS tnRecords
+LOCAL lnRecords,lcAlias,lnRecNo,lnLastSelect,lnLastRecNo
+
+SET DATASESSION TO (this.nDataSessionID)
+lcAlias=this.cAlias
+IF EMPTY(lcAlias) OR NOT USED(lcAlias)
+	SET DATASESSION TO (this.oHost.DataSessionID)
+	RETURN .F.
+ENDIF
+lnRecords=IIF(EMPTY(tnRecords),0,tnRecords)
+lnLastSelect=SELECT()
+SELECT (lcAlias)
+IF EOF()
+	GO BOTTOM
+ENDIF
+lnLastRecNo=RECNO()
+lnRecNo=IIF(this.nRecNo>0,this.nRecNo,RECNO())
+GO lnRecNo
+SKIP lnRecords
+IF BOF()
+	GO TOP
+ENDIF
+IF EOF()
+	GO BOTTOM
+ENDIF
+this.nRecNo=RECNO()
+GO lnLastRecNo
+SELECT (lnLastSelect)
+SET DATASESSION TO (this.oHost.DataSessionID)
+this.RunScript("RefreshData")
+
+ENDPROC
+PROCEDURE stringtofile
+LPARAMETERS tcText,tcFileName
+LOCAL lcFileName,lnLastSelect,lcAlias
+
+IF PARAMETERS()#2 OR TYPE("tcText")#"C" OR TYPE("tcFileName")#"C" OR EMPTY(tcFileName)
+	RETURN .F.
+ENDIF
+lcFileName=ALLTRIM(tcFileName)
+IF NOT "."$lcFileName
+	lcFileName=lcFileName+".txt"
+ENDIF
+lnLastSelect=SELECT()
+lcAlias=LOWER(SYS(2015))
+CREATE CURSOR (lcAlias) (Text M)
+INSERT INTO (lcAlias) (Text) VALUES (tcText)
+COPY MEMO Text TO (tcFileName)
+USE IN (lcAlias)
+SELECT (lnLastSelect)
+
+ENDPROC
+PROCEDURE trimext
+LPARAMETERS tcFileName,tlPlatformType
+LOCAL lcFileName,lnAtPos,lnAtPos2
+
+lcFileName=tcFileName
+lnAtPos=RAT(".",lcFileName)
+IF lnAtPos>0
+	lnAtPos2=RAT(":",lcFileName)
+	IF lnAtPos>lnAtPos2
+		lcFileName=LEFT(lcFileName,lnAtPos-1)
+	ENDIF
+ENDIF
+IF tlPlatformType
+	lcFileName=IIF(_dos OR _unix,UPPER(lcFileName),LOWER(lcFileName))
+ENDIF
+RETURN ALLTRIM(lcFileName)
+
+ENDPROC
+PROCEDURE trimfile
+LPARAMETERS tcFileName,lPlatType
+LOCAL lcFileName,lnAtPos
+
+lnAtPos=RAT("\",tcFileName)
+lcFileName=ALLTRIM(IIF(lnAtPos=0,tcFileName,LEFT(tcFileName,lnAtPos)))
+IF lPlatType
+	lcFileName=IIF(_dos OR _unix,UPPER(lcFileName),LOWER(lcFileName))
+ENDIF
+RETURN lcFileName
+
+ENDPROC
+PROCEDURE trimpath
+LPARAMETERS tcFileName,tlTrimExt,tlPlatformType
+LOCAL lcFileName,lnAtPos
+
+IF EMPTY(tcFileName)
+	RETURN ""
+ENDIF
+lcFileName=tcFileName
+lnAtPos=AT(":",lcFileName)
+IF lnAtPos>0
+	lcFileName=SUBSTR(lcFileName,lnAtPos+1)
+ENDIF
+IF tlTrimExt
+	lcFileName=this.TrimExt(lcFileName)
+ENDIF
+IF tlPlatformType
+	lcFileName=IIF(_dos OR _unix,UPPER(lcFileName),LOWER(lcFileName))
+ENDIF
+lcFileName=ALLTRIM(SUBSTR(lcFileName,AT("\",lcFileName,;
+		MAX(OCCURS("\",lcFileName),1))+1))
+DO WHILE LEFT(lcFileName,1)=="."
+	lcFileName=ALLTRIM(SUBSTR(lcFileName,2))
+ENDDO
+DO WHILE RIGHT(lcFileName,1)=="."
+	lcFileName=ALLTRIM(LEFT(lcFileName,LEN(lcFileName)-1))
+ENDDO
+RETURN lcFileName
+
+ENDPROC
+PROCEDURE validateurl
+LPARAMETERS tcURL
+LOCAL lcURL,lnLastSelect
+
+lcURL=ALLTRIM(tcURL)
+IF this.lRelease OR lcURL==this.cLastURL OR ;
+		LOWER(lcURL)==LOWER(ALLTRIM(this.cBlankHTMLFile))
+	RETURN
+ENDIF
+SET DATASESSION TO (this.oHost.DataSessionID)
+lnLastSelect=SELECT()
+IF NOT this.OpenVFPScript()
+	SELECT (lnLastSelect)
+	RETURN
+ENDIF
+SELECT vfpscript
+SCAN ALL FOR BeforeNav AND URLCancel
+	IF NOT EMPTY(URLMatch) AND NOT this.WildCardMatch(ALLTRIM(MLINE(URLMatch,1)),lcURL)
+		LOOP
+	ENDIF
+	IF NOT EMPTY(URLEval) AND (TYPE(URLEval)#"L" OR NOT EVALUATE(URLEval))
+		LOOP
+	ENDIF
+	this.cURL=LOWER(this.ValidURL(this.cLastURL))
+	SELECT (lnLastSelect)
+	RETURN .F.
+ENDSCAN
+SELECT (lnLastSelect)
+
+ENDPROC
+PROCEDURE validurl
+LPARAMETERS tcURL
+LOCAL lcURL
+
+IF EMPTY(tcURL)
+	RETURN ""
+ENDIF
+lcURL=ALLTRIM(tcURL)
+IF NOT ":"$lcURL AND NOT LOWER(LEFT(lcURL,4))=="http" AND ;
+		NOT LOWER(LEFT(lcURL,5))=="file:" AND (LOWER(LEFT(lcURL,4))=="www." OR ;
+		INLIST(LOWER(RIGHT(lcURL,4)),".com",".gov",".net") OR ;
+		(NOT SUBSTR(lcURL,2,1)==":" AND NOT LEFT(lcURL,2)=="\\"))
+	lcURL="http://"+lcURL
+ENDIF
+IF SUBSTR(PADR(lcURL,5),5,1)==":"
+	lcURL=STRTRAN(STRTRAN(lcURl,"\","/"),"///","//")
+ELSE
+	IF NOT ":"$lcURL OR AT(":",lcURL)=2
+		lcURL="file://"+STRTRAN(STRTRAN(STRTRAN(lcURL,"\","/"),"///","//"),"//","/")
+	ENDIF
+ENDIF
+RETURN lcURL
+
+ENDPROC
+PROCEDURE vfps
+LPARAMETERS tcCommand
+LOCAL lcCommand,lcParam1,lcParameter,lcAlias,lcVFPSProtocol,lnVFPSProtocolLen
+LOCAL lcVariable,lcCode,lnCount,lnAtPos,llEnabled,luResult,llBusy
+
+IF this.lRelease OR EMPTY(tcCommand) OR TYPE("this.oHost")#"O" OR ISNULL(this.oHost)
+	RETURN .F.
+ENDIF
+llBusy=this.lBusy
+this.SetBusyState(.T.)
+llEnabled=this.Enabled
+IF this.oHost.Visible
+	this.Enabled=.F.
+ENDIF
+lcCommand=LOWER(ALLTRIM(tcCommand))
+lcVFPSProtocol=LOWER(this.cVFPSProtocol)
+lnVFPSProtocolLen=LEN(lcVFPSProtocol)
+IF LEFT(lcCommand,lnVFPSProtocolLen)==lcVFPSProtocol
+	lcCommand=ALLTRIM(SUBSTR(lcCommand,lnVFPSProtocolLen+1))
+ENDIF
+DO WHILE LEFT(lcCommand,1)=="/"
+	lcCommand=ALLTRIM(SUBSTR(lcCommand,2))
+ENDDO
+DO WHILE RIGHT(lcCommand,1)=="/"
+	lcCommand=ALLTRIM(LEFT(lcCommand,LEN(lcCommand)-1))
+ENDDO
+lnAtPos=AT("?",lcCommand)
+IF lnAtPos>0
+	this.SetParam(lcCommand)
+	lcCommand=ALLTRIM(LEFT(lcCommand,lnAtPos-1))
+ENDIF
+lcCommand=STRTRAN(lcCommand,"%20"," ")
+FOR lnCount = 1 TO this.nParamCount
+	lcParameter=this.aParam[lnCount]
+	lnAtPos=AT("=",lcParameter)
+	IF lnAtPos=0
+		lcVariable=""
+	ELSE
+		lcVariable=ALLTRIM(LEFT(lcParameter,lnAtPos-1))
+		lcParameter=ALLTRIM(SUBSTR(lcParameter,lnAtPos+1))
+	ENDIF
+	IF LEFT(lcParameter,1)=="(" AND RIGHT(lcParameter,1)==")"
+		IF STRTRAN(STRTRAN(lcParameter,CHR(9),"")," ","")=="()"
+			this.aParam[lnCount]=""
+		ELSE
+			this.aParam[lnCount]=EVALUATE(lcParameter)
+		ENDIF
+	ELSE
+		this.aParam[lnCount]=lcParameter
+	ENDIF
+	IF NOT EMPTY(lcVariable) AND NOT LEFT(lcVariable,1)==";"
+		lcParameter=this.aParam[lnCount]
+		IF NOT "."$lcVariable
+			PRIVATE (lcVariable)
+		ENDIF
+		lcCode=lcVariable+"=lcParameter"
+		&lcCode
+	ENDIF
+ENDFOR
+lcParam1=this.aParam[1]
+IF this.lDebug
+	ACTIVATE SCREEN
+	? PROGRAM()
+	? "Command: "+lcCommand+"  Param: "+this.cParam
+ENDIF
+DO CASE
+	CASE lcCommand=="refresh"
+		luResult=this.Refresh2()
+	CASE lcCommand=="releasehost"
+		luResult=this.ReleaseHost()
+	CASE lcCommand=="runaction"
+		luResult=this.RunAction(lcParam1)
+	CASE lcCommand=="runmethod"
+		lcParam1=this.cParam
+		IF NOT RIGHT(lcParam1,1)==")"
+			lcParam1=lcParam1+"()"
+		ENDIF
+		luResult=this.&lcParam1
+	CASE lcCommand=="runcode"
+		luResult=this.RunCode(lcParam1)
+	CASE lcCommand=="runscript"
+		lcAlias=""
+		lnAtPos=AT("::",lcParam1)
+		IF lnAtPos>0
+			lcAlias=ALLTRIM(LEFT(lcParam1,lnAtPos-1))
+			lcParam1=ALLTRIM(SUBSTR(lcParam1,lnAtPos+2))
+		ENDIF
+		luResult=this.RunScript(lcParam1,lcAlias)
+	CASE lcCommand=="viewsource"
+		luResult=this.ViewSource()
+	OTHERWISE
+		luResult=.F.
+ENDCASE
+this.Enabled=llEnabled
+this.SetBusyState(llBusy)
+RETURN luResult
+
+ENDPROC
+PROCEDURE vfpscript
+LPARAMETERS tcName,tcAlias,tnCode
+LOCAL lcName,lcAlias,lnLastSelect,lnRecNo,ltDateTime,llMatch
+LOCAL llMatch,lcScriptCode,lcHTML
+
+IF TYPE("this.oHost")#"O" OR ISNULL(this.oHost)
+	RETURN .F.
+ENDIF
+SET DATASESSION TO (this.oHost.DataSessionID)
+this.uResult=.T.
+IF this.lRelease OR EMPTY(tcName) OR TYPE("tnCode")#"N"
+	RETURN .F.
+ENDIF
+ltDateTime=DATETIME()
+lcName=LOWER(ALLTRIM(tcName))
+lcAlias=IIF(EMPTY(tcAlias),"vfpscript",LOWER(ALLTRIM(tcAlias)))
+lnLastSelect=SELECT()
+llMatch=.F.
+lcScriptCode=""
+lcHTML=""
+FOR lnCount = 1 TO this.nScriptCount
+	IF NOT LOWER(this.aScripts[lnCount,1])==lcName
+		LOOP
+	ENDIF
+	llMatch=.T.
+	lcScriptCode=this.aScripts[lnCount,2]
+	lcHTML=lcScriptCode
+ENDFOR
+IF NOT llMatch
+	IF EMPTY(tcAlias) AND NOT this.OpenVFPScript()
+		SELECT (lnLastSelect)
+		RETURN .F.
+	ENDIF
+	IF NOT USED(lcAlias)
+		SELECT (lnLastSelect)
+		RETURN .F.
+	ENDIF
+	SELECT (lcAlias)
+	lnRecNo=IIF(EOF() OR RECNO()>RECCOUNT(),0,RECNO())
+	IF NOT LOWER(ALLTRIM(Name))==lcName
+		LOCATE FOR LOWER(ALLTRIM(Name))==lcName
+	ENDIF
+	llMatch=(NOT EMPTY(Name))
+	IF llMatch
+		IF TYPE("LastAccess")=="T"
+			REPLACE LastAccess WITH ltDateTime, ExecCount WITH ExecCount+1
+		ENDIF
+		lcScriptCode=Script
+		lcHTML=HTML
+	ENDIF
+	IF lnRecNo=0
+		GO BOTTOM
+	ELSE
+		GO lnRecNo
+	ENDIF
+ENDIF
+SELECT (lnLastSelect)
+DO CASE
+	CASE tnCode=0
+		IF this.lDesign
+			this.EditScript(lcName)
+			RETURN
+		ENDIF
+		RETURN this.RunCode(lcScriptCode)
+	CASE tnCode=1
+		RETURN lcHTML
+ENDCASE
+RETURN .F.
+
+ENDPROC
+PROCEDURE viewsource
+LPARAMETERS tlNoWait,tlNoEdit
+LOCAL lcFileName
+
+#DEFINE HTML_SOURCE_NOT_AVAILABLE_LOC	"HTML source not available"
+
+IF this.lRelease
+	RETURN .F.
+ENDIF
+this.lViewSourceMode=.F.
+this.GetSourceHTML()
+lcFileName=this.GetSourceFile()
+IF EMPTY(lcFileName) OR EMPTY(SYS(2000,lcFileName))
+	this.WaitWindow(HTML_SOURCE_NOT_AVAILABLE_LOC)
+	RETURN .F.
+ENDIF
+IF tlNoWait
+	IF tlNoEdit
+		MODIFY FILE (lcFileName) NOEDIT NOWAIT
+	ELSE
+		MODIFY FILE (lcFileName) NOWAIT
+	ENDIF
+	RETURN
+ENDIF
+this.lViewSourceMode=.T.
+IF tlNoEdit
+	MODIFY FILE (lcFileName) NOEDIT
+ELSE
+	MODIFY FILE (lcFileName)
+	IF LASTKEY()#27
+		this.lHistoryEnabled=.F.
+		this.Navigate(lcFileName)
+	ENDIF
+ENDIF
+this.lViewSourceMode=.F.
+
+ENDPROC
+PROCEDURE waitwindow
+LPARAMETERS tcText,tlWait
+LOCAL lcText
+
+WAIT CLEAR
+IF EMPTY(tcText)
+	RETURN
+ENDIF
+lcText=LEFT(tcText,254)
+DO CASE
+	CASE TYPE("tlWait")=="L"
+		IF tlWait
+			WAIT WINDOW tcText
+		ELSE
+			WAIT WINDOW tcText NOWAIT
+		ENDIF
+	CASE TYPE("tlWait")=="N"
+		WAIT WINDOW tcText TIMEOUT (tlWait)
+	OTHERWISE
+		RETURN .F.
+ENDCASE
+
+ENDPROC
+PROCEDURE wildcardmatch
+LPARAMETERS tcMatchExpList,tcExpressionSearched,tlMatchAsIs
+LOCAL lcMatchExpList,lcExpressionSearched,llMatchAsIs,lcMatchExpList2
+LOCAL lnMatchLen,lnExpressionLen,lnMatchCount,lnCount,lnCount2,lnSpaceCount
+LOCAL lcMatchExp,lcMatchType,lnMatchType,lnAtPos,lnAtPos2
+LOCAL llMatch,llMatch2
+
+IF EMPTY(tcExpressionSearched)
+	IF EMPTY(tcMatchExpList) OR ALLTRIM(tcMatchExpList)=="*"
+		RETURN
+	ENDIF
+	RETURN .F.
+ENDIF
+lcMatchExpList=LOWER(ALLTRIM(STRTRAN(tcMatchExpList,TAB," ")))
+lcExpressionSearched=LOWER(ALLTRIM(STRTRAN(tcExpressionSearched,TAB," ")))
+lnExpressionLen=LEN(lcExpressionSearched)
+IF lcExpressionSearched==lcMatchExpList
+	RETURN
+ENDIF
+llMatchAsIs=tlMatchAsIs
+IF LEFT(lcMatchExpList,1)==["] AND RIGHT(lcMatchExpList,1)==["]
+	llMatchAsIs=.T.
+	lcMatchExpList=ALLTRIM(SUBSTR(lcMatchExpList,2,LEN(lcMatchExpList)-2))
+ENDIF
+IF NOT llMatchAsIs AND " "$lcMatchExpList
+	llMatch=.F.
+	lnSpaceCount=OCCURS(" ",lcMatchExpList)
+	lcMatchExpList2=lcMatchExpList
+	lnCount=0
+	DO WHILE .T.
+		lnAtPos=AT(" ",lcMatchExpList2)
+		IF lnAtPos=0
+			lcMatchExp=ALLTRIM(lcMatchExpList2)
+			lcMatchExpList2=""
+		ELSE
+			lnAtPos2=AT(["],lcMatchExpList2)
+			IF lnAtPos2<lnAtPos
+				lnAtPos2=AT(["],lcMatchExpList2,2)
+				IF lnAtPos2>lnAtPos
+					lnAtPos=lnAtPos2
+				ENDIF
+			ENDIF
+			lcMatchExp=ALLTRIM(LEFT(lcMatchExpList2,lnAtPos))
+			lcMatchExpList2=ALLTRIM(SUBSTR(lcMatchExpList2,lnAtPos+1))
+		ENDIF
+		IF EMPTY(lcMatchExp)
+			EXIT
+		ENDIF
+		lcMatchType=LEFT(lcMatchExp,1)
+		DO CASE
+			CASE lcMatchType=="+"
+				lnMatchType=1
+			CASE lcMatchType=="-"
+				lnMatchType=-1
+			OTHERWISE
+				lnMatchType=0
+		ENDCASE
+		IF lnMatchType#0
+			lcMatchExp=ALLTRIM(SUBSTR(lcMatchExp,2))
+		ENDIF
+		llMatch2=this.WildCardMatch(lcMatchExp,lcExpressionSearched,.T.)
+		IF (lnMatchType=1 AND NOT llMatch2) OR (lnMatchType=-1 AND llMatch2)
+			RETURN .F.
+		ENDIF
+		llMatch=(llMatch OR llMatch2)
+		IF lnAtPos=0
+			EXIT
+		ENDIF
+	ENDDO
+	RETURN llMatch
+ELSE
+	IF LEFT(lcMatchExpList,1)=="~"
+		RETURN (DIFFERENCE(ALLTRIM(SUBSTR(lcMatchExpList,2)),lcExpressionSearched)>=3)
+	ENDIF
+ENDIF
+lnMatchCount=OCCURS(",",lcMatchExpList)+1
+IF lnMatchCount>1
+	lcMatchExpList=","+ALLTRIM(lcMatchExpList)+","
+ENDIF
+FOR lnCount = 1 TO lnMatchCount
+	IF lnMatchCount=1
+		lcMatchExp=LOWER(ALLTRIM(lcMatchExpList))
+		lnMatchLen=LEN(lcMatchExp)
+	ELSE
+		lnAtPos=AT(",",lcMatchExpList,lnCount)
+		lnMatchLen=AT(",",lcMatchExpList,lnCount+1)-lnAtPos-1
+		lcMatchExp=LOWER(ALLTRIM(SUBSTR(lcMatchExpList,lnAtPos+1,lnMatchLen)))
+	ENDIF
+	FOR lnCount2 = 1 TO OCCURS("?",lcMatchExp)
+		lnAtPos=AT("?",lcMatchExp)
+		IF lnAtPos>lnExpressionLen
+			IF (lnAtPos-1)=lnExpressionLen
+				lcExpressionSearched=lcExpressionSearched+"?"
+			ENDIF
+			EXIT
+		ENDIF
+		lcMatchExp=STUFF(lcMatchExp,lnAtPos,1,SUBSTR(lcExpressionSearched,lnAtPos,1))
+	ENDFOR
+	IF EMPTY(lcMatchExp) OR lcExpressionSearched==lcMatchExp OR ;
+			lcMatchExp=="*" OR lcMatchExp=="?" OR lcMatchExp=="%%"
+		RETURN
+	ENDIF
+	IF LEFT(lcMatchExp,1)=="*"
+		RETURN (SUBSTR(lcMatchExp,2)==RIGHT(lcExpressionSearched,LEN(lcMatchExp)-1))
+	ENDIF
+	IF LEFT(lcMatchExp,1)=="%" AND RIGHT(lcMatchExp,1)=="%" AND ;
+			SUBSTR(lcMatchExp,2,lnMatchLen-2)$lcExpressionSearched
+		RETURN
+	ENDIF
+	lnAtPos=AT("*",lcMatchExp)
+	IF lnAtPos>0 AND (lnAtPos-1)<=lnExpressionLen AND ;
+			LEFT(lcExpressionSearched,lnAtPos-1)==LEFT(lcMatchExp,lnAtPos-1)
+		RETURN
+	ENDIF
+ENDFOR
+RETURN .F.
+
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=15653
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=60621
+[BINEND OLE2]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+lrefresh Determines if the control is refreshed with the Refresh method is executed.
+csourcehtml HTML of current source document.
+csourcefile File name of current document.
+curl Current URL.
+clasturl Last URL.
+cbeforeurl Current URL before document is fully retrieved.
+lparsesource Enables parse document source mode.
+ctempfilename File name of temporary file document.
+ohost Host form - same as THISFORM.
+uvalue Variant value - user defined - not used internally.
+cnewurl URL before document is fully retrieved.
+csourceurl URL of current source document.
+lrefreshmode Refresh document mode.
+csourcefilename File name of current source document.
+cvfpscripttable VFP script table file name.
+cvfpscript VFP script program file name.
+lvfpscript Enables VFP script mode.
+lruncodemode Run code mode.
+csourcefilepath Path of current source document.
+cparsefileext File extension list of file to parse in pre-processing mode.
+lrefreshdeactivate Enabled auto execution of RefreshDeactivate method for LostFocus.
+nscriptcount Returns length of VFP script array.
+osource Source object - user defined - not used internally.
+uresult Variant result value.
+oaction User action object - user defined - not used internally.
+lrelease Indicates the object's Release method has been executed and the object is in the process of being released from memory.
+ldebug Debug mode.
+cvfpsprotocol Default VFP script protocol string.
+ctempfileprefix Prefix used for file name of temporary file document.
+ureturn Variant return value.
+cblankhtmlfile Specifies blank HTM file.
+cprogrampath Web browser control class path.
+cparam URL parameter string.
+nparamcount Returns length of URL parameter array.
+lblankhtmlstartup Enables blank startup web page.
+cfilename Returns file name of current document.
+ldesign Design mode.
+calias Returns table alias of active table set automatially when using the OpenTable method.
+cparamdelimiter URL parameter delimiter character.
+lbusy Web browser busy mode.
+cfilepath Returns path of current document.
+nrecno Returns current record number of active table set automatially when using the OpenTable method.
+ndatasessionid Returns data session of table alias of active table set automatially when using the OpenTable method.
+cdbf Returns file name of active table set automatially when using the OpenTable method.
+ouser User object - user defined - not used internally.
+nhistorycount Returns length of URL history array.
+lhistoryenabled URL history tracking enabled.
+lviewsourcemode View source mode.
+cversion Version of web browser control subclass.
+cdbfpath Returns path of active table set automatially when using the OpenTable method.
+nuserlevel User level - user defined - not used internally.
+cuserid User ID - user defined - not used internally.
+cusername User name - user defined - not used internally.
+ldhtml Returns .T. if web browser supports dynamic HTML.
+lignoreerrors
+*refreshsource Refresh source.
+*viewsource View source of current document.
+*beforeretrieval BeforeRetrieval event.
+*trimext Returns file name without extension of specified file name.
+*trimpath Returns file name without path of specified file name.
+*trimfile Returns path of specified file name.
+*erasetempfile Erase current temporary file.
+*getsourcefile Returns file name of current source document.
+*getsourcehtml Returns HTML of current source document.
+*parsesource Parse source code of HTML document.
+*runcode Run specific block of VFP code without compilation.
+*runscript Run specific VFP script.
+*validurl Returns validated URL.
+*wildcardmatch Returns .T. if wild card string is matched to specific string.
+*refreshmode Set refresh mode.
+*openvfpscript Open VFP script table.
+*refreshdeactivate RefreshDeactivate method for use when losing focus of the web browser control.
+*releasehost Release host form.
+*vfps Executes VFP script based on specified URL.
+^ascripts[1,0] VFP scripts array.
+*runaction Run specific action which is a specific method of object referenced by the oAction property.
+*filetostring Returns string contents of file.
+*stringtofile Saves string contents to file.
+*setparam Set URL parameters method.
+*gethtml Returns HTML of current document.
+^aparam[1,0] URL parameters array.
+*vfpscript Executes specific VFP script.
+*msgbox Message box wrapper method.
+*editstring Edit string in window.
+*editscript Edit specific VFP script.
+*opentable Open specified table and activate as current table by setting cAlias property.
+*browsetable Browse active table based on cAlias.
+*waitwindow Wait window wrapper method.
+*setbusystate Set busy state method.
+*closetable Close active table based on cAlias.
+*skiprecord Skip record of active table based on cAlias.
+*addprop Add new property.
+^ahistory[1,2] URL address history array.
+*newwindow NewWindow event.
+*beforenavigate BeforeNavigate event.
+*navigatecomplete NavigateComplete event.
+*framebeforenavigate FrameBeforeNavigate event.
+*validateurl Validates URL.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Web browser control for Internet Explorer 4.0.[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] _webbrowser4
+[EOF]

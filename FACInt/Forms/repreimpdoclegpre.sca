@@ -1,0 +1,845 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2S
+[CLASS] cformrpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] form
+[OBJNAME] frmRepReImpDocLegPre
+[START PROPERTIES]
+Height = 390
+Width = 445
+DoCreate = .T.
+Caption = "Reimpresión de Documentos Legales Preimpresos Prenumerados"
+acciondefault = No Tiene
+accionpost = FAC_Nota_ConsultaEmp
+Name = "frmRepReImpDocLegPre"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 348
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.cmdVistaPrevia.Top = 36
+botonerarpt.cmdVistaPrevia.Left = 132
+botonerarpt.cmdVistaPrevia.Name = "cmdVistaPrevia"
+botonerarpt.cmdimprimir.Top = 0
+botonerarpt.cmdimprimir.Left = 120
+botonerarpt.cmdimprimir.Name = "cmdimprimir"
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.cmdGenerarRpd.Name = "cmdGenerarRpd"
+botonerarpt.cmdLimpiar.Top = 36
+botonerarpt.cmdLimpiar.Left = 300
+botonerarpt.cmdLimpiar.Name = "cmdLimpiar"
+botonerarpt.cmdExportar.Name = "cmdExportar"
+botonerarpt.Top = 312
+botonerarpt.Left = 168
+botonerarpt.Width = 204
+botonerarpt.Height = 36
+botonerarpt.Name = "botonerarpt"
+cmdCerrar.Top = 312
+cmdCerrar.Left = 366
+cmdCerrar.Name = "cmdCerrar"
+Proxyloader2.Left = 72
+Proxyloader2.Top = 312
+Proxyloader2.claseent = Notas
+Proxyloader2.claseres = CRES
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE llenarcombos
+*--Datos Emp / Reg
+If !Thisform.cntEmpReg.invocarproxy('R')
+	Thisform.err.SetNew(,"No Tiene Permisos para los CC de la Empresa / Región Seleccionada")
+	Thisform.ErrWarning()
+	Return .f.
+EndIf
+
+Thisform.cntEmpReg.cboRegion.Enabled= .F.
+
+*--Lo guardo en un cursor
+Select * from empresas into cursor TodaslasEmpre
+
+*--Datos Tipo Documento
+With Thisform.cntEmpReg.cboTipoComp
+	.RowSourceType 	=	1
+	.BoundColumn 	=	2
+	.AddItem('Nota de Débito A',1,1)
+	.AddListItem('149',1,2)
+	.AddItem('Nota de Débito B',2,1)
+	.AddListItem('150',2,2)
+	.AddItem('Nota de crédito A',3,1)
+	.AddListItem('146',3,2)
+	.AddItem('Nota de crédito B',4,1)
+	.AddListItem('147',4,2)
+	.value			=	''
+EndWith 
+
+
+ENDPROC
+PROCEDURE validacion
+If Thisform.cntEmpReg.cboEmpresa.Value<>0 and Thisform.cntEmpReg.cboRegion.Value<>0 and;
+ Thisform.cntEmpReg.cboCC.Value<>0 and !Empty(Thisform.cntEmpReg.cboTipoComp.Value) 
+ 	*--Traigo Numero
+ 	Thisform.cargar_ultimo_numero
+	If !Empty(thisform.cntNumero.txtnro.Value) and;
+	 !Empty(Thisform.cntNroContaMov.txtnro.Value) and;
+	 !Empty(Thisform.cntNroReimpre.txtnro.Value)
+		Thisform.botonerarpt.cmdImprimir.Enabled = .T.
+	Else
+		Thisform.botonerarpt.cmdImprimir.Enabled = .F.
+		Return .F.
+	EndIf 
+Else
+	Thisform.botonerarpt.cmdImprimir.Enabled = .F.
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE cargarcc
+Local lnEmpresa, lnRegion 
+lnEmpresa	= Thisform.cntEmpReg.cboEmpresa.Value
+lnRegion	= Thisform.cntEmpReg.cboRegion.Value
+If lnEmpresa<>0 and lnRegion<>0
+	Thisform.MousePointer = 11
+	Wait Window "Cargando Centros de Costo..." NoWait
+
+	*-- Traigo CC x Empresa - Region seleccionados
+	Thisform.cntEmpReg.cboCC.RowSource = ''
+	ThisForm.ResCCxEmpReg.Reset
+	ThisForm.pxyCCxEmpReg.Invocar(ThisForm.ResCCxEmpReg,"ListarxEmpReg",lnEmpresa,lnRegion)
+
+	If !Empty(ThisForm.pxyCCxEmpReg.Err.Value)
+		Thisform.Err.SetFrom(ThisForm.pxyCCxEmpReg.Err)
+		Return .F.
+	EndIf
+			
+	If Reccount('CC') <> 0
+		Thisform.cntEmpReg.cboCC.Enabled= .T.
+		*-- Filtro por los activos
+		Select * From CC Where Estado = 'A' ;
+			Into Cursor Centros ReadWrite Order by CC
+		Thisform.cntEmpReg.cboCC.RowSource = "Alltrim(Str(Centros.CC))+' - '+Alltrim(Centros.Descrip),CC"
+	Else
+		Thisform.cntEmpReg.cboCC.Enabled= .F.
+	EndIf	
+
+	Thisform.MousePointer = 0
+	Wait Clear 
+EndIf
+
+ENDPROC
+PROCEDURE cargarempresas
+Thisform.cntEmpReg.cboEmpresa.RowSource=''
+
+ *--Filtro Empresas, Muestro solo Preimpresas Prenum (2) y TipoCompDet del Tipo del cbo
+Select Distinct E.Empresa, E.IdEmpresa from TodaslasEmpre E ;
+ inner join EmpresaLista L on E.IdEmpresa=L.Idempresa;
+ where L.IdFmaImpresion=2 and;
+ L.IdTipoCompDet=Int(Val(thisform.cntEmpReg.cboTipoComp.Value)) into cursor Empresas
+
+Thisform.cntEmpReg.cboEmpresa.RowSource='Empresas.Empresa, IdEmpresa'
+Thisform.cntEmpReg.cboEmpresa.Enabled= .T.
+ENDPROC
+PROCEDURE cargar_nro
+Lparameters pnIdb, pnIdTipoCompDet 
+Local lcNro
+
+*--Consulto ultimo Nro
+If pnIdb<>0 and !Empty(pnIdTipoCompDet)
+	lcNro = ThisForm.pxyTraerNro.Invocar(,"ConsultarNro",pnIdb,Int(Val(pnIdTipoCompDet))) 
+	If !Empty(ThisForm.pxyTraerNro.Err.Value)
+		ThisForm.Err.SetFrom( ThisForm.pxyTraerNro.Err)
+		Return .F.
+	EndIf
+	Thisform.lcNro = Iif(lcNro<>Null,lcNro,'0')
+EndIf 
+Return .T.
+
+ENDPROC
+PROCEDURE traer_prefijo
+Lparameters pnIdb
+Local lnCantReg
+If pnIdb<>0 
+	*--Guardo el cursor, porque se usa
+	Select * from CC into cursor CCback
+	If Used('CC')
+		USE in CC
+	endif
+	Create Cursor CC (CC I, Idb I, IdEmpresa I, IdRegion I, PrefInterno I, PrefProveed I, PrefInternoMan I, PrefProveedMan I)
+	
+	Thisform.pxyPrefijo.invocar(Thisform.ResPrefijo, 'LeerPrefijo', pnIdb)
+	If !Empty(Thisform.pxyPrefijo.err.Value)
+		Thisform.err.setfrom( Thisform.pxyPrefijo.err)
+		Thisform.errwarning("No se pudo recuperar la info de Prefijo para el CC Seleccionado", Thisform.pxyPrefijo.err)
+		Return .F.
+	EndIf
+	
+	Thisform.lnprefijo= CC.PrefInterno
+	lnCantReg = Reccount('CC')
+
+	*--Restituyo el cursor
+	Select * from CCback into cursor CC
+	
+	If lnCantReg=0
+		GoPresentador.Mensaje("'No se encontro Prefijo para el CC Seleccionado'.",Mb_Ok+Mb_IconInformation,INFORMA)
+		Return .F.
+	EndIf 
+Else
+	Return .F.
+EndIf 
+Return .T.
+ENDPROC
+PROCEDURE cargar_ultimo_numero
+Local lnPrefio, lcNro, llOk
+*--Traigo Prefijo
+llOk = Thisform.traer_prefijo(Thisform.cntEmpReg.cboCC.Value)
+If llOk
+	lnPrefijo = Thisform.lnprefijo
+	Thisform.cntNumero.txtPrefijo.Value = Replicate('0',4-Len(Alltrim(str(lnPrefijo))))+Alltrim(str(lnPrefijo))
+	*--Traigo Numero Conta mov
+	llOk	=	thisform.cargar_nro(Thisform.cntEmpReg.cboCC.Value,thisform.idcontramov)
+	If llOk
+		lcNro = Thisform.lcnro
+		Thisform.cntNroContaMov.txtnro.Value =	Replicate('0',4-Len(Alltrim(str(lnPrefijo))))+Alltrim(str(lnPrefijo))+' - '+Replicate('0',8-Len(Alltrim(lcNro)))+lcNro
+	Else
+		Thisform.cntNroContaMov.txtnro.Value = ''
+	EndIf
+	*--Traigo Numero Reimpre
+	llOk	=	thisform.cargar_nro(Thisform.cntEmpReg.cboCC.Value,thisform.cntEmpReg.cboTipoComp.Value)
+	If llOk
+		lcNro = Thisform.lcnro
+		Thisform.cntNroReimpre.txtnro.Value =	Replicate('0',4-Len(Alltrim(str(lnPrefijo))))+Alltrim(str(lnPrefijo))+' - '+Replicate('0',8-Len(Alltrim(lcNro)))+lcNro
+	Else
+		Thisform.cntNroReimpre.txtnro.Value = ''
+	EndIf 
+ 
+Else
+	Thisform.cntNumero.txtPrefijo.Value  = ''
+	Thisform.cntNroContaMov.txtnro.Value = ''
+	Thisform.cntNroReimpre.txtnro.Value  = ''
+EndIf 
+ENDPROC
+PROCEDURE especificar_contramov
+*--Segun el Mov Asigno el contra-mov
+DO Case
+	Case thisform.cntEmpReg.cboTipoComp.Value = '146' &&Nota de crédito A
+		Thisform.idcontramov = '149'	
+	Case thisform.cntEmpReg.cboTipoComp.Value = '147' &&Nota de crédito B
+		Thisform.idcontramov = '150'	
+	Case thisform.cntEmpReg.cboTipoComp.Value = '149' &&Nota de Débito A
+		Thisform.idcontramov = '146'	
+	Case thisform.cntEmpReg.cboTipoComp.Value = '150' &&Nota de Débito B
+		Thisform.idcontramov = '147'
+EndCase 
+
+ENDPROC
+PROCEDURE limpiar
+Thisform.botonerarpt.cmdImprimir.Enabled = .F.
+
+Thisform.cntEmpReg.cboEmpresa.RowSource=''
+Thisform.cntEmpReg.cboEmpresa.Enabled= .F.
+Thisform.cntEmpReg.cboTipoComp.SetFocus
+
+ENDPROC
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+*-- Cargo los datos de los cbo
+IF !Thisform.LlenarCombos()
+	Return .F.
+EndIf
+
+Thisform.limpiar()
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+lcnro
+lnprefijo
+idcontramov
+*llenarcombos 
+*validacion 
+*cargarcc 
+*cargarempresas 
+*cargar_nro 
+*traer_prefijo 
+*cargar_ultimo_numero 
+*especificar_contramov 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNroContaMov
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Top = 180
+Left = 12
+Width = 420
+Height = 36
+pccaption = Númeración correspondiente al contra-movimiento a generar
+Name = "cntNroContaMov"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2S
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtnro
+[PARENT] frmRepReImpDocLegPre.cntNroContaMov
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 231
+Top = 16
+Width = 89
+Name = "txtnro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0RDRLN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNro
+[PARENT] frmRepReImpDocLegPre.cntNroContaMov
+[START PROPERTIES]
+Caption = "Ultima Numeración Emitida:"
+Left = 99
+Top = 17
+Name = "lblNro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0W6BRC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader15
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Caption = "pxyTipoCompDet"
+Left = 324
+Top = 96
+TabIndex = 10
+ZOrderSet = 6
+claseent = TipoCompDet
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResTipoCompDetLista
+Name = "Proxyloader15"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0XPOJ5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Caption = "pxyCCxEmpReg"
+Left = 336
+Top = 72
+autoinvocmetodo = 
+claseent = CC
+claseres = ResCCListadoLista
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV10JES2
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpReg
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 420
+Height = 108
+TabIndex = 1
+pccaption = Selección
+Name = "cntEmpReg"
+LblRegion.Left = 117
+LblRegion.Top = 60
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 106
+LblEmpresa.Top = 37
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Enabled = .F.
+cboEmpresa.Left = 156
+cboEmpresa.Top = 36
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 157
+cboRegion.Top = 60
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE regprealcambiar
+
+
+
+
+ENDPROC
+PROCEDURE regpostalcambiar
+
+
+ENDPROC
+PROCEDURE cboEmpresa.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	Thisform.cntEmpReg.cboCC.Enabled= .F.
+	Thisform.cntEmpReg.cboCC.RowSource = ''
+	Thisform.cargarcc
+	Thisform.validacion
+Endif
+ENDPROC
+PROCEDURE cboRegion.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	Thisform.cargarcc
+	Thisform.validacion
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV10JES4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frmRepReImpDocLegPre.cntEmpReg
+[START PROPERTIES]
+Caption = "Centro de Costo:"
+Left = 70
+Top = 85
+TabIndex = 5
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV10JES5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] frmRepReImpDocLegPre.cntEmpReg
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 156
+TabIndex = 6
+Top = 84
+Width = 156
+esobligatorio = .T.
+Name = "cboCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	Thisform.validacion
+Endif
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0MZ6N2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblTipoComp
+[PARENT] frmRepReImpDocLegPre.cntEmpReg
+[START PROPERTIES]
+Caption = "Tipo de Documento:"
+Left = 55
+Top = 11
+ZOrderSet = 15
+Name = "LblTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0MZ6NC
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoComp
+[PARENT] frmRepReImpDocLegPre.cntEmpReg
+[START PROPERTIES]
+Value = 0
+Height = 17
+Left = 156
+Top = 11
+Width = 156
+ZOrderSet = 14
+esobligatorio = .T.
+Name = "cboTipoComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		Thisform.cargarempresas
+		Thisform.especificar_contramov
+	EndIf 
+	Thisform.validacion
+EndIf 
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0OC5A2
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Caption = "pxyPrefijo"
+Left = 0
+Top = 324
+TabIndex = 6
+ZOrderSet = 8
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RAGWJ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Caption = "pxyTraerNro"
+Left = 84
+Top = 360
+TabIndex = 6
+ZOrderSet = 9
+claseent = ContadorLegal
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Caption = "pxyEmpresaComp"
+Left = 72
+Top = 348
+TabIndex = 6
+ZOrderSet = 9
+claseent = Empresa
+sistema = MNO
+autoinvocmetodo = ListarComp
+claseres = ResEmpresaCompLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HB4
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNumero
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Top = 132
+Left = 12
+Width = 420
+Height = 36
+ZOrderSet = 11
+pccaption = Número del Comprobante a Reimprimir
+Name = "cntNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HB5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtnro
+[PARENT] frmRepReImpDocLegPre.cntNumero
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "99999999"
+Left = 273
+MaxLength = 8
+Top = 14
+Width = 57
+Name = "txtnro"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		If This.Value < 0
+			GoPresentador.Mensaje("'Número Desde no puede ser negativo'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			This.Value = 0
+			Return .F.
+		EndIf 
+	EndIf 
+		
+	Thisform.validacion
+EndIf 
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HB6
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtPrefijo
+[PARENT] frmRepReImpDocLegPre.cntNumero
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 223
+Top = 14
+Width = 38
+Name = "txtPrefijo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HB7
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblGuion
+[PARENT] frmRepReImpDocLegPre.cntNumero
+[START PROPERTIES]
+Caption = "-"
+Left = 264
+Top = 15
+Name = "lblGuion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HB8
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbllNro
+[PARENT] frmRepReImpDocLegPre.cntNumero
+[START PROPERTIES]
+Caption = "Número del Comprobante:"
+Left = 90
+Top = 14
+Name = "lbllNro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HB9
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdVerCC
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Top = 276
+Left = 240
+Height = 26
+Width = 44
+Enabled = .T.
+TabIndex = 3
+ZOrderSet = 42
+Name = "cmdVerCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	Thisform.validacion
+Endif
+
+ENDPROC
+PROCEDURE Click
+Local lnNro
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Private pcParam1,pcParam2
+
+pcParam1 = 'M' && Cosdigo de Accion
+pcParam2 = 'C' && Clientes
+
+goPresentador.EjecutarFormulario("Do Form Forms\avancenumpreimp With pcParam1,pcParam2", ThisForm, .T.)
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HBA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblAvance
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Caption = "Avance de Numeración:"
+Left = 125
+Top = 281
+Name = "lblAvance"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HBB
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNroReimpre
+[PARENT] frmRepReImpDocLegPre
+[START PROPERTIES]
+Top = 228
+Left = 12
+Width = 420
+Height = 36
+pccaption = Numeración correspondiente a la reimpresión del comprobante original
+Name = "cntNroReimpre"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HBC
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtnro
+[PARENT] frmRepReImpDocLegPre.cntNroReimpre
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 231
+Top = 16
+Width = 89
+Name = "txtnro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX0R9HBD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNro
+[PARENT] frmRepReImpDocLegPre.cntNroReimpre
+[START PROPERTIES]
+Caption = "Ultima Numeración Emitida:"
+Left = 99
+Top = 17
+Name = "lblNro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h¦™v?,[END RESERVED1]
+[EOF]

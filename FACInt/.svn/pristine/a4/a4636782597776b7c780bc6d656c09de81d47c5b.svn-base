@@ -1,0 +1,4712 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH34
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmAjusteDebitoABM
+[START PROPERTIES]
+DataSession = 2
+Height = 480
+Width = 770
+DoCreate = .T.
+Caption = "Ajustes/Débitos"
+WindowState = 0
+acciondefault = FAC_FacAjuste_Consulta
+accionpost = FAC_FacAjuste_Consulta
+entidaddefault = FacAjuste
+Name = "frmAjusteDebitoABM"
+cmdaceptar.Top = 444
+cmdaceptar.Left = 300
+cmdaceptar.Enabled = .F.
+cmdaceptar.TabIndex = 43
+cmdaceptar.ZOrderSet = 1
+cmdaceptar.Name = "cmdaceptar"
+cmdcancelar.Top = 444
+cmdcancelar.Left = 396
+cmdcancelar.Height = 26
+cmdcancelar.TabIndex = 44
+cmdcancelar.ZOrderSet = 2
+cmdcancelar.Name = "cmdcancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdagregar.Top = 145
+pgfSolapa.Page1.cmdagregar.Left = 322
+pgfSolapa.Page1.cmdagregar.Enabled = .F.
+pgfSolapa.Page1.cmdagregar.Name = "cmdagregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 5
+pgfSolapa.Page1.grddetalle.Column1.Width = 263
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.Width = 115
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.CurrentControl = "TxtNoEditable"
+pgfSolapa.Page1.grddetalle.Column3.Width = 112
+pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column3.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Column4.Width = 118
+pgfSolapa.Page1.grddetalle.Column4.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column4.Name = "Column4"
+pgfSolapa.Page1.grddetalle.Column5.CurrentControl = "TxtNoEditable"
+pgfSolapa.Page1.grddetalle.Column5.Width = 115
+pgfSolapa.Page1.grddetalle.Column5.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column5.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column5.Name = "Column5"
+pgfSolapa.Page1.grddetalle.Height = 113
+pgfSolapa.Page1.grddetalle.Left = 3
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Top = 16
+pgfSolapa.Page1.grddetalle.Width = 747
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdmodificar.Top = 143
+pgfSolapa.Page1.cmdmodificar.Left = 155
+pgfSolapa.Page1.cmdmodificar.Enabled = .F.
+pgfSolapa.Page1.cmdmodificar.Name = "cmdmodificar"
+pgfSolapa.Page1.cmdeliminar.Enabled = .F.
+pgfSolapa.Page1.cmdeliminar.Name = "cmdeliminar"
+pgfSolapa.Page1.Caption = "Totales"
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 0
+pgfSolapa.Left = -263
+pgfSolapa.Width = 264
+pgfSolapa.Height = 156
+pgfSolapa.TabIndex = 37
+pgfSolapa.ZOrderSet = 3
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 684
+Proxyloader1.Top = 134
+Proxyloader1.TabIndex = 1
+Proxyloader1.ZOrderSet = 5
+Proxyloader1.claseent = FacAjuste
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters lcCodAcc, cTipoAjuste, luClave
+
+Local lcAcceder
+This.Accion = "A"
+
+This.lblFHVto.Caption = ""
+This.lblNroComprobante.Caption = ""
+This.lblTipoComprobante.Caption = ""
+This.lblfhGener.Caption = ""
+This.lbldescfhimp.Caption = ""
+This.lblmensfhimp.Visible = .F.
+Thisform.Bajorenglon = .T.
+
+*!*	Modificar el caption para que sea visible en la banda de direccion
+With Thisform
+	If Upper( cTipoAjuste ) = "C"
+		.Caption = .Caption + " por Cantidad"
+	Else
+		.Caption = .Caption + " por Importe"
+	Endif
+Endwith
+
+
+If Not DoDefault(lcCodAcc,luClave)
+	Return .F.
+Endif
+
+If Not This.CAB.iniciarcabecera(lcCodAcc, "AJU")
+	Return .F.
+Endif
+
+If Not This.invocarproxytipocompdet()
+	Return .F.
+Endif
+
+** Accesos
+If Upper(cTipoAjuste) ="C"
+* Accesos para ajuste x cantidad
+
+*!*		Thisform.cmdaceptar.TieneAcceso = ( lcAcceder == 'S' )
+*!*		Thisform.cmdaceptar.Accion = "AltaCantidad"
+*!*		Thisform.cmdaceptar.Init
+
+* Fecha de Imputación Contable
+
+	lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOp' ,"FAC_FacAjuste_FecImpContCant")
+	If Thisform.pxyacceso.err.Value # 0
+		Thisform.err.SetNew(,"No pudo verificar acceso")
+		Thisform.errwarning ()
+		Return .F.
+	Endif
+	Thisform.Permitecambiarfecha = ( lcAcceder == 'S' )
+*!*		If lcAcceder # 'S'
+*!*			Thisform.CAB.cFechaImp.txtDate.Enabled = .T.
+*!*		Else
+*!*			Thisform.CAB.cFechaImp.txtDate.Enabled = .F.
+*!*		Endif
+Else
+* Accesos para ajuste x total
+
+	
+
+* Fecha de Imputación Contable
+
+	lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOp' ,"FAC_FacAjuste_FecImpContTotal")
+	If Thisform.pxyacceso.err.Value # 0
+		Thisform.err.SetNew(,"No pudo verificar acceso")
+		Thisform.errwarning ()
+		Return .F.
+	Endif
+	Thisform.Permitecambiarfecha = ( lcAcceder == 'S' )
+*!*		If lcAcceder # 'S'
+*!*			Thisform.CAB.cFechaImp.txtDate.Enabled = .T.
+*!*		Else
+*!*			Thisform.CAB.cFechaImp.txtDate.Enabled = .F.
+*!*		Endif
+
+Endif
+
+Thisform.TipoAjuste = Upper(cTipoAjuste)
+Thisform.TipoAjusteOrig = Thisform.TipoAjuste
+*!*	Mostrar solo en un ajuste por cantidades
+Thisform.pgfSolapa2.page1.cBuscarProducto.Visible = ( Thisform.TipoAjuste == "C" )
+
+Thisform.ValidarPorTipoAjuste()
+Thisform.Scanning1.Iniciar("Boleto de Pago", 16)
+Thisform.Scanning1.Setearfoco()
+Thisform.cmdAceptar.Enabled = .T.
+ENDPROC
+PROCEDURE KeyPress
+LPARAMETERS nKeyCode, nShiftAltCtrl
+
+If Not DoDefault(nKeyCode, nShiftAltCtrl)
+	Return .F.
+EndIf
+
+*-- Si presiono Alt + R y esta habilitada la solapa Detalle Proforma
+*-- Va alternando las grillas
+If nKeyCode = 19 and  ThisForm.pgfSolapa2.Page1.Enabled
+	If Type("ThisForm.ActiveControl") == 'O'
+		DO case
+			Case Upper(ThisForm.ActiveControl.Parent.Name) = Upper(ThisForm.pgfSolapa2.Page1.Name)
+				ThisForm.PgfSolapa2.Page1.Cgrdarticoncepto1.Cgrid1.SetFocus
+				ThisForm.PgfSolapa2.Page1.lblAlternanGrilla.Caption = 'Artículos (Alt+R)'
+			Case Upper(ThisForm.ActiveControl.Parent.Name) = Upper(ThisForm.PgfSolapa2.Page1.Cgrdarticoncepto1.name)
+				ThisForm.PgfSolapa2.Page1.GrdArticulos.SetFocus
+				ThisForm.PgfSolapa2.Page1.lblAlternanGrilla.Caption = 'Valorización de los Artículos (Alt+R)'
+			Otherwise
+				ThisForm.PgfSolapa2.Page1.GrdArticulos.SetFocus
+				ThisForm.PgfSolapa2.Page1.lblAlternanGrilla.Caption = 'Valorización de los Artículos (Alt+R)'
+		EndCase
+	endif
+EndIf
+
+
+*-- Si presiono Alt + J y esta habilitada la solapa Detalle Proforma
+*-- Va a grilla de Ajustes
+If nKeyCode = 36 and  ThisForm.pgfSolapa2.Page1.Enabled
+	If Type("ThisForm.ActiveControl") == 'O'
+		ThisForm.PgfSolapa2.Page1.Cgrdtotalconceptoajuste1.Cgrid1.setFocus
+	endif
+EndIf
+
+
+** -- ESTO YA LO HACE EL FRAMEWORK
+*!*	*-- Si presiono Alt + O  llamo a la Pantalla de Mot Comerciales
+*!*	If nKeyCode = 24  and ThisForm.Cmdmotivoscomerciales.Enabled
+*!*		Thisform.LlamarMotComerciales()
+*!*	EndIf
+
+ENDPROC
+PROCEDURE accion_a_seguir
+*-------------------------------------------------------------------
+* Determinar que mensaje se muestra, si es posible continuar y de ser
+* asi, si se puede modificar o se muestra como solo consulta.
+*-------------------------------------------------------------------
+* Regirse por los siguientes principios para el Estado:
+*	C = Mostrar mensaje y no cargar datos (si NO es por cantidad o por importe).
+*	C = Mostrar mensaje, cargar datos de solo lectura y poner invisible la grilla de Conceptos
+*	(por cantidad o por importe)
+*	M = Mostrar mensaje y mostrar como solo consulta.
+*	P = Permitir editar segun corresponda (por cantidad o por importe)
+*	E = Mostrar mensaje y mostrar como solo consulta.
+*	N = Permitir editar segun corresponda (por cantidad o por importe)
+*	A = Mostrar mensaje y no cargar datos.
+*-------------------------------------------------------------------
+* Si a la propiedad "Thisform.Accion" se le colocla la letra "C"
+* se fuerza al form en modo consulta.
+*-------------------------------------------------------------------
+* Si la propiedad "Thisform.CalcTotal" esta en "A", se calculan los
+* importes totales de la grilla de conceptos(DAIH).
+*-------------------------------------------------------------------
+Lparameters tnIdb, tnIdMov
+Local llRetorno, lcMSG, llInvocarAA
+
+*!*	De modo predeterminado el retorno es FALSO
+llRetorno	= .F.
+llInvocarAA	= .F.	&& Determina si se llama al metodo "InvocarAjusteAnterior"
+lcMSG		= ""
+
+*!*	En condiciones normales, las propiedades Accion y CalcTotal
+*!*	deben ser iguales.
+Thisform.Accion = "A"
+Thisform.CalcTotal = "A"
+
+
+Do Case
+	Case FacProv.Estado = "C"
+		lcMSG = "El Boleto de Pago se encuentra en estado correcto."
+*!*	Si el tipo de Ajuste es por cantidad o por totales muestra los datos de solo lectura
+		If Thisform.TipoAjuste == "C" Or Thisform.TipoAjuste == "T"
+			Thisform.Accion = "C"
+	
+		*--Seba	quieren que se muestre la valorizacion
+			
+			Thisform.InvocarAjusteAnterior( tnIdb, tnIdMov )
+			llRetorno = .T.
+		EndIf
+
+	Case FacProv.Estado = "M"
+		lcMSG = "El Boleto de Pago se encuentra en estado correcto con ajuste manual. No podrá modificar los datos."
+*!*	Si el tipo de Ajuste es por cantidad o por totales muestra los datos de solo lectura
+		If Thisform.TipoAjuste == "C" Or Thisform.TipoAjuste == "T"
+			Thisform.Accion = "C"
+	*--	Seba	
+			Thisform.InvocarAjusteAnterior(tnIdb, tnIdMov )
+			llRetorno = .T.
+		EndIf
+		
+	Case FacProv.Estado = "P"
+		llRetorno = .T.
+
+	Case FacProv.Estado = "E"
+		lcMSG = FACTAJUSTCANTIDAD
+		llRetorno = .T.
+		Thisform.Accion = "C"
+		Thisform.CalcTotal = "C"
+
+	Case FacProv.Estado = "N"
+		If Thisform.TipoAjuste = "C"
+				Thisform.Accion = "C"
+		Endif
+		llRetorno = .T.
+		llInvocarAA = .T.
+
+	Case FacProv.Estado = "A"
+		lcMSG = "El Boleto de Pago está anulado"
+
+Endcase
+
+
+*!*	Mostrar el mensaje de error/advertencia
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_Ok + Mb_IconExclamation, Informa )
+Endif
+
+If llRetorno
+	Thisform.HabilitarAjusteCantidad( .T. )
+*!*	Pone invisible la grilla de Valorización de los artículos si:
+*!*	estado del BP = Correcto o Correcto con Ajuste
+*!*	y Tipo de Ajuste = por cantidad o por totales
+	If FacProv.Estado = "C" Or FacProv.Estado = "M"
+		If Thisform.TipoAjuste == "C" Or Thisform.TipoAjuste == "T"
+			Thisform.AjustadoCantidad = .T.
+			Thisform.HabilitarAjusteCantidad(.F.)
+			*** EM
+			If thisform.accion = 'C'
+				Thisform.pgfSolapa2.page1.cgrdarticoncepto1.Visible = .T.
+			Else
+				Thisform.pgfSolapa2.page1.cgrdarticoncepto1.Visible = .F.
+			EndIf
+			*** EM
+			Thisform.pgfSolapa2.page1.cbuscarproducto.Visible = .F.
+			Thisform.pgfSolapa2.page1.grdArticulos.column14.Visible = .F.
+			Thisform.pgfSolapa2.page1.cshape1.Visible = .F.
+			Thisform.pgfSolapa2.page1.clblCaptionCShape1.Visible = .F.
+		EndIf
+	EndIf
+
+	If FacProv.Estado = "E"
+		Thisform.AjustadoCantidad = .T.
+		Thisform.HabilitarAjusteCantidad( .F. )
+		llInvocarAA = .T.
+	Endif
+
+	If llInvocarAA
+		llRetorno = Thisform.InvocarAjusteAnterior( tnIdb, tnIdMov )
+		If llRetorno
+			Thisform.CAB.lblusuario.Caption = Thisform.CAB.Invocarproxyusuariont( Ajuste.Responsable )
+			Thisform.CAB.lblFechaGen.Caption = Dtoc(Ajuste.FhGeneracion)
+		EndIf
+	EndIf
+
+	If not This.invocarproxyimpuestos()
+		llRetorno = .F.
+	EndIf
+
+	*!* 25/08/2006 Se obtiene la tolerancia del ajuste automatico del boleto de pago
+	*!* para permitir ajustes al valor proveedor positivos
+	If not Thisform.invocarproxyrangosbp()
+		llRetorno = .F.
+	EndIf
+Endif
+
+Return llRetorno
+
+
+ENDPROC
+PROCEDURE aperturaiva
+* Alejandro Valente 27/04/2006 Apertura de IVA solo si hay importe a debitar para IdConcepto 20 (Iva), FijoVar = 'F'
+* o IdConcepto 10 (Fact. S/Imp)
+Local nTotIva, nTotFac, nTotIvaNeg, nTotFacNeg, nPorc, lnCantTipoIva, ;
+	lbIdImpProvIva, lnIdImpProvDifIva, lnIdImpProvDifCFSI, lnDifAlicIva, lcretwarning
+	
+Select TotalConcepto
+** Alejandro Valente 03/10/2006 Agrego la condicion FijoVar = 'F' en todos los casos que busco el IVA
+Locate For ImporteDebitar < 0 And Inlist(IdConcepto,10,20) And FijoVar = 'F'
+If Not Found()
+	Thisform.HayDebito = .F.
+*!*		IF USED('CurAperIva')
+*!*			SELECT CurAperIva
+*!*			DELETE ALL
+*!*		ENDIF
+*!*	ELSE
+Else
+	Thisform.HayDebito = .T.
+Endif
+** Calculo el importe a debitar abierto por IVA
+Select b.alicuota, a.* ;
+	From facprovtotproviva a ;
+	INNER Join ImpItem b On a.idimp=b.idimp ;
+	INTO Cursor curAper Readwrite
+
+*!* 28/08/2006 Si cambiaron importes se utiliza la tabla auxiliar de ArtConcepto
+If Thisform.cambioimporte
+*!* Obtengo los distintos Iva cargados por el usuario
+	Select Distinct idimp As idimp ;
+		From facprovtotproviva ;
+		Into Cursor AuxIdImpProvIva
+
+*!* Modificado el 12/10/2006 se agrego el UxB porque el mismo articulo puede estar varias veces
+	Select Id, SCANNING, PORCENTAJE As alicuota, UxB ;
+		FROM AUXARTCONCEPTO ;
+		WHERE Inlist(IdConcepto,20) And FijoVar = 'F' ;
+		INTO Cursor CURALIC
+
+	Select a.*, b.alicuota ;
+		FROM AUXARTCONCEPTO a ;
+		INNER Join CURALIC b ;
+		ON a.Id = b.Id And a.SCANNING = b.SCANNING And a.UxB = b.UxB ;
+		INTO Cursor curArtConcepto	Readwrite
+Else
+*!* Modificado el 12/10/2006 se agrego el UxB porque el mismo articulo puede estar varias veces
+	Select Id, SCANNING, PORCENTAJE As alicuota, UxB ;
+		FROM ARTCONCEPTO ;
+		WHERE Inlist(IdConcepto,20) And FijoVar = 'F' ;
+		INTO Cursor CURALIC
+
+	Select a.*, b.alicuota ;
+		FROM ARTCONCEPTO a ;
+		INNER Join CURALIC b ;
+		ON a.Id = b.Id And a.SCANNING = b.SCANNING And a.UxB = b.UxB ;
+		INTO Cursor curArtConcepto Readwrite
+Endif
+
+** Alejandro Valente 03/10/2006
+** Ajusto la alícuota de la Empresa con un rango de tolerancia de +/- 1 para que coincida con la alícuota del Proveedor
+
+*!* 29/05/2007 Se Incorpora el margen como parámetro
+Thisform.pxyParametrosImp.Invocar(this.resParametrosImp, "Leer", 9 ) && Máxima diferencia en alícuota de IVA
+If Not Empty(Thisform.pxyParametrosImp.err.Value)
+		Thisform.err.setfrom( Thisform.pxyParametrosImp.err)
+		Thisform.errwarning("No se pudo obtener parámetro", Thisform.pxyParametrosImp.err)
+		Return .F.
+Else
+	
+		lnDifAlicIva = Val(ParametrosImp.Valor)
+
+EndIf
+
+&& Select alicuota, alicuota - 1.5 As Desde, alicuota + 1.5 As Hasta
+Select alicuota, alicuota - lnDifAlicIva As Desde, alicuota + lnDifAlicIva As Hasta ;
+	From curAper ;
+	INTO Cursor curRangos
+
+Select curRangos
+Scan
+	Select curArtConcepto
+	Set Filter To Between(curArtConcepto.alicuota,curRangos.Desde,curRangos.Hasta)
+	Replace alicuota With curRangos.alicuota For alicuota <> curRangos.alicuota
+Endscan
+Select curArtConcepto
+Set Filter To
+Use In curRangos
+
+** Comparo el Iva de los artículos (Empresa) con el Iva informado por el proveedor
+** 15/09/2006 Aún cuando no existiera Nota de Débito en el ajuste
+Select * From curArtConcepto a ;
+	WHERE Not Exists(Select alicuota From curAper b Where a.alicuota = b.alicuota) ;
+	AND IdConcepto = 20 And FijoVar = 'F' ;
+	INTO Cursor CurDiferenciasIva
+If _Tally > 0
+	Thisform.DiferenciasIva = .T.
+Endif
+
+** Sigo solo si no hay diferencias de Iva y si hay Nota de Débito
+If Not Thisform.DiferenciasIva And Thisform.HayDebito
+*!*	IF NOT Thisform.DiferenciasIva
+** Importe para IVA: IdConcepto = 20
+	Select 00000000 As Idb, 00000000 As idimp, a.alicuota, Sum(a.importe) + Sum(a.ajuste) As IVA, ;
+		00000000.00 As importe, ;
+		a.Id, a.SCANNING ;
+		FROM curArtConcepto a ;
+		WHERE a.IdConcepto = 20 And FijoVar = 'F' ;
+		GROUP By a.alicuota ;
+		INTO Cursor CurAperIva Readwrite
+
+	Select CurAperIva
+	Scan
+		Select Sum(IVA) As TotIva, Idb, idimp ;
+			FROM curAper Where alicuota = CurAperIva.alicuota ;
+			INTO Cursor CurTotIva
+		If Not Empty(_Tally)
+			Select CurAperIva
+			Replace IVA With IVA - CurTotIva.TotIva
+			Replace Idb With CurTotIva.Idb
+			Replace idimp With CurTotIva.idimp
+		Endif
+	Endscan
+
+*!* 23/08/2006 En caso que exista mas de un tipo de IVA, la diferencia ajustada por importe se envia
+*!* al IVA 21%
+	If Thisform.cambioimporte
+		Select Sum(ImporteDebitar) As importe From TotalConcepto ;
+			Where IdConcepto = 20 And FijoVar = 'F';
+			Into Cursor AuxIVA
+
+*		If Not Empty(AuxIVA.importe) And (Thisform.ivaajprov > AuxIVA.importe)
+		If Not Empty(AuxIVA.importe) And ((Thisform.ivaajprov > AuxIVA.importe) OR thisform.permitoajustariva)
+			Select CurAperIva
+*!* Busco en la empresa
+			Locate For idimp = 2 && IVA 21%
+			If Found()
+*				If Empty(Thisform.ivaajprov)
+				If Empty(Thisform.ivaajprov) AND NOT thisform.permitoajustariva
+					Replace IVA With 0.00 - (Thisform.ivaajprov - AuxIVA.importe)
+				Else
+					Replace IVA With IVA - (Thisform.ivaajprov - AuxIVA.importe)
+				Endif
+			Else
+*!* Busco en el proveedor
+				Select AuxIdImpProvIva
+				Locate For idimp = 2 && IVA 21%
+				If Found()
+					lbIdImpProvIva = .T.
+					lnIdImpProvDifIva = Thisform.ivaajprov - AuxIVA.importe
+				Else
+					Select CurAperIva
+					Locate For idimp = 3 && IVA 10.5 %
+					If Found()
+						If Empty(Thisform.ivaajprov)
+							Replace IVA With 0.00 - (Thisform.ivaajprov - AuxIVA.importe)
+						Else
+							Replace IVA With IVA - (Thisform.ivaajprov - AuxIVA.importe)
+						Endif
+					Else
+						goPresentador.Mensaje( "No existe un tipo de IVA adecuado " +  ;
+							"para asignar el ajuste por Importe al IVA", MB_ICONEXCLAMATION, Informa )
+						Return .F.
+					Endif
+				Endif
+			Endif
+		Endif
+		Use In AuxIVA
+	Endif
+*!* Fin 23/08/2006
+
+** Importe para Facturado S/Impuestos: IdConcepto = 10
+	Select 00000000 As Idb, 00000000 As idimp, a.alicuota, Sum(a.importe) + Sum(a.ajuste) As importe, ;
+		a.Id, a.SCANNING ;
+		FROM curArtConcepto a ;
+		WHERE a.IdConcepto = 10  And FijoVar = 'F';
+		GROUP By a.alicuota ;
+		INTO Cursor CurAperFactSinImp Readwrite
+
+	Select CurAperFactSinImp
+	Scan
+		Select Sum(importe) As TotImporte, Idb, idimp ;
+			FROM curAper Where alicuota = CurAperFactSinImp.alicuota ;
+			INTO Cursor CurTotImporte
+		If Not Empty(_Tally)
+			Select CurAperFactSinImp
+			Replace importe With importe - CurTotImporte.TotImporte
+			Replace Idb With CurTotImporte.Idb
+			Replace idimp With CurTotImporte.idimp
+		Endif
+	Endscan
+
+*!* 28/08/2006 En caso que exista mas de un tipo de IVA, la diferencia ajustada por importe se envia
+*!* al IVA 21%
+	If Thisform.cambioimporte
+		Select Sum(ImporteDebitar) As importe From TotalConcepto Where IdConcepto = 10 And FijoVar = 'F' ;
+			Into Cursor AuxCFSI
+
+		If Not Empty(AuxCFSI.importe) And (Thisform.cfsiajprov > AuxCFSI.importe)
+*		If Not Empty(AuxCFSI.importe) And ((Thisform.cfsiajprov > AuxCFSI.importe) OR thisform.permitoajustariva)
+			Select CurAperFactSinImp
+			Locate For idimp = 2 && IVA 21%
+			If Found()
+				If Empty(Thisform.cfsiajprov)
+					Replace importe With 0.00 - (Thisform.cfsiajprov - AuxCFSI.importe)
+				Else
+					Replace importe With importe - (Thisform.cfsiajprov - AuxCFSI.importe)
+				Endif
+			Else
+*!* Busco en el proveedor
+				Select AuxIdImpProvIva
+				Locate For idimp = 2 && IVA 21%
+				If Found()
+					lbIdImpProvIva = .T.
+					lnIdImpProvDifCFSI = Thisform.cfsiajprov - AuxCFSI.importe
+				Else
+					Select CurAperFactSinImp
+					Locate For idimp = 3 && IVA 10.5 %
+					If Found()
+						If Empty(Thisform.cfsiajprov)
+							Replace importe With 0.00 - (Thisform.cfsiajprov - AuxCFSI.importe)
+						Else
+							Replace importe With importe - (Thisform.cfsiajprov - AuxCFSI.importe)
+						Endif
+					Else
+** Alejandro Valente 03/10/2006 Incluyo iva 0
+						Select CurAperFactSinImp
+						Locate For idimp = 1 && IVA 0 %
+						If Found()
+							If Empty(Thisform.cfsiajprov)
+								Replace importe With 0.00 - (Thisform.cfsiajprov - AuxCFSI.importe)
+							Else
+								Replace importe With importe - (Thisform.cfsiajprov - AuxCFSI.importe)
+							Endif
+						Else
+							goPresentador.Mensaje( "No existe un tipo de IVA adecuado " +  ;
+								"para asignar el ajuste por Importe al CFSI", MB_ICONEXCLAMATION, Informa )
+							Return .F.
+						Endif
+					Endif
+				Endif
+			Endif
+		Endif
+		Use In AuxCFSI
+	Endif
+*!* Fin 28/08/2006
+
+** Actualizo cursor
+	Select CurAperIva
+	Scan
+		Select CurAperFactSinImp
+		Locate For alicuota = CurAperIva.alicuota
+		If Found()
+			Select CurAperIva
+			Replace importe With CurAperFactSinImp.importe
+		Endif
+	Endscan
+** Agrego Valor Iva del proveedor que no esta en la Empresa
+	Select Idb, idimp, alicuota, Sum(IVA)*-1 As IVA, Sum(importe)*-1 As importe ;
+		FROM curAper a ;
+		WHERE Not Exists(Select alicuota From curArtConcepto b ;
+		WHERE a.alicuota = b.alicuota And b.IdConcepto = 20 And b.FijoVar = 'F') ;
+		GROUP By a.alicuota ;
+		INTO Cursor CurValProv Readwrite
+
+*!* 28/08/2006 Si el proveedor tiene Iva 21% y la empresa no se agrega al valor proveedor
+	If Thisform.cambioimporte And lbIdImpProvIva
+		Select CurValProv
+		Locate For idimp = 2 && IVA 21%
+		If Found()
+			If Not Empty(lnIdImpProvDifIva)
+				Replace IVA With IVA - lnIdImpProvDifIva
+			Endif
+			If Not Empty(lnIdImpProvDifCFSI)
+				Replace importe With importe - lnIdImpProvDifCFSI
+			Endif
+		Else
+			goPresentador.Mensaje( "No existe un tipo de IVA adecuado " +  ;
+				"para asignar el ajuste por Importe al valor Proveedor.", MB_ICONEXCLAMATION, Informa )
+			Return .F.
+		Endif
+	Endif
+
+	If Not Empty(_Tally)
+		Select CurAperIva
+		Append From Dbf('CurValProv')
+	Endif
+
+** Verifico cuando poner en cero los importes
+	Select CurAperIva
+	Calculate Sum(IVA) For IVA > 0 To nTotIva
+	Calculate Sum(IVA) For IVA < 0 To nTotIvaNeg
+	Calculate Sum(importe) For importe > 0 To nTotFac
+	Calculate Sum(importe) For importe < 0 To nTotFacNeg
+
+	If Empty(Thisform.ivaajprov) And Thisform.cambioimporte AND NOT thisform.permitoajustariva
+		Select CurAperIva
+		Replace IVA With 0 For IVA > 0
+		Replace importe With 0 For importe > 0
+	Else
+*!* Si la diferencia es positiva se lleva a cero
+		If Abs(nTotIva) > Abs(nTotIvaNeg)
+			Select CurAperIva
+			Replace IVA With 0 All
+		Endif
+		If Abs(nTotFac) > Abs(nTotFacNeg)
+			Select CurAperIva
+			Replace importe With 0 All
+		Endif
+	Endif
+Else
+	If Used('CurAperIva')
+		Select CurAperIva
+		Delete All
+	Endif
+Endif
+*!*	ENDIF
+
+
+*!* 29/05/2007 Agregado por Leo para validar que el Iva a Debitar sea correcto respecto al Iva Facturado.
+
+Select Sum(ImporteDebitar) As Importe ; && Monto del Iva a Debitar
+From TotalConcepto ;
+Where IdConcepto = 20 And FijoVar = 'F';
+Into Cursor TotalIVADebito
+
+Select Sum(ImporteDebitar) As Importe ; && Monto del CFSI a Debitar
+From TotalConcepto ;
+Where IdConcepto = 10 And FijoVar = 'F';
+Into Cursor TotalCFSIDebito
+
+Select Alicuota ; && Para Obtener la alícuota del Iva
+From ImpItem ;
+Where IdImp = (Select Min(IdImp) From TraerTotalIva) ;
+Into Cursor AlicIVADebito
+
+If TotalCFSIDebito.Importe <> 0
+	If (TotalIVADebito.Importe / TotalCFSIDebito.Importe * 100) < (AlicIVADebito.Alicuota - lnDifAlicIva) or ;
+		(TotalIVADebito.Importe / TotalCFSIDebito.Importe * 100) > (AlicIVADebito.Alicuota + lnDifAlicIva)
+		*!* Mensaje de advertencia respecto a esta situación.
+		
+		USE in TotalIVADebito
+		USE in TotalCFSIDebito
+		USE in AlicIVADebito
+
+*!* 09/01/2008 Modificado por Leo para pasar el mensage de warning a invalidante.
+		
+		lcretwarning = goPresentador.Mensaje( "La alícuota del iva a debitar no coincide con la de los artículos", ;
+						MB_OK + MB_ICONSTOP + MB_DEF1, informa )
+		
+		RETURN .F.
+		
+*!*			If lcretwarning = 2 && Cancelar
+*!*				Return .F.	
+*!*			EndIf	
+	EndIf			
+EndIf
+
+*!* Fin 29/05/2007
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE cargardetallearticulos
+Local loRes
+
+* Generar un XML con los Id de los Articulos
+Select Distinct Id From FacProvArti Into Cursor Articulos
+
+loRes = Createobject("cRes")
+loRes.ReqFormats = "TS.ATT"
+loRes.AddCursor('Articulos')
+lcXml = loRes.Save()
+loRes.Reset()
+loRes = Null
+
+If Used("Articulos")
+	Use In Articulos
+Endif
+* Fin Generar XML
+
+Thisform.pxyArticulos.Invocar( Thisform.ResArticulos, "ListarCodProvXML"				,;
+	Thisform.CAB.ccboempresaregion1.Idempresa, Thisform.CAB.ccboempresaregion1.IdRegion	,;
+	Thisform.CAB.Idp, Thisform.CAB.Division, lcXml, "Articulos" )
+If Not Empty( Thisform.pxyArticulos.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyArticulos.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Thisform.pgfSolapa2.page1.grdArticulos.bind(Null)
+If Empty( Ajuste.IdMovAj )
+	Select distinct A.*, A.Cantidad As CantAjuste	,;
+		M.idarticulo						,;
+		M.referencia						,;
+		M.descripcion						,;
+		M.packaging							,;
+		M.TipoVariedad1						,;
+		M.Variedad1							,;
+		M.TipoVariedad2						,;
+		M.Variedad2							,;
+		M.Pesable							,;
+		M.idarticuloprov					,;
+		M.DescripProv						;
+		From FacProvArti A					;
+		Left outer Join MNAAtributoBusqueda M	;
+		ON A.Id = M.Id						;
+		into Cursor CurArticulos Readwrite
+Else
+	Select distinct A.*								,;
+		A.Cantidad + Iif(Isnull(B.Cantidad),0,B.Cantidad) As CantAjuste	,;
+		M.idarticulo						,;
+		M.referencia						,;
+		M.descripcion						,;
+		M.packaging							,;
+		M.TipoVariedad1						,;
+		M.Variedad1							,;
+		M.TipoVariedad2						,;
+		M.Variedad2							,;
+		M.Pesable							,;
+		M.idarticuloprov					;
+		From FacProvArti A					;
+		Left Join AjusteArti B				;
+		On A.Id = B.Id						;
+		And A.Scanning = B.Scanning			;
+		And A.Uxb = B.Uxb 					;
+		Inner Join MNAAtributoBusqueda M	;
+		ON A.Id = M.Id						;
+		into Cursor CurArticulos Readwrite
+Endif
+
+Thisform.pgfSolapa2.page1.grdArticulos.bind("CurArticulos")
+*!*	Thisform.pgfSolapa2.page1.grdArticulos.column1.SetFocus
+
+Select * From AjusteMotivos Into Cursor CurAjusteMotivos Readwrite
+
+*!*	Local loRes
+
+*!*	* Generar un XML con los Id de los Articulos
+*!*	Select distinct Id from TraerxArtVal into Cursor Articulos
+
+*!*	loRes = Createobject("cRes")
+*!*	loRes.ReqFormats = "TS.ATT"
+*!*	loRes.AddCursor('Articulos')
+*!*	lcXml = loRes.Save()
+*!*	loRes.Reset()
+*!*	loRes = null
+
+*!*	If Used("Articulos")
+*!*		USE In Articulos
+*!*	Endif
+*!*	* Fin Generar XML
+
+*!*	Thisform.pxyArticulos.Invocar( Thisform.ResArticulos, "ListarCodProvXML", ;
+*!*		Thisform.CAB.ccboempresaregion1.Idempresa, Thisform.CAB.ccboempresaregion1.IdRegion, ;
+*!*		Thisform.CAB.Idp, Thisform.CAB.Division, lcXml, "Articulos")
+*!*	If not Empty(ThisForm.pxyArticulos.Err.Value)
+*!*		ThisForm.Err.SetFrom( ThisForm.pxyArticulos.Err)
+*!*		ThisForm.ErrWarning()
+*!*		Return .f.
+*!*	EndIf
+
+*!*	Thisform.pgfSolapa.page1.grddetalle.bind(null)
+
+*!*	Select A.Id, A.Scanning, A.Uxb, A.Cantidad, ;
+*!*		B.IdArticulo, B.Referencia, B.Descripcion, B.Packaging, B.TipoVariedad1, B.Variedad1, B.TipoVariedad2, B.Variedad2, B.IdArticuloProv ;
+*!*	from TraerxArtVal A Inner Join MNAAtributoBusqueda B ON A.Id = B.Id Into Cursor PFArti
+
+*!*	Thisform.pgfSolapa.page1.grddetalle.bind("PFArti")
+
+
+ENDPROC
+PROCEDURE cmdaceptar.Click
+
+If !Thisform.AperturaIva()
+	Return .F.
+EndIf
+
+If !Thisform.ValidarDatos()
+	Return .f.
+Endif
+
+If !Thisform.LlenarCursores()
+	Return .F.
+EndIf
+
+If Thisform.TipoAjuste="C"
+	If !Thisform.ControlarTolerancia()
+		Return .F.
+	Endif
+EndIf
+
+*!* Modificado el 29/06/2005 para que siempre calcule la FhVto del BP
+*!* Modificado el 27/06/2005 por Leo por pedido de la Gerencia de Cuentas a Pagar
+*!* If (Thisform.accion = 'A') or (Thisform.accion = 'C' and FacProv.Estado = 'N')
+	&& Si entró por importe o esta pendiente de confirmación en cantidad
+	If not Thisform.cab.calcularfhvtoboleto()
+		Return .F.
+	Endif
+*!* EndIf
+
+If Thisform.Aceptar()
+	*-- Quito la marca de emitido del boleto
+	ThisForm.pxyCambiarEstadoImpreso.Invocar(,"CambiarEstadoEmitido",FacProv.Idb,Facprov.IdMovP,'N')
+
+	If !Empty(ThisForm.pxyCambiarEstadoImpreso.Err.Value)
+		If ThisForm.pxyCambiarEstadoImpreso.Err.Value <> 102
+			ThisForm.Err.SetFrom(ThisForm.pxyCambiarEstadoImpreso.Err)
+			Thisform.Errwarning()
+			Return .F.
+		EndIf
+	EndIf
+
+	ThisForm.LimpiarDatos()
+	Thisform.cmdmotivoscomerciales.Enabled= .F.
+	Thisform.habilitaingresofactura(.t.)
+	ThisForm.invocarnuevo()
+	Return .T.
+EndIf
+
+
+ENDPROC
+PROCEDURE cmdaceptar.enabled_assign
+LPARAMETERS vNewVal
+
+If vNewVal
+* Si quieren habilitar el boton, verificar que tenga permisos para eso
+	This.Enabled = thisform.PermiteGrabar
+Else
+	This.Enabled = vNewVal
+EndIf
+
+ENDPROC
+PROCEDURE cmdcancelar.Click
+If !Thisform.ajustadocantidad
+	If Thisform.Cancelar()
+		Thisform.LimpiarDatos()
+		Thisform.habilitaingresofactura(.T.)
+		Thisform.invocarnuevo()
+		Thisform.CAB.lblUsuario.Caption = Thisform.CAB.INVocarproxyusuariont( Ajuste.Responsable )
+		Thisform.CAB.lblFechaGen.Caption = Dtoc(Ajuste.FhGeneracion)
+		Thisform.cmdmotivoscomerciales.Enabled= .F.
+		Return .T.
+	Endif
+Else
+	Thisform.LimpiarDatos()
+	Thisform.habilitaingresofactura(.T.)
+	Thisform.invocarnuevo()
+	Thisform.CAB.lblUsuario.Caption = Thisform.CAB.INVocarproxyusuariont( Ajuste.Responsable )
+	Thisform.CAB.lblFechaGen.Caption = Dtoc(Ajuste.FhGeneracion)
+	Thisform.cmdmotivoscomerciales.Enabled= .F.
+	Return .T.
+Endif
+
+Return .F.
+
+
+ENDPROC
+PROCEDURE controlarcantidadesajustadas
+Local lncontCAj
+Local lContinua
+
+lContinua = .t.
+
+If !Used("CurArticulos")	
+	gopresentador.Mensaje("No se pudieron cargar los artículos",MB_OK+MB_ICONINFORMATION,INFORMA )
+	lContinua = .f.
+	Return .F.
+EndIf
+
+Select CurArticulos
+Count to lncontCAj
+
+If lncontCAj = 0
+	gopresentador.Mensaje("Debe haber al menos un artículo cargado",MB_OK+MB_ICONINFORMATION,INFORMA )
+	lContinua = .f.
+	Return .F.
+EndIf
+
+Select CantAjuste from CurArticulos Where CantAjuste <> 0 into cursor CurCantiAjustadas
+
+
+If Reccount("CurCantiAjustadas") = 0
+	goPresentador.Mensaje("Debe ingresar una cantidad a ajustar en los artículos",Mb_IconInformation,INFORMA)
+	ThisForm.PgfSolapa2.Page1.GrdArticulos.SetFocus()
+	lContinua = .f.
+Endif
+
+
+*--Aca tengo que llamar al Metodo de Sgl para que verifique contra la Oc si se puede o no
+*--Ajustar
+*--Creo los Xml que se necesita para poder controlar los ajustes
+
+Return lContinua
+
+
+ENDPROC
+PROCEDURE controlardiferenciasenajuste
+** Alejandro Valente 21/11/2006
+** Controlo las diferencias entre el IVA y el CFSI en el ajuste
+Local lContinua, lnTipoCompDet, lnTotalIva, lnTotalCFSI, llIvaMayorAlCosto, llIvaCero
+
+lContinua = .T.
+lnTipoCompDet = 0
+llIvaMayorAlCosto = .F.
+llIvaCero = .F.
+
+If Used('FacProv')
+	Select FacProv
+	lnTipoCompDet = FacProv.IdTipoCompDet
+Endif
+
+If Used('CurAperIva')
+	Select CurAperIva
+	** Controlo que el Iva Total no sea mayor al Costo Total siempre y cuando el tipo de Iva no sea exento (IdImp = 1) ;
+	** y el costo tenga valor
+	Calculate Sum(Iva) For IdImp <> 1 To lnTotalIva
+	Calculate Sum(Importe) To lnTotalCFSI
+	If Abs(lnTotalIva) >= Abs(lnTotalCFSI) And Not Empty(lnTotalCFSI)
+		lContinua = .F.
+		llIvaMayorAlCosto = .T.
+	Endif
+	** Para facturas que no son 'C' el Iva solo puede ser 0 si todos los artículos son exentos
+	If lnTotalIva = 0 And Not Inlist(lnTipoCompDet, TIPOCOMPDETBP_RFC, TIPOCOMPDETBP_FC, TIPOCOMPDETBP_TFC)
+		If Used('CurAlic')
+			Select CurAlic
+			Locate For Alicuota > 0
+			If Found()
+				llIvaCero = .T.
+				lContinua = .F.
+			Endif
+			Select CurAperIva
+		Endif
+	Endif
+
+	If lContinua = .T.
+		** Controlo que el Iva no sea mayor al Costo a nivel tipo de Iva siempre y cuando el tipo de Iva no sea exento (IdImp = 1) ;
+		** y el costo tenga valor
+		Scan For IdImp <> 1 And Not Empty(Importe)
+			If Abs(Iva) > Abs(Importe)
+				llIvaMayorAlCosto = .T.
+				lContinua = .F.
+				Exit
+			Endif
+			** Para facturas que no son 'C' el Iva no puede ser 0
+			If Not Inlist(lnTipoCompDet, TIPOCOMPDETBP_RFC, TIPOCOMPDETBP_FC, TIPOCOMPDETBP_TFC)
+				If Abs(Iva) = 0
+					If Used('CurAlic')
+						Select CurAlic
+						Locate For Alicuota > 0
+						If Found()
+							llIvaCero = .T.
+							lContinua = .F.
+							Exit
+						Endif
+						Select CurAperIva
+					Endif
+				Endif
+			Endif
+		Endscan
+	Endif
+
+	If llIvaMayorAlCosto
+		gopresentador.Mensaje("El Iva debe ser menor al costo",MB_OK+MB_ICONINFORMATION,Informa )
+	Endif
+	If llIvaCero
+		gopresentador.Mensaje("El Iva no puede ser 0",MB_OK+MB_ICONINFORMATION,Informa )
+	Endif
+
+Endif
+
+*!* Leo
+*!* 07/07/2008
+*!* Se controla que el importe en valores absolutos de la Nota x Ajuste no sea menor al indicado por parametro
+IF lContinua = .T.
+	lContinua = Thisform.controlartotalndxajuste ()
+ENDIF
+
+Return lContinua
+
+
+ENDPROC
+PROCEDURE controlardiferenciasiva
+Local lContinua
+** A. Valente 02/05/2006. Controlo diferencias entre el Iva del Proveedor
+** y el de los artículos
+lContinua = .t.
+
+IF Thisform.DiferenciasIva
+	goPresentador.Mensaje( "El Iva de los artículos no coincide con el informado por el Proveedor.", MB_ICONEXCLAMATION, informa )
+	lContinua = .f.
+ENDIF
+Return lContinua
+
+ENDPROC
+PROCEDURE controlarmotivos
+Local lContinua
+
+lContinua = .t.
+
+If Reccount("CurAjusteMotivos") = 0
+	gopresentador.Mensaje("Debe seleccionar al menos un motivo comercial",MB_OK+MB_ICONINFORMATION,INFORMA )
+	lContinua = .f.
+EndIf
+Return lContinua
+
+ENDPROC
+PROCEDURE controlartolerancia
+Local loRes, LcXmlArti ,LcXmlPartes ,lnsigno
+
+If Used('FacProvPr')
+	Create Cursor ArtiAjuste(id I, scanning C(20) , uxb I , cantidad I , signo I , idb I)
+
+	Select idbPr as idb , idmovpr as idmov  From FacProvPr Into Cursor Partes Readwrite
+		
+
+	Select AjusteSug
+	Scan
+		
+		lnSigno = Iif(cantidadSug < 0 , -1, 1)
+		
+		Insert Into ArtiAjuste(id,scanning,uxb,cantidad,signo,idb );
+		Values (AjusteSug.Id,AjusteSug.Scanning,AjusteSug.Uxb,AjusteSug.CantidadSug,lnSigno, AjusteSug.idb)
+	
+	Endscan
+	
+
+	loRes = Createobject( "cRes" )
+	loRes.SetReqFormats( "TS.ATT" )
+
+	loRes.AddCursor( "ArtiAjuste" )
+	LcXmlArti = loRes.Save()
+	loRes.Reset()
+
+	loRes.AddCursor("Partes")
+	LcXmlPartes = loRes.save()
+	loRes = Null
+	Use In Partes
+	Use In ArtiAjuste
+
+	Thisform.PxyTolerancia.invocar( ,'ValidarAjusteParteSug' ,LcXmlArti ,LcXmlPartes )
+	If Thisform.PxyTolerancia.err.Value # 0
+		Thisform.err.SetFrom (Thisform.PxyTolerancia.err)
+		Thisform.errwarning ()
+		Return .F.
+	Endif	
+
+
+Endif
+
+
+ENDPROC
+PROCEDURE controlartotalndxajuste
+LOCAL liImporteNDxAjuste, lbConf
+
+*!* Leo
+*!* 07/07/2008
+*!* Se controla que el importe en valores absolutos de la Nota x Ajuste no sea menor al indicado por parametro
+Thisform.pxyParametrosImp.Invocar(this.resParametrosImp, "Leer", 14 ) && Minimo importe Notas x Ajuste
+If Not Empty(Thisform.pxyParametrosImp.err.Value)
+		Thisform.err.setfrom( Thisform.pxyParametrosImp.err)
+		Thisform.errwarning("Error al obtener el valor para el parámetro 14", Thisform.pxyParametrosImp.err)
+		Return .F.
+ELSE
+	IF EMPTY(ParametrosImp.Valor)
+		gopresentador.Mensaje("No se encuentra cargado el parámetro correspondiente al mínimo importe para ND x Ajuste.",MB_OK+MB_ICONSTOP,Informa )		
+		RETURN .F.
+	ELSE
+		liImporteNDxAjuste = Val(ParametrosImp.Valor)
+	ENDIF
+EndIf
+
+IF USED("TotalConcepto")
+	SELECT ImporteDebitar FROM TotalConcepto WHERE IdConcepto = 50 INTO CURSOR TotalNDxAjuste
+	
+	IF ABS(TotalNDxAjuste.ImporteDebitar) <> 0.00 AND ABS(TotalNDxAjuste.ImporteDebitar) < liImporteNDxAjuste
+
+		lbConf = goPresentador.Mensaje("¿Confirma que desea generar una Nota de Debito menor a $" + ;
+											ALLTRIM(ParametrosImp.Valor) + "?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)=6
+		
+		IF NOT lbConf
+			RETURN .F.
+		ENDIF		
+	ENDIF
+ENDIF
+
+RETURN .T.
+
+
+ENDPROC
+PROCEDURE generarxmlartigrd
+Local lcXml
+
+Select Id, Scanning, UxB ;
+from CurArticulos ;
+Into Cursor ArtiGrd
+
+loRes = Createobject( "cRes" )
+loRes.SetReqFormats( "TS.ATT" )
+loRes.AddCursor( "ArtiGrd" )
+lcXml = loRes.Save()
+loRes.Reset()
+loRes = Null
+
+If Used("ArtiGrd")
+	USE in ArtiGrd
+EndIf
+
+Return lcXml
+
+
+ENDPROC
+PROCEDURE habilitaingresofactura
+Lparameters lEnabled
+
+If thisform.Accion <> "C"
+	ThisForm.Cmdmotivoscomerciales.Enabled = !lEnabled
+EndIf
+
+ENDPROC
+PROCEDURE habilitarajustecantidad
+Lparameters lEnabled
+
+ThisForm.cmdAceptar.Enabled = lEnabled
+ThisForm.PgfSolapa2.Page1.GrdArticulos.Column12.ReadOnly = !lEnabled
+
+
+ENDPROC
+PROCEDURE ingresar_cantidad
+*-------------------------------------------------------------------
+* Validar el ingreso de cantidades.
+*-------------------------------------------------------------------
+Lparameters toText
+Local lnCantidad, lnId, lcScanning, lnUxb, lnsuma, lnCantAj, lcAliasGRD
+If toText.Value <> Val(toText.Tag)
+	If Not ( toText.Value >= 0)
+		goPresentador.Mensaje("La cantidad ingresada debe ser positiva", MB_OK+MB_ICONINFORMATION,Informa )
+		toText.Value = Val(toText.Tag)
+	Else
+		lnId			= Evaluate(Thisform.pgfSolapa2.page1.grdArticulos.RecordSource + ".Id")
+		lcScanning		= Evaluate(Thisform.pgfSolapa2.page1.grdArticulos.RecordSource + ".Scanning")
+		lnUxb			= Evaluate(Thisform.pgfSolapa2.page1.grdArticulos.RecordSource + ".Uxb")
+		lnCantidad 		= Evaluate(Thisform.pgfSolapa2.page1.grdArticulos.RecordSource + ".Cantidad")
+		lnCantAj		= toText.Value - lnCantidad
+		lcAliasGRD		= Thisform.pgfSolapa2.page1.grdArticulos.RecordSource
+
+		If Thisform.CAB.PD = "S"						And ;
+				Not Empty( lnUxb )						And ;
+				Not Empty( Mod( toText.Value, lnUxb ) )	And ;
+				Evaluate( lcAliasGRD + ".Pesable" ) <> "S"
+			goPresentador.Mensaje( MALCALCULOXPD, MB_OK + MB_IconExclamation, Informa )
+			toText.Value = Val(toText.Tag)
+			Return .F.
+		Endif
+
+		Update ArtConcepto Set Ajuste = Round(Importe * lnCantAj / lnCantidad, 2) ;
+			Where Id = lnId And Scanning = lcScanning And UxB = lnUxb And Unitario = 'N'
+
+		Select TotalConcepto
+		Scan
+			Select ArtConcepto
+			Sum Ajuste For IdConcepto = TotalConcepto.IdConcepto And ;
+				FijoVar = TotalConcepto.FijoVar To lnsuma
+			Select TotalConcepto
+			Replace ImporteAjustar With lnsuma
+		Endscan
+
+		Thisform.pgfSolapa2.page1.Cgrdtotalconceptoajuste1.calculardiferencias(.T.)
+
+		toText.Tag = Str(toText.Value,10,3)
+	Endif
+
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE iniciarajusteimportevalorprov
+Local lcEstado, lnReg, lcAcceder
+
+*!* 23/08/2006 Se permite ajustar por importe el valor Proveedor para facturas que aún no hayan sido ajustadas
+*!* por cantidad o que el ajuste por cantidad este pendiente de aceptación
+
+If Used ('FacProv')
+	lcEstado = FacProv.Estado
+	lnreg = FacProv.IdRegion
+EndIf
+
+Thisform.cfsiajprov = 0
+Thisform.ivaajprov = 0
+Thisform.totalajprov = 0
+If Used ('TotalConcepto')
+	*!* CFSI
+	Calculate sum(ImporteDebitar) For IdConcepto = 10 And FijoVar = 'F' to Thisform.cfsiajprov in TotalConcepto
+	*!* IVA
+	Calculate sum(ImporteDebitar) For IdConcepto = 20 And FijoVar = 'F' to Thisform.ivaajprov in TotalConcepto
+	*!* Total
+	Calculate sum(ImporteDebitar) For IdConcepto = 50 And FijoVar = 'F' to Thisform.totalajprov in TotalConcepto
+EndIf
+
+If Used ('CurArticulos')
+	*!* Articulos
+	Calculate cnt() to Thisform.cantajprov in CurArticulos
+	GO TOP IN curArticulos
+EndIf
+
+*!* Propiedad para saber si se han tocado alguno de los importes
+thisform.cambioimporte = .F.
+
+*!* Creo una tabla con los datos que se utilizan como base para la apertura de iva en caso que cambien los importes
+SELECT * ;
+FROM artconcepto ;
+Into Cursor AuxArtConcepto
+
+lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOpReg' ,"Fac_FacAjuste_AltaTotal" , lnReg)
+If Thisform.pxyacceso.err.Value # 0
+	Thisform.err.SetNew(,"No pudo verificar acceso para el Ajuste por Totales")
+	Thisform.errwarning ()
+	Return .F.
+EndIf
+
+If (lcEstado = ESTADO_BP_PENDIENTECONF or lcEstado = ESTADO_BP_PENDIENTEAJUSTE) and lcAcceder = 'S'
+	With Thisform.pgfSolapa2.page1.CgrdTotalConceptoAjuste1.Cgrid1
+		.Column5.Text1.Enabled = .T.
+		.Column5.Text1.Style = 0
+		.Column5.Text1.ReadOnly = .F.
+		.Column5.ReadOnly = .F.
+		.Column5.Enabled=.T.
+	EndWith
+Else
+	With Thisform.pgfSolapa2.page1.CgrdTotalConceptoAjuste1.Cgrid1
+		.Column5.Text1.Enabled = .F.
+		.Column5.Text1.Style = 1
+		.Column5.Text1.ReadOnly = .T.
+		.Column5.ReadOnly = .T.
+		.Column5.Enabled=.F.
+	EndWith
+EndIf
+
+
+ENDPROC
+PROCEDURE invocarajusteanterior
+Parameters lnIdb, lnIdMov
+
+Local lnIdbAj,lnIdMovAj
+
+If Not Thisform.invocarproxyleerxfac(lnIdb, lnIdMov)
+	Return .F.
+Endif
+
+Select dFacAjuste
+lnIdbAj		= dFacAjuste.Idb
+lnIdMovAj	= dFacAjuste.IdMovAj
+
+Thisform.pxyEntidad.Invocar( Thisform.ResEntidad, "LeerCompleto", lnIdbAj, lnIdMovAj)
+If !Empty(Thisform.pxyEntidad.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyEntidad.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyEntidad.Err)
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyfactura
+Parameters lnIdb, lnIdMov
+Thisform.pxyFacProv.Invocar( Thisform.resFacProv, 'LeerCompleto', lnIdb , lnIdMov  )
+If Not Empty(Thisform.pxyFacProv.Err.Value)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyFacProv.Err)
+	Return .F.
+Endif
+
+If Reccount("FacProv") = 0
+	goPresentador.Mensaje("Boleto de Pago Inexistente",Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+
+
+Thisform.Validaraccion()
+
+*-------------------------------------------------------------------------------
+*-------------------------------------------------------------------------------
+*-------------------------------------------------------------------------------
+Return Thisform.Accion_A_Seguir( lnIdb, lnIdMov )
+*-------------------------------------------------------------------------------
+*-------------------------------------------------------------------------------
+*-------------------------------------------------------------------------------
+
+ENDPROC
+PROCEDURE invocarproxyimpuestos
+Thisform.pxyImpItem.invocar(Thisform.resImpItem,"ListarxPais", GoApp.IdPais)
+If Not Empty(Thisform.pxyImpItem.err.Value)
+	Thisform.err.setfrom( Thisform.pxyImpItem.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyImpItem.err)
+	Return .F.
+EndIf
+
+*-- Se Selecciona solo IVA Compras
+Select * From ImpItem Where IdImpTipo = 1 into Cursor ImpItem readwrite
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarproxyleerxfac
+Parameters lnIdb, lnIdMov
+
+Thisform.pxyAjuste.Invocar( Thisform.ResAjuste, "LeerXFac", lnIdb, lnIdMov )
+If Not Empty(Thisform.pxyAjuste.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyAjuste.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyAjuste.Err)
+	Return .F.
+Endif
+
+If Reccount("dFacAjuste") <> 1
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyrangosbp
+Local lnIdEmpresa, lnCount
+
+lnIdEmpresa = FacProv.IdEmpresa
+
+If Not Empty (lnIdEmpresa)
+	Thisform.pxyRangosBP.invocar(Thisform.resRangosBP,"LeerRangosBP", lnIdEmpresa)
+	If Not Empty(Thisform.pxyRangosBP.err.Value)
+		Thisform.err.setfrom( Thisform.pxyRangosBP.err)
+		Thisform.errwarning("Fallo de invocación", Thisform.pxyRangosBP.err)
+		Return .F.
+	EndIf
+
+	Select RangosBP
+	Count to lnCount
+	
+	If lnCount = 0
+		goPresentador.Mensaje( "No se encuentra la tolerancia en el boleto de pago para la empresa.", MB_ICONEXCLAMATION, informa )
+		Return .F.
+	EndIf
+Else
+	goPresentador.Mensaje( "No se encuentra la empresa para obtener la tolerancia en el boleto de pago.", MB_ICONEXCLAMATION, informa )
+	Return .F.
+EndIf
+
+Return .T.
+
+
+
+
+
+
+
+
+
+ENDPROC
+PROCEDURE invocarproxytipocompdet
+If Not Used("TipoCompDetFacSgl")
+	ThisForm.pxyTipoCompDetFac.Invocar(ThisForm.ResTipoCompDetFac, 'ListarFacSgl')
+	If !Empty(Thisform.pxyTipoCompDetFac.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyTipoCompDetFac.Err)
+		Thisform.ErrWarning("Fallo de invocación", Thisform.pxyTipoCompDetFac.Err)
+		Return .F.
+	EndIf
+
+	Select TipoCompDetFacSgl
+	Index On tcdsgl tag TCDSGL
+	Index On tcdfac tag TCDFAC
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE invocarusuariologeado
+Local lcApeyNom
+lcApeyNom = thisform.pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(thisform.pxyAcceso.Err.Value)
+	thisform.Err.SetFrom(thisform.pxyAcceso.Err)
+	thisform.errwarning()
+	Return .F.
+Endif
+Return lcApeyNom
+ENDPROC
+PROCEDURE limpiar
+*!*	Deshabilita botón Aceptar
+Thisform.cmdAceptar.Enabled= .F.
+
+*!*	Restaurar el valor original de TipoAjuste
+Thisform.TipoAjuste = Thisform.TipoAjusteOrig
+
+* Limpiar los Cursores
+
+Thisform.pgfSolapa2.page1.grdArticulos.Bind(Null)
+If Used("CurArticulos")
+	Use In CurArticulos
+Endif
+
+*!*	If Used("CurArticulos")
+*!*		Use In CurArticulos
+*!*	Endif
+
+This.pgfSolapa2.page1.cgrdarticoncepto1.limpiarcursores()
+This.pgfSolapa2.page1.cgrdtotalconceptoajuste1.limpiarcursores()
+This.CAB.limpiarcursores()
+Thisform.pgfSolapa2.page1.cbuscarproducto.txtProducto.Enabled = .F.
+
+Thisform.resfacprov.Reset
+If Used("FACProv")
+	Use In FACProv
+Endif
+If Used("FACProvPR")
+	Use In FACProvPR
+Endif
+If Used("FACProvArti")
+	Use In FACProvArti
+Endif
+If Used("TraerTotalVal")
+	Use In TraerTotalVal
+Endif
+If Used("TraerTotalValVar")
+	Use In TraerTotalValVar
+Endif
+If Used("TraerxArtVal")
+	Use In TraerxArtVal
+Endif
+If Used("TraerxArtValVar")
+	Use In TraerxArtValVar
+Endif
+If Used("FACProvTotalProvFijo")
+	Use In FACProvTotalProvFijo
+Endif
+If Used("FACProvTotalProvVar")
+	Use In FACProvTotalProvVar
+Endif
+
+
+
+If Not Thisform.CAB.iniciarcabecera("A","AJU")
+	Return .F.
+Endif
+
+
+
+
+
+Thisform.LblTipoComprobante.Caption =""
+Thisform.LblNroComprobante.Caption  =""
+Thisform.lblfhGener.Caption 	=""
+Thisform.LblFHVto.Caption 			=""
+Thisform.lbldescfhimp.Caption = ""
+Thisform.lblmensfhimp.Visible = .F.
+Thisform.AjustadoCantidad = .F.
+
+*ThisForm.PgfSolapa2.Page1.GrdArticulos.RecordSource =""
+*ThisForm.pgfSolapa.Page1.grddetalle.RecordSource =""
+
+Thisform.Scanning1.Blanquear()
+Thisform.Scanning1.Habilitar(.T.)
+
+
+ENDPROC
+PROCEDURE limpiardatos
+*!*	Deshabilita botón Aceptar
+Thisform.cmdAceptar.Enabled= .F.
+
+*!*	Hace visible la grilla de Valorización de los artículos
+Thisform.pgfSolapa2.page1.cgrdarticoncepto1.Visible = .T.
+Thisform.pgfSolapa2.page1.cbuscarproducto.Visible = .T.
+Thisform.pgfSolapa2.page1.grdArticulos.column14.Visible = .T.
+Thisform.pgfSolapa2.page1.cshape1.Visible = .T.
+Thisform.pgfSolapa2.page1.clblCaptionCShape1.Visible = .T.
+
+*!*	Restaurar el valor original de TipoAjuste
+Thisform.TipoAjuste = Thisform.TipoAjusteOrig
+
+** 02/08/2006 Alejandro Valente
+** Restaura el valor de la prop. que indica si hay diferencias en el IVA
+Thisform.Diferenciasiva = .F.
+
+** Restaura el valor de la prop. que indica si hay Nota de Débito en el ajuste
+Thisform.HayDebito = .F.
+
+* Limpiar los Cursores
+
+Thisform.pgfSolapa2.page1.grdArticulos.Bind(Null)
+If Used("CurArticulos")
+	Use In CurArticulos
+Endif
+
+*!*	If Used("CurArticulos")
+*!*		Use In CurArticulos
+*!*	Endif
+
+This.pgfSolapa2.page1.cgrdarticoncepto1.limpiarcursores()
+This.pgfSolapa2.page1.cgrdtotalconceptoajuste1.limpiarcursores()
+This.CAB.limpiarcursores()
+Thisform.pgfSolapa2.page1.cbuscarproducto.txtProducto.Enabled = .F.
+
+Thisform.resfacprov.Reset
+If Used("FACProv")
+	Use In FACProv
+Endif
+If Used("FACProvPR")
+	Use In FACProvPR
+Endif
+If Used("FACProvArti")
+	Use In FACProvArti
+Endif
+If Used("TraerTotalVal")
+	Use In TraerTotalVal
+Endif
+If Used("TraerTotalValVar")
+	Use In TraerTotalValVar
+Endif
+If Used("TraerxArtVal")
+	Use In TraerxArtVal
+Endif
+If Used("TraerxArtValVar")
+	Use In TraerxArtValVar
+Endif
+If Used("FACProvTotalProvFijo")
+	Use In FACProvTotalProvFijo
+Endif
+If Used("FACProvTotalProvVar")
+	Use In FACProvTotalProvVar
+Endif
+If Used("curAper")
+	USE IN curAper
+EndIf
+If Used("CURALIC")
+	USE IN CURALIC
+EndIf
+If Used("curArtConcepto")
+	USE IN curArtConcepto
+EndIf
+If Used("CurAperIva")
+	USE IN CurAperIva
+EndIf
+If Used("CurAperFactSinImp")
+	USE IN CurAperFactSinImp
+EndIf
+If Used("CurDiferenciasIva")
+	USE IN CurDiferenciasIva
+EndIf
+If Used("CurTotIva")
+	USE IN CurTotIva
+EndIf
+If Used("CurTotImporte")
+	USE IN CurTotImporte
+EndIf
+If Used("CurValProv")
+	USE IN CurValProv
+EndIf
+
+If Used ("AuxArtConcepto")
+	USE in AuxArtConcepto
+EndIf
+
+If Used ("AuxIdImpProvIva")
+	USE in AuxIdImpProvIva
+EndIf
+
+If Not Thisform.CAB.iniciarcabecera("A","AJU")
+	Return .F.
+Endif
+
+** 18/05/2006 A. Valente: se comenta ya se setea ReadOnly según el tipo de
+** Ajuste en el método ValidarPorTipoAjuste
+*!*	With Thisform.pgfSolapa2.page1.cgrdtotalconceptoajuste1.cGrid1
+*!*		.Column3.Text1.Enabled = .T.
+*!*		.Column5.Text1.Enabled = .T.
+*!*		.Column3.Text1.Style = 0
+*!*		.Column5.Text1.Style = 0
+*!*		.Column3.Text1.ReadOnly = .F.
+*!*		.Column5.Text1.ReadOnly = .F.
+*!*		.Column3.ReadOnly = .F.
+*!*		.Column5.ReadOnly = .F.
+*!*		.Column3.Enabled=.T.
+*!*		.Column5.Enabled=.T.
+*!*	ENDWITH
+
+
+Thisform.LblTipoComprobante.Caption =""
+Thisform.LblNroComprobante.Caption  =""
+Thisform.lblfhGener.Caption 	=""
+Thisform.LblFHVto.Caption 			=""
+Thisform.lbldescfhimp.Caption = ""
+Thisform.lblmensfhimp.Visible = .F.
+Thisform.AjustadoCantidad = .F.
+
+*ThisForm.PgfSolapa2.Page1.GrdArticulos.RecordSource =""
+*ThisForm.pgfSolapa.Page1.grddetalle.RecordSource =""
+
+*** EM
+Thisform.Cmdagregararticulos.Visible = .F.
+Thisform.Cmdagregararticulos.Enabled = .F.
+*** EM
+
+Thisform.Scanning1.Blanquear()
+Thisform.Scanning1.Habilitar(.T.)
+Thisform.Scanning1.Setearfoco()
+Thisform.PermitoAjustarIva = .f.
+ENDPROC
+PROCEDURE llamarmotcomerciales
+Local lcComando
+
+If Thisform.Accion = "C"
+	lcComando = "Do Form Forms\motcomerciales With 'C'"
+Else
+	lcComando = "Do Form Forms\motcomerciales With 'A'"
+EndIf
+
+If Thisform.AjustadoCantidad Or ( FacProv.Estado = "M" )
+	lcComando = lcComando + ",.T."
+Endif
+
+goPresentador.EjecutarFormulario( lcComando, Thisform, .T. )
+
+ENDPROC
+PROCEDURE llamarseleccionarticulos
+Lparameters lcXmlArtiGrd
+Private tcXmlArtiGrd
+Local lcComando
+
+* Lista de Parámetros: tcAccionConDerechos, tlSeleccionIndividual, tnIdEmpresa, tnIdRegion, tcXmlArtiGrd, tnIdP, tnIdDivision, tcSubModulo
+* tnIdOC, tnIdTipoOC
+
+tcXmlArtiGrd = lcXmlArtiGrd
+
+lcComando = "Do Form Forms\SelecArtiAjuste"
+lcComando = lcComando + " With 'FAC_Consulta', .F., FacProv.IdEmpresa, FacProv.IdRegion, tcXmlArtiGrd, FacProv.Idp, FacProv.Division, ''"
+lcComando = lcComando + ", OCCabe.IdOC, OCCabe.IdTipoOC"
+
+goPresentador.EjecutarFormulario( lcComando, Thisform, .T. )
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE llenarcursores
+If Thisform.TipoAjusteOrig = "C"
+	*!*	Si no se modificaron datos en la grilla de Cantidades, forzar
+	*!*	el guardado como Tipo de Ajute por Totales.
+	Local lcAlias, llForzarT
+	Local lncontCA
+	
+	lcAlias = ( Thisform.pgfSolapa2.page1.grdArticulos.RecordSource )
+
+	If !Used(lcAlias)
+		gopresentador.Mensaje("No se pudieron cargar los artículos",MB_OK+MB_ICONINFORMATION,INFORMA )
+		Return .F.
+	EndIf
+
+	Select &lcAlias
+	Count to lncontCA
+	
+	If lncontCA = 0
+		gopresentador.Mensaje("Debe haber al menos un artículo cargado",MB_OK+MB_ICONINFORMATION,INFORMA )
+		Return .F.
+	EndIf
+	
+	*!*	De modo predeterminado, se asume que el usuario no modifico ninguna cantidad.
+	llForzarT = .T.
+
+	Select ( lcAlias )
+	Scan
+	*!*		Si el usuario modifico alguna cantidad, salir del loop y no
+	*!*		forzar el cambio de tipo de ajuste.
+		If Evaluate( lcAlias + ".Cantidad" ) <> Evaluate( lcAlias + ".CantAjuste" )
+			llForzarT = .F.
+			Exit
+		Endif
+	EndScan
+	
+	Goto Top In ( lcAlias )
+	If llForzarT
+		Thisform.TipoAjuste = "T"
+	Endif
+Endif
+
+Select Ajuste
+Replace Idb 			With FacProv.Idb
+Replace IdbFactProv 	With FacProv.Idb
+Replace IdMovFactProv 	With FacProv.idmovP
+Replace FhImpContable 	With Thisform.CAB.cfechaImp.txtdate.Value
+Replace IdEmpresa 		With FacProv.IdEmpresa
+Replace IdRegion 		With FacProv.IdRegion
+Replace Idp 			With FacProv.Idp
+Replace Division 		With FacProv.Division
+Replace TS				With FacProv.TS
+
+Thisform.pgfSolapa2.page1.cgrdtotalconceptoajuste1.completarcursores()
+
+If Thisform.TipoAjuste = "C"
+	Local lncontCAj
+	*-------------------------------------------------------------------------
+	* Ale / 16-08-2002
+	*-------------------------------------------------------------------------
+	* Si al presionar Aceptar el BIZ devolvia un error los cursores
+	* AjusteSug se había poblado, al Aceptar nuevamente
+	* se volvia a poblar y mostraba el error de DUPLICATE KEY,
+	*-INICIO------------------------------------------------------------------
+	If CursorGetProp("Buffering","AjusteSug") > 0
+		Delete All In AjusteSug
+		=Tableupdate(0,.T.,"AjusteSug")
+	Else
+		Zap in AjusteSug
+	EndIf
+	*-FINAL-------------------------------------------------------------------
+
+	If !Used("CurArticulos")	
+		gopresentador.Mensaje("No se pudieron cargar los artículos",MB_OK+MB_ICONINFORMATION,INFORMA )
+		Return .F.
+	EndIf
+
+	Select CurArticulos
+	Count to lncontCAj
+	
+	If lncontCAj = 0
+		gopresentador.Mensaje("Debe haber al menos un artículo cargado",MB_OK+MB_ICONINFORMATION,INFORMA )
+		Return .F.
+	EndIf
+
+	*-INICIO------------------------------------------------------------------
+	If CursorGetProp("Buffering","AjusteArtiFijo") > 0
+		Delete All In ("AjusteArtiFijo")
+		=Tableupdate(0,.T.,"AjusteArtiFijo")
+	Else
+		Zap in ("AjusteArtiFijo")
+	EndIf
+	If CursorGetProp("Buffering","AjusteArtiVar") > 0
+		Delete All In ("AjusteArtiVar")
+		=Tableupdate(0,.T.,"AjusteArtiVar")
+	Else
+		Zap in ("AjusteArtiVar")
+	EndIf
+	*-FINAL-------------------------------------------------------------------
+
+	Select CurArticulos
+	Scan For Abs(CantAjuste - Cantidad) > 0
+		Select AjusteSug
+		Append Blank
+		Replace Idb 			With Ajuste.Idb
+		Replace IdbAj			With Ajuste.Idb
+		Replace FhGeneracion	With Ajuste.FhGeneracion
+		Replace Responsable		With Ajuste.Responsable
+		Replace CantidadSug		With CurArticulos.CantAjuste - CurArticulos.Cantidad
+		Replace Id				With CurArticulos.Id
+		Replace Scanning		With CurArticulos.Scanning
+		Replace UxB				With CurArticulos.UxB
+		*	Replace IdMotivo			With 0
+
+		Thisform.pgfSolapa2.page1.cgrdarticoncepto1.completarcursores( ;
+			CurArticulos.Id, CurArticulos.Scanning, CurArticulos.UxB, ;
+			CurArticulos.CantAjuste - CurArticulos.Cantidad )
+	EndScan
+
+	Select AjusteSug
+	Locate for Abs(CantidadSug) < 0.001
+	If Found()	
+		gopresentador.Mensaje("No es posible realizar ajustes menores a 0,001",MB_OK+MB_ICONEXCLAMATION,INFORMA )
+		Return .F.
+	EndIf
+Endif
+
+Select CurAjusteMotivos
+Go Top
+Scan
+	Select AjusteMotivos
+	Locate for IdMotivoCom = CurAjusteMotivos.IdMotivoCom
+	If Not Found()
+		Insert Into AjusteMotivos(Idb,idMotivoCom);
+			Values(FacProv.Idb,CurAjusteMotivos.idMotivoCom)
+	EndIf
+Endscan
+If Thisform.TipoAjuste = "T"
+	** A.Valente. 27/04/2006 Lleno el cursor de apertura de Iva solo cuando es Ajuste Final
+	** o si el usuario no cambia cantidades
+	IF Used('CurAperIva')
+		Select AjusteTotProvIva
+		Delete ALL
+		Append From DBF('CurAperIva')
+	ENDIF
+ENDIF
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE modoconsulta
+*-------------------------------------------------------------------
+* Colocar a las grillas y a otros objetos como deshabilitados o
+* como ReadOnly.
+*-------------------------------------------------------------------
+Local llConsulta, llMotEnabl
+With Thisform
+	llConsulta	= (.Accion = "C")
+				
+
+	If .TipoAjuste = "C"
+*!*		En el ajuste por cantidades
+*!*		impedir que la columna "Cant.Real" tome el foco
+		With .pgfSolapa2.page1.grdArticulos.Column12
+			.Text1.Style = Iif( llConsulta, 1, 0 )
+			.Text2.Style = Iif( llConsulta, 1, 0 )
+		Endwith
+	Else
+*!*			*-- Hay que habilitar escritura en la grilla para Estado "N" por importe
+*!*			If FacProv.Estado = "N"
+*!*				llConsulta	= .F.
+*!*			EndIf
+*!*		En el ajuste por Totales
+*!*		impedir que las columnas "Imp. a ajustar" e "Imp. a debitar" tomen foco
+		With .pgfSolapa2.page1.CgrdTotalConceptoAjuste1.cGrid1
+			.Column3.Text1.Style = Iif( llConsulta, 1, 0 )
+			.Column5.Text1.Style = Iif( llConsulta, 1, 0 )
+		Endwith
+	Endif
+
+	If llConsulta
+		.CAB.Enabled					= .F.
+		.cmdMotivosComerciales.Enabled	= .T. &&( Reccount( "MotivoCom" ) > 0 )
+		.cmdAceptar.Enabled				= .F.
+
+*!*		Si en un ajuste por Cantidad/ Importe, se ingresa un boleto que esta
+*!*		Pendiente de aprobacion, se muestra en modo consulta y se
+*!*		habilita el boton Aceptar.
+
+*!*				( Thisform.TipoAjusteOrig = "C")	And	;
+
+		If	( FacProv.Estado = "N" )			And	;
+			llConsulta
+			.cmdAceptar.Enabled			= .T.
+
+*!*			En un ajuste por cantidad no se puede cambiar datos, pero se
+*!*			cambia la propiedad "Thisform.TipoAjuste" para que al grabar
+*!*			el BIZ sepa que es lo que tiene que hacer.
+			.TipoAjuste = "T"
+		EndIf
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE obtenertipocompdetsgl
+Parameters tnIdTipoCompDetFAC as Integer
+
+Local lcAlias, lnTipoCompDetSGL
+
+lcAlias = Alias()
+Select TipoCompDetFacSGL
+Set Order To TCDFAC
+Seek tnIdTipoCompDetFAC
+If Found()
+	lnTipoCompDetSGL = tcdsgl
+else
+	lnTipoCompDetSGL = 0
+EndIf
+
+If Used(lcAlias)	
+	Select &lcAlias
+Endif	
+
+Return lnTipoCompDetSGL
+
+
+ENDPROC
+PROCEDURE traerfactura
+Parameters lnIdb, lnIdMov
+
+Local lnIdEmprsa, lnIdRegion, lnIdOc, lnNroTropita
+
+lnIdEmpresa = FacProv.IdEmpresa
+lnIdRegion  = FacProv.IdRegion
+lnIdOc 		= FacProv.idoc
+lnNroTropita= FacProv.NroTropita
+*--Diego 24/08/2005 ! Se modificó porque si da error el SP seguía ejecutando y al llegar a "If InList(OCCabe.IdTipoOc..." daba error porque no existe dicho cursor.
+If !Thisform.CAB.cargardatosleer(lnIdEmpresa, lnIdRegion, lnIdb, lnIdOc, lnNroTropita)
+	Return .F.
+Endif
+
+*!*	Mostrar el mensaje solo para ajustes por cantidad
+If Thisform.TipoAjuste == "C"
+	** Comentado 20/04/06 A.V. El BP se puede ajustar aunque tenga OC de Faena asociado
+	*!*		If Inlist( OCCabe.IdTipoOC, TIPOOC_PROVEEDOR, TIPOOC_HACIENDA )
+	*!*			goPresentador.Mensaje( "El Boleto de Pago ingresado no puede ajustarse ";
+	*!*				+ "por cantidad porque se encuentra asociado a una OC de Faena"		,;
+	*!*				MB_ICONEXCLAMATION, Informa )
+	*!*			Return .F.
+	*!*		Endif
+
+	*!*	Si es una OC de migracion, no se puede ajustar por Cantidad
+	If lnIdOc < 0
+		goPresentador.Mensaje( "No se pueden ajustar por cantidad Partes "	;
+			+ "de Recepción de la migración", MB_ICONEXCLAMATION, Informa )
+
+		*!* 10/09/2002 Esto es por la diferencia de la estructura de OCCabe de la migración con la actual
+		If Thisform.CAB.txtNroOC.Value < 1 Then
+			If Used('OCCabe')
+				Use In OCCabe
+				Thisform.resOCCabe.Reset
+			Endif
+		Endif
+		Thisform.limpiar()
+		*!* Fin 10/09/2002
+
+		Return .F.
+	Endif
+
+	*** EM
+	If Thisform.Accion <> "C"
+		Thisform.Cmdagregararticulos.Visible = .T.
+		Thisform.Cmdagregararticulos.Enabled = .T.
+	Endif
+	*** EM
+
+	** A.Valente 20/04/06
+	** Deshabilito el botón Traer Artículos y la grilla para Ajuste de BP con OC Faena asociado
+	** Modificado 26/07/2006 Deshabilito las columnas porque si la grilla esta enabled = .F.
+	** no arma el cursor para la grilla de conceptos
+	If Inlist( OCCabe.IdTipoOC, TIPOOC_PROVEEDOR, TIPOOC_HACIENDA )
+		*		Thisform.PgfSolapa2.Page1.GrdArticulos.Enabled = .F.
+		With Thisform.PgfSolapa2.Page1.GrdArticulos
+			.column1.Enabled= .F.
+			.column2.Enabled= .F.
+			.column3.Enabled= .F.
+			.column4.Enabled= .F.
+			.column5.Enabled= .F.
+			.column6.Enabled= .F.
+			.column7.Enabled= .F.
+			.column11.Enabled= .F.
+			.column12.Enabled= .F.
+			.column13.Enabled= .F.
+		Endwith
+		Thisform.Cmdagregararticulos.Enabled = .F.
+	Endif
+
+Endif
+
+If Thisform.Accion = "C"
+	*!*	Deshabilitar el objeto "cFechaImp" que fue habilitado en "Thisform.CAB.cargardatosleer"
+	Thisform.CAB.cFechaImp.Deshabilitar
+Endif
+
+Thisform.ObtenerTipoCompDetsgl(FacProv.IdTipoCompDet)
+
+Thisform.LblTipoComprobante.Caption = TipoCompDetFacSGL.Descrip
+Thisform.LblNroComprobante.Caption  = Alltrim(Str(FacProv.NroComp,12))
+Thisform.LblFHVto.Caption 			= Dtoc(FacProv.FhVtoBoleto)
+Thisform.lblFhGener.Caption			= Dtoc( FacProv.FhGeneracion )
+
+
+*--Seba 21/10/2004
+Thisform.HabilitaIngresoFactura(.F.)
+If Not Thisform.PgfSolapa2.Page1.Cgrdarticoncepto1.iniciar('A' ,"TraerxArtVal","TraerxArtValVar","AjusteArtiFijo","AjusteArtiVar",FacProv.Idb)
+	Return .F.
+Endif
+
+
+&&	If Not Thisform.pgfSolapa2.page1.Cgrdarticoncepto1.iniciar(Thisform.Accion ,"TraerxArtVal","TraerxArtValVar","AjusteArtiFijo","AjusteArtiVar",FacProv.Idb)
+&&		Return .F.
+&&	Endif
+
+Thisform.CargarDetalleArticulos()
+Thisform.ModoConsulta()
+Thisform.PgfSolapa2.Page1.lblAlternanGrilla.Caption = 'Valorización de los Artículos (Alt+R)'
+
+Thisform.PgfSolapa2.Page1.cgrdtotalconceptoajuste1.iniciar(Thisform.Accion,"traertotalval","traertotalvalvar",;
+	"ajustetotalval","ajustetotalvalvar","facprovtotalprovfijo","facprovtotalprovvar",;
+	"ajustetotprovval","ajustetotprovvalvar",FacProv.Idb, .F.)
+
+Thisform.PgfSolapa2.Page1.cbuscarproducto.habilitar()
+
+** Alejandro Valente 23/10/06 Guardo el importe original del costo y del Iva para hacer las validaciones contra el importe
+** original en vez del importe ingresado
+Thisform.ImporteDebitarCostoOrig = 0
+Thisform.ImporteDebitarIvaOrig = 0
+If Used('TotalConcepto')
+	Select TotalConcepto
+	Locate For fijovar = 'F' And IdConcepto = 10
+	If Found()
+		Thisform.ImporteDebitarCostoOrig = TotalConcepto.ImporteDebitar
+	Endif
+	Locate For fijovar = 'F' And IdConcepto = 20
+	If Found()
+		Thisform.ImporteDebitarIvaOrig = TotalConcepto.ImporteDebitar
+		** Alejandro Valente 10/01/2007
+		** Verifico si puedo ajustar el Iva, si el Iva Original es mayor al costo o si el Iva original es 0 y la factura no es C,
+		** seteo la propiedad que permite ajustar el Iva a un importe > 0
+		If ((Abs(Thisform.ImporteDebitarIvaOrig) >= Abs(Thisform.ImporteDebitarCostoOrig) And ;
+			Abs(Thisform.ImporteDebitarIvaOrig) > 0) ;
+				OR ((Thisform.ImporteDebitarIvaOrig = 0) And  ;
+				Not Inlist(FacProv.IdTipoCompDet, TIPOCOMPDETBP_RFC, TIPOCOMPDETBP_FC, TIPOCOMPDETBP_TFC) And ;
+				Abs(Thisform.ImporteDebitarCostoOrig) > 0))
+			** Si la factura es A debe haber al menos un artículo con Iva para permitir ajustarlo
+			If Used('ARTCONCEPTO')
+				Sele ArtConcepto
+				Locate For IdConcepto = 20 and FijoVar = 'F' And porcentaje > 0
+				If Found()
+					Thisform.permitoajustariva = .T.
+				Endif
+			Endif
+		Endif
+	Endif
+Endif
+
+*!* Se muestra la fecha de imputacion del BP si es Correcta o Correcta con Ajuste sino es la Fecha del BP desde Cierres
+If FacProv.Estado = "C" Or FacProv.Estado = "M"
+	Thisform.lbldescfhimp.Caption = Dtoc( FacProv.FhImpContable )
+	Thisform.lblmensfhimp.Visible = .F.
+Else
+	If Not Thisform.traerfechacontable(TIPOCOMP_BOLETOPAGO)
+		Return .F.
+	Endif
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE traerfechacontable
+Parameters  lnIdTipoComp
+Local lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa = FacProv.IdEmpresa
+lnIdRegion  = FacProv.IdRegion
+
+If Used('FechaContable')
+	Use In FechaContable
+Endif
+
+If Used('CCAdm')
+	Use In CCadm
+Endif
+
+*--Obtengo el CC que administra
+Thisform.ResCCAdm.Reset()
+
+Thisform.PxyCCAdm.Invocar(Thisform.ResCCAdm,"LeerAdminReg",lnIdEmpresa, lnIdRegion)
+If !Empty(Thisform.PxyCCAdm.err.Value)
+	Thisform.err.setfrom( Thisform.PxyCCAdm.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.PxyCCAdm.err)
+	Return .F.
+Endif
+
+Thisform.ResFechaContable.Reset()
+
+Thisform.pxyFechaContable.Invocar( Thisform.ResFechaContable, "Leer",CCadm.Idb, lnIdTipoComp)
+If !Empty(Thisform.pxyFechaContable.err.Value)
+	Thisform.err.setfrom( Thisform.pxyFechaContable.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyFechaContable.err)
+	Return .F.
+Endif
+
+If Not Used("FechaContable") Or Reccount() = 0
+	gopresentador.mensaje("No se pudo obtener la fecha contable",mb_ok+mb_iconinformation,Informa )
+	Thisform.lbldescfhimp.Caption = ""
+	Thisform.lblmensfhimp.Visible = .F.
+	Return .F.
+Else
+*	Thisform.lbldescfhimp.Caption = Dtoc(Ttod(FechaContable.Fecha) + Iif( Dow(FechaContable.Fecha, 1) = 7, 2, 1))
+	Thisform.lbldescfhimp.Caption = Dtoc(Ttod(FechaContable.Fecha) + 1)
+
+	Thisform.lblmensfhimp.Visible = .T.
+
+*--	replace FechaContable.Fecha With Ttod(FechaContable.Fecha) + Iif( Dow(FechaContable.Fecha, 1) = 7, 2, 1)
+	replace FechaContable.Fecha With Ttod(FechaContable.Fecha) + 1
+	
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE update
+Local lcXml, lcNumeros, lcMensaje, lcNumeroSA, loRES, llEsElBP, ldFhVtoBP
+Local loRs As ADODB.RecordSet
+Local lcXmlStruct
+
+If Thisform.TipoAjuste == "C" then
+	Select AjusteArtiFijo
+	Scan
+		If AjusteArtiFijo.SS = 0 then
+			Select CurArticulos
+			Locate for Id = AjusteArtiFijo.Id
+			If Found()
+				Select AjusteArtiFijo
+				replace SS with CurArticulos.SS
+			EndIf
+		EndIf
+	EndScan
+EndIf
+
+lcMensaje = ""
+lcXml = Thisform.resEntidad.Save(Thisform.Alias, "*")
+
+*!* Modificado el 27/07/2005 por Leo por pedido de la Gerencia de Cuentas a Pagar
+ldFhVtoBP = Thisform.CAB.fechavtoboleto
+
+*!* Modificado el 08/05/2006 por Diego. Se guardan los días financieros y período de entrega de op en la cabecera de facturas.
+liDiasFinancieros 	= This.cab.diasfinancieros
+liPeriEntregaOp 	= This.Cab.Perientregaop
+
+lcNumeros = Thisform.pxyEntidad.Invocar( , Iif(Thisform.EsAlta,"Insertar","Modificar"), lcXml, Thisform.TipoAjuste, FacProv.Estado, goApp.idPais, ldFhVtoBP, liDiasFinancieros, liPeriEntregaOp )
+*lcNumeros = Thisform.pxyEntidad.Invocar( , Iif(Thisform.EsAlta,"Insertar","Modificar"), lcXml, Thisform.TipoAjuste, FacProv.Estado, goApp.idPais, ldFhVtoBP )
+
+
+If Not Empty(Thisform.pxyEntidad.Err.Value)
+	If Thisform.pxyEntidad.Err.Value > 100
+		goPresentador.Mensaje( Thisform.pxyEntidad.Err.Msg + " - (Ref:"	;
+			+ Alltrim( Str( Thisform.pxyEntidad.Err.value ) ) + ")" )
+	Else
+		Thisform.Err.SetFrom( Thisform.pxyEntidad.Err )
+	EndIf
+	Return .F.
+Endif
+
+*!*	*!*	lcNumeros contiene los numeros de las sujerencias de ajuste con formato XML.
+*!*	*!*	o el número de Ajuste con las ND Proforma generadas automaticamente.
+*!*	If Not Empty( lcNumeros )
+*!*		If Thisform.TipoAjuste = "C"
+*!*			lcMensaje = "El Boleto de Pago se encuentra en estado pendiente de aceptación." + Chr(13)
+
+*!*	*!*		Cambiar el nombre del cursor en el XML por que el cursor "AjusteSug" ya existe.
+*!*			lcNumeros = Strtran( lcNumeros, "<AjusteSug>", "<AjuSugerencias>" )
+*!*			lcNumeros = Strtran( lcNumeros, "</AjusteSug>", "</AjuSugerencias>" )
+*!*	*!*		NOTA: No hay peligo de que alguien haya escrito en modo texto "<AjusteSug>"
+*!*	*!*		puesto que el Parser de XML convierte cualquier signo mayor o menor entre comillas
+*!*	*!*		como gt(greater than) o lt(lower than).
+
+*!*			With Createobject( "cRES" )
+*!*	*!*			Definir el RES y cargar el XML
+*!*				.DefaultTableType = "C"
+*!*				.SetReqFormats( "DS.ADO" )
+*!*				.Load( lcNumeros )
+*!*			Endwith
+
+*!*			lcNumeroSA = ""
+*!*			If Used( "AjuSugerencias" ) And ( Reccount( "AjuSugerencias" ) > 0 )
+*!*				Select "AjuSugerencias"
+*!*				lcNumeroSA = "Se generaron las siguentes sugerencias de ajuste:" + Chr( 13 )
+*!*				Scan
+*!*					lcNumeroSA = lcNumeroSA + "- "			;
+*!*						+ Padl( Thisform.CAB.CC , 4, "0" )	;
+*!*						+ "-" + Padl( IdMovSugAj, 8, "0" ) + Chr( 13 )
+*!*				Endscan
+*!*				Use In "AjuSugerencias"
+*!*			Endif
+*!*			lcMensaje = lcMensaje + lcNumeroSA
+*!*		Else
+*!*			With Createobject( "cRES" )
+*!*	*!*			Definir el RES y cargar el XML
+*!*				.DefaultTableType = "C"
+*!*				.SetReqFormats( "DS.ADO" )
+*!*				.Load( lcNumeros )
+*!*			Endwith
+
+*!*			If Used( "NotasDebitoXML" ) And Reccount( "NotasDebitoXML" ) > 0
+*!*				Select "NotasDebitoXML"
+*!*				Goto Top
+*!*					lcMensaje = "El Ajuste del Boleto de Pago se grabó correctamente."
+*!*					lcMensaje = lcMensaje + Chr( 13 )
+*!*				Scan
+*!*					llEsElBP = ( Recno( "NotasDebitoXML" ) = 1)				
+*!*					lnTipoComp = Iif( llEsElBP, idTipoCompDet, TIPOCOMPNOTAS_PF )
+*!*					
+*!*					If llEsElBP
+*!*						lcMensaje = lcMensaje
+*!*					Else
+*!*						lcMensaje = lcMensaje + Iif( llEsElBP, "", "- ")	;
+*!*							+ Padl( lnTipoComp, 2, "0" ) + "-"				;
+*!*							+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+*!*							+ Padl( IdMov, 8, "0" )							;
+*!*							+ Iif( llEsElBP, Chr( 13 ), "" )
+*!*					EndIF
+
+*!*					Do Case
+*!*						Case idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDBP
+*!*							lcMensaje = lcMensaje + " como débito por ajuste."
+*!*						Case idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDC
+*!*							lcMensaje = lcMensaje + " como débito por descuento de caja."
+*!*						Case idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDD
+*!*							lcMensaje = lcMensaje + " como débito por descarga."
+*!*						Case idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDOC
+*!*							lcMensaje = lcMensaje + " como débito por descuento de OC."
+*!*						Otherwise
+*!*	*!*						Si hay mas de un registro, se incorpora este texto al mensaje.
+*!*							If ( Reccount( "NotasDebitoXML" ) > 1 ) And llEsElBP
+*!*								lcMensaje = lcMensaje + "Se generaron las siguientes ND proformas:"
+*!*							Endif
+*!*					Endcase
+
+*!*	*!*				Siempre al final del texto lleva un ENTER
+*!*					lcMensaje = lcMensaje + Chr( 13 )
+*!*				Endscan
+*!*				Use In "NotasDebitoXML"
+*!*			Endif
+*!*		Endif
+*!*	Endif
+
+*!*	lcNumeros contiene los numeros de las sujerencias de ajuste con formato XML.
+*!*	o el número de Ajuste con las ND Proforma generadas automaticamente.
+If Not Empty( lcNumeros )
+	If Thisform.TipoAjuste = "C"
+*!*			lcMensaje = "El Boleto de Pago se encuentra en estado pendiente de aceptación." + Chr(13)
+
+*!*	*!*		Cambiar el nombre del cursor en el XML por que el cursor "AjusteSug" ya existe.
+*!*			lcNumeros = Strtran( lcNumeros, "<Notas>", "<AjuSugerencias>" )
+*!*			lcNumeros = Strtran( lcNumeros, "</Notas>", "</AjuSugerencias>" )
+*!*	*!*		NOTA: No hay peligo de que alguien haya escrito en modo texto "<AjusteSug>"
+*!*	*!*		puesto que el Parser de XML convierte cualquier signo mayor o menor entre comillas
+*!*	*!*		como gt(greater than) o lt(lower than).
+*!*				
+*!*			myres = CREATEOBJECT("cRes")
+*!*			myres.settabledef( 0, , ,"AjuSugerencias", lcXmlStruct)
+*!*			myres.DefaultTableType = 'C'
+*!*			myres.ReqFormats = "TS.ATT"
+*!*			myres.Load(lcNumeros)
+
+*!*			lcNumeroSA = ""
+*!*			If Used( "AjuSugerencias" ) And ( Reccount( "AjuSugerencias" ) > 0 )
+*!*				Select "AjuSugerencias"
+*!*				lcNumeroSA = "Se generaron las siguentes sugerencias de ajuste:" + Chr( 13 )
+*!*				Scan
+*!*					lcNumeroSA = lcNumeroSA + "- "			;
+*!*						+ Padl( Thisform.CAB.CC , 4, "0" )	;
+*!*						+ "-" + Padl( IdNota, 8, "0" ) + Chr( 13 )
+*!*				Endscan
+*!*				Use In "AjuSugerencias"
+*!*			Endif
+*!*			lcMensaje = lcMensaje + lcNumeroSA
+
+
+		lcMensaje = "El Boleto de Pago se encuentra en estado pendiente de aceptación." + Chr(13)
+
+*!*		Cambiar el nombre del cursor en el XML por que el cursor "AjusteSug" ya existe.
+		lcNumeros = Strtran( lcNumeros, "<AjusteSug>", "<AjuSugerencias>" )
+		lcNumeros = Strtran( lcNumeros, "</AjusteSug>", "</AjuSugerencias>" )
+*!*		NOTA: No hay peligo de que alguien haya escrito en modo texto "<AjusteSug>"
+*!*		puesto que el Parser de XML convierte cualquier signo mayor o menor entre comillas
+*!*		como gt(greater than) o lt(lower than).
+
+		With Createobject( "cRES" )
+*!*			Definir el RES y cargar el XML
+			.DefaultTableType = "C"
+			.SetReqFormats( "DS.ADO" )
+			.Load( lcNumeros )
+		Endwith
+
+		lcNumeroSA = ""
+		If Used( "AjuSugerencias" ) And ( Reccount( "AjuSugerencias" ) > 0 )
+			Select "AjuSugerencias"
+			lcNumeroSA = "Se generaron las siguentes sugerencias de ajuste:" + Chr( 13 )
+			Scan
+				lcNumeroSA = lcNumeroSA + "- "			;
+					+ Padl( Thisform.CAB.CC , 4, "0" )	;
+					+ "-" + Padl( IdMovSugAj, 8, "0" ) + Chr( 13 )
+			Endscan
+			Use In "AjuSugerencias"
+		Endif
+		lcMensaje = lcMensaje + lcNumeroSA
+
+		goPresentador.Mensaje( lcMensaje, MB_OK + MB_IconInformation,Informa )
+
+	Else
+
+		lcXmlStruct = "idtipocomp I, idb I, idnota I, prefijo I, nronota I, idtipocompdet I"
+
+		myres = CREATEOBJECT("cRes")
+		myres.settabledef( 0, , ,"Notas", lcXmlStruct)
+		myres.DefaultTableType = 'C'
+		myres.ReqFormats = "TS.ATT"
+		myres.Load(lcNumeros)
+
+		If Used( "Notas" ) And Reccount( "Notas" ) > 0
+			Select "Notas"
+			Goto Top
+			lcMensaje = "El Ajuste del Boleto de Pago se grabó correctamente."
+			lcMensaje = lcMensaje + Chr( 13 )
+*!*				Locate for Notas.IdTipoComp = TIPOCOMP_AJUSTE_BP
+*!*				If Found()
+*!*					lcMensaje = lcMensaje ;
+*!*						+ Padl( Notas.IdTipoComp, 2, "0" ) + "-"				;
+*!*						+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+*!*						+ Padl( Notas.IdNota, 8, "0" )	+  Chr( 13 )
+*!*				EndIf
+
+*!*			Si hay mas de un registro, se incorpora este texto al mensaje.
+			If ( Reccount( "Notas" ) > 1 )
+				lcMensaje = lcMensaje + Chr( 13 )
+				lcMensaje = lcMensaje + "Se generaron las siguientes ND:" +  Chr( 13 )
+				lcMensaje = lcMensaje + "  Nro. Secuencia   	    Nro. Legal          Tipo Nota" +  Chr( 13 )
+				lcMensaje = lcMensaje + "  -----------------------    -------------------  ----------------" +  Chr( 13 )
+			Endif
+				
+			Go top
+			Scan for Notas.IdTipoComp <> TIPOCOMP_AJUSTE_BP
+				
+				If Notas.IdTipoComp <> TIPOCOMPNOTAS_PF then
+					lcMensaje = lcMensaje + "- "	;
+						+ Padl( Notas.IdTipoComp, 2, "0" ) + "-"				;
+						+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+						+ Padl( Notas.IdNota, 8, "0" ) + Space(4) ;
+						+ Padl( Notas.Prefijo, 4, "0" ) + "-"			;
+						+ Padl( Notas.NroNota, 8, "0" )
+				Else
+					lcMensaje = lcMensaje + "- "	;
+						+ Padl( Notas.IdTipoComp, 2, "0" ) + "-"				;
+						+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+						+ Padl( Notas.IdNota, 8, "0" ) + Space(29)
+				EndIf
+
+				Do Case
+					Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDBP
+						lcMensaje = lcMensaje + "  ND Ajuste."
+					Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDC
+						lcMensaje = lcMensaje + "  ND Descuento Caja."
+					Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDD
+						lcMensaje = lcMensaje + "  ND Descarga."
+					Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDOC
+						lcMensaje = lcMensaje + "  ND Descuento OC."
+				Endcase
+*!*				Siempre al final del texto lleva un ENTER
+				lcMensaje = lcMensaje + Chr( 13 )
+			EndScan
+			
+			If Used("Notas")
+				Use In Notas
+			EndIf
+
+			myres.Reset()
+			myres				= Null
+
+			goPresentador.Mensaje( lcMensaje, MB_OK + MB_IconInformation,Informa )
+		
+		Endif
+	Endif
+	lcNumeros		 	= Null
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE validaraccion
+Local lnReg
+lnReg = FacProv.IdRegion
+If thisform.tipoajuste = "C"
+	lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOpReg',"Fac_FacAjuste_AltaCantidad" , lnReg)
+	If Thisform.pxyacceso.err.Value # 0
+		Thisform.err.SetNew(,"No pudo verificar acceso")
+		Thisform.errwarning ()
+		Return .F.
+	Endif
+	Thisform.PermiteGrabar = ( lcAcceder == 'S' )
+Else
+	lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOpReg' ,"Fac_FacAjuste_AltaTotal" , lnReg)
+	If Thisform.pxyacceso.err.Value # 0
+		Thisform.err.SetNew(,"No pudo verificar acceso")
+		Thisform.errwarning ()
+		Return .F.
+	Endif
+	Thisform.PermiteGrabar = ( lcAcceder == 'S' )
+Endif
+
+
+ENDPROC
+PROCEDURE validardatos
+Local lContinua
+lContinua = .t.
+
+*!*	If ThisForm.txtCC.Enabled
+*!*		goPresentador.Mensaje("Debe ingresar una factura",Mb_IconInformation,INFORMA)
+*!*		lContinua = .f.
+*!*	EndIf
+
+If lContinua
+	lContinua = Thisform.ControlarMotivos()
+Endif
+
+If lContinua  And Thisform.TipoAjuste="C"
+	lContinua = Thisform.ControlarCantidadesAjustadas()
+Endif
+
+If lContinua
+	lContinua = Thisform.ControlarDiferenciasIva()
+Endif
+
+If lContinua
+	lContinua = Thisform.ControlarDiferenciasEnAjuste()
+Endif
+
+Return lContinua
+
+
+ENDPROC
+PROCEDURE validarportipoajuste
+With Thisform
+	If .TipoAjuste="C"
+		*!*		Ajuste por Cantidad
+		With .PgfSolapa2.Page1
+			.GrdArticulos.Column12.ReadOnly = .F.
+			With .CgrdTotalConceptoAjuste1.Cgrid1
+				.Column3.ReadOnly		= .T.
+				.Column5.ReadOnly		= .T.
+				.Column3.Text1.Style	= 1  &&   2.x @SAY Compatibility
+				.Column5.Text1.Style	= 1
+			Endwith
+		Endwith
+	Else
+		*!*		Ajuste por Totales
+		With .PgfSolapa2.Page1
+			With .GrdArticulos
+				.Column12.ReadOnly	= .T.
+				.Column12.Visible	= .F.
+				.Column12.Width		= 0
+				.Column1.Width		= 118
+				.Column3.Width		= 210
+			Endwith
+
+			With .CgrdTotalConceptoAjuste1.Cgrid1
+				.Column3.ReadOnly = .F.
+				.Column5.ReadOnly = .F.
+			Endwith
+
+		Endwith
+	Endif
+Endwith
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+tipoajuste
+ajustadocantidad
+accion
+tipoajusteorig
+calctotal
+permitegrabar
+permitecambiarfecha
+diferenciasiva
+cfsiajprov
+ivaajprov
+cantajprov
+totalajprov
+cantartajprov
+cambioimporte
+haydebito
+bajorenglon
+importedebitarcostoorig
+importedebitarivaorig
+permitoajustariva
+*traerfactura 
+*invocarproxyfactura 
+*limpiardatos 
+*habilitaingresofactura 
+*cargardetallearticulos 
+*validarportipoajuste 
+*validardatos 
+*llenarcursores 
+*invocarusuariologeado 
+*controlarmotivos 
+*controlarcantidadesajustadas 
+*invocarproxytipocompdet 
+*obtenertipocompdetsgl 
+*habilitarajustecantidad 
+*invocarajusteanterior 
+*llamarmotcomerciales 
+*invocarproxyleerxfac 
+*modoconsulta 
+*accion_a_seguir 
+*ingresar_cantidad 
+*limpiar 
+*llamarseleccionarticulos 
+*generarxmlartigrd 
+*controlartolerancia 
+*traerfechacontable 
+*validaraccion 
+*invocarproxyimpuestos 
+*aperturaiva 
+*controlardiferenciasiva Controlo que el iva informado por el proveedor sea igual que el de los artículos
+*iniciarajusteimportevalorprov 
+*invocarproxyrangosbp 
+*controlardiferenciasenajuste 
+*controlartotalndxajuste 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OA126F0Y
+[CLASS] ccabecerafacpf
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CAB
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Top = -1
+Left = 1
+Width = 771
+Height = 123
+ZOrderSet = 0
+Name = "CAB"
+CshDcabezera.Top = 11
+CshDcabezera.Left = 6
+CshDcabezera.Height = 108
+CshDcabezera.Width = 763
+CshDcabezera.ZOrderSet = 0
+CshDcabezera.Name = "CshDcabezera"
+Proxyloader4.Left = 683
+Proxyloader4.Top = 73
+Proxyloader4.ZOrderSet = 10
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader3.Left = 570
+Proxyloader3.Top = 48
+Proxyloader3.ZOrderSet = 1
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader6.Name = "Proxyloader6"
+Proxyloader8.Left = 611
+Proxyloader8.Top = 49
+Proxyloader8.Name = "Proxyloader8"
+Clbl5.Left = 150
+Clbl5.Top = 60
+Clbl5.ZOrderSet = 2
+Clbl5.Name = "Clbl5"
+lblFechaGen.Left = 228
+lblFechaGen.Top = 60
+lblFechaGen.ZOrderSet = 3
+lblFechaGen.Name = "lblFechaGen"
+Clbl7.Left = 480
+Clbl7.Top = 16
+Clbl7.ZOrderSet = 4
+Clbl7.Name = "Clbl7"
+LblUsuario.Height = 15
+LblUsuario.Left = 514
+LblUsuario.Top = 16
+LblUsuario.Width = 241
+LblUsuario.ZOrderSet = 5
+LblUsuario.Name = "LblUsuario"
+Clbl9.ZOrderSet = 6
+Clbl9.Name = "Clbl9"
+LblProveedor.ZOrderSet = 7
+LblProveedor.Name = "LblProveedor"
+Clbl11.ZOrderSet = 8
+Clbl11.Name = "Clbl11"
+LblDivision.Height = 15
+LblDivision.Left = 610
+LblDivision.Top = 82
+LblDivision.Width = 145
+LblDivision.ZOrderSet = 9
+LblDivision.Name = "LblDivision"
+Clbl13.ZOrderSet = 11
+Clbl13.Name = "Clbl13"
+lblMoneda.ZOrderSet = 12
+lblMoneda.Name = "lblMoneda"
+Clbl15.ZOrderSet = 14
+Clbl15.Name = "Clbl15"
+lblCondPago.ZOrderSet = 16
+lblCondPago.Name = "lblCondPago"
+LblCC.ZOrderSet = 18
+LblCC.Name = "LblCC"
+Clbl21.ZOrderSet = 20
+Clbl21.Name = "Clbl21"
+Ccboempresaregion1.LblRegion.Name = "LblRegion"
+Ccboempresaregion1.LblEmpresa.Name = "LblEmpresa"
+Ccboempresaregion1.cboEmpresa.Name = "cboEmpresa"
+Ccboempresaregion1.Proxyloader8.Name = "Proxyloader8"
+Ccboempresaregion1.cboRegion.Name = "cboRegion"
+Ccboempresaregion1.ZOrderSet = 22
+Ccboempresaregion1.Name = "Ccboempresaregion1"
+Proxyloader5.Left = 630
+Proxyloader5.Top = 15
+Proxyloader5.ZOrderSet = 23
+Proxyloader5.Name = "Proxyloader5"
+Proxyloader2.Left = 671
+Proxyloader2.Top = 37
+Proxyloader2.ZOrderSet = 24
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader10.Name = "Proxyloader10"
+Proxyloader9.Left = 323
+Proxyloader9.Top = 13
+Proxyloader9.Name = "Proxyloader9"
+Proxyloader7.Name = "Proxyloader7"
+Proxyloader1.Left = 599
+Proxyloader1.Top = 73
+Proxyloader1.ZOrderSet = 25
+Proxyloader1.sufijo = FechaContable
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader12.Name = "Proxyloader12"
+Proxyloader11.Name = "Proxyloader11"
+_pxyAdministracion.Left = 563
+_pxyAdministracion.Top = 37
+_pxyAdministracion.Name = "_pxyAdministracion"
+Clbl19.Left = 23
+Clbl19.Top = 60
+Clbl19.ZOrderSet = 28
+Clbl19.Name = "Clbl19"
+lblFechaImp.ZOrderSet = 26
+lblFechaImp.Name = "lblFechaImp"
+lblNroSecT.ZOrderSet = 19
+lblNroSecT.Name = "lblNroSecT"
+lblNroSec.ZOrderSet = 21
+lblNroSec.Name = "lblNroSec"
+lblTropita.Left = 599
+lblTropita.Top = 61
+lblTropita.Name = "lblTropita"
+lblTropitaNro.Left = 660
+lblTropitaNro.Top = 62
+lblTropitaNro.Name = "lblTropitaNro"
+cmdVerCC.ZOrderSet = 13
+cmdVerCC.Name = "cmdVerCC"
+TxtCC.ZOrderSet = 15
+TxtCC.Name = "TxtCC"
+txtNroOC.Left = 60
+txtNroOC.Top = 60
+txtNroOC.ZOrderSet = 17
+txtNroOC.Name = "txtNroOC"
+cFechaImp.txtDate.Name = "txtDate"
+cFechaImp.Lbloblig1.Name = "Lbloblig1"
+cFechaImp.cmdPickDate.Name = "cmdPickDate"
+cFechaImp.ZOrderSet = 27
+cFechaImp.Name = "cFechaImp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cFechaImp.Refresh
+If This.Enabled
+	This.Enabled = Thisform.Permitecambiarfecha
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKC
+[CLASS] cpageframe
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] pageframe
+[OBJNAME] PgfSolapa2
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+ErasePage = .T.
+Top = 125
+Left = 5
+Width = 766
+Height = 331
+TabIndex = 36
+ZOrderSet = 6
+pccaption = Artículos
+Name = "PgfSolapa2"
+Page1.FontBold = .T.
+Page1.FontSize = 4
+Page1.Caption = ""
+Page1.Name = "Page1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OJ0ZBLZJ
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape2
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Top = 154
+Left = 255
+Height = 156
+Width = 500
+ZOrderSet = 0
+pccaption = Ajuste
+Name = "Cshape2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OM0T8158
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblGAjuste
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Caption = "Ajuste (Alt+J)"
+Left = 656
+Top = 113
+ZOrderSet = 1
+Name = "LblGAjuste"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] GrdArticulos
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+ColumnCount = 14
+Height = 94
+Left = 6
+Panel = 1
+ScrollBars = 3
+Top = 17
+Width = 750
+ZOrderSet = 2
+Name = "GrdArticulos"
+Column1.ColumnOrder = 1
+Column1.ReadOnly = .F.
+Column1.Name = "Column1"
+Column2.ColumnOrder = 2
+Column2.Width = 30
+Column2.ReadOnly = .F.
+Column2.Name = "Column2"
+Column3.ColumnOrder = 4
+Column3.Width = 183
+Column3.ReadOnly = .F.
+Column3.Name = "Column3"
+Column4.ColumnOrder = 5
+Column4.Width = 60
+Column4.ReadOnly = .F.
+Column4.Name = "Column4"
+Column5.ColumnOrder = 6
+Column5.Width = 28
+Column5.ReadOnly = .F.
+Column5.Name = "Column5"
+Column6.ColumnOrder = 9
+Column6.Width = 63
+Column6.ReadOnly = .F.
+Column6.Name = "Column6"
+Column7.ColumnOrder = 10
+Column7.ReadOnly = .F.
+Column7.Name = "Column7"
+Column8.ColumnOrder = 11
+Column8.ReadOnly = .F.
+Column8.Name = "Column8"
+Column9.ColumnOrder = 12
+Column9.ReadOnly = .F.
+Column9.Name = "Column9"
+Column10.ColumnOrder = 13
+Column10.ReadOnly = .F.
+Column10.Name = "Column10"
+Column11.ColumnOrder = 7
+Column11.Width = 66
+Column11.ReadOnly = .F.
+Column11.Name = "Column11"
+Column12.ColumnOrder = 8
+Column12.Width = 88
+Column12.ReadOnly = .F.
+Column12.Name = "Column12"
+Column13.ColumnOrder = 3
+Column13.Name = "Column13"
+Column14.Enabled = .F.
+Column14.ReadOnly = .T.
+Column14.Name = "Column14"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE AfterRowColChange
+LPARAMETERS nColIndex
+
+If !DoDefault(nColIndex)
+	MessageBox( Message() + Chr(13) + Message(1) )
+	Return .f.
+EndIf
+
+Local lnId, lcScanning, lnUxB
+
+lnId 		= Evaluate( This.RecordSource + ".Id")
+lcScanning 	= Evaluate( This.RecordSource + ".Scanning")
+lnUxB 		= Evaluate( This.RecordSource + ".UxB")
+
+*** EM
+&&	If FacProv.Estado = "C" Or FacProv.Estado = "M"
+&&		If Thisform.TipoAjuste == "C" Or Thisform.TipoAjuste == "T"
+&&			If Thisform.accion = 'C'
+&&				Delete From ArtConcepto where Tipo = 'C' and Unitario = 'N'
+&&			EndIf
+&&		EndIf
+&&	EndIf
+*** EM
+
+Thisform.pgfSolapa2.page1.Cgrdarticoncepto1.generarcursorpantalla(lnId, lcScanning, lnUxB)
+
+
+ENDPROC
+PROCEDURE Error
+LPARAMETERS nError, cMethod, nLine
+
+goPresentador.Mensaje( "Se ha producido un error interno en la grilla de productos", MB_ICONEXCLAMATION, informa )
+*!*	Thisform.pgfSolapa2.page1.grdArticulos.column1.SetFocus
+Return .f.
+
+
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	If Not Isnull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = lcAlias + ".IdArticulo"
+		.column2.ControlSource = lcAlias + ".Referencia"
+		.column3.ControlSource = lcAlias + ".Descripcion"
+		.column4.ControlSource = lcAlias + ".scanning"
+		.column5.ControlSource = lcAlias + ".Uxb"
+		.column6.ControlSource = lcAlias + ".packaging"
+		.column7.ControlSource = lcAlias + ".TipoVariedad1"
+		.column8.ControlSource = lcAlias + ".Variedad1"
+		.column9.ControlSource = lcAlias + ".TipoVariedad2"
+		.column10.ControlSource = lcAlias + ".Variedad2"
+		.column11.ControlSource = lcAlias + ".Cantidad"
+		.column13.ControlSource = lcAlias + ".IdArticuloProv"
+
+		If Thisform.TipoAjuste="C"
+*!*				.column14.ControlSource = lcAlias + ".DescripProv"
+			.column12.ControlSource = lcAlias + ".CantAjuste"
+		Else
+			.column12.ControlSource = ""
+			.column12.Visible = .F.
+			.column12.Width = 0
+			.column12.ColumnOrder = 16
+		Endif
+
+*!*		Solo se ejecuta una vez
+		If .column13.ColumnOrder <> 3
+			For i = 3 To (.ColumnCount-1)
+*!*				Al llegar a la anteultima coluna, paso la ultima como 2
+*!*				asi la anteultima puede ir al final
+				If i = 12
+					.Columns(i+1).ColumnOrder = 3
+				Endif
+				.Columns(i).ColumnOrder = i+1
+			Next
+		Endif
+
+		If Empty( This.column13.DynamicCurrentControl )
+			This.column12.DynamicCurrentControl = "Iif(" + This.RecordSource + ".Pesable == 'S', 'Text1', 'Text2')"
+		EndIf
+
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH34
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Artículo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKC
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Ref."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH34
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKC
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Scanning"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH34
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "UxB"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKC
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column6
+[START PROPERTIES]
+Alignment = 2
+Caption = "Packaging"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKD
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKE
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column7
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKF
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKG
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column8
+[START PROPERTIES]
+Alignment = 2
+Caption = "Var. 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKI
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column9
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKJ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKL
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column10
+[START PROPERTIES]
+Alignment = 2
+Caption = "Var. 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKM
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKN
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column11
+[START PROPERTIES]
+Alignment = 2
+Caption = "Cant. Orig"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKO
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column11
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKX
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column12
+[START PROPERTIES]
+Alignment = 2
+Caption = "Cant. Real"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNIKY
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column12
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Value = 0
+InputMask = "999999999.999"
+Margin = 0
+ReadOnly = .F.
+SelectOnEntry = .T.
+Visible = .T.
+SelectedBackColor = 0,0,0
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If Not DoDefault()
+	Return .f.
+EndIf
+*Wait window "getfocus" timeout 1
+This.Tag = Str(This.Value,10,3)
+
+*!* 23/08/2006 Si se modifican cantidades no se permite tocar importes
+Thisform.cantartajprov = This.Value
+
+
+
+
+
+
+
+
+ENDPROC
+PROCEDURE LostFocus
+Local lcEstado, lncount
+
+tnKeyCode = Lastkey()
+
+With This.Parent.Parent.Parent.cBuscarProducto
+	If tnKeyCode = 13
+*		.SetFocus
+	Endif
+Endwith
+
+lcEstado = FacProv.Estado
+
+Select count(*) as cant From CurArticulos Into Cursor AuxCantArt
+
+lncount = AuxCantArt.cant
+
+*!* 23/08/2006 Si se modifican cantidades no se permite tocar importes
+If lcEstado = ESTADO_BP_PENDIENTEAJUSTE and not Empty(thisform.cantartajprov)
+	If This.Value <> thisform.cantartajprov or lncount <> thisform.cantajprov
+		With Thisform.pgfSolapa2.page1.CgrdTotalConceptoAjuste1.Cgrid1
+			.Column5.Text1.Enabled = .F.
+			.Column5.Text1.Style = 1
+			.Column5.Text1.ReadOnly = .T.
+			.Column5.ReadOnly = .T.
+			.Column5.Enabled=.F.
+		EndWith
+	EndIf
+EndIf
+
+USE in AuxCantArt
+
+
+
+ENDPROC
+PROCEDURE Valid
+Local lcEstado
+
+Thisform.Ingresar_Cantidad( This )
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PC120BW9
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text2
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column12
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Value = 0
+Height = 23
+InputMask = "999999999"
+Left = 63
+Margin = 0
+SelectOnEntry = .T.
+Top = 25
+Width = 100
+Name = "Text2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If Not DoDefault()
+	Return .f.
+EndIf
+*Wait window "getfocus" timeout 1
+This.Tag = Str(This.Value,10,3)
+
+*!* 23/08/2006 Si se modifican cantidades no se permite tocar importes
+Thisform.cantartajprov = This.Value
+
+
+
+
+
+
+
+
+
+ENDPROC
+PROCEDURE LostFocus
+Local lcEstado, lncount
+
+tnKeyCode = Lastkey()
+
+With This.Parent.Parent.Parent.cBuscarProducto
+	If tnKeyCode = 13
+*		.SetFocus
+	Endif
+Endwith
+
+lcEstado = FacProv.Estado
+
+Select count(*) as cant From CurArticulos Into Cursor AuxCantArt
+
+lncount = AuxCantArt.cant
+
+*!* 23/08/2006 Si se modifican cantidades no se permite tocar importes
+If lcEstado = ESTADO_BP_PENDIENTEAJUSTE and not Empty(thisform.cantartajprov)
+	If This.Value <> thisform.cantartajprov or lncount <> thisform.cantajprov
+		With Thisform.pgfSolapa2.page1.CgrdTotalConceptoAjuste1.Cgrid1
+			.Column5.Text1.Enabled = .F.
+			.Column5.Text1.Style = 1
+			.Column5.Text1.ReadOnly = .T.
+			.Column5.ReadOnly = .T.
+			.Column5.Enabled=.F.
+		EndWith
+	EndIf
+EndIf
+USE in AuxCantArt
+
+
+ENDPROC
+PROCEDURE Valid
+Local lcEstado
+
+Thisform.Ingresar_Cantidad( This )
+
+
+
+	
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P90ZNVG3
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column13
+[START PROPERTIES]
+Caption = "Art.Prov"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P90ZNVG4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column13
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SH0YB28W
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column14
+[START PROPERTIES]
+Caption = "Descrip.Prov"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SH0YB28X
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1.GrdArticulos.Column14
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40MG69K
+[CLASS] cgrdtotalconceptoajuste
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cgrdtotalconceptoajuste1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Top = 168
+Left = 267
+Width = 480
+Height = 136
+ZOrderSet = 3
+Name = "Cgrdtotalconceptoajuste1"
+Cgrid1.Column1.Header1.Name = "Header1"
+Cgrid1.Column1.Text1.Name = "Text1"
+Cgrid1.Column1.Width = 122
+Cgrid1.Column1.Name = "Column1"
+Cgrid1.Column2.Header1.Name = "Header1"
+Cgrid1.Column2.Text1.Name = "Text1"
+Cgrid1.Column2.Width = 72
+Cgrid1.Column2.Name = "Column2"
+Cgrid1.Column3.Header1.Name = "Header1"
+Cgrid1.Column3.Text1.Name = "Text1"
+Cgrid1.Column3.Text2.Name = "Text2"
+Cgrid1.Column3.Name = "Column3"
+Cgrid1.Column4.Header1.Name = "Header1"
+Cgrid1.Column4.Text1.Name = "Text1"
+Cgrid1.Column4.Width = 79
+Cgrid1.Column4.Name = "Column4"
+Cgrid1.Column5.Header1.Name = "Header1"
+Cgrid1.Column5.Text1.Name = "Text1"
+Cgrid1.Column5.Text2.Name = "Text2"
+Cgrid1.Column5.Width = 88
+Cgrid1.Column5.Name = "Column5"
+Cgrid1.Height = 115
+Cgrid1.Left = 3
+Cgrid1.Panel = 1
+Cgrid1.Top = 0
+Cgrid1.Width = 471
+Cgrid1.Name = "Cgrid1"
+Proxyloader8.Left = 36
+Proxyloader8.Top = 120
+Proxyloader8.Name = "Proxyloader8"
+Proxyloader1.Name = "Proxyloader1"
+LblDescriTotalDaIH.Left = 130
+LblDescriTotalDaIH.Top = 121
+LblDescriTotalDaIH.Name = "LblDescriTotalDaIH"
+LblDescriTotalProveedor.Left = 301
+LblDescriTotalProveedor.Top = 120
+LblDescriTotalProveedor.Name = "LblDescriTotalProveedor"
+LblTotalDAIH.Left = 191
+LblTotalDAIH.Top = 121
+LblTotalDAIH.Name = "LblTotalDAIH"
+LblTotalProveedor.Left = 385
+LblTotalProveedor.Top = 120
+LblTotalProveedor.Name = "LblTotalProveedor"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Cgrid1.Column5.Text1.LostFocus
+Local lcEstado, lnTotal
+
+Select sum(ImporteDebitar) as Importe From TotalConcepto ;
+	Where IdConcepto = 50  And FijoVar = 'F' ;
+	Into Cursor AuxTotal
+
+lcEstado = FacProv.Estado
+lnTotal = AuxTotal.Importe
+
+*!* 23/08/2006 Si se modifican importes no se permite tocar cantidades
+If lcEstado = ESTADO_BP_PENDIENTECONF or lcEstado = ESTADO_BP_PENDIENTEAJUSTE
+	If lnTotal <> Thisform.totalajprov
+			With Thisform.PgfSolapa2.Page1.GrdArticulos
+				.column12.Enabled = .F.
+				.column12.ReadOnly = .T.
+			EndWith
+			
+			Thisform.cambioimporte = .T.
+	EndIf
+EndIf
+
+USE in AuxTotal
+
+
+If LASTKEY() = 13 AND Thisform.Bajorenglon
+	Keyboard '{DNARROW}'
+Endif
+ENDPROC
+PROCEDURE Cgrid1.Column5.Text1.Valid
+*!* 28/08/2006 Se permite solamente ajustar en positivo
+*!* solo para valores menores a la tolerancia de Ajustes correctos al BP y para llevar el valor a cero
+Local lnvalorpre, lntolerancia, lnmontodesde, lImporteIng, lContinua
+
+lImporteIng = This.Value
+lContinua = .T.
+
+** Alejandro Valente 23/10/06 Valido contra el importe original en vez del importe ingresado, para el Costo y el Iva
+* lnvalorpre = Val(This.Tag)
+Do Case
+	Case TotalConcepto.IdConcepto = 10 And TotalConcepto.FijoVar = 'F'		&& Costo Fact. S/Imp.
+		lnvalorpre = Thisform.ImporteDebitarCostoOrig
+	Case TotalConcepto.IdConcepto = 20 And TotalConcepto.FijoVar = 'F'		&& IVA
+		lnvalorpre = Thisform.ImporteDebitarIvaOrig
+	Otherwise
+		lnvalorpre = Val(This.Tag)
+Endcase
+
+If Used('RangosBP')
+	Select RangosBP
+	Locate For RangosBP.IdEmpresa = FacProv.IdEmpresa
+	If Found()
+		lntolerancia = RangosBP.Tolerancia
+		lnmontodesde = RangosBP.MontoDesde
+	Endif
+Endif
+
+If Abs(Thisform.totalajprov) > lnmontodesde And Abs(Thisform.totalajprov) < lntolerancia
+	*!* Si esta dentro de la tolerancia debe ser llevado a cero
+	If This.Value <> 0 And This.Value > lnvalorpre
+		gopresentador.Mensaje("El ajuste en positivo debe llevar el importe a cero.",MB_OK+MB_ICONINFORMATION,Informa )
+		*		This.Value = lnvalorpre
+		This.Value = This.Tag
+		lContinua = .F.
+	Endif
+Else
+	** Verifico que el ajuste costo + el ajuste Iva esten dentro de la tolerancia
+	If Inlist(TotalConcepto.IdConcepto,10,20) And TotalConcepto.FijoVar = 'F' And ;
+			Abs(Thisform.cfsiajprov + Thisform.ivaajprov) > lnmontodesde And Abs(Thisform.cfsiajprov + Thisform.ivaajprov) < lntolerancia
+		If This.Value <> 0 And This.Value > lnvalorpre
+			gopresentador.Mensaje("El ajuste en positivo debe llevar el importe a cero.",MB_OK+MB_ICONINFORMATION,Informa )
+			*		This.Value = lnvalorpre
+			This.Value = This.Tag
+			lContinua = .F.
+		Endif
+	Else
+		If This.Value > lnvalorpre
+			If Not (Thisform.permitoajustariva And This.Value < 0)
+				gopresentador.Mensaje("No se puede ajustar el valor proveedor en positivo.",MB_OK+MB_ICONINFORMATION,Informa )
+				*		This.Value = lnvalorpre
+				This.Value = This.Tag
+				lContinua = .F.
+			Endif
+		Endif
+	Endif
+Endif
+
+** Alejandro Valente 06/10/2006 Seteo la propiedad que permite bajar de renglon con ENTER
+If lContinua
+	If This.Value = Val(This.Tag)
+		lMismoImporte = .T.
+	Else
+		lMismoImporte = .F.
+	Endif
+
+	If Not DoDefault()
+		Return .F.
+	Endif
+
+	** Del dodefault() vienen los importes cambiados segun las validaciones
+	If lMismoImporte
+		Thisform.Bajorenglon = .T.
+	Else
+		If This.Value = lImporteIng
+			Thisform.Bajorenglon = .T.
+		Else
+			Thisform.Bajorenglon = .F.
+		Endif
+	Endif
+Else
+	Thisform.Bajorenglon = .F.
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblAlternanGrilla
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Caption = "Alternar Grilla (Alt+R)"
+Left = 452
+Top = 113
+ZOrderSet = 4
+Name = "lblAlternanGrilla"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P90WMUY2
+[CLASS] cbuscarproducto
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cBuscarProducto
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Top = 113
+Left = 7
+Width = 239
+Height = 40
+ZOrderSet = 5
+nombrecursor = CurArticulos
+nombrecampoprov = IdArticuloProv
+Name = "cBuscarProducto"
+lblProducto.Name = "lblProducto"
+txtProducto.Name = "txtProducto"
+opgTipoProducto.Option1.Left = 5
+opgTipoProducto.Option1.Top = 2
+opgTipoProducto.Option1.Name = "Option1"
+opgTipoProducto.Option2.Left = 5
+opgTipoProducto.Option2.Top = 17
+opgTipoProducto.Option2.Name = "Option2"
+opgTipoProducto.Name = "opgTipoProducto"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE refrescargrilla
+Lparameters tlPonerFoco
+
+With This.Parent.grdArticulos
+	.AfterRowColChange
+	.Refresh
+	If tlPonerFoco
+		.SetFocus
+	Endif
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PQ0ND2BV
+[CLASS] creferencia
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntReferencia
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Top = 114
+Left = 244
+Width = 216
+Height = 37
+BorderWidth = 0
+ZOrderSet = 6
+letracolor1 = P
+letracolor2 = F
+letracolor3 = N
+pccaption = 
+Name = "cntReferencia"
+shpColor1.Top = 7
+shpColor1.Left = 12
+shpColor1.BackColor = 255,0,0
+shpColor1.Name = "shpColor1"
+lblColor1.Caption = "Costo Precio"
+lblColor1.Left = 27
+lblColor1.Top = 7
+lblColor1.Name = "lblColor1"
+shpColor2.Top = 19
+shpColor2.Left = 12
+shpColor2.BackColor = 0,128,128
+shpColor2.Name = "shpColor2"
+lblColor2.Caption = "Costo Fact."
+lblColor2.Left = 27
+lblColor2.Top = 19
+lblColor2.Name = "lblColor2"
+shpColor3.Top = 7
+shpColor3.Left = 108
+shpColor3.BackColor = 0,0,255
+shpColor3.Name = "shpColor3"
+lblColor3.Caption = "Costo Neto"
+lblColor3.Left = 123
+lblColor3.Top = 7
+lblColor3.Name = "lblColor3"
+shpColor4.Top = 19
+shpColor4.Left = 108
+shpColor4.BackColor = 0,0,0
+shpColor4.Name = "shpColor4"
+lblColor4.Caption = "Nada"
+lblColor4.Left = 123
+lblColor4.Top = 19
+lblColor4.Name = "lblColor4"
+shpColor5.Name = "shpColor5"
+lblColor5.Name = "lblColor5"
+shpColor6.Name = "shpColor6"
+lblColor6.Name = "lblColor6"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE seteargrilla
+Lparameters toGrilla
+
+DoDefault(toGrilla)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Top = 154
+Left = 6
+Height = 156
+Width = 239
+ZOrderSet = 7
+pccaption = Valorización de los Artículos
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50XQAX3
+[CLASS] cgrdarticoncepto
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cgrdarticoncepto1
+[PARENT] frmAjusteDebitoABM.PgfSolapa2.Page1
+[START PROPERTIES]
+Top = 166
+Left = 10
+Width = 236
+Height = 122
+BorderWidth = 0
+ZOrderSet = 8
+Name = "Cgrdarticoncepto1"
+Cgrid1.Column1.Header1.Name = "Header1"
+Cgrid1.Column1.Text1.Name = "Text1"
+Cgrid1.Column1.Width = 93
+Cgrid1.Column1.Name = "Column1"
+Cgrid1.Column2.Header1.Name = "Header1"
+Cgrid1.Column2.Text1.Name = "Text1"
+Cgrid1.Column2.Width = 61
+Cgrid1.Column2.Name = "Column2"
+Cgrid1.Column3.Header1.Name = "Header1"
+Cgrid1.Column3.Text1.Name = "Text1"
+Cgrid1.Column3.Name = "Column3"
+Cgrid1.Height = 115
+Cgrid1.Left = 7
+Cgrid1.Panel = 1
+Cgrid1.Top = 2
+Cgrid1.Width = 220
+Cgrid1.Name = "Cgrid1"
+Proxyloader8.Left = 108
+Proxyloader8.Top = 120
+Proxyloader8.Name = "Proxyloader8"
+Proxyloader1.Left = 108
+Proxyloader1.Top = 144
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NS0XK2NQ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader15
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyTipoCompDetFac"
+Left = 492
+Top = 348
+TabIndex = 12
+ZOrderSet = 7
+claseent = TipoCompDet
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResTipoCompDetLista
+Name = "Proxyloader15"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0QRK6L
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescriTipoComprobante
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "Tipo Comprobante:"
+Height = 15
+Left = 14
+Top = 102
+Width = 94
+TabIndex = 22
+ZOrderSet = 8
+Name = "LblDescriTipoComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0QRK6M
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblTipoComprobante
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "DescTipoComp"
+Height = 15
+Left = 109
+Top = 102
+Width = 72
+TabIndex = 23
+ZOrderSet = 9
+Name = "LblTipoComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RHWTV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroComprobante
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "DescComp"
+Height = 15
+Left = 309
+Top = 102
+Width = 52
+TabIndex = 25
+ZOrderSet = 10
+Name = "LblNroComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RHWTX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescriNroComprobante
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "Nro. Comprobante:"
+Height = 15
+Left = 212
+Top = 102
+Width = 95
+TabIndex = 24
+ZOrderSet = 11
+Name = "LblDescriNroComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescriFHVto
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "Fecha Venc.:"
+Height = 15
+Left = 603
+Top = 102
+Width = 65
+TabIndex = 30
+ZOrderSet = 12
+Name = "LblDescriFHVto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFHVto
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "DescFechaVto"
+Height = 15
+Left = 669
+Top = 102
+Width = 70
+TabIndex = 31
+ZOrderSet = 13
+Name = "LblFHVto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0VUU2P
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyFacProv"
+Left = 348
+Top = 456
+TabIndex = 15
+ZOrderSet = 14
+autoinvocmetodo = 
+claseent = FacProv
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0Y8SLE
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Top = 444
+Left = 684
+TabIndex = 45
+ZOrderSet = 15
+Name = "Cmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] cmdmotivoscomerciales
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdmotivoscomerciales
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Top = 444
+Left = 12
+Height = 26
+Width = 146
+Enabled = .F.
+TabIndex = 40
+ZOrderSet = 16
+Name = "Cmdmotivoscomerciales"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.LlamarMotComerciales()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyAjuste"
+Left = 696
+Top = 145
+ZOrderSet = 17
+autoinvocmetodo = 
+claseent = FacAjuste
+claseres = ResAjusteLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DR0P22VD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblfhimp
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "Fecha Imp:"
+Height = 15
+Left = 324
+Top = 60
+Width = 56
+TabIndex = 30
+ZOrderSet = 18
+Name = "lblfhimp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DR0P22VE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblmensfhimp
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "Sujeto a ajuste definitivo"
+Height = 15
+Left = 440
+Top = 60
+Width = 122
+TabIndex = 31
+ForeColor = 255,0,0
+ZOrderSet = 19
+Name = "lblmensfhimp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DR0QNQX7
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyCCAdm"
+Left = 456
+Top = 84
+TabIndex = 10
+ZOrderSet = 20
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader6"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+loRes.settabledef(0, , ,"CcAdm","Idb I,CC I")
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _23I0QMZC2
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader14
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyParametrosImp"
+Left = 588
+Top = 396
+TabIndex = 13
+ZOrderSet = 21
+claseres = CRes
+claseent = ParametrosImp
+autoinvocmetodo = 
+Name = "Proxyloader14"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbldescfhimp
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "99/99/9999"
+Height = 15
+Left = 379
+Top = 60
+Width = 58
+TabIndex = 31
+ZOrderSet = 19
+Name = "lbldescfhimp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "Fecha Gen. Boleto"
+Height = 15
+Left = 409
+Top = 102
+Width = 90
+TabIndex = 30
+ZOrderSet = 18
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhGener
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "DescFhGener"
+Height = 15
+Left = 502
+Top = 102
+Width = 66
+TabIndex = 31
+ZOrderSet = 19
+Name = "lblFhGener"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OC0PWEHB
+[CLASS] scanning
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Scanning1
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Top = 13
+Left = 14
+ZOrderSet = 20
+Name = "Scanning1"
+chkScanning.Name = "chkScanning"
+lblEtiqueta.Name = "lblEtiqueta"
+Proxyloader1.Name = "Proxyloader1"
+TxtIdMov.Name = "TxtIdMov"
+txtTipoComp.Name = "txtTipoComp"
+txtCC.Name = "txtCC"
+TxtScanning.Name = "TxtScanning"
+Proxyloader6.Name = "Proxyloader6"
+cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE TxtIdMov.Valid
+If This.Enabled= .T. and !Empty(This.value)
+	If !DoDefault()
+		Return .F.
+	EndIf
+Endif
+Return .T.
+ENDPROC
+PROCEDURE postvalidar
+Thisform.pgfSolapa2.page1.cbuscarproducto.txtProducto.Enabled = .T.
+This.Habilitar(.F.)
+
+
+*Thisform.TraerFactura(This.Idb, This.IdMov)
+
+
+ENDPROC
+PROCEDURE validar
+Local lnReg , lcAcceder
+*!*	Deshabilitar algunos controles para evitar sorpresas.
+Thisform.pgfSolapa2.page1.cbuscarproducto.txtProducto.Enabled = .F.
+This.Habilitar(.F.)
+
+If Not Thisform.InvocarProxyFactura(This.Idb, This.IdMov)
+	This.Habilitar(.T.)
+	If Not Empty( This.txtCC.Value )
+		This.txtIdMov.Enabled = .T.
+	Endif
+	Return .F.
+Endif
+
+If Not Thisform.TraerFactura(This.Idb, This.IdMov)
+	This.Habilitar(.T.)
+	If Not Empty( This.txtCC.Value )
+		This.txtIdMov.Enabled = .T.
+	EndIf
+	Return .F.
+Endif
+
+*!* 22/08/2006 Se permite el ajuste por importe al valor Proveedor
+Thisform.iniciarajusteimportevalorprov()
+
+** Alejandro Valente 04/10/2006 Habilito la grilla para que pueda ingresar cantidades
+lcEstado = FacProv.Estado
+If lcEstado = ESTADO_BP_PENDIENTECONF or lcEstado = ESTADO_BP_PENDIENTEAJUSTE
+	With Thisform.PgfSolapa2.Page1
+		With .GrdArticulos
+			.Column12.Enabled	= .T.
+			.Column12.ReadOnly	= .F.
+		Endwith
+	Endwith
+EndIf
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P20NC4CD
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyarticulos"
+Left = 240
+Top = 456
+TabIndex = 14
+ZOrderSet = 21
+claseent = AtributoBusqueda
+autoinvocmetodo = 
+sistema = MNA
+claseres = ResArticulosLista
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TS0UHL21
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyCambiarEstadoImpreso"
+Left = 167
+Top = 468
+ZOrderSet = 22
+autoinvocmetodo = 
+claseent = FacProv
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0VK0WBFNC
+[CLASS] cmdmotivoscomerciales
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdagregararticulos
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Top = 254
+Left = 659
+Height = 26
+Width = 75
+Picture = ..\media\b_articulos.jpg
+DownPicture = ..\media\b_articulos_over.jpg
+DisabledPicture = ..\media\b_articulos_off.jpg
+Enabled = .F.
+TabIndex = 40
+Visible = .F.
+ZOrderSet = 23
+pnkeycode = 20
+Name = "Cmdagregararticulos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lcXmlArtiGrd
+Local ldFecha
+
+*!*	lcXmlArtiGrd = thisform.generarxmlartigrd()
+
+Thisform.LlamarSeleccionArticulos(lcXmlArtiGrd)
+
+If Used('_Articulos')
+	Select _Articulos
+	ldFecha = Dtoc(GoApp.GetSvrDate('D'))
+	Scan
+*!*			Insert into CurArticulos (Id,IdArticulo,Referencia,Scanning,UxB,Descripcion,Packaging,TipoVariedad1,Variedad1,TipoVariedad2,Variedad2) ;
+*!*			values (_Articulos.Id,_Articulos.Articulo,_Articulos.Referencia, ;
+*!*					_Articulos.Scanning,_Articulos.UxB,_Articulos.Descripcion, ;
+*!*					_Articulos.Packaging,_Articulos.TipoVariedad1,_Articulos.Variedad1,_Articulos.TipoVariedad2,_Articulos.Variedad2)
+		Insert into CurArticulos(Idb,IdMovP,Id,IdArticulo,Referencia,Scanning,UxB,Descripcion,Packaging,TipoVariedad1,Variedad1,TipoVariedad2,Variedad2,IdArticuloProv,DescripProv,Pesable,Cantidad,CantAjuste,SS,Ts) ;
+		values (FacProv.Idb,FacProv.IdMovP,_Articulos.Id,_Articulos.IdArticulo,_Articulos.Referencia, ;
+				_Articulos.Scanning,_Articulos.UxB,_Articulos.Descripcion,_Articulos.Packaging, ;
+				_Articulos.TipoVariedad1,_Articulos.Variedad1,_Articulos.TipoVariedad2,_Articulos.Variedad2, ;
+				_Articulos.IdArticuloProv,_Articulos.DescripProv,_Articulos.Pesable,0,0,Int(Val(Left(_Articulos.IdArticulo,2))),ldFecha)
+	EndScan
+	USE in _Articulos
+EndIf
+
+ThisForm.PgfSolapa2.Page1.GrdArticulos.Refresh()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OAH33
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyTolerancia"
+Left = 516
+Top = 456
+ZOrderSet = 17
+autoinvocmetodo = 
+claseent = Ajuste
+sistema = SGL
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1SC110D0P
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyImpItem"
+Left = 540
+Top = 468
+TabIndex = 37
+ZOrderSet = 28
+claseent = ImpItem
+sistema = MNI
+autoinvocmetodo = 
+claseres = ResImpuestosxPais
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1VR0ZYKE8
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmAjusteDebitoABM
+[START PROPERTIES]
+Caption = "pxyRangosBP"
+Left = 554
+Top = 267
+ZOrderSet = 17
+autoinvocmetodo = 
+claseent = Empresa
+sistema = MNO
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NS0NKWB2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNoEditable
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Height = 17
+Left = 272
+Top = 140
+Width = 72
+DisabledBackColor = 255,255,255
+Name = "TxtNoEditable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILH
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Conceptos"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILI
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILJ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Valor DAIH"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILK
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILL
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Importe a Ajustar"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILM
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.calculartotales()
+
+ENDPROC
+PROCEDURE LostFocus
+Thisform.calculartotales()
+
+ENDPROC
+PROCEDURE Valid
+Thisform.Calcularrenglon(1)
+Thisform.calculartotales()
+Return .t.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NS0NKWBC
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNoEditable
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BackStyle = 0
+BorderStyle = 0
+Format = ""
+Height = 17
+Left = 272
+ReadOnly = .T.
+Top = 140
+Width = 72
+BackColor = 255,255,255
+DisabledBackColor = 255,255,255
+Name = "TxtNoEditable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILN
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Valor Proveedor"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILO
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILP
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Importe a Debitar"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PNILQ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.calculartotales()
+
+ENDPROC
+PROCEDURE LostFocus
+Thisform.calculartotales()
+
+ENDPROC
+PROCEDURE Valid
+Thisform.Calcularrenglon(2)
+Thisform.calculartotales()
+Return .t.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NS0NKWBD
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNoEditable
+[PARENT] frmAjusteDebitoABM.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+BackStyle = 0
+BorderStyle = 0
+Format = ""
+Height = 17
+Left = 264
+ReadOnly = .T.
+Top = 132
+Width = 72
+DisabledBackColor = 255,255,255
+Name = "TxtNoEditable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hf'G~µ6 ..\generalint\libs\strings.hn(‡~µ6 ..\libs\_facturacion.hv)K~µ6 ..\libs\fac_shared.h~*K~µ6[END RESERVED1]
+[EOF]

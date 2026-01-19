@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<INTERCA>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='fhgen' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhem' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='secuencia' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='legal' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='erd' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='60' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='erh' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='60' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cd' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ch' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iva' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cprecio' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='total' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='regemphasta' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row fhgen='2002-07-20' fhem='2002-06-17' secuencia='01-0596-00000045' legal='0596-00010501' estado='Emitida' erd='1 - Buenos Aires' erh='2 - Costa' cd='596 - Planta Fiambrería Ezeiza' ch='4400 - Factu Costa' iva='0.0000' cprecio='249.3200' total='249.3200' regemphasta='Factu Disco' />
+</rs:data>
+</xml>
+</INTERCA>
+</Tables>
+</Root>

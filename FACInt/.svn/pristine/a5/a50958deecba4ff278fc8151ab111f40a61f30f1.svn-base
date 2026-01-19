@@ -1,0 +1,344 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0MLCLR
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0MLCM1
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] FrmPrueCabecera
+[START PROPERTIES]
+DataSession = 2
+Height = 318
+Width = 588
+DoCreate = .T.
+BorderStyle = 3
+Caption = "Datos de factura"
+acciondefault = no tiene
+Name = "FrmPrueCabecera"
+cmdaceptar.Top = 288
+cmdaceptar.Left = 428
+cmdaceptar.Name = "cmdaceptar"
+cmdcancelar.Top = 288
+cmdcancelar.Left = 507
+cmdcancelar.Name = "cmdcancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdagregar.Top = 84
+pgfSolapa.Page1.cmdagregar.Left = 495
+pgfSolapa.Page1.cmdagregar.Name = "cmdagregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 3
+pgfSolapa.Page1.grddetalle.Column1.ControlSource = "IdRenglon"
+pgfSolapa.Page1.grddetalle.Column1.Width = 65
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.ControlSource = "Detalle"
+pgfSolapa.Page1.grddetalle.Column2.Width = 136
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.ControlSource = "Precio"
+pgfSolapa.Page1.grddetalle.Column3.Width = 90
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Left = 178
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.RecordSource = "Detalle"
+pgfSolapa.Page1.grddetalle.Top = 7
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdmodificar.Top = 120
+pgfSolapa.Page1.cmdmodificar.Left = 495
+pgfSolapa.Page1.cmdmodificar.Name = "cmdmodificar"
+pgfSolapa.Page1.cmdEliminar.Top = 156
+pgfSolapa.Page1.cmdEliminar.Left = 495
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.Caption = "Datos de Factura"
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 12
+pgfSolapa.Left = 4
+pgfSolapa.Width = 579
+pgfSolapa.Height = 268
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.claseent = Cabecera
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE habilitarbotones
+Lparameters LLHabilitar
+If Thisform.CodAcc <> "C"    
+  	ThisForm.pgfSolapa.Page1.Cmdagregar.Enabled = LLHabilitar
+	ThisForm.pgfSolapa.Page1.Cmdmodificar.Enabled = LLHabilitar
+	ThisForm.pgfSolapa.Page1.Cmdeliminar.Enabled = LLHabilitar
+EndIf 
+
+
+ENDPROC
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave
+
+Local nIdFactura
+If Not DoDefault(lcCodAcc, luClave)
+	Return .F.
+EndIf
+
+ThisForm.Proxyloader1.invocarproxy()
+
+
+*!*	If Thisform.CodAcc <> "A"    && Altas
+*!*		Thisform.DatosdeCliente.Ccliente1.txtnrocliente.Enabled = .F.
+*!*		Thisform.DatosdeCliente.Ccliente1.cmdBuscaCliente.Enabled = .F.
+*!*		Thisform.DatosdeCliente.Ccliente1.invocarproxy(Autorizaciones.IdCliente, Null)
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cprefijo1.idprefijo = Autorizaciones.IdPrefijo
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cprefijo1.setearcombo()
+*!*	Endif
+
+*!*	Thisform.habilitarbotones(Thisform.CodAcc <> "C" and Thisform.CodAcc <> "I" and Thisform.CodAcc <> "R"  )       && Consulta, Inactivar ó Reactivar
+
+
+
+
+*!*	If Thisform.CodAcc = "A"    && Altas
+*!*		* Campo Estado Invisible
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cestado1.Visible = .f.
+*!*		* Label y Campo de Monto Disponible Invisible
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.txtmontodisponible.Visible = .f.
+*!*		thisform.pgfSolapa.page1.datosautorizacion.clbl2.Visible = .f.
+*!*	*	ThisForm.pgfSolapa.Page1.datosautorizacion.Cprefijo1.cboPrefijos.Value = 0
+*!*	else
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cestado1.estado = Autorizaciones.Estado 
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cestado1.actualizarcombo()
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cprefijo1.cboPrefijos.Value = Autorizaciones.IdPrefijo
+*!*		ThisForm.pgfSolapa.Page1.datosautorizacion.Cprefijo1.SetearCombo()
+*!*	Endif
+
+
+
+*!*	If Thisform.CodAcc = "C"    
+*!*		ThisForm.PGFSOLAPA.PAGE1.grddetalle.ReadOnly = .T.
+*!*		ThisForm.PGFSOLAPA.PAGE1.datosautorizacion.Cprefijo1.cboPrefijos.Enabled = .f.
+*!*		thisform.pgfSolapa.page1.cmdagregar.enabled = .f.
+*!*		thisform.pgfSolapa.page1.cmdEliminar.enabled = .f.
+*!*		thisform.pgfSolapa.page1.cmdmodificar.enabled = .f.
+*!*	EndIf 
+
+*********** FIN DE CODIGO DE LA CLASE **************************************
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*habilitarbotones 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8O
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer1
+[PARENT] FrmPrueCabecera
+[START PROPERTIES]
+Top = 55
+Left = 11
+Width = 166
+Height = 208
+Name = "Ccontainer1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8P
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] FrmPrueCabecera.Ccontainer1
+[START PROPERTIES]
+Caption = "Detalle"
+Left = 8
+Top = 29
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8Q
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] FrmPrueCabecera.Ccontainer1
+[START PROPERTIES]
+Caption = "Nro"
+Left = 8
+Top = 5
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8R
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtIdFactura
+[PARENT] FrmPrueCabecera.Ccontainer1
+[START PROPERTIES]
+ControlSource = "Cabecera.IdFactura"
+Height = 17
+InputMask = "99999999"
+Left = 49
+Top = 5
+Width = 65
+Name = "TxtIdFactura"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8S
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNombre
+[PARENT] FrmPrueCabecera.Ccontainer1
+[START PROPERTIES]
+ControlSource = "Cabecera.Nombre"
+Height = 17
+InputMask = "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+Left = 49
+Top = 29
+Width = 111
+Name = "TxtNombre"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0O9CH6
+[CLASS] proxyloader
+[CLASSLOC] ..\..\ingint\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Pxyloader
+[PARENT] FrmPrueCabecera
+[START PROPERTIES]
+Caption = "pxyCabecera"
+Left = 444
+Top = 12
+TabIndex = 9
+ZOrderSet = 5
+claseent = Cabecera
+claseres = ResCabeceraLista
+autoinvocmetodo = 
+Name = "Pxyloader"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8T
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FrmPrueCabecera.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Renglon"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8U
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FrmPrueCabecera.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8V
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FrmPrueCabecera.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Detalle"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8W
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FrmPrueCabecera.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8X
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FrmPrueCabecera.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Precio"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LL0N6K8Y
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FrmPrueCabecera.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[EOF]

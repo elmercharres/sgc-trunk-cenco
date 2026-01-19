@@ -1,0 +1,380 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0B40RBVPE
+[CLASS] olecontrol
+[BASECLASS] olecontrol
+[OBJNAME] treeview
+[START PROPERTIES]
+Height = 187
+Width = 187
+idclave = 0
+lnivelselect = .F.
+olditemindex = 0
+Name = "treeview"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+*-- Seteo a 1 esta propiedad para que sepa que trabaja en modi Fox
+This.Environment=1
+
+*Set CLASSLIB TO c:\classtrw\tlist
+
+*--- Referencia al formulario, porque el _SCREEN.ActiveForm cuando el formulario
+*		activo contiene a este objeto, en vez de apuntar al formulario, apunta
+*		al TreeView
+This.poThisForm = ThisForm
+
+ENDPROC
+PROCEDURE agregaritem
+Lparameters lnIdClave,lcLabel		&&Es la descripcion que agrego en el nodo.
+
+Local lnIdClavePadre,lnNivelPadre
+
+With this
+	If .listindex < 0
+   		MessageBox("Seleccione el ítem al que se le agregara uno nuevo.")
+    	Return .f.
+	EndIf
+
+	*--recupero los datos del padre donde voy a insertar
+	lnIdClavePadre = .ItemValues(.ListIndex,"IdClave").Value
+	*--Inserto
+	.AddItem(lcLabel,.listindex)
+	.ExpandEx(.listindex)=.t.
+	.ItemValues(.newindex,"IdClave").value = lnIdClave
+	.ItemValues(.NewIndex,"IdPadre").Value = lnIdClavePadre
+	.itemvalues(.newindex,"Descrip").value = lcLabel
+	.refresh
+Endwith
+
+
+
+ENDPROC
+PROCEDURE cargararbol
+Lparameters toCursorAux,tlMultiSelect,tlNivelSelect
+
+*!*	parámetros:
+*!*	toCursorAux cursor con los datos para cargar el arbol
+*!*	tlMultiselect habilita o desabilita la propiedad de multiselect
+*!*	tlNivelSelect indica si permite seleccionar cualquier item o sólo el último de la rama
+
+If Empty(toCursorAux)
+	MessageBox("Debe pasar el nombre del cursor")
+	Return .f.
+EndIf
+
+tlMultiSelect = Iif(Empty(tlMultiSelect),.f.,.t.)
+tlNivelSelect = Iif(Empty(tlNivelSelect),.f.,.t.)
+
+*-- Setear el treeview
+With this
+    .Redraw = .f.
+    .AutoExpand=1
+    .Appearance=1
+    .Environment=1	        &&que es para fox
+    .ExplorerCompatible=2	&&Para que sea igual que windows
+    .ExpandChildren=.F.
+    .ExpandNewItem=.F.
+    .FontName = 'Tahoma'
+    .FontBold = .T.
+    .MultiSelect=Iif(tlMultiselect,2,0)
+    .lNivelSelect = tlNivelSelect &&Que nivel se puede seleccionar?
+Endwith
+
+*--
+Select (toCursorAux)
+AFields(laCampos)
+
+*-- IdClave es 1,1
+*-- IdPadre es 2,1
+*-- Descrip es 3,1
+
+Select Max(Evaluate(laCampos(1,1))) as IdClave from (toCursorAux) into cursor maxidclave
+this.IdClave=maxidclave.idclave
+use in maxidclave
+
+Select (tocursoraux)
+With this
+	Go Top
+ 	Do While !Eof()
+		If &tocursoraux..&laCampos(2,1) = 0
+		    .AddItem(Alltrim(&tocursoraux..&laCampos(3,1)))
+		    .ItemValues(.NewIndex,"idClave").Value = Alltrim(Str(&tocursoraux..&laCampos(1,1)))
+		    .ItemValues(.NewIndex,"IdPadre").Value = Iif(IsNull(&tocursoraux..&laCampos(2,1)),0,&tocursoraux..&laCampos(2,1))
+		    .ItemValues(.NewIndex,"Descrip").Value = Alltrim(&tocursoraux..&laCampos(3,1))
+
+		Else
+		    lnCurIndex = this.listindex
+		    *--Busca el padre para agregar debajo sus respectivos hijos.
+		    lnAuxindice = this.FindValue(Alltrim(Str(&lacampos(2,1))),1,0,this.listcount,"idClave")
+		    If lnauxindice >= 0
+		    	this.listindex = lnCurIndex
+				.AddItem(Alltrim(&tocursoraux..&laCampos(3,1)),lnAuxIndice)
+ 		    	.ItemValues(.NewIndex,"idClave").Value = Alltrim(Str(&tocursoraux..&laCampos(1,1)))
+		    	.ItemValues(.NewIndex,"IdPadre").Value = Iif(IsNull(&tocursoraux..&laCampos(2,1)),0,&tocursoraux..&laCampos(2,1))
+		    	.ItemValues(.NewIndex,"Descrip").Value = Alltrim(&tocursoraux..&laCampos(3,1))
+		    Else
+		    	MessageBox("No se puede encontrar el padre")
+		    	Return .F.
+		    endif 	
+		EndIf
+		Skip		
+	EndDo
+
+	.Redraw = .T.
+endwith	
+ENDPROC
+PROCEDURE cargararbol2
+Lparameters toCursorAux,tlMultiSelect,tlNivelSelect
+Local pos, pred
+
+*!*	parámetros:
+*!*	toCursorAux cursor con los datos para cargar el arbol
+*!*	tlMultiselect habilita o desabilita la propiedad de multiselect
+*!*	tlNivelSelect indica si permite seleccionar cualquier item o sólo el último de la rama
+
+If Empty(toCursorAux)
+	goPresentador.Mensaje("Debe pasar el nombre del cursor",Mb_Ok+Mb_Information,informa)
+	Return .f.
+EndIf
+
+tlMultiSelect = Iif(Empty(tlMultiSelect),.f.,.t.)
+tlNivelSelect = Iif(Empty(tlNivelSelect),.f.,.t.)
+
+*-- Setear el treeview
+With this
+    .Redraw = .f.
+    .AutoExpand=1
+    .Appearance=1
+    .Environment=1	        &&que es para fox
+    .ExplorerCompatible=2	&&Para que sea igual que windows
+    .ExpandChildren=.F.
+    .ExpandNewItem=.F.
+    .FontName = 'Tahoma'
+    .FontBold = .T.
+    .MultiSelect=Iif(tlMultiselect,2,0)
+    .lNivelSelect = tlNivelSelect &&Que nivel se puede seleccionar?
+Endwith
+
+*--
+Select (toCursorAux)
+AFields(laCampos)
+
+*-- idorden es 1,1
+*-- idpais es 2,1
+*-- idposgeo es 3,1
+*-- idprecedencia es 4,1
+*-- descrip es 5,1
+
+With this
+	Select &toCursorAux
+	Set Order To IdPreced
+	Go top
+	pred = Iif(Eof(toCursorAux),0,&tocursoraux..&laCampos(4,1))
+	DO while (not Eof(toCursorAux)) and (pred = 0)
+		.AddItem(Alltrim(&tocursoraux..&laCampos(5,1)))
+		.ItemValues(.NewIndex,"Descrip").Value = Alltrim(&tocursoraux..&laCampos(5,1))
+		.ItemValues(.NewIndex,"IdPadre").Value = 0
+		.ItemValues(.NewIndex,"IdClave").Value = Alltrim(Str(&tocursoraux..&laCampos(1,1)))
+		.ItemValues(.NewIndex,"Nivel").Value = &tocursoraux..&laCampos(3,1)
+		
+		pos = Recno()
+		.CargarSubArbol (toCursorAux,&tocursoraux..&laCampos(1,1),.NewIndex)
+	
+		Select &toCursorAux		
+		Set Order To IdPreced
+		Go pos
+		Skip
+		pred = Iif(Eof(toCursorAux),0,&tocursoraux..&laCampos(4,1))		
+	EndDo
+	.redraw = .T.
+EndWith
+
+
+
+*** cargararbol viejo
+***
+*!*	Select Max(Evaluate(laCampos(1,1))) as IdClave from (toCursorAux) into cursor maxidclave
+*!*	this.IdClave=maxidclave.idclave
+*!*	use in maxidclave
+
+*!*	Select (tocursoraux)
+*!*	With this
+*!*		Go Top
+*!*	 	Do While !Eof()
+*!*			If &tocursoraux..&laCampos(4,1) = 0
+*!*			    .AddItem(Alltrim(&tocursoraux..&laCampos(5,1)))
+*!*			    .ItemValues(.NewIndex,"Descrip").Value = Alltrim(&tocursoraux..&laCampos(5,1))
+*!*			    .ItemValues(.NewIndex,"IdPadre").Value = Iif(IsNull(&tocursoraux..&laCampos(4,1)),0,&tocursoraux..&laCampos(4,1))
+*!*			    .ItemValues(.NewIndex,"idClave").Value = Alltrim(Str(&tocursoraux..&laCampos(1,1)))
+*!*			    .ItemValues(.NewIndex,"Nivel").Value = &tocursoraux..&laCampos(3,1)
+*!*			Else
+*!*			    lnCurIndex = this.listindex
+*!*			
+*!*			    lnAuxindice = this.FindValue(Alltrim(Str(&lacampos(4,1))),1,0,this.listcount,"idClave")
+*!*			    If lnauxindice >= 0
+*!*			    	this.listindex = lnCurIndex
+*!*					.AddItem(Alltrim(&tocursoraux..&laCampos(5,1)),lnAuxIndice)
+*!*			    	.ItemValues(.NewIndex,"Descrip").Value = Alltrim(&tocursoraux..&laCampos(5,1))
+*!*			    	.ItemValues(.NewIndex,"IdPadre").Value = Iif(IsNull(&tocursoraux..&laCampos(4,1)),0,&tocursoraux..&laCampos(4,1))
+*!*	 		    	.ItemValues(.NewIndex,"idClave").Value = Alltrim(Str(&tocursoraux..&laCampos(1,1)))
+*!*			    	.ItemValues(.NewIndex,"Nivel").Value = &tocursoraux..&laCampos(3,1)
+*!*			    Else
+*!*			    	goPresentador.Mensaje("No se puede encontrar el padre",Mb_Ok+Mb_IconInformation,informa)
+*!*			    	Return .F.
+*!*			    endif 	
+*!*			EndIf
+*!*			Skip		
+*!*		EndDo
+
+*!*		.Redraw = .T.
+*!*	endwith	
+
+
+
+ENDPROC
+PROCEDURE cargarsubarbol
+Lparameters toCursorAux,pred,ind
+Local pos, pred1
+
+With this
+	Select &toCursorAux
+	AFields(laCampos)
+	*-- idorden es 1,1
+	*-- idpais es 2,1
+	*-- idposgeo es 3,1
+	*-- idprecedencia es 4,1
+	*-- descrip es 5,1
+	Set Order To IdPreced
+	Seek pred
+*	If not Found()
+*		Return
+*	EndIf
+*	pred1 = pred
+	pred1 = Iif(Eof(toCursorAux),0,pred)
+	DO while (not Eof(toCursorAux)) and (pred1 = pred)
+		.AddItem(Alltrim(&tocursoraux..&laCampos(5,1)),ind)
+		.ItemValues(.NewIndex,"Descrip").Value = Alltrim(&tocursoraux..&laCampos(5,1))
+		.ItemValues(.NewIndex,"IdPadre").Value = pred1
+		.ItemValues(.NewIndex,"IdClave").Value = Alltrim(Str(&tocursoraux..&laCampos(1,1)))
+		.ItemValues(.NewIndex,"Nivel").Value = &tocursoraux..&laCampos(3,1)
+		
+		pos = Recno()
+		.CargarSubArbol (toCursorAux,&tocursoraux..&laCampos(1,1),.NewIndex)
+	
+		Select &toCursorAux		
+		Set Order To IdPreced
+		Go pos
+		Skip
+		pred1 = Iif(Eof(toCursorAux),0,&tocursoraux..&laCampos(4,1))		
+	EndDo
+EndWith
+
+ENDPROC
+PROCEDURE eliminaritem
+With This
+	If .listindex < 0
+   		MessageBox("Seleccione el ítem a eliminar.")
+    	Return .f.
+	EndIf
+	.RemoveItem(.listindex)
+EndWith
+ENDPROC
+PROCEDURE modificaritem
+LParameters lcDescrip
+With this
+	If .listindex < 0
+   		MessageBox("Seleccione el ítem que quiere modificar")
+    	Return .f.
+	EndIf
+
+    .text = lcDescrip
+	.refresh
+endwith
+ENDPROC
+PROCEDURE mostrardatos
+With this
+	if .listindex < 0
+   		MessageBox("Seleccione el ítem del que desea mas datos")
+   		Return .f.
+	EndIf
+	
+	If .lNivelSelect
+		If .HasSubItems(.listindex)
+		   Return
+		EndIf
+    endif		
+
+	MessageBox( "Descrip: " + .itemvalues(.listindex,"Descrip").value      + Chr(13) + ;
+        	    "IdClave: " + Str(.itemvalues(.listindex,"idClave").value,5) + Chr(13) + ;
+       	    	"IdPadre: " + Str(.itemvalues(.listindex,"idPadre").value,5))
+
+endwith
+ENDPROC
+PROCEDURE ordenararbol
+Lparameters tnOrden, tcCampoOrden
+
+If !Between(tnOrden,0,4)
+   tnOrden = 0 && sin orden
+EndIf
+
+If (tnOrden = 2 or tnOrden = 4) and Empty(tcCampoOrden)
+   MessageBox("Debe especificar el orden")
+   Return .f.
+endif
+
+*-- Ordenar el arbol
+  For i=0 to this.ListCount - 1
+  		If this.HasSubItems(i)
+  		    If (tnOrden = 2 or tnOrden = 4)
+  		        this.ItemSortingKey(i,0)=tcCampoOrden
+  		    endif
+  			this.ItemSorted(i)=tnOrden
+  		EndIf
+  Next
+
+this.Refresh
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=24177
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=52941
+[BINEND OLE2]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+idclave
+lnivelselect
+pothisform Referencia al ThisForm, porque el _SCREEN.ActiveForm referencia al TreeView
+olditemindex
+*cargararbol Arma el treeView con el cursor que recive de parametros
+*agregaritem 
+*ordenararbol 
+*modificaritem 
+*mostrardatos 
+*eliminaritem 
+*cargararbol2 Arma el TreeView en base al cursor que recibe como parámetro.
+*cargarsubarbol Arma un subarbol del TreeView en base a la precedencia pasada como parámetro.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] treeview
+[EOF]

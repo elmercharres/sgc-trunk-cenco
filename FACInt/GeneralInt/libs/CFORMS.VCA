@@ -1,0 +1,3540 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09A0RVZM4
+[CLASS] clbl
+[CLASSLOC] cnativas.vcx
+[BASECLASS] label
+[OBJNAME] proxyloader
+[START PROPERTIES]
+AutoSize = .T.
+FontBold = .T.
+FontSize = 8
+BackStyle = 1
+Caption = "pxy???"
+Height = 15
+Visible = .F.
+Width = 41
+ForeColor = 192,0,0
+BackColor = 255,255,192
+clasepxy = CPxy
+claseent = 
+err = .NULL.
+claseres = CRes
+autoinvocmetodo = <DefaultRes>
+autoinvocalias = <DefaultRes>
+sistema = 
+sufijo = 
+svcname = 
+svcurl = 
+Name = "proxyloader"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If not DoDefault()
+	Return .f.
+EndIf
+*-- instancia objeto Err y se registra en el form
+This.Err = createobject("Err")
+ThisForm.RegistrarProxyLoader( This)
+
+ENDPROC
+PROCEDURE cargarpxy
+* Realiza la carga de objeto proxy [y opcionalmente Res]
+* los agrega como propiedades persistente del Form
+* Retorna True si Ok
+Local lcSufijo, loPxy, loRes, lcMethod
+
+*-- obtiene nombre del objeto a instanciar (del CAPTION)
+If left(This.Caption,3)#"pxy" or not isalpha(subs(This.Caption,4,1))
+	This.Err.SetNew(-1,"Nombre de control inválido (debe ser pxyXXXX)", This.Caption)
+Else
+	This.Sufijo = SUBSTR(This.Caption,4)
+	If empty(This.ClaseEnt)  && si no asignado, lo asigna ahora
+		This.ClaseEnt = This.Sufijo
+	Endif
+Endif
+
+*-- instancia el proxy lo asigna a nueva propiedad del form
+If Empty(This.Err.Value)
+	loPxy = createobject(This.ClasePxy, This.Sistema, This.ClaseEnt, This.SvcName, This.SvcUrl)
+	If not loPxy.Prepare()
+		This.Err.SetFrom(loPxy.Err,-1)
+	Else
+		If not Empty(goApp.LogObjFile)
+			loPxy.SetLogObj(goApp.LogObjFile, This.ClaseEnt)
+		EndIf
+		Thisform.AddProperty( 'pxy'+This.Sufijo)
+		Store loPxy to ("ThisForm.pxy"+This.Sufijo)
+	Endif
+Endif
+
+*-- instancia el resource (si no es blanco)
+If Empty(This.Err.Value) and not Empty(This.ClaseRes)
+	loRes = createobject(This.ClaseRes)
+	If not Empty(goApp.LogObjFile)
+		loRes.SetLogObj(goApp.LogObjFile, This.ClaseEnt)
+	EndIf
+	loRes.ReqFormats = "DS.ADO"
+	loRes.ReqFormatsUpda = goApp.UpdateFormat
+	loRes.EnableBuffering = This.EnableBuffering
+	loRes.CompatConvers = goApp.ResCompat
+	*-- invoca método (hook) de este objeto para defs adicionales de sus tablas
+	This.SetupTables2( loRes)
+	*-- lo asigna a nueva propiedad del form
+	Thisform.AddProperty( 'res'+This.Sufijo)
+	Store loRes to ("ThisForm.res"+This.Sufijo)
+	
+	*-- llama a metodo que auto-invoca (si corresponde)
+	This.InvocarPxy( loPxy, loRes)
+	If not EMPTY(loPxy.Err.Value)
+		This.Err.SetFrom(loPxy.Err)
+	EndIf
+Endif
+
+*-- retorna T/F
+Return Empty(This.Err.Value)
+
+ENDPROC
+PROCEDURE invocarpxy
+Lparameters loPxy, loRes
+
+Local lcMethod
+
+*-- si debe auto-invocar lo hace ahora
+lcMethod = IIF(This.AutoInvocMetodo="<DefaultRes>", loRes.DefaultMethod, This.AutoInvocMetodo)
+IF not EMPTY(lcMethod)
+	loPxy.Invocar( loRes, lcMethod)
+ENDIF
+
+ENDPROC
+PROCEDURE releasemembers
+If type("ThisForm.pxy"+This.Sufijo) = 'O'
+	Eval("ThisForm.pxy"+This.Sufijo+".Release()")
+	Store Null To ("ThisForm.pxy"+This.Sufijo)
+EndIf
+If type("ThisForm.res"+This.Sufijo) = 'O'
+	Eval("ThisForm.res"+This.Sufijo+".Release()")
+	Store Null To ("ThisForm.res"+This.Sufijo)
+EndIf
+ENDPROC
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+clasepxy Clase del Pxy a instanciar (local). Indicar CPxySvc para invocar a un servicio
+claseent Clase de la entidad (remota) a invocar (si es blanco usa el sufijo del Caption)
+err
+claseres Clase de Res a instanciar (si no es blanco): puede ser generico (CRes) o una subclase (ej. ResCliente)
+autoinvocmetodo Solo para Res especializados: Si no quiere usarse el default indicar el nombre del método, o BLANCO (no invocar)
+autoinvocalias Solo para Res especializados: Indicar alias tabla principal (si no quiere usarse el default del Res)
+enablebuffering Habilitar buffering (de tabla) en el load de cursores
+sistema Iniciales del sistema, vacio indica el sistema actual
+sufijo Sufijo para nombres Res y Pxy
+svcname Nombre completo del servicio a invocar (sin la operación), ej. Sgc.PedidosDV.Pedido
+svcurl URL completo del servicio a invocar ej. http://localhost/RtlAccesosPublisher/VfpDispatcher.asmx
+*cargarpxy Realiza la carga del pxy correspondiente
+*setuptables2 (hook) Invocado despues de crear el Res y de invocar a su metodo SetupTables. Permite modif. nombres de tablas, etc.
+*invocarpxy Realiza la auto-invocacion del proxy recien creado (dentro del init del form)
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] proxyloader
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09V0OK4T5
+[CLASS] cformabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformabmfilt
+[START PROPERTIES]
+Top = 124
+Left = 149
+DoCreate = .T.
+requeryinicial = .F.
+Name = "cformabmfilt"
+grdSelec.Height = 241
+grdSelec.Left = 3
+grdSelec.Top = 47
+grdSelec.Width = 373
+grdSelec.Name = "grdSelec"
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 263
+cmdCerrar.Left = 379
+cmdCerrar.Height = 26
+cmdCerrar.Width = 75
+cmdCerrar.Picture = ..\media\b_salir.jpg
+cmdCerrar.DownPicture = ..\media\b_salir_over.jpg
+cmdCerrar.DisabledPicture = ..\media\b_salir_off.jpg
+cmdCerrar.Caption = ""
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 70
+cntBot.cmdModif.Left = 3
+cntBot.cmdModif.Height = 26
+cntBot.cmdModif.Width = 75
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 39
+cntBot.cmdNuevo.Left = 3
+cntBot.cmdNuevo.Height = 26
+cntBot.cmdNuevo.Width = 75
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 135
+cntBot.cmdSeleccionar.Left = 3
+cntBot.cmdSeleccionar.Height = 26
+cntBot.cmdSeleccionar.Width = 75
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 104
+cntBot.cmdEliminar.Left = 3
+cntBot.cmdEliminar.Height = 26
+cntBot.cmdEliminar.Width = 75
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 6
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Height = 26
+cntBot.cmdConsultar.Width = 75
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 72
+cntBot.Left = 371
+cntBot.Width = 81
+cntBot.Height = 168
+cntBot.Name = "cntBot"
+proxyloader.Name = "proxyloader"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Activate
+*--Se llama al Activate del Cform porque el de CformAbm no permite
+*--Ubicar el foco en el control que corresponda cuando una validación desde
+*--un control Muestra un mensaje y hace un return .F.
+Cform::Activate()
+ENDPROC
+PROCEDURE enablebuttons
+Local lnCantReg, lnRecno
+
+If Not DoDefault()
+	Return .F.
+EndIf
+*-- Habilita o deshabilita los botones de la grilla según corresponda
+If not Empty(Thisform.alias) And Used(ThisForm.Alias)
+	Select (Thisform.alias)
+
+	*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!
+	*!* Por favor no saquen estas lineas de código!!!!!
+	*!* esto está para el puntero de registro vuelva a
+	*!* quedar apuntando al registro que estaba antes de hacer el
+	*!* Count to... . Si alguien tiene alguna objeción o duda con
+	*!* respecto a este código por favor hablar con Adrián Menegatti.
+	lnRecno = Recno()
+	Count to lnCantReg
+	If lnRecno <> 0 And Not Abs(lnRecno) > Reccount()
+		Go Abs(lnRecno)
+	Else
+		Go Top
+	EndIf
+	*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!*!
+	
+	If NOT lnCantReg > 0
+		Thisform.cntBot.cmdSeleccionar.Enabled = .F.
+		Thisform.cntBot.cmdConsultar.Enabled = .F.
+		Thisform.cntBot.cmdEliminar.Enabled = .F.
+		Thisform.cntBot.cmdModif.Enabled = .F.		
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE invocarproxy
+* En este metodo debe incluirse (en cada form de la clase)
+* la invocacion al proxy correspondiente con los parametros
+* que correspondan.
+* Por ejemplo:
+*	*-- Realiza la invocacion
+*	ThisForm.pxyLista.Invocar( ThisForm.resLista, "TraerLista", lnFiltro1, lcFiltro2)	
+*	If not Empty(ThisForm.pxyLista.Err.Value)
+*		ThisForm.Err.SetFrom( ThisForm.pxyLista.Err)
+*	EndIf
+*	Return Empty(ThisForm.Err.Value)
+return .F.
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+2[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JD0XB2LU
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdTraer
+[PARENT] cformabmfilt
+[START PROPERTIES]
+Top = 12
+Left = 375
+Picture = ..\media\b_traer.jpg
+DownPicture = ..\media\b_traer_over.jpg
+DisabledPicture = ..\media\b_traer_off.jpg
+ToolTipText = "Traer"
+Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.DisableButtons(ThisForm)
+ThisForm.Requery
+ThisForm.EnableButtons()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformabmfilt
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h¾·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AA0O4R9T
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] ccmdabm
+[START PROPERTIES]
+FontName = "Tahoma"
+Name = "ccmdabm"
+[END PROPERTIES]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+letra Guarda la letra referida a la accion que realiza el boton
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccmdabm
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AM13AC5J
+[CLASS] cformdat
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformdathdr
+[START PROPERTIES]
+Height = 300
+Width = 420
+DoCreate = .T.
+BorderStyle = 2
+Caption = "Datos de..."
+LockScreen = .F.
+formdatdet = 
+aliasdet = 
+Name = "cformdathdr"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 270
+cmdAceptar.Left = 247
+cmdAceptar.ZOrderSet = 0
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 270
+cmdCancelar.Left = 335
+cmdCancelar.ZOrderSet = 1
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.Caption = "pxyEntidad"
+Proxyloader1.ZOrderSet = 8
+Proxyloader1.claseent = Cliente
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.PageCount = 1
+pgfSolapa.Page1.FontBold = .T.
+pgfSolapa.Page1.FontName = "Tahoma"
+pgfSolapa.Page1.FontSize = 12
+pgfSolapa.Page1.FontUnderline = .F.
+pgfSolapa.Page1.Caption = "Datos de..."
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 7
+pgfSolapa.Left = 5
+pgfSolapa.Width = 403
+pgfSolapa.Height = 257
+pgfSolapa.ZOrderSet = 2
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdAceptar.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+*!*	*-- este bloque es redundante (ya se hace dentro del dodefault)
+*!*	* Anulado el 26/12/02
+*!*	If ThisForm.Valid()
+*!*		ThisForm.Release
+*!*		Return .T.
+*!*	Else
+*!*		Return .F.
+*!*	EndIf
+
+ENDPROC
+PROCEDURE confirmaelim
+* Confirmación de eliminación.
+* Este método debe retornar:
+*        True para realizar la eliminacion directamente (invoca al Biz object)
+*        False para no hacer nada
+*        NULL para redirigir la accion invocando al FormDat (parametro lcCodAcc='B')
+
+* El default es eliminar invocando directamente al Biz object
+RETURN goPresentador.Mensaje("Confirma que desea ELIMINAR este elemento?",Mb_YesNo+Mb_IconQuestion+mb_def2,INFORMA) = 6
+ENDPROC
+PROCEDURE haycambios
+Return dodefault() or GetNextModified(0,ThisForm.AliasDet) # 0
+ENDPROC
+PROCEDURE invocarleer
+* Realiza invocacion para reg. existente
+
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "LeerCompleto", ThisForm.ClaveAnt)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+Else
+	ThisForm.AliasDet = ThisForm.resEntidad.GetAlias(1)
+	ThisForm.pgfSolapa.Page1.grdDetalle.Bind(ThisForm.AliasDet)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE invocarnuevo
+* Realiza invocacion para reg. nuevo
+
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "NuevoCompleto")
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+Else
+	ThisForm.AliasDet = ThisForm.resEntidad.GetAlias(1)
+	ThisForm.pgfSolapa.Page1.grdDetalle.Bind(ThisForm.AliasDet)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE update
+Local lcXml
+
+lcXml = ThisForm.resEntidad.Save(This.Alias, ThisForm.AliasDet)
+ThisForm.pxyEntidad.Invocar( , Iif(ThisForm.EsAlta,"Insertar","Modificar"), lcXml)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+	Return .f.
+EndIf
+
+Return .t.
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+formdatdet Formulario de datos de detalle
+aliasdet Alias de la subentidad detalle
+cancelo
+*confirmaelim 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AM13AC6Z
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAgregar
+[PARENT] cformdathdr.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Top = 84
+Left = 322
+Picture = ..\media\b_agregar.jpg
+DownPicture = ..\media\b_agregar_over.jpg
+DisabledPicture = ..\media\b_agregar_off.jpg
+Caption = ""
+ToolTipText = "Agregar"
+ZOrderSet = 1
+pnkeycode = 34
+Name = "cmdAgregar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ltRet
+IF TYPE("goPresentador") != "O"
+	Do Form ('Forms\'+ThisForm.FormDatDet) with "A", thisform.AliasDet to ltRet
+ELSE
+	PRIVATE pcFormDat,pcAliasDet
+	pcFormDat = ('Forms\'+ThisForm.FormDatDet)
+	pcAliasDet= thisform.AliasDet
+	ltRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'A', pcAliasDet], ThisForm, .T. )
+		*               comando                    , form    , modal
+
+ENDIF
+Thisform.pgfSolapa.Page1.grdDetalle.Refresh
+Thisform.cancelo = ltRet
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AM13AC70
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdModificar
+[PARENT] cformdathdr.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Top = 120
+Left = 322
+Picture = ..\media\b_modificar.jpg
+DownPicture = ..\media\b_modificar_over.jpg
+DisabledPicture = ..\media\b_modificar_off.jpg
+Caption = ""
+ToolTipText = "Modificar"
+ZOrderSet = 2
+pnkeycode = 50
+Name = "cmdModificar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ltRet
+ltRet = .f.
+If not Eof(ThisForm.AliasDet)
+
+	IF TYPE("goPresentador") != "O"
+		Do Form ('Forms\'+ThisForm.FormDatDet) with "M", (Thisform.AliasDet) to ltRet && modal, actua sobre tabla existente
+	ELSE
+		PRIVATE pcFormDat,pcAliasDet
+		pcFormDat = ('Forms\'+ThisForm.FormDatDet)
+		pcAliasDet= (Thisform.AliasDet)
+		ltRet = goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'M', pcAliasDet], ThisForm, .T. )
+			*               comando                    , form    , modal
+	ENDIF
+
+	Thisform.pgfSolapa.Page1.grdDetalle.Refresh
+Endif
+Thisform.cancelo = ltRet
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0G20Q74VN
+[CLASS] cgrid
+[CLASSLOC] cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grddetalle
+[PARENT] cformdathdr.pgfSolapa.Page1
+[START PROPERTIES]
+Height = 210
+Left = 5
+Top = 7
+Width = 313
+autobind = .F.
+Name = "grddetalle"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AN0YBVAI
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdEliminar
+[PARENT] cformdathdr.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Top = 156
+Left = 322
+Picture = ..\media\b_eliminar.jpg
+DownPicture = ..\media\b_eliminar_over.jpg
+DisabledPicture = ..\media\b_eliminar_off.jpg
+Caption = ""
+ToolTipText = "Eliminar"
+DisabledForeColor = 127,127,127
+ZOrderSet = 3
+pnkeycode = 18
+Name = "cmdEliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Thisform.confirmaelim ()
+	If Not Eof(Thisform.AliasDet)
+		Delete In (Thisform.AliasDet)
+		Skip In (Thisform.AliasDet)
+		Thisform.pgfSolapa.Page1.grdDetalle.Refresh
+	Endif
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformdathdr
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h¾·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AM13B84D
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformdatdet
+[START PROPERTIES]
+Height = 163
+Width = 374
+DoCreate = .T.
+AutoCenter = .T.
+Caption = "Datos de ..."
+WindowType = 1
+codacc = 
+alias = 
+datos = null
+Name = "cformdatdet"
+Proxyloader1.TabIndex = 4
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcCodAcc, tcAlias
+
+If Parameters() = 0 Then
+	goPresentador.Mensaje('faltan pasar parametros!')
+Endif
+
+Thisform.CodAcc = tcCodAcc
+Thisform.Alias = tcAlias
+
+If Vartype(Thisform.Alias) == 'L' Then
+	Thisform.NoUsaClase = .T.
+Endif
+
+If Thisform.CodAcc == 'C' Or Thisform.NoUsaClase  Then
+	Thisform.cmdCancelar.Enabled = .F.
+	Thisform.cmdRevertir.Enabled = .F.
+EndIf
+
+If Thisform.CodAcc == 'C'
+	This.deshabilitarparaconsulta()	
+Endif
+
+If DoDefault()
+	If Not Thisform.NoUsaClase
+		If Thisform.CodAcc == "M"
+			If Eof(Thisform.Alias) Then
+				Return .F.
+			Endif
+		Endif
+		If Not Thisform.IniciarDatos()
+			Return .F.
+		ENDIF
+		*-- Asigna valores a los txtfecha ya que necesitan
+		*-- datos generados init del form y los objetos contenidos
+		*-- se construyen primero
+* 	Comentado por DA
+*   Se rompía al asignar loControl.FormContenedor.Campo!
+*	Si no hay quejas, se sacará en un tiempo
+*		This.buscartxtfecha(This)
+	Endif
+Else
+	** Comienzo Modificación 7/5/2001 - Fernando	
+	*-- analiza error y retorna
+	If Not Empty(ThisForm.Err.Value) Then
+		ThisForm.ErrWarning()
+	EndIf
+	** Fin Modificación 7/5/2001 - Fernando
+	
+	Return .f.
+Endif
+
+
+ENDPROC
+PROCEDURE QueryUnload
+Thisform.nograbo = .T.
+
+If not DoDefault()
+	Return .f.
+EndIf
+
+*!*	If Not EMPTY(NVL(thisform.alias,.f.)) and Thisform.HayCambios() Then
+*!*		If goPresentador.Mensaje("Cancela la Modificación?",Mb_YesNo+Mb_IconInformation+mb_def2,INFORMA) = 6 Then
+*!*			Thisform.nograbo = .t.
+*!*		Else
+*!*			NODEFAULT
+*!*			Return
+*!*		Endif
+*!*	Endif
+
+If Not ThisForm.estacancelando() And Not EMPTY(NVL(thisform.alias,.f.)) Then
+	If goPresentador.Mensaje("Cancela la Modificación?",Mb_YesNo+Mb_IconInformation+mb_def2,INFORMA) = 6 Then
+		Thisform.nograbo = .t.
+	Endif
+Endif
+
+Thisform.Release
+
+ENDPROC
+PROCEDURE Unload
+If Not DoDefault()
+	Return .F.
+Endif
+If Not EMPTY(NVL(thisform.alias,.f.))
+	Select(thisform.alias)
+ENDIF
+
+Return ThisForm.nograbo
+ENDPROC
+PROCEDURE buscartxtfecha
+*!*	Comentado por DA
+*!*	Se rompía al asignar loControl.FormContenedor.Campo!
+*!*	Si no hay quejas, se sacará en un tiempo
+
+*!*	Lparameters loControl
+*!*	Local loHijo
+
+*!*	*-- valida el control actual
+*!*	If pemstatus(loControl,"cquiensoy",5) then
+*!*		If pemstatus(loControl,"cquiensoy",5) then
+*!*			loControl.Value = EVALUATE('locontrol.formcontenedor.' + locontrol.campo)
+*!*		Else
+*!*			Return .F.
+*!*		Endif
+*!*	Endif
+*!*	*-- recorre controles hijos (si existen)
+*!*	If pemstatus(loControl,"controlcount",5) And loControl.ControlCount > 0
+*!*		For Each loHijo In loControl.Controls
+*!*			If Not Thisform.buscartxtfecha(loHijo)
+*!*				Return .F.
+*!*			Endif
+*!*		Next
+*!*	Endif
+*!*	*-- recorre páginas hijas (si existen)
+*!*	If pemstatus(loControl,"pagecount",5) And loControl.PageCount > 0
+*!*		For Each loHijo In loControl.Pages
+*!*			If Not Thisform.buscartxtfecha(loHijo)
+*!*				Return .F.
+*!*			Endif
+*!*		Next
+*!*	Endif
+
+ENDPROC
+PROCEDURE deshabilitarparaconsulta
+ThisForm.SetAll('Enabled',.F.)
+
+ThisForm.habilitarparaconsulta(ThisForm)
+
+ThisForm.cmdAceptar.Enabled = .T.
+
+
+ENDPROC
+PROCEDURE habilitarparaconsulta
+Lparameters loControl
+
+*-- recorre controles hijos (si existen)
+If pemstatus(loControl,"controlcount",5) and loControl.controlcount > 0
+	For each loHijo in loControl.controls
+		If Not ThisForm.habilitarparaconsulta(loHijo)
+			Return .f.
+		Endif
+		*-- Habilito los Labels SIEMPRE
+		If Alltrim(Upper(loHijo.Class)) = 'CLBL'
+			loHijo.Enabled = .T.
+		EndIf
+		*-- Habilito los Labels SIEMPRE
+		If Alltrim(Upper(loHijo.Class)) = 'CGRID'
+			loHijo.Enabled = .T.
+		EndIf
+		*-- Hago invisibles los Labels de obligatorio para las grillas
+		If Alltrim(Upper(loHijo.Class)) = 'LBL_GRILLA_OBLIG'
+			loHijo.Visible = .F.
+		EndIf
+		*-- Hago invisibles los Labels de obligatorio para Editbox
+		If Alltrim(Upper(loHijo.Class)) = 'LBL_EDITBOX_OBLIG'
+			loHijo.Visible = .F.
+		EndIf
+	Next
+EndIf
+
+*-- recorre páginas hijas (si existen)
+If pemstatus(loControl,"pagecount",5) and loControl.pagecount > 0
+	For each loHijo in loControl.pages
+		If Not ThisForm.habilitarparaconsulta(loHijo)
+			Return .f.
+		Endif
+	Next
+Endif
+
+
+ENDPROC
+PROCEDURE haycambios
+Local cexp
+
+If not thisform.nousaclase and ('A' $ thisform.codacc  Or 'M' $ thisform.codacc) Then
+	For i = 1 to ALEN(thisform.acampos,1)
+		If thisform.codacc == 'M' Then
+			cexp = 'thisform.datos.'+ ALLTRIM(thisform.acampos(i,1)) + ;
+				'= '+ ALLTRIM(thisform.alias) + '.' + ALLTRIM(thisform.acampos(i,1))
+		Else
+			cexp = 'empty(thisform.datos.'+ ALLTRIM(thisform.acampos(i,1)+')')
+		Endif
+		If not EVALUATE(cexp)
+			If thisform.codacc == 'M' and ('D' $ VARTYPE(EVALUATE('thisform.datos.'+ ALLTRIM(thisform.acampos(i,1))))) and ;
+									EVALUATE('thisform.datos.'+ ALLTRIM(thisform.acampos(i,1))) = {}
+				IF not (EVALUATE(ALLTRIM(thisform.alias) + '.' + ALLTRIM(thisform.acampos(i,1)))) = {^1900/01/01}
+					RETURN .t.
+				Endif
+			else
+			Return .T.
+			endif
+		Endif
+	Endfor
+Endif
+Return .F.
+
+ENDPROC
+PROCEDURE iniciardatos
+If not (ThisForm.nousaclase) Then
+	Select (thisform.Alias)
+	If thisform.CodAcc == "M" or thisform.CodAcc == "C" Then
+		Thisform.nrec = RECNO(thisform.Alias)
+		If EOF(thisform.Alias) Then
+			Return .f.
+		Else
+			Scatter name ThisForm.Datos memo
+		Endif
+	Else && A
+		Scatter name ThisForm.Datos memo blank
+	Endif
+	Afields(thisform.acampos,thisform.Alias)
+Endif
+
+ENDPROC
+PROCEDURE updcursor
+Lparameters lcCursor, lcCursorAux
+
+*** update de cursor para detalle de detalles.
+*** lcCursor es el cursor que hay que grabar.
+*** lcCursorAux es el cursor auxiliar (sobre el que el usuario hace las modificaciones)
+
+Local lcDeleted, lcStatus, lcFldState
+Local lcExpLoc, lcExp, ln, loValues
+
+Select (lcCursorAux)
+
+*-- si el cursor auxiliar no tiene buffering 5 no se puede seguir.
+If CursorGetProp("Buffering",lcCursorAux) # 5
+	goPresentador.Mensaje("El cursor auxiliar no tiene buffer o el modo de buffer es incorrecto",MB_OK+MB_ICONSTOP,AVISO)
+	Return .F.
+EndIf
+
+*-- guarda el estado de deletion y lo setea a OFF
+lcDeleted = Set("Deleted")
+Set Deleted Off
+
+*-- expresion para borrado
+lcBorrar = "Delete For "
+For ln = 1 To Fcount()
+	lcBorrar = lcBorrar + Field(ln) + '=' + lcCursorAux + '.' + Field(ln) + ' And '
+EndFor
+lcBorrar = Left( lcBorrar, Rat('And',lcBorrar)-1) + ' In (lcCursor)'
+
+*-- baja los cambios
+Go top
+Scan
+	lcStatus = Left( GetFldState(-1,lcCursorAux), 1 )
+
+	lcFldState = GetFldState(-1, lcCursorAux)
+
+	DO case
+		Case lcStatus = '1'
+			* aca puede ser que no se haya tocado nada o bien que se modificado algun campo.
+			
+			If Not Empty( Alltrim(Strtran( lcFldState, '1', '' )))
+				* se modifico el registro
+
+				* expresion de busqueda:
+				* en este caso hay que tener en cuenta que algun(os) campo(s) puede(n) estar modificado(s)
+				* con respecto al cursor original.
+				lcExpLoc = 'Locate For '
+				
+				For ln = 2 To Len(lcFldState) && ojo!!! empieza desde 2 porque el primer caracter indica el estado general del registro!!!!!
+					If Substr(lcFldState,ln,1) = '1'
+						lcExpLoc = lcExpLoc + Field(ln-1) + '=' + lcCursorAux + '.' + Field(ln-1) + ' And '
+					Else
+						lcExpLoc = lcExpLoc + 'OldVal("' + Field(ln-1) +  '","' + lcCursorAux + '") =' + Field(ln-1) + ' And '
+					EndIf
+				EndFor
+				
+				lcExpLoc = Left( lcExpLoc, Rat('And',lcExpLoc)-1)
+				
+				Select (lcCursor)
+				&lcExpLoc
+				If Found()
+					lcExp = 'Replace '
+
+					For ln = 2 To Len(lcFldState) && ojo!!! empieza desde 2 porque el primer caracter indica el estado general del registro!!!!!
+						If Substr(lcFldState,ln,1) # '1'
+							lcExp = lcExp + lcCursor + '.' + Field(ln-1) + ' With ' + lcCursorAux + '.' + Field(ln-1) + ','
+						EndIf
+					EndFor
+					
+					lcExp = Left( lcExp, Len(lcExp) - 1)
+					&lcExp				
+				EndIf 	
+			Else
+				* no se toco nada.
+				Loop
+			EndIf
+		
+		Case lcStatus = '2'
+			* registro borrado o modificado.
+			
+			* expresion de busqueda:
+			* en este caso hay que tener en cuenta que algun(os) campo(s) puede(n) estar modificado(s)
+			* con respecto al cursor original.
+			lcExpLoc = 'Locate For '
+			
+				For ln = 2 To Len(lcFldState) && ojo!!! empieza desde 2 porque el primer caracter indica el estado general del registro!!!!!
+					If Substr(lcFldState,ln,1) = '1'
+						lcExpLoc = lcExpLoc + Field(ln-1) + '=' + lcCursorAux + '.' + Field(ln-1) + ' And '
+					Else
+						lcExpLoc = lcExpLoc + 'OldVal("' + Field(ln-1) +  '","' + lcCursorAux + '") =' + Field(ln-1) + ' And '
+					EndIf
+				EndFor
+			
+			lcExpLoc = Left( lcExpLoc, Rat('And',lcExpLoc)-1)
+
+			Select (lcCursor)
+			&lcExpLoc
+			If Not Found()
+				goPresentador.Mensaje("Error de consistencia",MB_OK+MB_ICONSTOP,AVISO)
+				* Para que no deje el Set Delete Off.
+				If not Empty(lcDeleted) and Not IsNull(lcDeleted)
+					Set Deleted &lcDeleted
+				EndIf
+
+				Return .F.
+			Else
+				Select (lcCursorAux)
+				If Deleted()
+					*Delete In (lcCursor)
+					* Se modifico porque de esta manera, no importa las veces que se haya deleteado sin hacer pack.
+					* Antes solo Deleteaba al Primero del Cursor (a los registros siguientes que fueran iguales, no los borraba)
+					&lcBorrar
+				Else 	
+					lcExp = 'Replace '
+
+					For ln = 2 To Len(lcFldState) && ojo!!! empieza desde 2 porque el primer caracter indica el estado general del registro!!!!!
+						If Substr(lcFldState,ln,1) # '1'
+							lcExp = lcExp + lcCursor + '.' + Field(ln-1) + ' With ' + lcCursorAux + '.' + Field(ln-1) + ','
+						EndIf
+					EndFor
+					
+					lcExp = Left( lcExp, Len(lcExp) - 1)
+					&lcExp				
+				EndIf
+			EndIf
+			
+		Case lcStatus = '3'	
+			* registro agregado
+			
+			* expresion de busqueda:
+			* en este caso hay que tener en cuenta que algun(os) campo(s) puede(n) estar modificado(s)
+			* con respecto al cursor original.
+			lcExpLoc = 'Locate For '
+			
+				For ln = 2 To Len(lcFldState) && ojo!!! empieza desde 2 porque el primer caracter indica el estado general del registro!!!!!
+					If Substr(lcFldState,ln,1) = '1'
+						lcExpLoc = lcExpLoc + Field(ln-1) + '=' + lcCursorAux + '.' + Field(ln-1) + ' And '
+					Else
+						lcExpLoc = lcExpLoc + 'OldVal("' + Field(ln-1) +  '","' + lcCursorAux + '") =' + Field(ln-1) + ' And '
+					EndIf
+				EndFor
+			
+			lcExpLoc = Left( lcExpLoc, Rat('And',lcExpLoc)-1)
+
+			Select (lcCursor)
+			&lcExpLoc
+			If Found()
+				If Deleted()
+					Select (lcCursorAux)
+					Scatter name loValues
+					Select (lcCursor)
+					Append Blank
+					Gather name loValues
+				EndIf
+			Else 					
+				Select (lcCursorAux)
+				Scatter name loValues
+				Select (lcCursor)
+				Append Blank
+				Gather name loValues
+			EndIf
+
+		Case lcStatus = '4'
+			* registro recientemente agragado fue borrado o modificado.
+		
+			* expresion de busqueda:
+			* en este caso hay que tener en cuenta que algun(os) campo(s) puede(n) estar modificado(s)
+			* con respecto al cursor original.
+			lcExpLoc = 'Locate For '
+			
+			For ln = 2 To Len(lcFldState) && ojo!!! empieza desde 2 porque el primer caracter indica el estado general del registro!!!!!
+				If Substr(lcFldState,ln,1) = '1'
+					lcExpLoc = lcExpLoc + Field(ln-1) + '=' + lcCursorAux + '.' + Field(ln-1) + ' And '
+				Else
+					lcExpLoc = lcExpLoc + 'OldVal("' + Field(ln-1) +  '","' + lcCursorAux + '") =' + Field(ln-1) + ' And '
+				EndIf
+			EndFor
+			
+			lcExpLoc = Left( lcExpLoc, Rat('And',lcExpLoc)-1)
+
+			Select (lcCursor)
+			&lcExpLoc
+			If Found()
+				Select (lcCursorAux)
+				If Deleted()
+					Delete In (lcCursor)
+				Else 	
+					Scatter name loValues
+					Select (lcCursor)
+					Append Blank
+					Gather name loValues
+				EndIf 	
+			EndIf
+				
+	EndCase
+
+	Select (lcCursorAux)
+EndScan
+
+*-- restaura el estado de deletion
+If not Empty(lcDeleted) and Not IsNull(lcDeleted)
+	Set Deleted &lcDeleted
+EndIf
+
+
+ENDPROC
+PROCEDURE valid
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not ThisForm.ValidarControles( ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_Ok+Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+nograbo
+codacc
+alias Specifies the alias used for each table or view associated with a Cursor object.
+datos
+nousaclase
+nrec
+*valid Occurs before a control loses the focus.
+*iniciardatos 
+*haycambios 
+^acampos[1,1] 
+*buscartxtfecha 
+*deshabilitarparaconsulta 
+*habilitarparaconsulta 
+*updcursor 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBF12N5HE
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAceptar
+[PARENT] cformdatdet
+[START PROPERTIES]
+Top = 120
+Left = 108
+Picture = ..\media\b_aceptar.jpg
+DownPicture = ..\media\b_aceptar_over.jpg
+DisabledPicture = ..\media\b_aceptar_off.jpg
+Caption = ""
+TabIndex = 1
+ToolTipText = "Aceptar"
+pnkeycode = 30
+Name = "cmdAceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If DoDefault()
+	If Thisform.codacc <> 'C' Then
+		If Thisform.Valid() Then
+			If Not(Thisform.nousaclase) And Thisform.codacc <> 'C' Then
+				Select (Thisform.Alias)
+				If Thisform.codacc == 'A' Then
+					Append Blank In (Thisform.Alias)
+				Else
+					Go Thisform.nrec
+				Endif
+				Gather Name Thisform.Datos Memo
+				Thisform.nograbo = .F.
+				Thisform.Release
+			EndIf
+		Else
+			Return .F.	
+		Endif
+	Else
+		Thisform.Release
+	Endif
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBF12N5HE
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdRevertir
+[PARENT] cformdatdet
+[START PROPERTIES]
+Top = 120
+Left = 192
+Picture = ..\media\b_revertir.jpg
+DownPicture = ..\media\b_revertir_over.jpg
+DisabledPicture = ..\media\b_revertir_off.jpg
+Caption = ""
+TabIndex = 2
+ToolTipText = "Revertir"
+pnkeycode = 19
+Name = "cmdRevertir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If DoDefault() and not(ThisForm.nousaclase) Then
+	Select(thisform.alias)
+	If thisform.codacc <> 'A' Then
+		Go thisform.nrec
+	Endif
+	Thisform.IniciarDatos
+	Thisform.Refresh
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0SPPP8
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCancelar
+[PARENT] cformdatdet
+[START PROPERTIES]
+Top = 120
+Left = 276
+Picture = ..\media\b_cancelar.jpg
+DownPicture = ..\media\b_cancelar_over.jpg
+DisabledPicture = ..\media\b_cancelar_off.jpg
+Cancel = .T.
+Caption = ""
+TabIndex = 3
+ToolTipText = "Cancelar"
+pnkeycode = 46
+Name = "cmdCancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If DoDefault()
+	If thisform.HayCambios() Then
+		If Not (goPresentador.Mensaje("Cancela la Modificación?",Mb_YesNo+Mb_IconQuestion+256,INFORMA) = 6) Then
+			Return .f.
+		Endif
+	Endif
+	*--No hace nada, y retorna a la pantalla.
+	Thisform.nograbo = .t.
+	*--Si sale cancelando quiere decir que no graba.
+	Thisform.Release
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformdatdet
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h~pŽ^;:[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0EJ0PS36I
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformabmrep
+[START PROPERTIES]
+Height = 186
+Width = 399
+DoCreate = .T.
+Caption = "Reporte"
+Name = "cformabmrep"
+Proxyloader1.Left = 288
+Proxyloader1.Top = 24
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START PROTECTED]
+crapp
+crrep
+crvw
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Init
+*/* Clase cformabmrep
+*/* (cformabm) -grilla y botones ocultos-
+*/* Manejo de Reportes Crystal
+*/* Pablo A. Torres
+*/* 05/06/2001
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+*-- Comentado con la integración con SGC
+*/*ThisForm.crapp = CreateObject("Crystal.CRPE.Application")
+
+*-- Agregado con la integración con SGC
+ThisForm.oErr = CreateObject("Err")
+ThisForm.CRApp = ThisForm.oErr.Eval([CreateObject("Crystal.CRPE.Application")])
+If ThisForm.oErr.Value # 0
+	ThisForm.Err.SetNew(, "No puede crearse objeto Crystal Reports")
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+
+If !Empty(thisform.archivoreporte)
+*-- Comentado con la integración con SGC
+*!*		*** Abro el Reporte
+*!*		ThisForm.crrep = ThisForm.CRApp.OpenReport(thisform.archivoreporte)
+*!*		*** Obligo a descartar datos grabados con el reporte
+*!*		ThisForm.crrep.DiscardSavedData()
+*-- Agregado con la integración con SGC
+	ThisForm.ArchivoReporte_Assign(ThisForm.Archivoreporte)
+	If ThisForm.Err.Value <> 0
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE Unload
+If not ThisForm.setdefault()
+	Return .F.
+EndIf
+
+If not DoDefault()
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE archivoreporte_assign
+LPARAMETERS lcrptFileName
+*-- Lo siguiente funcionaba cuando los reportes NO estaban incluídos en el EXE.
+*-- Para la integración con SGC tuvimos que incluirlos y se adaptó a lo de más abajo
+
+*!*	*To do: Modify this routine for the Assign method
+
+*!*	thisform.crrep = .null.
+*!*	thisform.crvw = .null.
+
+*!*	*** Abro el Reporte
+*!*	ThisForm.crrep = ThisForm.CRApp.OpenReport(lcrptFileName)
+*!*	*** Obligo a descartar datos grabados con el reporte
+*!*	ThisForm.crrep.DiscardSavedData()
+
+ThisForm.crrep = .Null.
+*!*	ThisForm.crvw = .Null.	&& Comentado por ADS 20220 (ver lo agregado en EjecutarReporte()).
+
+If ThisForm.Err.Value = 0
+	lcPathRptTemp = goApp.DirTemp+goApp.NomApp+JustFname(lcRptFileName)
+	StrToFile(FileToStr(lcRptFileName),lcPathRptTemp)
+	ThisForm.Crrep = ThisForm.oErr.Eval([lvP1.OpenReport("]+lcPathRptTemp+[")],ThisForm.CRApp)
+	If ThisForm.oErr.Value # 0
+		ThisForm.Err.SetNew(, "No puede abrir el reporte ",lcRptFileName)
+	Else
+		ThisForm.crrep.DiscardSavedData()
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE asignaralias
+Lparameters lcAlias, lcrptTable , lcsubrpt
+
+*/* lcalias : cursor fox
+*/* lcrptTable : tabla del reporte (opcional : usa el mismo nombre que el cursor)
+
+Local loRS && as adodb.Recordset
+Local lcXML
+Local miRes as cres
+
+If !Used(lcalias)
+	Return .F.
+endif
+
+If Vartype(thisform.crapp)<>'O' or vartype(thisform.crrep)<>'O'
+	Return .F.
+EndIf
+
+*/* Convierto el Cursor en un Recordset ADO
+miRes = CreateObject('cres')
+mires.DEFAULTTABLETYPE='R'
+miRes.addcursor(lcalias,lcalias)
+mires.REQFORMATS="XD.ADO"
+lcxml = mires.save('*',lcalias)
+mires = .NULL.
+miRes = CreateObject('cres')
+mires.DEFAULTTABLETYPE='R'
+mires.Load(lcxml)
+lors = mires.getrs(0)
+mires = .NULL.
+lcxml = ''
+
+*/* verifico la existencia de la 'tabla' destino
+*/* y paso el recordset obtenido al reporte
+If Empty(lcsubrpt)
+	If Empty(lcrpttable)
+		If ThisForm.crrep.database.Tables.item(lcalias).name = lcalias
+			ThisForm.crrep.database.Tables.item(lcalias).SetPrivateData(3,lors)
+		Else
+			Return .F.
+		EndIf
+	Else
+		If ThisForm.crrep.database.Tables.item(lcrpttable).name = lcrpttable
+			ThisForm.crrep.database.Tables.item(lcrpttable).SetPrivateData(3,lors)
+		Else
+			Return .F.
+		EndIf
+	EndIf
+Else
+	If Empty(lcrpttable)
+		If ThisForm.crrep.opensubreport(lcsubrpt).database.Tables.item(lcalias).name = lcalias
+			ThisForm.crrep.opensubreport(lcsubrpt).database.Tables.item(lcalias).SetPrivateData(3,lors)
+		Else
+			Return .F.
+		EndIf
+	Else
+		If ThisForm.crrep.opensubreport(lcsubrpt).database.Tables.item(lcrpttable).name = lcrpttable
+			ThisForm.crrep.opensubreport(lcsubrpt).database.Tables.item(lcrpttable).SetPrivateData(3,lors)
+		Else
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE ejecutarreporte
+Lparameters llSoloImprimir, lcSetDefa
+
+Local 	lcUsuario, lcTerminal, llExisteNotas1, llExisteNotas2, llExisteTerminal, llExisteUsuario
+
+lcUsuario = JustFname(goApp.Usuario)
+lcTerminal = Lower(Left(Sys(0),Rat(" # ",Sys(0))-1))
+
+If Vartype(ThisForm.crapp)<>'O' or vartype(ThisForm.crrep)<>'O'
+	Return .F.
+EndIf
+
+If Vartype(ThisForm.setdefa)<>'C'
+	ThisForm.setdefa = Sys(5)+Sys(2003)
+EndIf
+
+*-- verifico que haya impresoras instaladas
+If APrinters(vecImpresoras) = 0
+	* ADS 18465 - Como NOHAYIMPRESORAS es un define de dplstring.h, no puede estar aquí
+	* por ser una clase base, entonces lo reemplazo directamente por el texto
+	*/*goPresentador.Mensaje (NOHAYIMPRESORAS, Mb_Ok + Mb_IconInformation, INFORMA)
+	goPresentador.Mensaje ("No hay impresoras definidas en su máquina.", Mb_Ok + Mb_IconInformation, INFORMA)
+	Return .F.
+EndIf
+
+*-- Para no dejar abrir más de una ventana previa a la vez del mismo reporte
+*-- en la misma instancia del formulario - ADS 20220
+If Vartype(ThisForm.crvw)=='O'
+	*-- Cierro la ventana, si es que existía.
+	*-- Podría dar error si la ventana fue cerrada por el usuario, ya que la referencia
+	*-- queda 'viva', pero como no está la ventana abierta falla el close, por tal motivo
+	*-- es que si hubo error lo ignoro
+	ThisForm.oErr.Eval([lvP1.Close()], ThisForm.crvw)
+	ThisForm.oErr.Reset()
+	ThisForm.crvw = .Null.
+EndIf
+
+ThisForm.crrep.DiscardSavedData()
+ThisForm.crrep.parameterpromptingenabled = .F.
+
+*/* 12 = STRING
+If ThisForm.crrep.parameterfields.count > 0
+	llExisteNotas1 = .F.
+	llExisteNotas2 = .F.	
+	llExisteTerminal = .F.
+	llExisteUsuario = .F.	
+	
+*Esto se agregó para que en caso de existir el parámetro en el Reporte, entonces se le asigna valor sino, no se le asigna nada. Esto evita que de errores, por la falta de parámetros en el Reporte.
+	lcCantParam =	ThisForm.crrep.parameterfields.count
+	For I = 1 to lcCantParam
+		DO Case
+			Case "Notas1" $ ThisForm.crrep.parameterfields(I).Name
+				llExisteNotas1 = .T.
+			Case "Notas2" $ ThisForm.crrep.parameterfields(I).Name
+				llExisteNotas2 = .T.			
+			Case "Terminal" $ ThisForm.crrep.parameterfields(I).Name
+				llExisteTerminal = .T.			
+			Case "Usuario" $ ThisForm.crrep.parameterfields(I).Name			
+				llExisteUsuario = .T.			
+		EndCase			
+	EndFor
+
+	If	llExisteNotas1 && Existe el Parámetros Notas1 en el Reporte.
+
+
+		If Empty(ThisForm.nota1)
+			ThisForm.crrep.parameterfields.item("Notas1").SetCurrentValue("",12)
+		Else
+			ThisForm.crrep.parameterfields.item("Notas1").SetCurrentValue(ThisForm.nota1 ,12)
+		EndIf
+	EndIf
+
+	If	llExisteNotas2 && Existe el Parámetro Notas2 en el Reporte.	
+	
+		If Empty(ThisForm.nota2)
+			ThisForm.crrep.parameterfields.item("Notas2").SetCurrentValue("",12)
+		Else
+			ThisForm.crrep.parameterfields.item("Notas2").SetCurrentValue(ThisForm.nota2 ,12)
+		EndIf
+	EndIf
+	If 	llExisteUsuario  && Existe el Parámetro Usuario en el Reporte.
+		If Empty(lcUsuario)
+			ThisForm.crrep.parameterfields.item("Usuario").SetCurrentValue("",12)
+		Else
+			ThisForm.crrep.parameterfields.item("Usuario").SetCurrentValue(lcUsuario ,12)
+		EndIf
+	EndIf
+	If	llExisteTerminal && Existe el Parámetro Terminal en el Reporte.
+		If Empty(lcTerminal)
+			ThisForm.crrep.parameterfields.item("Terminal").SetCurrentValue("",12)
+		Else
+			ThisForm.crrep.parameterfields.item("Terminal").SetCurrentValue(lcTerminal,12)
+		EndIf 		
+	EndIf
+	
+EndIf
+
+*/*ThisForm.crrep.ReadRecords()
+
+
+If llSoloImprimir
+	If !This.err.do("lvP1.printout", ThisForm.crrep)
+		*-- ADS 20277
+		*-- If This.err.value = 20545	&& user pressed cancel
+		If This.Err.OleExtCode = 20545
+			This.err.reset
+		EndIf
+	EndIf
+	*/*ThisForm.crvw = ThisForm.crrep.printout()	
+	*/*	crvw = crrep.printout(.T.)	&& prompt user
+Else
+	ThisForm.crvw = ThisForm.crrep.preview("Vista Previa")
+	*/* crvw = crrep.preview("Vista Preliminar",,,,,Bitor(65536,131072,262144,524288,12582912,16777216))
+EndIf
+
+
+ENDPROC
+PROCEDURE setdefault
+Local lcSetDefa
+
+If Vartype(ThisForm.setdefa)=='C'
+	lcSetDefa = ThisForm.setDefa
+	Set Default To &lcSetDefa.
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+crapp
+crrep
+crvw
+archivoreporte
+nota1
+nota2
+setdefa
+oerr
+*asignaralias 
+*ejecutarreporte 
+*archivoreporte_assign 
+*setdefault 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ES0NNNEV
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] cformabmrep
+[START PROPERTIES]
+Top = 12
+Left = 24
+Width = 360
+Height = 168
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ES0NNNEW
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdPantalla
+[PARENT] cformabmrep.cntDatos
+[START PROPERTIES]
+Top = 123
+Left = 96
+Height = 38
+Width = 40
+Picture = ..\media\b_pantalla.jpg
+DownPicture = ..\media\b_pantalla_over.jpg
+DisabledPicture = ..\media\b_pantalla_off.jpg
+TabIndex = 11
+ZOrderSet = 17
+Name = "cmdPantalla"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.ejecutarreporte()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ES0NNNF5
+[CLASS] cmdimprimir
+[CLASSLOC] cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdimprimir1
+[PARENT] cformabmrep.cntDatos
+[START PROPERTIES]
+Top = 123
+Left = 144
+TabIndex = 12
+ZOrderSet = 4
+Name = "Cmdimprimir1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.ejecutarreporte(.T.)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ES0RPGGL
+[CLASS] ccmdsalir
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdsalir1
+[PARENT] cformabmrep.cntDatos
+[START PROPERTIES]
+Top = 135
+Left = 192
+Name = "Ccmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformabmrep
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h¾·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBF12N5HE
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] ccmdsalir
+[START PROPERTIES]
+Picture = ..\media\b_salir.jpg
+DownPicture = ..\media\b_salir_over.jpg
+DisabledPicture = ..\media\b_salir_off.jpg
+Cancel = .T.
+ToolTipText = "Salir"
+pnkeycode = 31
+Name = "ccmdsalir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+THISFORM.Release
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Botón de Salir[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccmdsalir
+[START PROPERTIES]
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBH0MLRP1
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] ccmdcancelar
+[START PROPERTIES]
+Picture = ..\media\b_cancelar.jpg
+DownPicture = ..\media\b_cancelar_over.jpg
+DisabledPicture = ..\media\b_cancelar_off.jpg
+Cancel = .T.
+ToolTipText = "Cancelar"
+pnkeycode = 46
+Name = "ccmdcancelar"
+[END PROPERTIES]
+[START PROTECTED]
+ccontrolvolver
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Click
+
+IF THISFORM.Cancelar()
+	THISFORM.Release
+ELSE
+	IF NOT EMPTY(This.cControlVolver)
+		EVAL("This."+This.cControlVolver+".SetFocus()")
+	ENDIF
+ENDIF
+
+ENDPROC
+PROCEDURE fueoprimido
+lparam toControlActual
+
+local ln, llRet
+
+*--- verifica que no sea invocado sin parámetro
+if type("toControlActual.Name")#"C"
+	goError.Advertir("Parámetro incorrecto en "+prog())
+	return .f.
+endif
+
+*--- procesa casos
+do case
+	*--- mouse oprimido: define segun las coordenadas
+	case mdown()
+		llRet = betw(mrow(woutput(),3),This.Top,This.Top+This.Height);
+		   and betw(mcol(woutput(),3),This.Left,This.Left+This.Width)
+		
+	*--- es boton de cancelacion, y oprimió tecla Esc
+	case This.Cancel and inlist(lastkey(),27,17)
+		llRet =	.T.
+
+	*--- verifica teclas de acceso directo (Alt+?)
+	otherwise
+
+		*--- si el caption tiene acceso directo
+		ln = at("\<",This.Caption)
+		if ln#0
+		    ln = at( lower(subs(This.Caption,ln+2,1)),;
+				"1234567890abcdefghijklmnopqrstuvwxyz")
+		endif
+		*--- si ademas oprimió ese acceso directo
+		if ln#0 and lastkey() = val(subs(;
+				"  120121122123124125126127128019030048";
+				+"046032018033034035023036037038050049";
+				+"024025016019031020022047017045021044",;
+				ln*3,3))
+			llRet = .t.
+		else
+			llRet = .f.
+		endif
+			
+endcase
+
+*--- asigna el control al que tiene que volver
+This.cControlVolver = iif(llRet, toControlActual.Name, "")
+
+return llRet
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+ccontrolvolver [Prot] control al que tiene que volver si no confirma la cancelacion.
+*fueoprimido Retorna .T. si fue oprimido; debe recibir el control al que tiene que devolver foco
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Botón de Cancelar[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccmdcancelar
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RD50ZBSJY
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] ccmdaceptar
+[START PROPERTIES]
+Picture = ..\media\b_aceptar.jpg
+DownPicture = ..\media\b_aceptar_over.jpg
+DisabledPicture = ..\media\b_aceptar_off.jpg
+ToolTipText = "Aceptar"
+pnkeycode = 30
+Name = "ccmdaceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+IF THISFORM.Aceptar()
+	THISFORM.Release
+	Return .T.
+ENDIF
+
+Return .F.
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Botón de Aceptar[END RESERVED7]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccmdaceptar
+[START PROPERTIES]
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RDB0R4PUH
+[CLASS] form
+[BASECLASS] form
+[OBJNAME] cform
+[START PROPERTIES]
+DoCreate = .T.
+ShowTips = .T.
+Caption = ""
+MaxButton = .F.
+MinButton = .F.
+ZoomBox = .F.
+BackColor = 255,255,255
+err = .NULL.
+pnscrollbar = 0
+plmoveraizquierda = .F.
+pnid = 0
+acciondefault = 
+entidaddefault = NO TIENE
+gotprinter = .T.
+Name = "cform"
+[END PROPERTIES]
+[START PROTECTED]
+initdatasession
+aproxyloaders
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Activate
+DODEFAULT()
+*--- Crea el trace del menu de este formulario
+IF TYPE("This.pnIdMenuPrecede") = "N"
+	IF TYPE("goMenu") = "O"
+		goMenu.CrearTraceMenu(This.pnIdMenuPrecede, ThisForm, ThisForm.Caption)
+	ENDIF
+ENDIF
+
+ENDPROC
+PROCEDURE Init
+If This.err.Value # 0   && error en la iniciacion de controles
+	Return .F.
+EndIf
+
+*-- Si tiene el control de reportes este verifica si hay impresoras
+*-- instaladas, saca cartel y setea gotprinters en false
+*If  Not this.GotPrinter
+*	Return .F.
+*EndIf
+
+*------------------------------------------------------------------------
+*-- Esto estaba el Destroy y traía problemas al cerrar la aplicación con la cruz,
+*-- cuando había muchas ventanas de consulta abiertas (se cerraban algunas y quedaba ahí)
+*-- Es para que al cerrar una ventana con ESC y pasar a la anterior, que un
+*-- LastKey() no vea el ESC y haga lio
+*------------------------------------------------------------------------
+* Keyboard '{Home}'
+* Inkey()
+*------------------------------------------------------------------------
+
+
+If Type("goPresentador") = "O"
+	*--- Establece el ID del menu, para que en el Activate() se pueda hacer el Trace del menu de cada formulario
+	Thisform.pnid = gopresentador.pnultimoid
+	ThisForm.pnIdMenuPrecede = gopresentador.pnultimoIdMenuPrecede
+	*--- Obtengo el nombre del formulario instanciado
+	Local lcnombre
+	lcnombre = Thisform.Name
+
+	*--- Busco en la pila de formularios, si existe alguno con el mismo nombre,	y los va a numerar empezando de 1. Ej: frmABM  --> frmABM01
+	Local lnpos, lncant, lndesde, lnI
+	lncant	= 1
+	lnpos = 0
+	For lnI = 1 To Alen(goNavegador.paFormularios, 1)
+		If Type("goNavegador.paFormularios[lnI,1]") = Type("lcNombre") And goNavegador.paFormularios[lnI,1] = lcnombre
+			lnpos = lnI
+			Exit
+		Endif
+	Endfor
+	*-- si lo encontro, miro cuantos hay del mismo
+	If lnpos > 0 Then
+		For lnI = 1 To Alen(goNavegador.paFormularios, 1)
+			If Type("goNavegador.paFormularios[lnI,1]") = Type("lcNombre") And goNavegador.paFormularios[lnI,1] = lcnombre
+				lncant	= lncant + 1
+			Endif
+		Endfor
+	Endif
+
+	lcnombre = lcnombre + Padl(lncant, 2 , "0")
+	Thisform.Name = lcnombre
+	*--- Incremento en 1 la pila de formularios
+	Local lncantforms
+	lncantforms = Alen(goNavegador.paFormularios,1)
+	If !(Type("goNavegador.paFormularios[1,1]") = "L" And goNavegador.paFormularios[1,1] = .F.)
+		lncantforms = lncantforms + 1
+	Endif
+	*--- Apila en el CallStack de Formularios el Form que se acaba de ejecutar
+	Dimension goNavegador.paFormularios[lnCantForms,2]
+	goNavegador.paFormularios[lnCantForms,1] = lcnombre
+	goNavegador.paFormularios[lnCantForms,2] = Thisform.pnid
+
+	*--- Lockea el formulario, para hacer todos los cambios visuales
+	_Screen.LockScreen = .T.
+
+	If Thisform.WindowType = 0
+		*** Solo si es NO MODAL
+
+
+		*--- Calculo los topes para el marco de la pantalla
+		Local lnTopeHeight, lnTopeWidth
+		lnTopeHeight= _Screen.Height - _Screen.contenedortracemenues.Top - _Screen.contenedortracemenues.Height
+		If Thisform.Height > lnTopeHeight And ThisForm.ScrollBars <> 0
+			Thisform.pnscrollbar = 16
+		Endif
+		*lnTopeWidth	= _Screen.Width - _Screen.contenedorizquierdo.Width - Thisform.pnscrollbar
+		lnTopeWidth	= Sysmetric(1)- _Screen.contenedorizquierdo.Width - Thisform.pnscrollbar
+		If Thisform.Width > lnTopeWidth
+			Thisform.plmoveraizquierda = .T.
+		Endif
+
+	
+	  *--- Mueve el form a su marco de trabajo
+	  Local lnleft, lntop, lnwidth, lnheight
+	  lntop = _Screen.contenedortracemenues.Top + _Screen.contenedortracemenues.Height
+	  lnheight= Sysmetric(1)     - _Screen.contenedortracemenues.Top - _Screen.contenedortracemenues.Height
+	  lnleft = _Screen.contenedorizquierdo.Left + _Screen.contenedorizquierdo.Width
+	  lnwidth = Sysmetric(1)     - _Screen.contenedorizquierdo.Width - Thisform.pnscrollbar
+*!*		    lnheight= Thisform.Height
+*!*		      lnwidth = Thisform.Width
+	  Thisform.Move(lnleft, lntop, lnwidth, lnheight)
+
+		If Thisform.plmoveraizquierda
+			lnleft	= 5
+			lnwidth	= Sysmetric(1)	- lnleft - Thisform.pnscrollbar
+			*lnwidth	= thisform.Width		- lnleft - Thisform.pnscrollbar
+			Thisform.Move(lnleft, lntop, lnwidth, lnheight)
+		Endif
+
+		*		Thisform.backcolor		= rgb(255,255,255)	&& Color de fondo FIJO
+		*--- Setea el color de fondo del form
+		If Type("goPresentador") = "O"
+			Local lccolor
+			lccolor = "ThisForm.BackColor = RGB(" + gopresentador.pcnColorFondoBlanco + ")"
+			&lccolor
+		Endif
+
+		Thisform.TitleBar		= 0					&& Le saco el titulo al form
+		Thisform.BorderStyle	= 0					&& Sin borde
+		Thisform.ScrollBars		= 2					&& ScrollBar vertical
+
+	Else
+		*** Solo si es MODAL
+
+		*--- Setea el color de fondo del form
+		If Type("goPresentador") = "O"
+			Local lccolor
+			lccolor = "ThisForm.BackColor = RGB(" + gopresentador.pcnColorSobreFondoBlanco + ")"
+			&lccolor
+		Endif
+		Thisform.MinButton		= .F.
+		Thisform.MaxButton		= .F.
+		Thisform.BorderStyle	= 2
+		Thisform.Icon			= _Screen.Icon
+	Endif
+
+	*--- Deslockea el formulario.
+	_Screen.LockScreen = .F.
+
+Endif
+
+************************************************************************************
+************************************************************************************
+
+Local lo
+
+*!*	If VarType(_Screen.oIntl) == 'O' Then
+*!*		_Screen.oIntl.Localize(This)
+*!*	EndIf
+
+*-- iter: procesa objetos ProxyLoader
+If Vartype(Thisform.aproxyloaders[1])='O'
+	For Each lo In Thisform.aproxyloaders
+		If Not lo.cargarpxy()
+			Thisform.err.setfrom( lo.err)
+			Thisform.errwarning("No pudo iniciar los componentes")
+			Return .F.
+		Endif
+	Next
+Endif
+
+*-- La propiedad del form no puede estar vacia
+If Empty(This.acciondefault)
+	If Type("goPresentador") = "O"
+		gopresentador.Mensaje("La propiedad AccionDefault no puede estar VACIA!",mb_ok+mb_iconinformation,Informa)
+	Else
+		Messagebox("La propiedad AccionDefault no puede estar VACIA!",mb_ok+mb_iconinformation,Informa)
+	Endif
+	Return .F.
+Endif
+
+*-- La propiedad EntidadDefault del form no puede estar vacia
+If Empty(This.entidaddefault)
+	If Type("goPresentador") = "O"
+		gopresentador.Mensaje("La propiedad EntidadDefault no puede estar VACIA!",mb_ok+mb_iconinformation,Informa)
+	Else
+		Messagebox("La propiedad EntidadDefault no puede estar VACIA!",mb_ok+mb_iconinformation,Informa)
+	Endif
+	Return .F.
+Endif
+
+*-- Si la lista de Acciones del Form no esta Vacia Chequeo cada uno de los controles
+If !Empty(Thisform.listaacciones)
+
+	Thisform.listapermisos = Thisform.pxyacceso.invocar( ,'AccederXControl' , Thisform.listaacciones )
+	*-- En caso de haber dado error rechazo el acceso
+	If Thisform.pxyacceso.err.Value # 0
+		Thisform.err.setfrom( Thisform.pxyacceso.err)
+		If Upper(Thisform.Class) == 'CFORM'
+			Thisform.errwarning( "No pudo verificar acceso", Thisform.pxyacceso.err)
+		Endif
+		Return .F.
+	Endif
+	*-- Rechaza el acceso si el primer caracter es 'N'
+	If Substr(Thisform.listapermisos,1,1) # 'S'
+		Thisform.err.setnew( , "No puede acceder a este punto.")
+		If Upper(Thisform.Class) == 'CFORM'
+			gopresentador.Mensaje("No puede acceder a este punto.",mb_ok+mb_iconinformation,Informa)
+			Return .F.
+		Endif
+		Return .F.
+	Endif
+Else
+	*--- Chequeo solo el Form, si tiene alguna accion Default
+	If Alltrim(Upper(This.acciondefault)) == "NO TIENE"
+		Return .T.
+	Else
+		lcacceder = Thisform.pxyacceso.invocar( ,'AccederOp' , This.acciondefault)
+		If Thisform.pxyacceso.err.Value # 0
+
+			**-- Comienzo Modificación 25/04/2001 - Fernando
+			Thisform.err.setfrom( Thisform.pxyacceso.err)
+
+			If Upper(Thisform.Class) == 'CFORM' Or Upper(Thisform.Class) == 'CFORMRPT'
+				Thisform.errwarning( "No pudo verificar acceso", Thisform.pxyacceso.err)
+				Return .F.
+			Endif
+			**-- Fin Modificación 25/04/2001 - Fernando
+
+			Return .F.
+		Endif
+		If lcacceder # 'S'
+			Thisform.err.setnew( , "No puede acceder a este punto.")
+			If Upper(Thisform.Class) == 'CFORM'
+				gopresentador.Mensaje("No puede acceder a este punto.",mb_ok+mb_iconinformation,Informa)
+				Return .F.
+			Endif
+			Return .F.
+		EndIf
+	Endif
+Endif
+
+If !(Alltrim(Upper(This.acciondefault)) == "NO TIENE") and ThisForm.invocaempregxacc
+	If !ThisForm.invocarempregxacc()
+		Return .f.
+	EndIf
+EndIf
+
+gopresentador.moviendo = .f.
+
+ENDPROC
+PROCEDURE KeyPress
+LPARAMETERS nKeyCode, nShiftAltCtrl
+
+*--- Se fija si tiene algún boton que corresponda con la tecla apretada,
+*		(solo si tiene la tecla ALT presionada)
+LOCAL llEjecutoShortCut
+llEjecutoShortCut	= .F.
+IF nShiftAltCtrl = 4
+	LOCAL lnI, lnCant
+	lnCant				= ALEN(ThisForm.paShortCut,1)
+	lnI					= 1
+	
+	DO WHILE lnI <= lnCant And !llEjecutoShortCut
+		IF TYPE("ThisForm.paShortCut[lnI,1]") = "N" AND nKeyCode = ThisForm.paShortCut[lnI,1] and ThisForm.paShortCut[lnI,2].visible and ThisForm.paShortCut[lnI,2].enabled
+
+			* Controlo que el botón esté solo o en alguna página activa
+			* Caso contrario, no debería ejecutarse y sigo buscando por otro botón
+			LOCAL llDoIt
+			llDoIt = .T.
+			LOCAL lcClass, lcName, lcPageName, llPageActive
+			* Si el botón está contenido en un pageframe
+			ThisForm.paShortCut[lnI,2].ContainedIn(@lcClass, @lcName, @lcPageName, @llPageActive)
+			If lcClass = 'PageFrame'
+				* Si la página en la que está contenido NO es la página activa
+				If Not llPageActive
+					* No es el botón que debo ejecutar
+					llDoIt = .F.
+				Endif
+			Endif
+
+			If llDoIt
+
+				* Controlo que sea el único botón disponible con esa letra
+				* Si hay más de uno, no debería ejecutarse nada
+				LOCAL lnJ
+				lnJ = lnI+1
+				LOCAL lcClass2, lcName2, lcPageName2, llPageActive2
+				DO WHILE lnJ <= lnCant And llDoIt
+					IF TYPE("ThisForm.paShortCut[lnJ,1]") = "N" AND nKeyCode = ThisForm.paShortCut[lnJ,1] and ThisForm.paShortCut[lnJ,2].visible and ThisForm.paShortCut[lnJ,2].enabled
+						* Si el nuevo no está en un page: es otro botón activo disponbible con la misma letra, cancelo.
+						ThisForm.paShortCut[lnJ,2].ContainedIn(@lcClass2, @lcName2, @lcPageName2, @llPageActive2)
+						If lcClass2 != 'PageFrame'
+							llDoIt = .F.
+						Else
+							* Si el actual está en un page
+							If lcClass = 'PageFrame'
+								* Si el nuevo está en el mismo page del mismo pageframe, o en distinto pageframe, cancelo (en el último caso no se me ocurre la forma de determinar a cuál de los dos pageframes correspondería, podría ser ver en dónde está contenido el control con el foco actual).
+								If (lcName = lcName2 And lcPageName = lcPageName2) or (lcName != lcName2)
+									llDoIt = .F.
+								EndIf
+							* Si no
+							Else
+								* Si el nuevo está en un page activo, cancelo.
+								If llPageActive2
+									llDoIt = .F.
+								EndIf
+							EndIf
+						EndIf
+					EndIf
+					lnJ = lnJ + 1
+				EndDo
+				If llDoIt
+					*-- Hago FOCO primero pera que ejecute todos los
+					*-- eventos correspondientes ....
+					ThisForm.paShortCut[lnI,2].SetFocus
+					*-- Luego doy Click al BOTON ....
+					ThisForm.paShortCut[lnI,2].click
+				EndIf
+				llEjecutoShortCut = .T.
+			EndIf
+
+		ENDIF
+		lnI = lnI + 1
+	ENDDO
+ENDIF
+
+*--- Si ejecuto algun boton con shortcut, que no haga nada más.
+IF llEjecutoShortCut
+	NODEFAULT
+ENDIF
+
+
+
+ENDPROC
+PROCEDURE Load
+*-- Verifica la preparacion de sesión
+Thisform.CheckSession
+
+Thisform.err = createobject("Err")
+
+
+
+ENDPROC
+PROCEDURE MouseDown
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+*-- Para que permita compilar tenga o no el archivo
+**	#If File('..\tools\defimenu.prg')
+**  #Define OBJECTMENU '..\tools\defimenu.prg'
+**	#Else
+**	#Define OBJECTMENU 'NO TIENE'
+**	#EndIf
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .F.
+EndIf
+
+If Goapp.EsPcDesarrollo
+	*-- Si apreto el boton derecho
+	If nButton = 2 Then
+		*-- Si tiene el archivo donde esta la clase del menu
+		If File('..\tools\defimenu.prg')
+			*-- Si ya existía el menu lo saco
+			If PemStatus(Thisform,'MyMenu',5)
+				Thisform.RemoveObject('MyMenu')
+			EndIf
+			Thisform.NewObject('MyMenu','MyMenu','..\tools\defimenu.prg')
+		Else
+			GoPresentador.Mensaje( "Debe Bajarse el archivo tools\Defimenu.Prg de SourceSafe para tener esta utilidad.", mb_OK +Mb_IconInformation, Informa)
+		EndIf
+	Else
+		If Vartype(Thisform.MyMenu) = 'O'
+			Thisform.MyMenu.Release()
+		EndIf
+		If PemStatus(Thisform,'MyMenu',5)
+			Thisform.RemoveObject('MyMenu')
+		EndIf
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord, lcError
+
+Local lcFormActual
+
+*-- Guarda en una variable el nombre del form actual --*
+*-- Si da error reintenta, porque MWINDOW() a veces retorna error --*
+lcError = On('Error')
+On Error RETRY
+lcFormActual = MWINDOW()
+On ERROR &lcError
+
+*--- Mueve el Form hacia la Izquierda para obtener mas espacio en pantalla
+If Thisform.plMoverAIzquierda = .T. and NOT gopresentador.moviendo AND ;
+	lcFormActual != thisform.Name
+	
+	If ThisForm.Left != 5
+		Local lnLeft, lnTop, lnWidth, lnHeight
+		lnLeft		= 5
+		lnTop		= ThisForm.Top
+*		lnWidth		= _SCREEN.Width - lnLeft - ThisForm.pnScrollBar
+		lnWidth		= Sysmetric(1) - lnLeft - ThisForm.pnScrollBar
+		lnHeight	= ThisForm.Height
+		Thisform.Move( lnLeft, lnTop, lnWidth, lnHeight )
+	
+	EndIf
+
+
+ENDIF
+ENDPROC
+PROCEDURE Unload
+IF TYPE("goNavegador") = "O"
+	*--- Desapila del CallStack de Formularios
+	LOCAL lnUltimoForm
+	lnUltimoForm = ALEN(goNavegador.paFormularios,1)
+	IF lnUltimoForm = 1
+		goNavegador.paFormularios[lnUltimoForm,1] = .F.
+		goNavegador.paFormularios[lnUltimoForm,2] = .F.
+	ELSE
+		lnUltimoForm = lnUltimoForm - 1
+		DIMENSION goNavegador.paFormularios[lnUltimoForm,2]
+	ENDIF
+ENDIF
+
+IF ThisForm.WindowType = 1 && modal
+	IF ! This.AutoCenter
+		This.savewindowspos
+	ENDIF
+ENDIF
+
+
+ENDPROC
+PROCEDURE checksession
+* CheckSession
+*    Verifica sesion de datos preparada
+*
+*    NOTA: se invoca automaticamente en el Load del form;
+*          pero según los datos a usar eso puede ser TARDE;
+*          en ese caso invocar esta misma funcion en el método
+*          BeforeOpenTables del Data Environment:
+*                   THISFORM.CheckSession
+*--------------------------------------------------------
+Set TALK OFF
+
+*-- Si es sesión privada y aún no fue preparada, lo hace
+If THIS.DataSession = 2 AND NOT THIS.InitDataSession
+	goApp.PrepararSesion( This.DataSessionId)
+	This.InitDataSession = .T.
+Endif
+
+ENDPROC
+PROCEDURE completoobligatorios
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not ThisForm.ValidarControles( ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+Return .T.
+
+ENDPROC
+PROCEDURE disablebuttons
+LParameters loContainer
+***********************************************************************
+* Deshablita los botones de la pantalla
+* Se usa cuando presionan un botón, para que no toquen otro mientras
+* se abre un form
+* Se guarda un array para habilitar los controles de nuevo
+***********************************************************************
+Local loControl, lnLen, lnIndex
+
+*----------------------------------------------------------------------
+*-- Preparo el array para guardar los controles que deshabilito yo
+*-- (para no habilitar después todo)
+*----------------------------------------------------------------------
+If loContainer = ThisForm
+	Dimension ThisForm.EnableButtonsArray(1)
+	ThisForm.EnableButtonsArray(1) = null
+	lnLen = 0
+Else
+	If IsNull(ThisForm.EnableButtonsArray(1))
+		lnLen = 0
+	Else
+		lnLen = Alen(ThisForm.EnableButtonsArray)
+	EndIf
+Endif
+*----------------------------------------------------------------------
+
+*----------------------------------------------------------------------
+*-- Deshabilito los botones que estaban habilitados y me los guardo en
+*-- el array
+*----------------------------------------------------------------------
+For each loControl in loContainer.Controls
+	If loControl.BaseClass = "Commandbutton"
+		If loControl.Enabled
+			loControl.Enabled = .F.
+			lnLen = lnLen + 1
+			Dimension ThisForm.EnableButtonsArray(lnLen)
+			ThisForm.EnableButtonsArray(lnLen) = loControl
+		Endif
+	Endif
+Next
+*----------------------------------------------------------------------
+
+*----------------------------------------------------------------------
+*-- Llamo a la función recursivamente
+*----------------------------------------------------------------------
+For each loControl in loContainer.Controls
+	If loControl.BaseClass = "Container"
+		ThisForm.DisableButtons(loControl)
+	Endif
+Next
+*----------------------------------------------------------------------
+
+
+ENDPROC
+PROCEDURE enablebuttons
+***********************************************************************
+* Habilita los botones de la pantalla que habían sido deshabilitados
+* mediante el método DisableButtons
+* Precondición: haber llamado a DisableButtons (si no, el array puede no existir)
+***********************************************************************
+Local loControl
+
+If Not IsNull(ThisForm.EnableButtonsArray(1))
+	For each loControl in ThisForm.EnableButtonsArray
+		loControl.Enabled = .T.
+	Next
+	Dimension ThisForm.EnableButtonsArray(1)
+	ThisForm.EnableButtonsArray(1) = null
+Endif
+ENDPROC
+PROCEDURE errwarning
+Lparameters lcUserMsg, loErr, lvIdent
+
+Local loForm
+
+If Vartype(loErr)#'O' or ISNULL(loErr)
+	loErr = This.Err
+Endif
+If _screen.visible
+	loForm = CreateObject("FormShowErr", loErr, lcUserMsg, lvIdent)
+	loForm.Show
+Else
+	Messagebox(this.Err.msg,mb_ok+mb_iconexclamation,aviso)
+	Clear events
+Endif
+
+ENDPROC
+PROCEDURE estacancelando
+*-- Verifica si se presionó la cruz de cerrar el form, si se presionó Esc ó
+*-- si existe el objeto botón cmdCancelar definido y presionó ALT+C
+Return Thisform.ReleaseType = 1 or LASTKEY() = 27 or (PemStatus(ThisForm, 'cmdCancelar',5) And Lastkey() = 46)
+
+
+ENDPROC
+PROCEDURE invocarempregxacc
+Lparameters lcAccionACC
+*/* Lista Emp/Reg x Accesos por acción y pais
+*/* (filtrar activas despues de llamar a dodefault.)
+If Vartype(goApp)=='O'
+	Thisform.pxyacceso.invocar(ThisForm.resAcceso,'ListarEmpRegXPaisUsrOp',goapp.idpais,Iif(!Empty(lcaccionacc),lcaccionacc,thisform.acciondefault))
+	If !Empty(thisform.pxyacceso.err.value)
+		ThisForm.err.setfrom(thisform.pxyacceso.err)
+		ThisForm.errwarning()
+		Return .f. 	
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE registraraccion
+Lparameters lcAccion
+
+*-- Cargo como primer Chequeo la Accion Default del Form
+If Empty(This.listaacciones)
+	This.listaacciones = Chr(13)+Alltrim(ThisForm.acciondefault)
+EndIf
+
+*-- Chequeo que la nueva accion no este en la lista
+
+If Alltrim(Upper(lcAccion))$Upper(ThisForm.listaacciones)
+	*--	Devuelvo la posicion del primer caracter en la cadena
+	lnNumero = Occurs(Chr(13),Substr(ThisForm.listaacciones,1,At(Alltrim(Upper(lcAccion)),Upper(ThisForm.listaacciones))))
+Else
+	*-- Concateno la Nueva Accion
+	lnNumero = Occurs(Chr(13),thisform.listaacciones) + 1
+	ThisForm.listaacciones = ThisForm.listaacciones + Chr(13) + Alltrim(lcAccion)
+EndIf
+
+Return lnNumero
+
+ENDPROC
+PROCEDURE registrarproxyloader
+Lparam loProxyLoader
+
+Local ln
+
+ln = alen(ThisForm.AProxyLoaders)
+If ln>1 or vartype(ThisForm.AProxyLoaders[1])='O'
+	* agranda cada vez, excepto para el primer elemento
+	ln = ln+1
+	Dimension ThisForm.AProxyLoaders[ ln]
+Endif
+Thisform.AProxyLoaders[ ln] = loProxyLoader
+
+ENDPROC
+PROCEDURE savewindowspos
+LPARAMETERS tcEntry
+
+If Vartype(goapp) == 'O' Then
+	*-- graba la posicion del form (top y left) en el ini. Si el form se corre por primera vez,
+	*-- igual lo graba. Lo graba con el caption del form
+	LOCAL lcValue, ;
+	      lcEntry
+
+	IF PCOUNT() = 0
+	  lcEntry = thisform.Caption
+	ELSE
+	  lcEntry = tcEntry
+	ENDIF
+
+	lcValue = ALLTRIM(STR(MAX(thisform.Top, 0))) + ',' + ;
+	          ALLTRIM(STR(MAX(thisform.Left, 0)))
+	
+	goApp.Api.WriteProfileString(goApp.Caption, "Forms", lcEntry, lcValue)
+EndIf
+
+ENDPROC
+PROCEDURE validarcontroles
+Lparameters loControl
+
+Local loHijo, lcExp, llEmpty
+
+*-- valida el control actual
+If pemstatus(loControl,"EsObligatorio",5) and ;
+		loControl.visible = .t. and ;
+		loControl.EsObligatorio and ;
+		loControl.enabled = .t.	
+	
+	If pemstatus(loControl,"IsEmpty",5)
+		llEmpty = loControl.IsEmpty()
+	Else		
+		llEmpty = empty(loControl.Value)
+	EndIf
+	
+	If llEmpty
+		lcExp = ''
+		Do While TYPE('locontrol.parent') == 'O'
+			lcExp = loControl.name+'.'+lcExp
+			loControl = loControl.parent
+			If type('loControl.Parent') == 'O' And loControl.Parent.BaseClass == 'Pageframe'
+				If loControl.Parent.Tabs
+					If loControl.Parent.PageCount > 1
+						loControl.Parent.ActivePage = loControl.PageOrder
+					EndIf
+				EndIf
+			EndIf
+		ENDDO
+*!*			IF locontrol.parent.baseclass = 'Page' Then
+*!*				locontrol.parent.activate
+*!*			endif
+		lcExp = 'thisform.' + lcExp + 'setfocus'
+		&lcExp.
+		Return .f.
+	Endif
+Endif
+
+*-- recorre controles hijos (si existen)
+If pemstatus(loControl,"controlcount",5) and loControl.controlcount > 0
+	For each loHijo in loControl.controls
+		If Not ThisForm.ValidarControles(loHijo)
+			Return .f.
+		Endif
+	Next
+Endif
+
+*-- recorre páginas hijas (si existen)
+If pemstatus(loControl,"pagecount",5) and loControl.pagecount > 0
+	For each loHijo in loControl.pages
+		If Not ThisForm.ValidarControles(loHijo)
+			Return .f.
+		Endif
+	Next
+Endif
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+2[END RESERVED2]
+[START RESERVED3]
+initdatasession [Prot] .T. cuando la sesion es privada y YA FUE inicializada
+err
+accionform Acción básica que realiza el form en conjunto (desc.corta, o nada)
+accionpost Accion posterior sobre el elem. seleccionado en este form (para forms de seleccion)
+pnscrollbar tamaño en pixels de la scrollbar vertical
+plmoveraizquierda interna que sirve para acomodar el form a la izquierda cuando detecta que es...
+pnid Id del form, se usa para determinar cuando ya está abierto
+acciondefault
+listaacciones contiene una lista con las acciones que tiene que chequear acceso.
+listapermisos Contiene una lista con los permisos: (1)Tiene acceso, (2)No tiene acceso, para cada control pedido.
+entidaddefault Nombre de la entidad que se tiene que chequear en accesos.
+pnidmenuprecede Id del menú que precede al form, es el link anterior del Trace Menú.
+invocaempregxacc indica si tiene que invocar emp/reg x accesos. DEBE tener cargada la propiedad ACCIONDEFAULT correspondiente.
+gotprinter
+idgrupodep Si este dato contiene el idgrupodep entonces en los text de fecha del formulario se valida la fecha contra la fecha de depuración del módulo
+muestraerrorfechadep Si está en .T. entonces cuando valida la fecha de depuración de los text de fecha hace return .f. y vuelve al valor anterior, si está en .F. muestra warning pero deja seguir
+*checksession Verifica si es sesión privada y no fué preparada; en ese caso lo hace.
+*errwarning Muestra mensaje de error
+*registrarproxyloader Registra el objeto en un array para invocarlo en el Init del Form
+^aproxyloaders[1,0] Array de referencias a objetos ProxyLoader
+*savewindowspos 
+*estacancelando Retorna .T. si oprimió Esc para salir sin grabar
+^pashortcut[1,1] 
+*registraraccion Carga un String con las acciones que tiene que chequear el formulario.
+*completoobligatorios Devuelve .T. si no quedaron campos obligatorios incompletos
+*validarcontroles 
+*enablebuttons 
+*disablebuttons 
+^enablebuttonsarray[1,0] 
+*invocarempregxacc 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+Formulario  raiz de la jerarquia de clases[END RESERVED7]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0CK0QSY6M
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cform
+[START PROPERTIES]
+Caption = "pxyAcceso"
+Height = 15
+Left = 305
+Top = 15
+Width = 63
+TabIndex = 17
+claseent = Acceso
+sistema = ACC
+autoinvocmetodo = 
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cform
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h¾·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _REK18IVBK
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformabm
+[START PROPERTIES]
+DataSession = 2
+Height = 300
+Width = 454
+DoCreate = .T.
+Caption = "???"
+LockScreen = .F.
+formdat = 
+expclave = ???
+yacalc = .T.
+autorequery = .F.
+requeryinicial = .T.
+autoinvocmetodo = 
+alias = 
+defaultaccion = ABMC
+accion = 
+Name = "cformabm"
+Proxyloader1.Left = 384
+Proxyloader1.TabIndex = 4
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START PROTECTED]
+yacalc
+enrequery
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Activate
+If DoDefault()
+	If Not Thisform.YaCalc
+		Thisform.EnRequery = .T.
+		Thisform.YaCalc = .T.
+		If Thisform.AutoRequery
+			Thisform.Requery
+		Endif
+	EndIf
+	
+	*-- Si llega acá desde un Valid, se rompe. Esto pasa por ej al salir
+	*-- de un TextBox con validaciones que den .F. y muestren un MsgBox
+	*-- Si se va al menú, se rompe acá
+	Local cCmdError, llError
+	cCmdError = On("Error")
+	On ERROR llError = .T.
+	Thisform.grdSelec.SetFocus()
+	On ERROR &cCmdError
+	
+	Thisform.EnRequery = .F.
+Endif
+
+ENDPROC
+PROCEDURE Deactivate
+If not This.EnRequery
+	ThisForm.YaCalc = .F.
+EndIf
+
+ENDPROC
+PROCEDURE Init
+LPARAMETERS tcAccion
+
+*-- Guardo la accion (funcionalidad de los botones) en caso de no recibir
+*-- parametros pone el valor guardado en ThisForm.DefaultAccion
+ThisForm.Accion = IIF(EMPTY(tcAccion),ThisForm.DefaultAccion,tcAccion)
+
+*-- Recorro los controles del contenedor y pone visible a los controles
+*-- cuya letra encuentre en el string.
+FOR Each loControls in thisform.cntbot.Controls
+	IF LOWER(locontrols.class) == 'ccmdabm'
+		LoControls.visible = IIF(loControls.Letra $ ThisForm.accion,.T.,.F.)
+	ENDIF
+ENDFOR
+
+*--Si es una pantalla de seleccion pone al formulario como Modal
+IF 'S' $ thisform.accion
+	Thisform.WindowType = 1
+EndIF
+
+*-- deshabilita auto-invocación para hacerla explicitamente
+If not Empty(ThisForm.ProxyLoader.AutoInvocMetodo) Then
+	ThisForm.AutoInvocMetodo = ThisForm.ProxyLoader.AutoInvocMetodo
+	ThisForm.ProxyLoader.AutoInvocMetodo = ""
+EndIf
+
+*-- Llama a los métodos DoDefault ...
+If Not DoDefault() And Empty(ThisForm.Err.Value)
+	Return .f.
+EndIf
+
+*-- completa algunas propiedades
+If Empty(ThisForm.Err.Value) Then
+	If Empty(ThisForm.FormDat)
+		ThisForm.FormDat = "Forms\"+ThisForm.pxyLista.ClaseEnt+"Dat"
+	EndIf
+	*-- completa nombre del metodo a invocar
+	If ThisForm.AutoInvocMetodo = "<DefaultRes>"
+		ThisForm.AutoInvocMetodo = ThisForm.resLista.DefaultMethod
+	EndIf
+EndIf
+
+*-- si especificó RequeryInicial, trae por primera vez la lista
+If Empty(ThisForm.Err.Value) And ThisForm.RequeryInicial
+	If not ThisForm.Requery()
+		Return .f.
+	EndIf
+	
+EndIf
+
+*-- analiza error y retorna
+If Not Empty(ThisForm.Err.Value) Then
+	ThisForm.ErrWarning()
+	Return .f.
+EndIf
+
+Return .t.
+
+
+ENDPROC
+PROCEDURE QueryUnload
+Thisform.Alias = SPACE(0)
+
+If Not DoDefault()
+	Return .F.
+EndIF
+ENDPROC
+PROCEDURE Unload
+DODEFAULT()
+
+If Empty(ThisForm.Alias) or not Used(ThisForm.Alias) or Eof(Thisform.alias)
+	Return NULL
+Endif
+Select(ThisForm.Alias)
+RETURN Eval(ThisForm.ExpClave)
+
+ENDPROC
+PROCEDURE confirmarelim
+* Confirmación de eliminación.
+* Este método debe retornar:
+*        True para realizar la eliminacion directamente (invoca al Biz object)
+*        False para no hacer nada
+*        NULL para redirigir la accion invocando al FormDat (parametro lcCodAcc='B')
+
+* El default es eliminar invocando directamente al Biz object
+RETURN goPresentador.Mensaje(DELETEREC, MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)=6
+
+
+ENDPROC
+PROCEDURE invocarproxy
+* Implementacion default (para listas sin filtros)
+
+*-- Si no se reemplazó este método, en el ProxyLoader o en el Resource debe
+*   haberse definido el método a invocar
+If Empty(ThisForm.AutoInvocMetodo)
+	This.Err.SetNew(,"Falta especificar el método para auto-invocación")
+EndIf
+
+*-- Realiza la invocacion
+If Empty(ThisForm.Err.Value)
+	ThisForm.pxyLista.Invocar( ThisForm.resLista, ThisForm.AutoInvocMetodo)	
+	If not Empty(ThisForm.pxyLista.Err.Value)
+		ThisForm.Err.SetFrom( ThisForm.pxyLista.Err)
+	EndIf
+EndIf
+
+Return Empty(ThisForm.Err.Value)
+
+ENDPROC
+PROCEDURE requery
+
+Local lo
+
+*-- invoca al método que realiza la invocacion al proxy
+If ThisForm.InvocarProxy()
+	*-- obtiene alias de la primera tabla del resource
+	ThisForm.Alias = ThisForm.resLista.GetAlias( 0)
+	*-- asigna cursor a la grilla
+	ThisForm.grdSelec.Bind( ThisForm.Alias)
+EndIf
+
+If ThisForm.Err.Value # 0
+	ThisForm.ErrWarning("No se pudieron obtener los datos")
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+10[END RESERVED2]
+[START RESERVED3]
+formdat Formulario a abrir para consultar / editar los datos
+expclave Expresion a evaluar para obtener clave del registro seleccionado. No es necesario el alias.
+yacalc .T. indica que ya se hizo el requery despues de activar
+autorequery En .T. permite el requery automatico (invocando al método Requery) al volver a activarse el form.
+requeryinicial .T. indica traer los datos (sin filtros o con valores default) en el Init del form; si es .F. espera hasta el boton de Traer
+autoinvocmetodo (hidden)  Conserva método para invocación proxy
+alias Alias de la lista
+defaultaccion
+accion
+enrequery .T. durante el proceso de Autorequery
+*confirmarelim Confirma si se desea hacer la eliminacion (ret. T/F)
+*requery Llama a InvocarProxy y asigna los nuevos resultados a la grilla
+*invocarproxy (hook) Poner aqui invocación al Proxy para traer la lista segun los filtros seleccionados
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+CFormDB para ABM / seleccion[END RESERVED7]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09G0UYP6Z
+[CLASS] cgrid
+[CLASSLOC] cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdSelec
+[PARENT] cformabm
+[START PROPERTIES]
+Enabled = .T.
+Height = 290
+Highlight = .F.
+Left = 4
+ReadOnly = .T.
+TabIndex = 1
+Top = 3
+Width = 357
+ZOrderSet = 0
+autobind = .F.
+Name = "grdSelec"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _REK18IV8I
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCerrar
+[PARENT] cformabm
+[START PROPERTIES]
+Top = 263
+Left = 368
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 9
+Picture = ..\media\b_salir.jpg
+DownPicture = ..\media\b_salir_over.jpg
+DisabledPicture = ..\media\b_salir_off.jpg
+Cancel = .T.
+Caption = ""
+TabIndex = 3
+ToolTipText = "Salir"
+ZOrderSet = 2
+pnkeycode = 31
+Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.Alias = SPACE(0)
+Thisform.Release
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBF12N5HE
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntBot
+[PARENT] cformabm
+[START PROPERTIES]
+Top = 69
+Left = 366
+Width = 80
+Height = 161
+BackStyle = 0
+BorderWidth = 0
+Visible = .T.
+TabIndex = 2
+Name = "cntBot"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] RESERVED  
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdModif
+[PARENT] cformabm.cntBot
+[START PROPERTIES]
+Top = 64
+Left = 3
+Picture = ..\media\b_modificar.jpg
+DownPicture = ..\media\b_modificar_over.jpg
+DisabledPicture = ..\media\b_modificar_off.jpg
+Caption = ""
+TabIndex = 3
+ToolTipText = "Modificar"
+letra = M
+pnkeycode = 50
+Name = "cmdModif"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Select(ThisForm.Alias)
+
+If Not Eof()
+	IF TYPE("goPresentador") != "O"
+		Do Form (ThisForm.FormDat) With 'M',Eval(ThisForm.ExpClave)
+	ELSE
+		PRIVATE pcFormDat, pxExpClave
+		pcFormDat = (ThisForm.FormDat)
+		pxExpClave= Eval(ThisForm.ExpClave)
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'M', pxExpClave], Thisform, .F. )
+			*               comando                    , form    , no modal
+
+	ENDIF
+
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RD50ZBSJY
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdNuevo
+[PARENT] cformabm.cntBot
+[START PROPERTIES]
+Top = 33
+Left = 3
+Picture = ..\media\b_agregar.jpg
+DownPicture = ..\media\b_agregar_over.jpg
+DisabledPicture = ..\media\b_agregar_off.jpg
+Caption = ""
+TabIndex = 2
+ToolTipText = "Agregar"
+letra = A
+pnkeycode = 34
+Name = "cmdNuevo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+IF TYPE("goPresentador") != "O"
+	Do Form (ThisForm.FormDat) With 'A'
+ELSE
+	PRIVATE pcFormDat
+	pcFormDat = (ThisForm.FormDat)
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'A'], ThisForm, .F. )
+		*               comando        , form    , no modal
+
+ENDIF
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBF12N5HE
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSeleccionar
+[PARENT] cformabm.cntBot
+[START PROPERTIES]
+Top = 126
+Left = 2
+Picture = ..\media\b_seleccionar.jpg
+DownPicture = ..\media\b_seleccionar_over.jpg
+DisabledPicture = ..\media\b_seleccionar_off.jpg
+Caption = ""
+TabIndex = 5
+ToolTipText = "Seleccionar"
+letra = S
+pnkeycode = 38
+Name = "cmdSeleccionar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+DODEFAULT()
+Thisform.Release
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _RBH0MLRP1
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdEliminar
+[PARENT] cformabm.cntBot
+[START PROPERTIES]
+Top = 95
+Left = 2
+Picture = ..\media\b_eliminar.jpg
+DownPicture = ..\media\b_eliminar_over.jpg
+DisabledPicture = ..\media\b_eliminar_off.jpg
+Caption = ""
+TabIndex = 4
+ToolTipText = "Eliminar"
+letra = B
+pnkeycode = 18
+Name = "cmdEliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+local llConf
+
+ThisForm.DisableButtons(ThisForm)
+
+ThisForm.Err.Reset
+Select(ThisForm.Alias)
+If Not Eof()
+	llConf = ThisForm.ConfirmarElim()
+	do case
+	case isnull(llConf) && invocar FormDat
+		* No implementado, COMPLETAR!
+		* DO FORM (ThisForm.FormDat) WITH 'B',EVAL(ThisForm.ExpClave)
+	case llConf
+	ThisForm.pxyLista.Invocar(, "Eliminar", Eval(ThisForm.ExpClave))
+	If ThisForm.pxyLista.Err.Value # 0
+		ThisForm.ErrWarning("No se pudo eliminar el dato", ThisForm.pxyLista.Err)
+	Else
+		ThisForm.Requery
+	Endif
+		
+	endcase
+EndIf
+
+ThisForm.Enablebuttons()
+
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0B20PA3W1
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdConsultar
+[PARENT] cformabm.cntBot
+[START PROPERTIES]
+Top = 2
+Left = 3
+Picture = ..\media\b_ver.jpg
+DownPicture = ..\media\b_ver_over.jpg
+DisabledPicture = ..\media\b_ver_off.jpg
+Caption = ""
+TabIndex = 1
+ToolTipText = "Consultar"
+letra = C
+pnkeycode = 24
+Name = "cmdConsultar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Select(ThisForm.Alias)
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', pxExpClave], ThisForm, .F. )
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09F10MASB
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] ProxyLoader
+[PARENT] cformabm
+[START PROPERTIES]
+Caption = "pxyLista"
+Left = 384
+Top = 48
+TabIndex = 5
+ZOrderSet = 4
+claseent = ???
+claseres = Res???Lista
+Name = "ProxyLoader"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformabm
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h¾·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _REL0PWY0X
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformdat
+[START PROPERTIES]
+DataSession = 2
+Height = 305
+Width = 387
+DoCreate = .T.
+BufferMode = 2
+AutoCenter = .T.
+Caption = "Datos del ???"
+confirmarcanc = .T.
+claveant = .NULL.
+alias = 
+codacc = 
+Name = "cformdat"
+Proxyloader1.TabIndex = 4
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave
+
+*-- preparacion
+If Not DoDefault() And Empty(ThisForm.Err.Value)
+	Return .f.
+EndIf
+
+If goApp.EsModoPrg then
+	Wait Window Nowait 'Informacion de debugging:'+Chr(13)+'DatassesionID =' + Str(This.DataSessionId )
+	If This.DataSessionId = 1 then
+		_warning('La Sesion de Datos de esta clase no puede ser la default!!!'+Chr(13)+'Informacion de debugging')
+	Endif
+Endif
+
+If Empty(Thisform.Err.Value) And PCount()=0
+	Thisform.Err.SetNew(,"No puede invocarse sin parámetros")
+Endif
+If Empty(Thisform.Err.Value) then
+	Thisform.CodAcc = lcCodAcc
+	Thisform.EsAlta = (Thisform.CodAcc = 'A')
+	Thisform.ClaveAnt = Iif(Thisform.EsAlta, Null, luClave)
+Endif
+
+*-- Deshabilita los controles del Page si es consulta
+If Empty(Thisform.Err.Value) And Thisform.CodAcc = 'C'
+	This.deshabilitarparaconsulta()
+Endif
+
+*-- obtiene datos entidad existente o nueva
+If Empty(Thisform.Err.Value) then
+	If Thisform.EsAlta then
+		Thisform.InvocarNuevo()
+	Else
+		Thisform.InvocarLeer()
+	Endif
+Endif
+
+*-- termina de preparar datos
+If Empty(Thisform.Err.Value) then
+	*-- entidad principal
+	Thisform.Alias = Thisform.resEntidad.GetAlias(0)
+	Select (Thisform.Alias)
+	CursorSetProp("Buffering",5)  && para tracking de modificaciones
+Else
+	*-- analiza error y retorna
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+	
+Return .T.
+
+ENDPROC
+PROCEDURE aceptar
+*--Según Standard de programacion, el boton Aceptar primero que hace las validaciones.
+If ThisForm.Valid()
+	*--Segun Standart, primero se hacen las validaciones.
+	*--Recien despúes de hacerlas, me fijo si hubo cambios para grabar o no.
+	If Not ThisForm.HayCambios()
+		Return .T.
+	EndIf
+
+	If ThisForm.Update()
+		Return .T.
+	EndIf
+EndIf 	
+If not Empty(ThisForm.Err.Value)
+	ThisForm.ErrWarning("No se pudieron guardar los datos")
+	ThisForm.Err.Reset
+EndIf
+Return .F.
+
+ENDPROC
+PROCEDURE btnchequeoacciones
+Lparameters loControlPadre
+*------------------------------------------------------------------------------------------------------
+* Autor: Andrea Occhionero - Daniel Altman
+* Método que debe invocarse manualmente para chequear acciones en los botones contenidos en pageframes
+* o containers. Puede invocárselo desde el Init de form donde se necesite.
+*------------------------------------------------------------------------------------------------------
+Local loPage, loControl
+
+*-- Si no se llamó recursivamente, empieza por el PageFrame principal del form
+If Vartype(loControlPadre) = "L"
+	loControlPadre = Thisform.pgfSolapa
+Endif
+
+
+*-- recorre las pages recursivamente
+If pemstatus(loControlPadre,"pages",5)
+	For each loPage in loControlPadre.pages
+		For each loControl in loPage.Controls
+			If loControl.BaseClass == "Commandbutton"
+				loControl.Refresh
+			Else
+				ThisForm.btnchequeoacciones(loControl)
+			Endif
+		Next	
+	Next
+Endif
+
+
+*-- recorre controles que sean contenedores de otros controles
+If pemstatus(loControlPadre,"controlcount",5)
+	For each loControl in loControlPadre.controls
+		If loControl.BaseClass == "Commandbutton"
+			loControl.Refresh
+		Else
+			ThisForm.btnchequeoacciones(loControl)
+		Endif
+	Next
+Endif
+
+ENDPROC
+PROCEDURE cancelar
+Lparameters tlNoConfirm
+
+If NOT (ThisForm.HayCambios())
+	Return .T.
+Endif
+If ThisForm.ConfirmarCanc And Not tlNoConfirm And Not goPresentador.Mensaje("Cancela las Modificaciones?",Mb_YesNo+Mb_IconQuestion+MB_def2,INFORMA) = 6 Then
+	Return .F.
+Endif
+Return ThisForm.Revert()
+ENDPROC
+PROCEDURE deshabilitarparaconsulta
+ThisForm.pgfSolapa.SetAll('Enabled',.F.)
+
+For Each loPage in ThisForm.pgfSolapa.Pages
+	LoPage.Enabled = .T.
+EndFor
+
+ThisForm.habilitarparaconsulta(ThisForm)
+
+ThisForm.cmdCancelar.Enabled = .F.
+
+
+
+ENDPROC
+PROCEDURE habilitarparaconsulta
+Lparameters loControl
+
+*-- recorre controles hijos (si existen)
+If pemstatus(loControl,"controlcount",5) and loControl.controlcount > 0
+	For each loHijo in loControl.controls
+		If Not ThisForm.habilitarparaconsulta(loHijo)
+			Return .f.
+		Endif
+		*-- Habilito los Labels SIEMPRE
+		If Alltrim(Upper(loHijo.Class)) = 'CLBL'
+			loHijo.Enabled = .T.
+		EndIf
+		*-- Habilito los Labels SIEMPRE
+		If Alltrim(Upper(loHijo.Class)) = 'CGRID'
+			loHijo.Enabled = .T.
+		EndIf
+		*-- Hago invisibles los Labels de obligatorio para las grillas
+		If Alltrim(Upper(loHijo.Class)) = 'LBL_GRILLA_OBLIG'
+			loHijo.Visible = .F.
+		EndIf
+		*-- Hago invisibles los Labels de obligatorio para Editbox
+		If Alltrim(Upper(loHijo.Class)) = 'LBL_EDITBOX_OBLIG'
+			loHijo.Visible = .F.
+		EndIf
+	Next
+EndIf
+
+*-- recorre páginas hijas (si existen)
+If pemstatus(loControl,"pagecount",5) and loControl.pagecount > 0
+	For each loHijo in loControl.pages
+		If Not ThisForm.habilitarparaconsulta(loHijo)
+			Return .f.
+		Endif
+	Next
+Endif
+
+
+ENDPROC
+PROCEDURE haycambios
+*-- Normalmente el alias ya estará asignado por el metodo Load;
+*-- esta salida anticipada preve el caso de un form en que
+*-- el cursor a usar se asigne dinámicamente, y esta invocación
+*-- se produzca antes de asignarlo.
+If Empty(ThisForm.Alias)
+	Return .F.
+Endif
+*-- Validacion normal: verifico si hay campos modificados
+*-- o bien el registro es nuevo, con o sin cambios
+*-- o bien el registro fue borrado / recuperado
+*-- (cualquiera de esas condiciones implica retorno .T.)
+Return NOT Empty( STRTRAN( GETFLDSTATE(-1,ThisForm.Alias), "1", ""))
+
+ENDPROC
+PROCEDURE invocarleer
+* Realiza invocacion para reg. nuevo
+* Puede reemplazarse en las subclases
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "Leer", ThisForm.ClaveAnt)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+EndIf
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE invocarnuevo
+* Realiza invocacion para reg. existente
+* Puede reemplazarse en las subclases
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "Nuevo")
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE revert
+If NOT Empty( ThisForm.Alias)
+	=TableRevert(.T.,ThisForm.Alias)
+Endif
+Return .T.
+
+ENDPROC
+PROCEDURE update
+Local lcXml
+
+lcXml = ThisForm.resEntidad.Save()
+*!*	If goApp.EsModoPrg and 2=MessageBox(lcXml,1,"UpdateGram generado")
+*!*		Set Step On
+*!*	EndIf
+
+ThisForm.pxyEntidad.Invocar( , Iif(ThisForm.EsAlta,"Insertar","Modificar"), lcXml)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+	Return .f.
+EndIf
+Return .t.
+
+ENDPROC
+PROCEDURE valid
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not ThisForm.ValidarControles( ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+confirmarcanc En .t. indica confirmar antes de cancelar.
+claveant Valor de clave 1ria para el registro, recibido como param. (asigna Null si es Alta)
+esalta .T. si es alta. (asignada internamente, solo de lectura)
+alias Alias de la tabla principal
+codacc 'A'lta, 'B'aja, 'M'odif, 'C'onsulta
+*haycambios Retorna .T. si hay campos modif. o registro/s nuevo/s o borrado/s
+*aceptar Tareas de validac.+actualizac., con o sin confirmación.  No cierra el form.
+*cancelar Tareas de cancelacion, con o sin confirmación. No cierra el form.
+*update Graba los cambios.
+*revert Revierte los cambios
+*valid Validación de la pantalla completa
+*fuecancelado Retorna .T. si sale de un campo por cancelacion general, si despues no confirma vuelve a ese campo
+*invocarleer Realiza la invocación a PxyEntidad para leer un registro existente
+*invocarnuevo Realiza la invocación a PxyEntidad para traer un registro Nuevo
+*deshabilitarparaconsulta Deshabilita el page del formulario y todos los controles que contenga.
+*habilitarparaconsulta Habilita los controles que no necesitan estar deshabilitados para la consulta.
+*btnchequeoacciones Método que debe invocarse manualmente para chequear acciones en los botones contenidos en pageframes  o containers. Puede invocárselo desde el Init de form donde se necesite.
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED7]
+CFormDB para modificación de un registro[END RESERVED7]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _REL0PWY03
+[CLASS] ccmdaceptar
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAceptar
+[PARENT] cformdat
+[START PROPERTIES]
+Top = 277
+Left = 204
+TabIndex = 2
+Name = "cmdAceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Thisform.codacc == 'C' Then
+	Thisform.Release
+	Return .T.
+Else
+	Return DoDefault()
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _REL0PWY0D
+[CLASS] ccmdcancelar
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCancelar
+[PARENT] cformdat
+[START PROPERTIES]
+Top = 277
+Left = 300
+TabIndex = 3
+Name = "cmdCancelar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _09G0MOY1N
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cformdat
+[START PROPERTIES]
+Caption = "pxyEntidad"
+Left = 312
+Top = 0
+TabIndex = 5
+claseent = ???
+enablebuffering = .T.
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0AA0PVY3K
+[CLASS] cpageframe
+[CLASSLOC] cnativas.vcx
+[BASECLASS] pageframe
+[OBJNAME] pgfSolapa
+[PARENT] cformdat
+[START PROPERTIES]
+ErasePage = .T.
+Top = 24
+Left = 6
+Width = 372
+Height = 228
+TabIndex = 1
+Name = "pgfSolapa"
+Page1.Name = "Page1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformdat
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.h¾·8[END RESERVED1]
+[EOF]

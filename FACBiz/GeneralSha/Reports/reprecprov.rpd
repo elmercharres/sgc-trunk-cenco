@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<Cabecera>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmov' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nroparterecepcion' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='scanning' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nroscanning' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocompdet' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocompdetasoc' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovasoc' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fecha' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhdesde' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhhasta' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fechaoc' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nro' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='13' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripcc' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fechacompdesde' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fechacomphasta' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cai' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='17' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhhastacai' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idp' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='obs' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='254' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipodocumento' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocomp' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fechacomp' rs:number='25' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idoc' rs:number='26' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='usuario' rs:number='27' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='28' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='aj' rs:number='29' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='950' idmov='191842' nroparterecepcion='0217-00191842' scanning='*15021700191842*' nroscanning='15-0217-00191842' idtipocompdet='111' idtipocompdetasoc='28' idmovasoc='0' fecha='2002-10-11' fhgeneracion='2002-10-11' fhdesde='2002-10-11' fhhasta='2002-10-11' fechaoc='2002-10-11' nro='999001241' descripcc='Centro Distribución Ezeiza' fechacompdesde='2002-10-11' fechacomphasta='2002-10-11' cai='0' fhhastacai='1900-01-01' idp='240' division='1' obs='' tipodocumento='Ticket Factura C' nrocomp='100000034' fechacomp='2002-10-11' idoc='111111538' usuario='Fernando Tomalino (disco)' estado='Anulado' aj='N' />
+</rs:data>
+</xml>
+</Cabecera>
+</Tables>
+<Tables Format='DS.ADO'>
+<Detalle>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmov' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cantidad' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='3' rs:precision='14' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='unidades' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='3' rs:precision='14' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='numeraciond' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='numeracionh' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='id' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idarticulo' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='8' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='referencia' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='3' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripcion' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipovariedad1' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='variedad1' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipovariedad2' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='variedad2' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='packaging' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='centrocosto' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='scanning' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='uxb' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='pesable' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhvencimiento' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='aj' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='950' idmov='191842' cantidad='800.000' unidades='0.000' numeraciond='0' numeracionh='0' id='52405' idarticulo='11110101' referencia='004' descripcion='Galletitas criollitas' tipovariedad1='Presentacion' variedad1='Mas' tipovariedad2='(Sin Atributo)' variedad2='(Sin Atributo)' packaging='PAQ-400-gr' centrocosto='217 - Centro Distribución Ezeiza' scanning='7790040021501' uxb='16' pesable='N' aj='N' />
+</rs:data>
+</xml>
+</Detalle>
+</Tables>
+<Tables Format='DS.ADO'>
+<DetalleFaena>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmov' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrotropa' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='5' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrotropita' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='5' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='id' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idarticulo' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='8' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='referencia' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='3' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripcion' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='canttotal' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='3' rs:precision='14' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cantcabezastot' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='3' rs:precision='8' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='aj' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+</rs:data>
+</xml>
+</DetalleFaena>
+</Tables>
+<Tables Format='DS.ADO'>
+<DatosOc>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmov' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idoc' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipooc' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipooc' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='950' idmov='191842' idoc='111111538' idtipooc='8' tipooc='OC Cerrada entrega en PD   (Con Cargo)' />
+</rs:data>
+</xml>
+</DatosOc>
+</Tables>
+<Tables Format='DS.ADO'>
+<Faena>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idoc' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nro' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='id' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='categoria' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idprocedencia' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='procedencia' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrotropita' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='5' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+</rs:data>
+</xml>
+</Faena>
+</Tables>
+<Tables Format='DS.ADO'>
+<Prov>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='razonsocial' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='codigoprov' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idgrupoeconom' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='denominacion' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='numeroident' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='13' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='localidad' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='direccion' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='130' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='categiva' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idp='240' razonsocial='Bagley s.a.' codigoprov='1024' idgrupoeconom='0' division='1' denominacion='Bagley s.a.' numeroident='30-50111624-2' localidad='CAPITAL FEDERAL - CAPITAL FEDERAL' direccion='Av. montes de oca 169  ° Piso Of. C.P.1270' categiva='Iva Responsable Inscripto' />
+</rs:data>
+</xml>
+</Prov>
+</Tables>
+<Tables Format='DS.ADO'>
+<InfoCCO>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cc' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nombre' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='domicilio' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='150' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='localidad' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tel' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iva' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuit' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='950' cc='217' nombre='Centro Distribución Ezeiza' domicilio='Newton esq. La Horqueta 0 0° Piso Of. 1 C.P.1842' localidad='EZEIZA - BUENOS AIRES' tel='5861-7700' iva='Responsable Inscripto' cuit='' />
+</rs:data>
+</xml>
+</InfoCCO>
+</Tables>
+</Root>

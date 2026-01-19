@@ -1,0 +1,679 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8B
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8C
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmcierrecomprobantesabmfilt
+[START PROPERTIES]
+DataSession = 2
+Top = -2
+Left = 5
+Height = 450
+Width = 653
+DoCreate = .T.
+Caption = "Consulta de Cierre de Comprobantes"
+expclave = str(idb,10)+str(idtipocomp,10)
+acciondefault = CIE_FHCONTABLE_CONSULTA
+accionpost = CIE_FHCONTABLE_CONSULTA
+formdat = forms\cierrecomprobantesdat
+requeryinicial = .F.
+autorequery = .T.
+defaultaccion = AMC
+entidaddefault = FhContable
+Name = "frmcierrecomprobantesabmfilt"
+grdSelec.ColumnCount = 4
+grdSelec.Column1.Width = 39
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Visible = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.Width = 181
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Visible = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.Width = 197
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Visible = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.Width = 75
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Visible = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Height = 342
+grdSelec.Left = 25
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.TabIndex = 3
+grdSelec.Top = 97
+grdSelec.Width = 514
+grdSelec.permiteordenar = .T.
+grdSelec.permitedobleclick = .T.
+grdSelec.hacerdobleclick = Iif(thisform.cntBot.cmdModif.Enabled And ThisForm.cntbot.Visible, thisform.cntBot.cmdModif.Click(),.F.)
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 445
+Proxyloader1.Top = 3
+Proxyloader1.TabIndex = 6
+Proxyloader1.Name = "Proxyloader1"
+cmdcerrar.Top = 415
+cmdcerrar.Left = 560
+cmdcerrar.TabIndex = 5
+cmdcerrar.Name = "cmdcerrar"
+cntBot.cmdModif.accion = NO TIENE
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.accion = NO TIENE
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdseleccionar.Top = 500
+cntBot.cmdseleccionar.Name = "cmdseleccionar"
+cntBot.cmdEliminar.Top = 500
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 11
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 84
+cntBot.Left = 554
+cntBot.Width = 81
+cntBot.Height = 155
+cntBot.TabIndex = 4
+cntBot.Name = "cntBot"
+proxyloader.Left = 577
+proxyloader.Top = 3
+proxyloader.TabIndex = 7
+proxyloader.claseent = FechaContable
+proxyloader.claseres = ResFechaContableLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 21
+cmdTraer.Left = 556
+cmdTraer.DownPicture = ..\generalint\media\b_traer_over.jpg
+cmdTraer.TabIndex = 2
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE requery
+Local lo
+thisform.grdSelec.RecordSource =0
+*-- invoca al mÈtodo que realiza la invocacion al proxy
+If ThisForm.InvocarProxy()
+	*-- obtiene alias de la primera tabla del resource
+	ThisForm.Alias = "FechasContables"
+	*-- asigna cursor a la grilla
+	ThisForm.grdSelec.Bind( ThisForm.Alias)
+*	thisform.seteargrilla 
+EndIf
+
+If ThisForm.Err.Value # 0
+	ThisForm.ErrWarning("No se pudieron obtener los datos")
+	Return .F.
+EndIf 
+
+Return .T.
+
+ENDPROC
+PROCEDURE Init
+LPARAMETERS tcPuntoEntrada
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Vartype(tcPuntoEntrada) = 'C' And tcPuntoEntrada = 'AMC'
+	ThisForm.Caption = 'Consulta de Cierre de Comprobantes'
+	Thisform._cempreg1.usatodas = .F.
+	ThisForm._cempreg1.muestradefault = .F.	
+	ThisForm.cntbot.Visible = .T.
+Else
+	ThisForm.Caption = 'VisualizaciÛn de Cierre de Comprobantes'
+	Thisform._cempreg1.usatodas = .T.
+	ThisForm._cempreg1.defaultemp = 999
+	ThisForm._cempreg1.defaultreg = 999
+	ThisForm._cempreg1.defaultcc = 0
+	ThisForm._cempreg1.muestradefault = .T.
+	ThisForm.cntbot.Visible = .F.
+	ThisForm.cntBot.cmdConsultar.Enabled = .F.
+	THisForm.cntBot.cmdmodif.Enabled = .F.
+EndIf
+	
+If not ThisForm._cempreg1.invocarproxy()
+	Return .F.
+EndIf
+
+If !Empty(ThisForm.Err.Value)
+	ThisForm.ErrWarning( "No pudo armar la informaciÛn de Empresa - RegiÛn - CC", ThisForm.Err)
+	Return .F.
+EndIf
+
+If (Vartype(tcPuntoEntrada) # 'C' Or tcPuntoEntrada # 'AMC') And Used('CCBis')
+	Go BOTTOM In CCBis
+	ThisForm._cempreg1.cboCC.ListIndex = Recno('CCbis')
+EndIf
+
+thisform.cntBot.cmdModif.Enabled = .F. 
+thisform.cntBot.cmdConsultar.Enabled = .F. 
+
+thisform.permisofacA = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_FHContable_FAC_Alta" ) = "S")
+thisform.permisofacM = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_FHContable_FAC_Modificacion" ) = "S")
+thisform.permisosglA = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_FHContable_SGL_Alta" ) = "S")
+thisform.permisosglM = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_FHContable_SGL_Modificacion" ) = "S")
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lcXml, lcXmlTag
+
+lcXml = ThisForm._cempreg1.armarxmlidb('Alcance')
+lcXmlTag = 'Alcance'
+
+Thisform.pxyLista.invocar(ThisForm.resLista, "ListarxIdbXml",lcXml,lcXmlTag)
+If !Empty(ThisForm.pxyLista.Err.Value)
+	Thisform.ErrWarning('No pudo traer los Cierres Contables',Thisform.pxyLista.err)
+	Return .F.
+EndIf
+
+If Reccount() > 0
+	thisform.cntBot.cmdModif.Enabled = .T. 
+	thisform.cntBot.cmdConsultar.Enabled = .T. 
+Else
+	thisform.cntBot.cmdModif.Enabled = .F. 
+	thisform.cntBot.cmdConsultar.Enabled = .F. 
+EndIf 
+
+
+
+ENDPROC
+PROCEDURE Activate
+If not DoDefault()
+	Return .F.
+EndIf
+
+
+If not Empty(ThisForm._cempreg1.cboEmpresa.Value) And not Empty(ThisForm._cempreg1.cboRegion.Value) And ;
+   not Empty(ThisForm._cempreg1.cboCC.Value)
+	ThisForm.Requery 
+Endif
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+
+DO Case
+	Case FechasContables.IdModulo = 2
+		* FacturaciÛn
+		This.Parent.cntbot.cmdModif.Enabled = thisForm.permisoFacM
+	
+	Case FechasContables.IdModulo = 4
+		* SGL
+		This.Parent.cntbot.cmdModif.Enabled = thisForm.permisoSGLM
+		
+EndCase
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+Select(ThisForm.Alias)
+
+lnRegion  = thisform._cempreg1.cboRegion.Value 
+lnEmpresa = thisform._cempreg1.cboEmpresa.Value 
+llpermFAC = thisform.permisoFACm
+llpermSGL = thisform.permisoSGLm
+
+
+If Not Eof()
+	IF TYPE("goPresentador") != "O"
+		Do Form (ThisForm.FormDat) With 'M',Eval(ThisForm.ExpClave)
+	ELSE
+		PRIVATE pcFormDat, pxExpClave
+		pcFormDat = (ThisForm.FormDat)
+		pxExpClave= Eval(ThisForm.ExpClave)
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'M', pxExpClave,lnEmpresa,lnRegion, llpermFAC, llpermSGL], Thisform, .F. )
+			*               comando                    , form    , no modal
+
+	ENDIF
+
+EndIf 
+
+
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+lnRegion  = thisform._cempreg1.cboRegion.Value 
+lnEmpresa = thisform._cempreg1.cboEmpresa.Value 
+llpermFAC = thisform.permisoFACa
+llpermSGL = thisform.permisoSGLa
+
+
+IF TYPE("goPresentador") != "O"
+	Do Form (ThisForm.FormDat) With 'A'
+ELSE
+	PRIVATE pcFormDat
+	pcFormDat = (ThisForm.FormDat)
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'A',NUll,lnEmpresa,lnRegion, llpermFAC, llpermSGL], ThisForm, .F. )
+		*               comando        , form    , no modal
+
+ENDIF
+
+ENDPROC
+PROCEDURE cntBot.cmdEliminar.Click
+local llConf
+
+ThisForm.DisableButtons(ThisForm)
+
+ThisForm.Err.Reset
+Select(ThisForm.Alias)
+If Not Eof()
+	llConf = ThisForm.ConfirmarElim()
+	do case
+	case isnull(llConf) && invocar FormDat
+		* No implementado, COMPLETAR!
+		* DO FORM (ThisForm.FormDat) WITH 'B',EVAL(ThisForm.ExpClave)
+	case llConf
+	ThisForm.pxyLista.Invocar(, "Eliminar", Eval(ThisForm.ExpClave),resultado.TS)
+	If ThisForm.pxyLista.Err.Value # 0
+		ThisForm.ErrWarning("No se pudo eliminar el dato", ThisForm.pxyLista.Err)
+	Else
+		ThisForm.Requery
+	Endif
+		
+	endcase
+EndIf 
+
+ThisForm.Enablebuttons()
+
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Select(ThisForm.Alias)
+lnRegion  = thisform._cempreg1.cboRegion.Value 
+lnEmpresa = thisform._cempreg1.cboEmpresa.Value 
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', pxExpClave,lnEmpresa,lnRegion, .t., .t.], ThisForm, .F. )
+EndIf 
+
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+
+If Not ThisForm.ValidarControles( ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation+MB_OK,INFORMA)
+	Return .F.
+Else
+	If not DoDefault()
+		Return .f.
+	EndIf 
+EndIf
+
+If Reccount(ThisForm.Alias) = 0
+	GoPresentador.Mensaje(SINDATOS,Mb_IconInformation+MB_OK,INFORMA)
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+permisofaca
+permisosgla
+permisofacm
+permisosglm
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MC0ZVZ9Y
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] frmcierrecomprobantesabmfilt
+[START PROPERTIES]
+Top = 15
+Left = 25
+Width = 515
+Height = 67
+TabIndex = 1
+usacc = .T.
+defaultemp = 0
+muestradefault = .F.
+estadosdecc = A
+estadosdeemp = A
+oldcc = 0
+oldempresa = 0
+oldregion = 0
+pccaption = SelecciÛn de Centro de Costo
+tiposdecc = AHCDEFPRST
+Name = "_cempreg1"
+cboEmpresa.Enabled = .T.
+cboEmpresa.Height = 17
+cboEmpresa.Left = 78
+cboEmpresa.Top = 12
+cboEmpresa.Width = 170
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Enabled = .T.
+cboRegion.Height = 17
+cboRegion.Left = 306
+cboRegion.Top = 12
+cboRegion.Width = 190
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 21
+lblEmpresa.Top = 12
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 258
+lblRegion.Top = 12
+lblRegion.Name = "lblRegion"
+cboCC.Height = 17
+cboCC.Left = 78
+cboCC.Top = 41
+cboCC.Width = 169
+cboCC.esobligatorio = .T.
+cboCC.Name = "cboCC"
+lblCC.Left = 5
+lblCC.Top = 41
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE refrescarcc
+Lparameters llNoMuestraMensaje
+
+If not DoDefault(llNoMuestraMensaje)
+	This.cboCC.Enabled = .T.
+	Return .F.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8B
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmcierrecomprobantesabmfilt
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 529
+Top = 3
+TabIndex = 8
+ZOrderSet = 7
+claseent = CC
+claseres = ResCCLista
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8L
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column1
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.ordenar(This.Parent)
+
+
+ENDPROC
+PROCEDURE MouseLeave
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+dodefault(nButton, nShift, nXCoord, nYCoord)
+if VARTYPE(this.parent)=="O" then
+this.Parent.mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+
+This.Parent.Parent.cursorheader(.T.)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8M
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled And thisform.cntBot.Visible
+  thisform.cntBot.cmdModif.Click()
+Endif  
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8N
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column2
+[START PROPERTIES]
+Caption = "DescripciÛn"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.ordenar(This.Parent)
+
+ENDPROC
+PROCEDURE MouseLeave
+PARAMETERS nButton, nShift, nXCoord, nYCoord
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+dodefault(nButton, nShift, nXCoord, nYCoord)
+if VARTYPE(this.parent)=="O" then
+this.Parent.mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+
+This.Parent.Parent.cursorheader(.T.)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M914CP8O
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled And thisform.cntBot.Visible
+  thisform.cntBot.cmdModif.Click()
+Endif  
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0R4YTO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Comprobante"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.ordenar(This.Parent)
+
+ENDPROC
+PROCEDURE MouseLeave
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+dodefault(nButton, nShift, nXCoord, nYCoord)
+if VARTYPE(this.parent)=="O" then
+this.Parent.mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+
+This.Parent.Parent.cursorheader(.T.)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0R4YTP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled And thisform.cntBot.Visible
+  thisform.cntBot.cmdModif.Click()
+Endif  
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0R4YTQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column4
+[START PROPERTIES]
+Caption = "Fecha Cierre"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.ordenar(This.Parent)
+
+ENDPROC
+PROCEDURE MouseLeave
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+dodefault(nButton, nShift, nXCoord, nYCoord)
+if VARTYPE(this.parent)=="O" then
+this.Parent.mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+
+This.Parent.Parent.cursorheader(.T.)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ME0R4YTR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmcierrecomprobantesabmfilt.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled And thisform.cntBot.Visible
+  thisform.cntBot.cmdModif.Click()
+Endif  
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.ha	Ç∏, ..\generalint\libs\strings.hbÇ∏,	 cierres.h&cHê«,[END RESERVED1]
+[EOF]

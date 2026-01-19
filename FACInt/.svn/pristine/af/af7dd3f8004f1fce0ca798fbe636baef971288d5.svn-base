@@ -1,0 +1,1113 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH05
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] gfgporcina
+[START PROPERTIES]
+DataSession = 2
+Height = 433
+Width = 637
+DoCreate = .T.
+Caption = "Guía Fiscal Ganadera Porcina"
+WindowState = 0
+acciondefault = FAC_GFGPorcina_Consulta
+entidaddefault = GfgPorcina
+accionpost = FAC_GFGPorcina_Consulta
+Name = "gfgporcina"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 347
+cmdAceptar.Left = 183
+cmdAceptar.Enabled = .F.
+cmdAceptar.TabIndex = 10
+cmdAceptar.ZOrderSet = 5
+cmdAceptar.accion = NO TIENE
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 347
+cmdCancelar.Left = 279
+cmdCancelar.TabIndex = 11
+cmdCancelar.ZOrderSet = 11
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.Left = 216
+Proxyloader1.Top = 408
+Proxyloader1.TabIndex = 17
+Proxyloader1.ZOrderSet = 12
+Proxyloader1.claseent = GfgMensual
+Proxyloader1.claseres = ResGfgMensualLista
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 108
+pgfSolapa.Left = 12
+pgfSolapa.Width = 607
+pgfSolapa.Height = 240
+pgfSolapa.TabIndex = 9
+pgfSolapa.ZOrderSet = 19
+pgfSolapa.pccaption = Datos de la Guía Fiscal Porcina
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave
+
+Thisform.fechahoy = goapp.getsvrdate('D')
+
+If !DoDefault(lccodacc, luClave)
+	Return .F.
+Endif
+
+With This
+	.ccboempresaregion1.cboempresa.Value=0
+	.ccboempresaregion1.cboregion.Value=0
+	.cfechaDesde.txtDate.value = {//}
+	.cfechaHasta.txtDate.value = {//}
+	.cbotipopres.value = ""
+Endwith
+
+*!*	Empresa Región
+This.ccboempresaregion1.invocarproxy()
+
+This.cargardatos()
+
+ENDPROC
+PROCEDURE calculatotales
+Local lntotcantcab, lbltotpeso, ldfechadesde, ldfechahasta, lnidempresa, lnidregion
+Local loRes, loRes2, ldFecha, lcXml1, lcXmlTag, lcXml2, lcXmlTag, ldFhDesde, ldFhHasta
+
+ldfechadesde	= Iif(Empty(This.cfechadesde.txtdate.Value),Null,This.cfechadesde.txtdate.Value)
+ldfechahasta	= Iif(Empty(This.cfechahasta.txtdate.Value),Null,This.cfechahasta.txtdate.Value)
+lnidempresa		= This.ccboempresaregion1.idempresa
+lnidregion		= This.ccboempresaregion1.idregion
+
+If !Isnull(ldfechadesde) And Not Isnull(ldfechahasta)
+
+*!*	Trae datos de los cc para empresa-region-fecha
+	If !This.invocarproxyRecepcion(ldfechadesde, ldfechahasta, lnidempresa)
+		Return .F.
+	Endif
+
+	Thisform.pgfsolapa.page1.grdcantidades.bind()
+
+*	Thisform.pgfSolapa.page1.grdCantidades.Refresh
+Else
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE cargardatos
+Local lntipopres_rectificativa, lntipopres_original
+
+lntipopres_original = tipopres_original
+lntipopres_rectificativa = tipopres_rectificativa
+
+*!*	Datos Principales
+With This
+	.lblfechageneracion.Caption = Dtoc(Thisform.fechahoy)
+	.lblresponsable.Caption = This.invocarusuariologeado()
+Endwith
+
+*!*	Combo Tipo presentación
+With This.cbotipopres
+	.RowSourceType	= 1 && Value
+	.ColumnCount	= 2
+	.BoundColumn	= 2
+	.RowSource		= "Original,&lnTIPOPRES_ORIGINAL,Rectificativa,&lnTIPOPRES_RECTIFICATIVA"
+	.ListIndex		= 1
+	.ColumnLines	= .F.
+	.ColumnWidths	="80,0"
+	.Value 			= ""
+Endwith
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+Local lcxml, lcxmltag, lcok, lcArchivo
+
+If ThisForm.EsAlta
+
+	lcArchivo = goPresentador.EjecutarFormulario("Do Form Forms\seleccionarchivo With 'F652porc.dat'", ThisForm, .T.,"F652porc.dat")
+
+	If not IsNull(lcArchivo) and not Empty(lcArchivo)
+		If Not Thisform.CrearTxt(lcArchivo)
+			Return .F.
+		EndIf
+	EndIf
+
+	If Thisform.aceptar()
+		Thisform.limpiardatos(.T.)
+		Thisform.invocarnuevo()
+		ThisForm.Release
+		Return .T.
+	Endif
+Else
+	DoDefault()
+Endif
+
+ENDPROC
+PROCEDURE cmdCancelar.Click
+IF THISFORM.Cancelar()
+	Thisform.limpiardatos(.F.)
+	Thisform.habilitaaceptar(.F.)
+ENDIF
+ENDPROC
+PROCEDURE creartxt
+Parameters lcnombrearchivo
+*!*	Crea el archivo txt
+Local ldir, larchivo, lnca, lnidempresa, lnidregion, lncc, lnnrosenasa, lcCuitSM, lcdescripempSM
+
+Local lncoddependafip, lccuit, lcdescripemp, ldfecha, lctipopres, lnnroreg, lcdescripfrig, lccuitfrig
+Local lnnrogfg, lnmontogfg, lncantidad, lnkilossubprod, lnmontosubprod, lncuitfrigorifico
+Local lncantreg2,lncantreg3,lncantreg4
+Local loRes, loRes2, lcXml1, lcXml2, lcXmlId, lcXml, lcXmlCC
+
+lnidempresa = Thisform.ccboempresaregion1.idempresa
+lnidregion	= Thisform.ccboempresaregion1.idregion
+
+Thisform.pxyempresa.invocar( Thisform.resempresa, "LeerSenasa" ,lnidempresa)
+If !Empty(Thisform.pxyempresa.err.Value)
+	Thisform.err.setfrom( Thisform.pxyempresa.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyempresa.err)
+	Return .F.
+Endif
+
+
+* Agrupo proveedores que entregan en mas de un frigorifico */
+SELECT CUIT, RazonSocial, sum(cabezas) as Cabezas, sum(kilosvivos) as kilosvivos, sum(monto) as monto ;
+FROM RecepcionPorcina ;
+Group by CUIT, RazonSocial ;
+into CURSOR RecPorc
+
+ldFhDesde = Thisform.cfechaDesde.txtDate.Value
+ldFhHasta = Thisform.cfechaHasta.txtdate.value
+
+
+*--------------------------------------------
+* CREACION DEL ARCHIVO TXT					-
+*--------------------------------------------
+larchivo		= lcnombrearchivo
+lnca			= Fcreate(larchivo)
+
+If lnca = -1
+	gopresentador.mensaje(errortxt,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+lnnrosenasa		= empresa.nrosenasa
+lncoddependafip	= empresa.coddependafip
+lccuit			= Strtran(empresa.cuit,'-','')
+lcdescripemp	= empresa.Descrip
+ldfecha			= Thisform.CFechaDesde.txtDate.Value
+lctipopres		= This.cbotipopres.Value
+lnMatricula     = 554952		&& 	Matricula
+lnEstablec		= 55495     	&& Establecimiento Faenador	
+*********************
+*!*	Cabecera		*
+*********************
+Fputs(lnca, ;
+	"1" +;
+	PADL(lccuit,11,' ') +;
+	PADL(lnMatricula,10,'0') +;
+	PADL(lnEstablec,5,'0') +;
+	PADL(lncoddependafip,3,'0') +;
+	PADR(lcdescripemp,30,' ') +;
+	RIGHT(Allt(Str(Year(ldfecha))),2)+Alltr(Padl(Month(ldfecha),2,'0')) +;
+	lctipopres +;
+	Space(56))
+
+*********************
+*!*	Detalle Tipo 2	*
+*********************
+lnnroreg2	= 0
+lnnroreg3	= 0
+lncantcab 	= 0
+lncantvivo  = 0
+lncantfaena = 0
+
+Select cur_grilla
+Scan
+	lnnroreg2 		= lnnroreg2 + 1
+	Fputs(lnca, ;
+		"2" +;
+		PADL(Allt(Str(lnnroreg2)),5,'0') +;
+		PADL(cur_grilla.cuitfrig,11,' ') +;
+		PADL(cur_grilla.matricula,10,'0') +;
+		PADL(cur_grilla.descrip,30,' ') +;
+		PADL(Allt(Str(cur_grilla.cantguias)),8,'0') +;
+		PADL(Allt(Str(cur_grilla.cabezas)),10,'0') +;
+		Strt(left(Str(cur_grilla.kilosvivos,15,2),12),' ','0') +;
+		Strt(left(Str(cur_grilla.kilosfaena,15,2),12),' ','0') +;
+		PADL(Allt(Str(cur_grilla.existenciamedia)),10,'0') +;
+		STRT(left(Str(cur_grilla.existenciakilos,15,2),12),' ','0'))
+
+	lncantcab   = lncantcab   + cur_grilla.cabezas
+	lncantvivo  = lncantvivo  + INT(cur_grilla.kilosvivos)
+	lncantfaena = lncantfaena + INT(cur_grilla.kilosfaena)
+
+Endscan
+
+*********************
+*!*	Detalle Tipo 3	*
+*********************
+SELECT RecPorc
+Scan
+	lnnroreg3 = lnnroreg3 + 1
+	Fputs(lnca, ;
+		"3" +;
+		Padl(Allt(Str(lnnroreg3)),5,'0') +;
+		"80" +;
+		Padl(Strtran(RecPorc.CUIT,'-',''),11,' ') +;
+		Padl(RecPorc.RazonSocial,30,' ') +;
+		Padl(Allt(Str(RecPorc.cabezas)),10,'0') +;
+		Strt(left(Str(RecPorc.kilosvivos,15,2),12),' ','0') +;
+		Strt(Strt(Str(RecPorc.monto,19,2),'.',''),' ','0') +;
+		"X1" +;
+		Space(30))
+Endscan
+
+*****************************
+*!*	Detalle Tipo 4 	        *
+*****************************
+Fputs(lnca, ;
+	"4" +;
+	PADL(Allt(Str(lncantcab)),10,'0') +;
+	Strt(left(Str(lncantvivo,15,2),12),' ','0') +;
+	Strt(left(Str(lncantfaena,15,2),12),' ','0') +;
+	PADL('0',58,'0') +;
+	Space(28))
+
+
+*********************************
+*!*	Detalle Tipo 5           	*
+*********************************
+Fputs(lnca, ;
+	"5" +;
+	PADL(Allt(Str(lnnroreg2)),6,'0') +;
+	PADL(Allt(Str(lnnroreg3)),6,'0') +;
+	Space(108))
+
+If lnca > 0
+	Fclose(lnca)
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE existeoriginal
+This.cbotipopres.Value = tipopres_original
+This.cbotipopres.Enabled= .T.
+
+ENDPROC
+PROCEDURE habilitaaceptar
+Parameters lHabilita
+
+Thisform.cmdaceptar.Enabled = lHabilita
+
+ENDPROC
+PROCEDURE invocarproxyrecepcion
+Parameters tdFhDesde, tdFhHasta, tiEmpresa
+
+Thisform.pxyRecepcion.invocar( Thisform.ResRecepcion, "ListarProdPorc", tdFhDesde, tdFhHasta, tiEmpresa)
+If !Empty(Thisform.pxyRecepcion.err.Value)
+	Thisform.err.setfrom( Thisform.pxyRecepcion.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyRecepcion.err)
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarusuariologeado
+Local lcApeyNom
+lcApeyNom = thisform.pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(thisform.pxyAcceso.Err.Value)
+	thisform.Err.SetFrom(thisform.pxyAcceso.Err)
+	thisform.errwarning()
+	Return .F.
+Endif
+Return lcApeyNom
+ENDPROC
+PROCEDURE limpiardatos
+Lparameters llimpiarcursores
+
+With This
+	.ccboempresaregion1.cboempresa.Value=0
+	.ccboempresaregion1.cboregion.Value=0
+	.cfechaDesde.txtDate.value = {//}
+	.cfechaHasta.txtDate.value = {//}
+	.cbotipopres.value = ""
+Endwith
+
+If Used("GfgPorcina")
+	Select GfgPorcina
+	Delete All
+Endif
+
+If Used("cur_grilla")
+	Select cur_grilla
+	Delete All
+Endif
+
+*!*	If Used("Cantgfg")
+*!*		Select Cantgfg
+*!*		Delete All
+*!*	Endif
+
+This.pgfSolapa.page1.grdCantidades.Refresh
+
+If llimpiarcursores
+*!*		If Used("Faena")
+*!*			Use In Faena
+*!*		Endif
+
+*!*		If Used("gfgOrig")
+*!*			Use In gfgOrig
+*!*		Endif
+
+*!*		If Used("Cantgfg")
+*!*			Use In Cantgfg
+*!*		Endif
+
+	If Used("cur_aux")
+		Use In cur_aux
+	Endif
+
+	If Used("cur_grilla")
+		Use In cur_grilla
+	Endif
+
+Endif
+
+ENDPROC
+PROCEDURE limpiargrilla
+If Used("cur_grilla")
+	Select cur_grilla
+	Delete All
+Endif
+
+Thisform.pgfSolapa.page1.Refresh
+
+Return .T.
+ENDPROC
+PROCEDURE validarfechas
+Parameters ldfecha
+Local ldfechadesde,ldfechahasta, lctipopresorig
+
+ldfechadesde = Thisform.cfechadesde.txtdate.Value
+ldfechahasta = Thisform.cfechahasta.txtdate.Value
+
+*!*	Compara las dos fechas ingresadas
+If Not Empty(ldfechadesde) And Not Empty(ldfechahasta)
+*!*	Valida que la fechas sean del mismo mes
+	If Month(ldfechadesde) <> Month(ldfechahasta)
+		gopresentador.mensaje(FHMISMOMES,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+
+	If ldfechadesde > ldfechahasta
+		gopresentador.mensaje(fechadesdehasta,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+	If ldfechahasta < ldfechadesde
+		gopresentador.mensaje(fechahastadesde,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+resaux
+fechahoy Fecha actual del server
+*cargardatos 
+*invocarusuariologeado 
+*calculatotales 
+*limpiargrilla 
+*validarfechas 
+*limpiardatos 
+*habilitaaceptar 
+*creartxt 
+*existeoriginal 
+*invocarproxyrecepcion 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0ZS001
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaGeneracion
+[PARENT] gfgporcina
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 133
+Top = 12
+Width = 120
+TabIndex = 19
+ZOrderSet = 1
+Name = "lblFechaGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0ZS002
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblResponsable
+[PARENT] gfgporcina
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 420
+Top = 12
+Width = 180
+TabIndex = 24
+ZOrderSet = 2
+Name = "lblResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0ZS003
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl6
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "Responsable:"
+Height = 15
+Left = 349
+Top = 12
+Width = 67
+TabIndex = 18
+ZOrderSet = 3
+Name = "Clbl6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "Fecha Generación:"
+Left = 37
+Top = 12
+TabIndex = 20
+ZOrderSet = 4
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "Tipo de Presentación:"
+Left = 310
+Top = 85
+TabIndex = 23
+ZOrderSet = 6
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40W9F5I
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CCBOEMPRESAREGION1
+[PARENT] gfgporcina
+[START PROPERTIES]
+Top = 30
+Left = 36
+Width = 216
+Height = 50
+TabIndex = 1
+ZOrderSet = 7
+filtrarinactivas = .T.
+regmostrartodas = .T.
+Name = "CCBOEMPRESAREGION1"
+LblRegion.Left = 20
+LblRegion.Top = 28
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 12
+LblEmpresa.Top = 4
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 62
+cboEmpresa.Top = 4
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 62
+cboRegion.Top = 28
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE regpostalcambiar
+DoDefault()
+
+If Thisform.calculatotales()
+	Thisform.habilitaaceptar(.T.)
+	Thisform.existeoriginal()
+Else
+	Thisform.habilitaaceptar(.F.)
+	Thisform.limpiargrilla()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UR0RYXVM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "pxyCCEmpReg"
+Left = 12
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCxEmpRegLista
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "pxyRecepcion"
+Left = 384
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = Recepcion
+sistema = SGL
+autoinvocmetodo = 
+claseres = ResRecepcionPorcinaLista
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "pxyEmpresa"
+Left = 12
+Top = 408
+TabIndex = 27
+ZOrderSet = 10
+claseent = Empresa
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40WOK7B
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoPres
+[PARENT] gfgporcina
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 420
+TabIndex = 8
+Top = 85
+Width = 99
+ZOrderSet = 13
+Name = "cboTipoPres"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFDX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Left = 348
+Top = 36
+TabIndex = 15
+ZOrderSet = 14
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFDY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaHasta
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Left = 350
+Top = 60
+TabIndex = 16
+ZOrderSet = 15
+Name = "lblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFDZ
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaDesde
+[PARENT] gfgporcina
+[START PROPERTIES]
+Top = 36
+Left = 420
+TabIndex = 4
+ZOrderSet = 16
+Name = "CFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Value)
+	If Thisform.validarfechas(This.Value)
+		If Thisform.calculatotales()
+			Thisform.habilitaaceptar(.T.)
+			Thisform.existeoriginal()
+		Else
+			Thisform.habilitaaceptar(.F.)
+			Thisform.limpiargrilla()
+		EndIf
+	Else
+		Thisform.cfechahasta.txtDate.value = {//}
+		Thisform.habilitaaceptar(.F.)
+		Thisform.limpiargrilla()
+		Return .F.
+	Endif
+Else
+	Thisform.habilitaaceptar(.F.)
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFE7
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaHasta
+[PARENT] gfgporcina
+[START PROPERTIES]
+Top = 60
+Left = 420
+TabIndex = 5
+ZOrderSet = 17
+Name = "CFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If Thisform.validarfechas(This.Value)
+		If Thisform.calculatotales()
+			Thisform.habilitaaceptar(.T.)
+			Thisform.existeoriginal()
+		Else
+			Thisform.habilitaaceptar(.F.)
+			Thisform.limpiargrilla()
+		EndIf
+	Else
+		This.Value = {//}
+		Thisform.habilitaaceptar(.F.)
+		Thisform.limpiargrilla()
+		Return .F.
+	Endif
+Else
+	Thisform.habilitaaceptar(.F.)
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY0M5GU5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] gfgporcina
+[START PROPERTIES]
+Caption = "pxyRecepFaena"
+Left = 432
+Top = 194
+TabIndex = 22
+ZOrderSet = 18
+claseent = RecepFaena
+autoinvocmetodo = 
+sistema = SGL
+claseres = ResRecepFaenaLista
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50Q28UJ
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] gfgporcina
+[START PROPERTIES]
+Top = 347
+Left = 375
+ZOrderSet = 20
+Name = "Cmdsalir1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.limpiardatos(.T.)
+DoDefault()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2HS
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdCantidades
+[PARENT] gfgporcina.pgfSolapa.Page1
+[START PROPERTIES]
+ColumnCount = 5
+HeaderHeight = 33
+Height = 180
+HighlightRowLineWidth = 2
+Left = 11
+Panel = 1
+ScrollBars = 3
+Top = 24
+Width = 586
+Name = "grdCantidades"
+Column1.Width = 185
+Column1.ReadOnly = .T.
+Column1.Visible = .T.
+Column1.Name = "Column1"
+Column2.Width = 94
+Column2.ReadOnly = .T.
+Column2.Visible = .T.
+Column2.Name = "Column2"
+Column3.Width = 94
+Column3.ReadOnly = .T.
+Column3.Visible = .T.
+Column3.Name = "Column3"
+Column4.Width = 94
+Column4.ReadOnly = .F.
+Column4.Visible = .T.
+Column4.Name = "Column4"
+Column5.Width = 94
+Column5.ReadOnly = .F.
+Column5.Visible = .T.
+Column5.Name = "Column5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column2.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column3.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column4.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column5.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE bind
+Lparameters lcalias
+DoDefault(lcalias)
+
+Select  Idb, cc, descrip, 00000000 as cantguias, sum(cabezas) as cabezas, sum(kilosvivos) as kilosvivos,;
+		00000000.00 as KilosFaena, 00000000.00 as existenciamedia, 00000000.00 as existenciakilos,  matricula, nrosenasa, cuitfrig;
+From RecepcionPorcina ;
+Group by Idb, cc, descrip, matricula, nrosenasa, cuitfrig;
+Into Cursor cur_grilla readwrite
+
+With This
+	.RecordSourceType= 1
+	.RecordSource = "cur_grilla"
+	.column1.ControlSource = "cur_grilla.descrip"
+	.column2.ControlSource = "cur_grilla.cabezas"
+	.column3.ControlSource = "cur_grilla.kilosvivos"
+	.column4.ControlSource = "cur_grilla.kilosfaena"
+	.column5.ControlSource = "cur_grilla.cantguias"
+Endwith
+
+Select cur_grilla
+Go Top
+This.Refresh
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I2
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column1
+[START PROPERTIES]
+Caption = "Frigorífico"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I3
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Cant.Cabezas"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Kilos Vivos"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I8
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Kilos Faenados"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I9
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2IA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Guias Fiscales"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2IB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] gfgporcina.pgfSolapa.Page1.grdCantidades.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.ha7^41 ..\generalint\libs\strings.hbO^41 ..\libs\_facturacion.h&c7^41[END RESERVED1]
+[EOF]

@@ -1,0 +1,5086 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 0
+Top = 0
+Width = 0
+Height = 0
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmSeleccionArt
+[START PROPERTIES]
+Top = 5
+Left = 18
+Height = 521
+Width = 732
+DoCreate = .T.
+BorderStyle = 2
+Caption = "Selección de Artículos con Scanning y UxB"
+WindowType = 1
+sinseleccion = .T.
+invocaempregxacc = .T.
+Name = "frmSeleccionArt"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 9
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Destroy
+If ThisForm.Sinseleccion
+	If Used('ResultaArt')
+		USE IN ResultaArt
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE Init
+Lparameters lcScannUxb, lcAccion, llDescripOlig
+
+Thisform.acciondefault = lcAccion
+
+*-- el parametro lcScannUxb indica si en la pantalla se listaran Articulos con Scannin y Uxb o no,
+*-- la diferencia es el Pxy q utiliza para traer los datos y q en la grilla aparece o no la columna
+*-- Scanning y Uxb
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+Thisform.chkMostrarDescripciones.Enabled = not llDescripOlig
+	
+*-- Guardo el valor ya q despues lo utilizo
+Thisform.Scannuxb = lcScannUxb
+
+*-- Por ahora el Boton Importar es solo para Articulos
+Thisform.cmdImport.Visible = Not (ThisForm.ScannUxb)
+
+*-- Blanqueo lbls
+ThisForm.cntDatosArt.cntRangoaRT.lblDesdeDesc.Caption = ''
+ThisForm.cntDatosArt.cntRangoaRT.lblHastaDesc.Caption = ''
+ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.lblDesdeDesc.Caption = ''
+
+If !ThisForm.CargarCbo()
+	Thisform.MousePointer = 0
+	Wait clear
+	Return .F.
+EndIf
+
+WAIT WINDOW "Cargando Artículos segun Accesos..." NOWAIT
+*-- Traigo los articulos para los q el usuario tiene acceso
+ThisForm.lcXmlAcc = ThisForm.pxyArticulosAcc.Invocar( ThisForm.ResArticulosAcc, "ListarArticulosXPaisUsrOp", goApp.IdPais, ThisForm.Acciondefault ,goApp.Usuario)
+If !Empty(ThisForm.pxyArticulosAcc.Err.Value)					
+	ThisForm.Err.SetFrom(ThisForm.pxyArticulosAcc.Err)
+	ThisForm.ErrWarning()
+	Thisform.MousePointer = 0
+	Wait clear
+	Return .F.
+EndIf
+
+*-- Agrego Todos a Tipo de Articulo
+If Used('TiposArticulo')
+	*-- Ordeno el cursor
+	Select * From TiposArticulo Order by Descrip into cursor TiposArticulo Readwrite
+	*-- Agrego Todos
+	Insert INTO TiposArticulo(IdTipoArticulo, Descrip) VALUES('%', '[Todos]')
+	ThisForm.cntDatosArt.cntOtros.cboTipo.Value = '%'
+EndIf
+
+*-- Agrego Todos a Categotias de Articulo
+If Used('CategoriaArts')
+	*-- Ordeno el cursor
+	Select * From CategoriaArts Order by Descrip into cursor CategoriaArts Readwrite
+	*-- Agrego Todos
+	Insert INTO CategoriaArts(IdCategoria, Descrip) VALUES(-1, '[Todos]')
+	ThisForm.cntDatosArt.cntOtros.cntRegionales.cboCateg.Value = -1
+EndIf
+
+*-- Agrego Todos a Categotias Mngt
+If Used('ListaCategorias')
+	Insert INTO ListaCategorias(IdCategoria, Descrip) VALUES(-1, '[Todos]')
+	ThisForm.cntDatosArt.cntOtros.cboMgmt.Value = -1
+EndIf
+
+*-- Ordenamiento del combo
+*-- Reordeno Cursor de Marcas
+Select *, Upper(Descrip) As UpperDesc From Marcas Order by Descrip Into Cursor Marcas ReadWrite
+Select Descrip, IdMarca From Marcas Order by UpperDesc Into Cursor Marcas ReadWrite
+
+*-- Agrego Todos a Categotias Mngt
+If Used('Marcas')
+	Insert INTO Marcas(IdMarca, Descrip) VALUES(-1, '[Todos]')
+	ThisForm.cntDatosArt.cntOtros.cboMarcas.Value = -1
+EndIf
+
+*-- Cargo el cboEmpresas y validando por accesos
+If Used('EmpReg')
+	Select Distinc IdEmpresa, Empresa ;
+		From EmpReg ;
+		Into Cursor EmpresasAcc_1 ReadWrite;
+		Where Estado = 'A'
+	
+	ThisForm.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.RowSource = 'EmpresasAcc_1.Empresa, IdEmpresa'
+Else
+	GoPresentador.Mensaje("Para utilizar esta pantalla de consulta debe tener Permisos en el modulo MNA.",Mb_OK+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+*-- Cargo el cboMNA
+With ThisForm.cntDatosArt.cntOtros.cboMna
+	.AddItem('Si',1,1)
+	.AddListItem ('S',1,2)
+	.AddItem('No',2,1)
+	.AddListItem ('N',2,2)
+	.AddItem('[Todos]',3,1)
+	.AddListItem ('T',3,2)
+	.Value = 'T'
+EndWith
+
+*-- Lleno el cbo de SAC
+With ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac
+	.AddItem('Vigente SAC',1,1)
+	.AddListItem ('S',1,2)
+	.AddItem('Vigente PD',2,1)
+	.AddListItem ('P',2,2)
+EndWith
+
+*-- Lleno el cbo de PD
+If Used('PD_Seleccion')
+	Select * ;
+		From PD_Seleccion ;
+		Where Estado = 'A' ;
+		Into Cursor LosPD ReadWrite;
+		Order by CC
+	
+	Select LosPd
+	Scan
+		Replace Descrip With Alltrim(Str(LosPd.CC))+' - '+Alltrim(LosPD.Descrip)
+	EndScan
+	
+	ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.RowSource = 'LosPD.Descrip,Idb'
+EndIf
+
+If !Thisform.Scannuxb
+	ThisForm.grdArticulos.Enabled = .T.
+	ThisForm.grdArticulos.Visible = .T.
+	ThisForm.grdArticulosSca.Enabled = .F.
+	ThisForm.grdArticulosSca.Visible = .F.
+	This.Caption = 'Selección de Artículos'
+Else
+	ThisForm.grdArticulosSca.Top = 354
+EndIf
+
+*-- Como es una pantalla auxiliar y puede entrar y salir cuando quiera, le muestro la ultima seleccion
+IF Used('ResultaArt')
+	If Not Used('ArticulosDescrip')
+		Wait WINDOW "Cargando seleccion anterior de Articulos..." NOWAIT
+		ThisForm.grdArticulos.RecordSource = Space(0)
+
+		*-- Busco todos los datos para los campos que se van a mostrar en la grilla
+		*-- Armo el Xml de articulos a los q el usuario tiene acceso
+		loRes = CreateObject('CRes')
+		loRes.Reset
+		loRes.AddCursor('ResultaArt')
+		*-- siempre que paso un xml
+		loRes.ReqFormats = 'TS.ATT'
+		lcXml = loRes.Save('ResultaArt')
+		lcXmlTag = 'ResultaArt'
+
+		loRes = null
+			
+		If ThisForm.Scannuxb
+				*-- Traigo datos de Articulos con Scann y Uxb
+				ThisForm.ResAtributoBusqueda.Reset
+				ThisForm.pxyAtributoBusqueda.Invocar(ThisForm.ResAtributoBusqueda, "ListarDescScaXML", lcXml, lcXmlTag)
+				If !Empty(ThisForm.pxyAtributoBusqueda.Err.Value)
+					ThisForm.Err.SetFrom(ThisForm.pxyAtributoBusqueda.Err)
+					ThisForm.ErrWarning()
+					Return .F.
+				EndIf
+		Else
+				*-- Traigo datos de Articulos
+				ThisForm.ResAtributo.Reset
+				ThisForm.pxyAtributo.Invocar( ThisForm.ResAtributo, "ListarDescRPTXML", lcXml, lcXmlTag)
+				If !Empty(ThisForm.pxyAtributo.Err.Value)
+					ThisForm.Err.SetFrom(ThisForm.pxyAtributo.Err)
+					ThisForm.ErrWarning()
+					Return .F.
+				EndIf			
+			
+		EndIf
+	EndIf
+
+	*-- Baundeo el resultado final a la grilla
+	Select * ;
+		From ArticulosDescrip ;
+		Into Cursor OrdenarTemp ;
+		Order by IdArticulo, Referencia
+		
+	USE in ArticulosDescrip
+
+	Select * ;
+		From OrdenarTemp ;
+		Into Cursor ArticulosDescrip Readwrite;
+		Order by IdArticulo, Referencia
+		
+	USE in OrdenarTemp
+			
+	Select ArticulosDescrip
+	GO Top
+	
+	If ThisForm.ScannUxb
+		ThisForm.grdArticulosSca.RecordSource = 'ArticulosDescrip'
+		ThisForm.grdArticulosSca.Refresh()
+	Else
+		ThisForm.grdArticulos.RecordSource = 'ArticulosDescrip'
+		ThisForm.grdArticulos.Refresh()
+	EndIf
+	
+	ThisForm.CmdElimina_Todos.Enabled = (Reccount('ArticulosDescrip') > 0)
+	ThisForm.CmdEliminar.Enabled = (Reccount('ArticulosDescrip') > 0)
+	ThisForm.cmdSeleccionar.Enabled = (Reccount('ArticulosDescrip') > 0)
+EndIf
+
+Thisform.MousePointer = 0
+Wait clear
+
+ENDPROC
+PROCEDURE actualizar
+For Each loControl in ThisForm.cntDatosArt.cntEstructura.Controls
+	If Upper(locontrol.baseclass) = 'COMBOBOX'
+		lcOldRowSource = loControl.RowSource
+		loControl.RowSource = Space(0)
+		loControl.RowSource = lcOldRowSource
+	EndIf
+ENDFOR
+
+
+ENDPROC
+PROCEDURE cargarcbo
+WAIT WINDOW "Cargando Estructura de Articulos..." NOWAIT
+Thisform.MousePointer = 99
+*-- Cargo el 1er cursor de la estructura
+For i= 1 to 1
+	lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',i, Thisform.acciondefault, goApp.IdPais)
+	If !Empty(ThisForm.pxyEstructura.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+
+	lcAlias = 'Aux'+Alltrim(Str(i))
+
+	With CreateObject('CRes')
+		.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2), Descrip C(30)")
+		.Load(lcXML)
+		If !Empty(.Err.Value)
+			ThisForm.Err.SetFrom(.Err)
+			ThisForm.Errwarning()
+			Return .F.
+		EndIf
+		.Reset()
+	EndWith
+EndFor
+
+WAIT Clear
+Thisform.MousePointer = 0
+
+*-- A la descripcion le concateno el codigo
+Select Aux1
+Scan
+	Replace Descrip With Alltrim(Sector)+'-'+Alltrim(Descrip)
+EndScan
+
+
+Return Empty(ThisForm.Err.Value)
+
+ENDPROC
+PROCEDURE cargargrilla
+*-- El resultado lo muestro en la grilla
+If Reccount('ResultaArt') = 0
+	gopresentador.mensaje("No se han encontrado Articulos para los rangos seleccionados.",mb_ok+mb_iconinformation+mb_def2,Informa)
+	Return .F.
+Else
+	*-- Saco lo q se esta mostrando ya q se va a buscar todo lo q se tiene q mostrar nuevamente
+	Thisform.grdarticulos.RecordSource = Space(0)
+	Thisform.grdarticulossca.RecordSource = Space(0)
+
+	*-- Busco todos los datos para los campos que se van a mostrar en la grilla
+	*-- Armo el Xml de seleccion de articulos
+	lores = Createobject('CRes')
+	lores.Reset
+	lores.addcursor('ResultaArt')
+	*-- siempre que paso un xml
+	lores.reqformats = 'TS.ATT'
+	lcxmlatributo = lores.Save('ResultaArt')
+	lctagatributo = 'ResultaArt'
+
+
+	If Thisform.scannuxb		&& Con Scann y Uxb
+		*-- Busco todos los datos de los registros seleccionados a mostra en la grilla
+		Select Distinct Id ;
+			From resultaart ;
+			Into Cursor resultaaux
+
+		lores = Createobject('CRes')
+		lores.Reset
+		lores.addcursor('ResultaAux')
+		*-- siempre que paso un xml
+		lores.reqformats = 'TS.ATT'
+		lcxmlatributo = lores.Save('ResultaAux')
+		lctagatributo = 'ResultaAux'
+
+		**LEO**			ThisForm.ResAtributoBusqueda.Reset
+		**LEO**			ThisForm.pxyAtributoBusqueda.Invocar( ThisForm.ResAtributoBusqueda, "ListarDescScaXML", lcXmlAtributo, lcTagAtributo)
+
+		**LEO**			If !Empty(ThisForm.pxyAtributoBusqueda.Err.Value)
+		**LEO**				ThisForm.Err.SetFrom(ThisForm.pxyAtributoBusqueda.Err)
+		**LEO**				ThisForm.ErrWarning()
+		**LEO**				Return .F.
+		**LEO**			EndIf
+
+		**LEO**			ThisForm.ResAtributo.Reset
+		**LEO**			ThisForm.pxyAtributo.Invocar( ThisForm.ResAtributo, "ListarDesXML", lcXmlAtributo, lcTagAtributo)
+
+		**LEO**			If !Empty(ThisForm.pxyAtributo.Err.Value)
+		**LEO**				ThisForm.Err.SetFrom(ThisForm.pxyAtributo.Err)
+		**LEO**				ThisForm.ErrWarning()
+		**LEO**				Return .F.
+		**LEO**			EndIf
+
+		*MNN 08082002
+		If Thisform.chkmostrardescripciones.Value = 1 then
+			Thisform.resatributo.Reset
+			Thisform.pxyatributo.invocar( Thisform.resatributo, "ListarDescRPTXML", lcxmlatributo, lctagatributo)
+			If !Empty(Thisform.pxyatributo.err.Value)
+				Thisform.err.setfrom(Thisform.pxyatributo.err)
+				Thisform.errwarning()
+				Return .F.
+			Endif
+		Else
+			Thisform.resatri.Reset
+			Thisform.pxyatri.invocar( Thisform.resatri, "ListarArtRPTXML", lcxmlatributo, lctagatributo)
+			If !Empty(Thisform.pxyatri.err.Value)
+				Thisform.err.setfrom(Thisform.pxyatri.err)
+				Thisform.errwarning()
+				Return .F.
+			Endif
+		Endif
+
+
+		*-- Baundeo el Resultado final de la seleccion a la grilla
+		*-- Ordeno el cursor por IdArticulo - Referencia
+		Select * ;
+			From articulosdescrip ;
+			Into Cursor ordenartemp ;
+			Order By idarticulo, referencia
+
+		Use In  articulosdescrip
+
+		*-- Curso las descripciones con los Scann/Uxb q tengo
+		Select ordenartemp.idarticulo,ordenartemp.referencia,resultaart.scanning,resultaart.uxb,;
+			ordenartemp.descripcion,ordenartemp.tipoarticulo,ordenartemp.packaging,ordenartemp.tipovariedad1,;
+			ordenartemp.variedad1,ordenartemp.tipovariedad2,ordenartemp.variedad2,ordenartemp.marca,ordenartemp.Id ;
+			From ordenartemp ;
+			Join resultaart On ordenartemp.Id = resultaart.Id ;
+			Into Cursor articulosdescrip Readwrite;
+			Order By idarticulo, referencia, scanning, uxb
+
+		*			Group by OrdenarTemp.IdArticulo,OrdenarTemp.Referencia,ResultaArt.Scanning,ResultaArt.Uxb ;
+
+		Use In ordenartemp
+
+		Select articulosdescrip
+		Go Top
+		Thisform.grdarticulossca.RecordSource = 'ArticulosDescrip'
+
+	Else		&& Sin Scann y Uxb
+
+		*-- Busco todos los datos de los registros seleccionados a mostra en la grilla
+		Select resultaart
+
+		*MNN 08082002
+		If Thisform.chkmostrardescripciones.Value = 1 then
+			Thisform.resatributo.Reset
+			Thisform.pxyatributo.invocar( Thisform.resatributo, "ListarDesXML", lcxmlatributo, lctagatributo)
+			If !Empty(Thisform.pxyatributo.err.Value)
+				Thisform.err.setfrom(Thisform.pxyatributo.err)
+				Thisform.errwarning()
+				Return .F.
+			Endif
+		Else
+			Thisform.resatri.Reset
+			Thisform.pxyatri.invocar( Thisform.resatri, "ListarArtRPTXML", lcxmlatributo, lctagatributo)
+			If !Empty(Thisform.pxyatri.err.Value)
+				Thisform.err.setfrom(Thisform.pxyatri.err)
+				Thisform.errwarning()
+				Return .F.
+			Endif
+		Endif
+
+		*-- Baundeo el Resultado final de la seleccion a la grilla
+		*-- Ordeno el cursor por IdArticulo - Referencia
+		Select * ;
+			From articulosdescrip ;
+			Into Cursor ordenartemp ;
+			Order By idarticulo, referencia
+
+		Use In articulosdescrip
+
+		Select * ;
+			From ordenartemp ;
+			Into Cursor articulosdescrip Readwrite;
+			Order By idarticulo, referencia
+
+		Use In ordenartemp
+
+		Select articulosdescrip
+		Go Top
+		Thisform.grdarticulos.RecordSource = 'ArticulosDescrip'
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE importararchivo
+Lparameters tcArchivo
+
+*-- Importa archivo de excel con articulos
+
+*--Valido que haya seleccionado un archivo de excel.
+If Upper(JustExt(tcArchivo)) <> "XLS"
+	goPresentador.Mensaje("Solo se deben seleccionar archivos de Excel.",Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+*--Valido que exista el archivo ya que se lo puede haber completado a mano.
+If Not File(tcArchivo)
+	goPresentador.Mensaje("Archivo seleccionado inexistente.",Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+Create cursor TempXls (Artic C(11))
+
+lcExpresion = "Append From ('" + Alltrim(tcArchivo) + "') Type Xls"
+
+llOk = .T.
+*-- guardo error anterior
+lcOldError = On( "ERROR" )
+*-- atrapo error
+On Error llOk = .F.
+	&lcExpresion
+	*-- Controlo error
+	If Not llOk
+		GoPresentador.Mensaje("No se pudo importar el archivo. Compruebe que el archivo exista y no este abierto.",Mb_OK+MB_ICONEXCLAMATION,"Importar")			
+		On Error &lcOldError	
+		Return .F.
+	EndIf
+
+* Restaurp el error como estaba antes.
+On Error &lcOldError	
+
+If !Thisform.traerarticimpo()
+	Return .F.
+EndIf
+
+If !Used('ResultaArt')
+	Create Cursor ResultaArt(Id i)
+	Index On Id Tag Id
+Endif
+
+Set Order To Tag Id In ResultaArt
+
+*-- Actualizo los articulos en el cursor del padre
+Select Articulos_Selec
+Scan
+	lnId = Articulos_Selec.Id
+
+	Select ResultaArt
+	Seek(lnId)
+
+	If !Found()
+		*-- Actualizo cursor de la Grilla de Articulos
+		Insert Into ResultaArt (Id) ;
+			Values (Articulos_Selec.Id)
+	EndIf  	
+EndScan
+
+*-- El resultado lo muestro en la grilla
+If Not Thisform.CargarGrilla()
+	Return .F.
+EndIf
+
+*-- Muestro Articulos que por dif. motivos no se pudieron incluir
+If Not Thisform.MostrarErrImportar()
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE limpiar
+*-- Limpio la pantalla y vuelvo los combos a su valor por defecto
+
+*-- cierro el cursor de la seleccion de proveedores
+*!*	If Used('ResultaProv')
+*!*		USE IN ResultaProv
+*!*	EndIf
+If Used('LosProv')
+	USE IN LosProv
+EndIf
+
+*ThisForm.cntDatosArt.cntPorv.lblProv.Visible = .F.
+
+*-- Estructura
+ThisForm.cntDatosArt.cntEstructura.cboSector.Value = Space(0)
+ThisForm.cntDatosArt.cntEstructura.cboSeccion.Value = Space(0)
+ThisForm.cntDatosArt.cntEstructura.cboSeccion.Enabled = .F.
+ThisForm.cntDatosArt.cntEstructura.cboGranFlia.Value = Space(0)
+ThisForm.cntDatosArt.cntEstructura.cboGranFlia.Enabled = .F.
+ThisForm.cntDatosArt.cntEstructura.cboFlia.Value = Space(0)
+ThisForm.cntDatosArt.cntEstructura.cboFlia.Enabled = .F.
+ThisForm.cntDatosArt.cntEstructura.cboSubFlia.Value = Space(0)
+ThisForm.cntDatosArt.cntEstructura.cboSubFlia.Enabled = .F.
+
+*-- Rango de Articulos
+ThisForm.cntDatosArt.cntRangoaRT.txtDesde.Value = 0
+ThisForm.cntDatosArt.cntRangoaRT.txtHasta.Value = 0
+ThisForm.cntDatosArt.cntRangoaRT.lblDesdeDesc.Caption = ''
+ThisForm.cntDatosArt.cntRangoaRT.lblHastaDesc.Caption = ''
+ThisForm.cntDatosArt.cntRangoaRT.txtRefD.Value = SPACE(0)
+ThisForm.cntDatosArt.cntRangoaRT.txtRefH.Value = SPACE(0)
+ThisForm.cntDatosArt.cntRangoArt.chkDesde.Value = 0
+ThisForm.cntDatosArt.cntRangoaRT.txtHasta.Enabled = .F.
+ThisForm.cntDatosArt.cntRangoaRT.txtRefH.Enabled = .F.
+
+*-- Scanning y UxB
+ThisForm.cntDatosArt.cntScann.txtScanning.Value = SPACE(0)
+ThisForm.cntDatosArt.cntScann.cboUxb.RowSource = SPACE(0)
+If Used('Uxb')
+	USE IN Uxb
+EndIf
+
+*-- Descripcion
+ThisForm.cntDatosArt.cntDescrip.txtDescripcion.Value = SPACE(0)
+
+*-- Otros
+ThisForm.cntDatosArt.cntOtros.cboTipo.Value = '%'
+ThisForm.cntDatosArt.cntOtros.cboMgmt.Value = -1
+ThisForm.cntDatosArt.cntOtros.chkImportados.Value = 0
+ThisForm.cntDatosArt.cntOtros.cboMarcas.Value = -1
+ThisForm.cntDatosArt.cntOtros.cboMNA.Value = 'T'
+
+*-- Logistica
+ThisForm.cntDatosArt.cntOtros.chkLogistica.Value = 0
+ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Value = Space(0)
+ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Value = 0
+ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Enabled = .F.
+ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Enabled = .F.
+
+*-- Regionales
+ThisForm.cntDatosArt.cntOtros.chkRegionales.Value = 0
+ThisForm.cntDatosArt.cntOtros.chkRegionales.Valid()
+
+ThisForm.Validacion()
+
+ENDPROC
+PROCEDURE mostrarerrimportar
+*-- Muestro Articulos que por dif. motivos no se pudieron importar
+
+Select A.IdArticulo, A.Referencia , "No se encontró el artículo." As Descripcion ;
+From ArticTemp A ;
+Left Join ArticulosDescrip B On A.IdArticulo = B.IdArticulo And A.Referencia = B.Referencia ;
+Where IsNull(B.IdArticulo) ;
+Into Cursor ArticError
+
+*-- Llamo a la pantalla que despliega la grilla de artic. con error
+If Used('ArticError')
+	If Reccount('ArticError')>0
+		Select * from ArticError order by IdArticulo,Referencia into cursor ArticError
+
+		Private pcBarraTitulo, pcMensaje, pcAlias
+
+		pcBarraTitulo = 'Artículos que no pudieron ser importados'
+		pcMensaje = ''
+		pcAlias = 'ArticError'
+
+		goPresentador.EjecutarFormulario("Do Form Forms\_listaarticulos with pcBarraTitulo, pcMensaje, pcAlias", ThisForm, .T.)
+
+	EndIf
+	USE in ArticError
+EndIf
+
+ENDPROC
+PROCEDURE rangos_seleccion
+Lparameters lcquehace
+
+*-- Junto todos los ResultaArt en un solo cursor asi lo muestro en la grilla
+If Thisform.scannuxb
+	lcscauxb = 'S'
+	If !Used('ResultaArt')
+		Create Cursor resultaart(Id i, scanning c(20), uxb i)
+		Index On Str(Id)+scanning+Str(uxb) Tag Id
+	Endif
+Else
+	lcscauxb = 'N'
+	If !Used('ResultaArt')
+		Create Cursor resultaart(Id i)
+		Index On Id Tag Id
+	Endif
+Endif
+
+*-- Parametros segun filtros de pantalla, segun se haya elegido en el Option
+*-- se pasa el valor correspondiente o blanco
+*-- Rango de Articulos
+lcdesde = Iif(Thisform.cntdatosart.cntbusqueda.Value=1,;
+	ThisForm.cntdatosart.cntrangoart.txtdesde.Value,'')
+lcrefd = Iif(Thisform.cntdatosart.cntbusqueda.Value=1,;
+	Iif(!Empty(Thisform.cntdatosart.cntrangoart.txtrefd.Value),;
+	Padl(Alltrim(Thisform.cntdatosart.cntrangoart.txtrefd.Value),3,'0'),''),'')
+*-- Si selecciono la opcion del rango va el valor Hasta sino, el mismo q el valor del Desde
+If Thisform.cntdatosart.cntrangoart.chkdesde.Value = 1
+	lchasta = Iif(Thisform.cntdatosart.cntbusqueda.Value=1,;
+		ThisForm.cntdatosart.cntrangoart.txthasta.Value,'')
+	lcrefh = Iif(Thisform.cntdatosart.cntbusqueda.Value=1,;
+		Iif(!Empty(Thisform.cntdatosart.cntrangoart.txtrefh.Value),;
+		Padl(Alltrim(Thisform.cntdatosart.cntrangoart.txtrefh.Value),3,'0'),''),'')
+Else
+	lchasta = Iif(Thisform.cntdatosart.cntbusqueda.Value=1,;
+		ThisForm.cntdatosart.cntrangoart.txtdesde.Value,'')
+	lcrefh = Iif(Thisform.cntdatosart.cntbusqueda.Value=1,;
+		Iif(!Empty(Thisform.cntdatosart.cntrangoart.txtrefd.Value),;
+		Padl(Alltrim(Thisform.cntdatosart.cntrangoart.txtrefd.Value),3,'0'),''),'')
+Endif
+
+*-- Scanning / uxb
+lcscann = Iif(Thisform.cntdatosart.cntbusqueda.Value=2,;
+	Iif(!Empty(Thisform.cntdatosart.cntscann.txtscanning.Value),;
+	ThisForm.cntdatosart.cntscann.txtscanning.Value,Null),Null)
+lcuxb = Iif(Thisform.cntdatosart.cntbusqueda.Value=2,;
+	Iif(!Empty(Thisform.cntdatosart.cntscann.cbouxb.Value),;
+	ThisForm.cntdatosart.cntscann.cbouxb.Value,Null),Null)
+*-- Descripcion del Art
+lcdescrip = Iif(Thisform.cntdatosart.cntbusqueda.Value=3,;
+	Alltrim(Thisform.cntdatosart.cntdescrip.txtdescripcion.Value),'')
+
+*-- Estructura
+If Thisform.cntdatosart.cntbusqueda.Value = 4
+	Do Case
+		Case !Empty(Thisform.cntdatosart.cntestructura.cbosubflia.Value)
+			lnsubflia = Thisform.cntdatosart.cntestructura.cbosector.Value+;
+				ThisForm.cntdatosart.cntestructura.cboseccion.Value+;
+				ThisForm.cntdatosart.cntestructura.cbogranflia.Value+;
+				ThisForm.cntdatosart.cntestructura.cboflia.Value+;
+				ThisForm.cntdatosart.cntestructura.cbosubflia.Value
+
+		Case !Empty(Thisform.cntdatosart.cntestructura.cboflia.Value)
+			lnsubflia = Thisform.cntdatosart.cntestructura.cbosector.Value+;
+				ThisForm.cntdatosart.cntestructura.cboseccion.Value+;
+				ThisForm.cntdatosart.cntestructura.cbogranflia.Value+;
+				ThisForm.cntdatosart.cntestructura.cboflia.Value
+
+		Case !Empty(Thisform.cntdatosart.cntestructura.cbogranflia.Value)
+			lnsubflia = Thisform.cntdatosart.cntestructura.cbosector.Value+;
+				ThisForm.cntdatosart.cntestructura.cboseccion.Value+;
+				ThisForm.cntdatosart.cntestructura.cbogranflia.Value
+
+		Case !Empty(Thisform.cntdatosart.cntestructura.cboseccion.Value)
+			lnsubflia = Thisform.cntdatosart.cntestructura.cbosector.Value+;
+				ThisForm.cntdatosart.cntestructura.cboseccion.Value
+
+		Case !Empty(Thisform.cntdatosart.cntestructura.cbosector.Value)
+			lnsubflia = Thisform.cntdatosart.cntestructura.cbosector.Value
+
+		Otherwise
+			lnsubflia = ''
+	Endcase
+Else
+	lnsubflia = ''
+Endif
+
+*-- Proveedor
+If Thisform.cntdatosart.cntotros.cntregionales.chkproveedor.Value = 1
+	lnempresa = Iif(Empty(Thisform.cntdatosart.cntotros.cntregionales.cboempresa.Value),0,;
+		ThisForm.cntdatosart.cntotros.cntregionales.cboempresa.Value)
+	lnregion = Iif(Empty(Thisform.cntdatosart.cntotros.cntregionales.cboregion.Value),0,;
+		ThisForm.cntdatosart.cntotros.cntregionales.cboregion.Value)
+	lndivision = Iif(Empty(Thisform.cntdatosart.cntotros.cntregionales.cntproveedor.cbodivision.Value),0,;
+		ThisForm.cntdatosart.cntotros.cntregionales.cntproveedor.cbodivision.Value)
+	lnidp = Iif(Thisform.cntdatosart.cntotros.cntregionales.chkproveedor.Value=1,descprov.idp,0)
+Else
+	lnempresa = 0
+	lnregion = 0
+	lndivision = 0
+	lnidp = 0
+Endif
+
+*-- En este xml unifico todos los filtros Regionales y los de Proveedor ya q el SP
+*-- hace un SUPER cruce.
+lnempresa = Iif(Empty(Thisform.cntdatosart.cntotros.cntregionales.cboempresa.Value),0,;
+	ThisForm.cntdatosart.cntotros.cntregionales.cboempresa.Value)
+lnregion = Iif(Empty(Thisform.cntdatosart.cntotros.cntregionales.cboregion.Value),0,;
+	ThisForm.cntdatosart.cntotros.cntregionales.cboregion.Value)
+
+If Used('XmlRegionales')
+	Use In xmlregionales
+Endif
+
+*-- Parametros de Bloqueos
+lcbcompra =	Iif(!Empty(Thisform.cntdatosart.cntotros.cntregionales.chkbcompra.Value),'I',;
+	Iif(!Empty(Thisform.cntdatosart.cntotros.cntregionales.chknobcompra.Value),'A',''))
+lcbventa =	Iif(!Empty(Thisform.cntdatosart.cntotros.cntregionales.chkbcomprayventa.Value),'I',;
+	Iif(!Empty(Thisform.cntdatosart.cntotros.cntregionales.chknobcomprayventa.Value),'A',''))
+
+Create Cursor xmlregionales(idempresa i,idregion i,consignacion c(1),bloqueocompra c(1),bloqueoventa c(1),idcategoriaart c(1),;
+	idp i,division i)
+Append Blank
+Replace idempresa With lnempresa ,;
+	idregion With lnregion ,;
+	consignacion With Iif(!Empty(Thisform.cntdatosart.cntotros.cntregionales.chkconsignacion.Value),'S',''),;
+	bloqueocompra With lcbcompra,;
+	bloqueoventa With lcbventa,;
+	idcategoriaart With Iif(Thisform.cntdatosart.cntotros.cntregionales.cbocateg.Value = -1, '0',;
+	Alltrim(Str(Thisform.cntdatosart.cntotros.cntregionales.cbocateg.Value))),;
+	division With lndivision ,;
+	idp With lnidp
+
+* M.Nievas
+* El viernes poner un cero
+*	idcategoriaart with Iif(ThisForm.cntDatosArt.cntOtros.
+*	cntRegionales.cboCateg.Value = -1, '0',;
+
+
+
+*-- Armo XML con campos del Proveedor
+lores = Createobject('CRes')
+lores.Reset
+lores.addcursor('XmlRegionales')
+*-- siempre que paso un xml
+lores.reqformats = 'TS.ATT'
+
+lxregionales = lores.Save('XmlRegionales')
+lxtagreg = 'XmlRegionales'
+lores = Null
+
+*-- Si es todos para los cbo, van valores predeterminados definidos por el Store en un XML
+If Used('Fijos')
+	Use In fijos
+Endif
+Create Cursor fijos(importado c(1),idtipoarticulo c(1),idcategoria c(1),marca c(30),producido c(1),idbcd i,vigente c(1))
+Append Blank
+Replace importado With Iif(!Empty(Thisform.cntdatosart.cntotros.chkimportados.Value),'S',''),;
+	idtipoarticulo With Iif(Thisform.cntdatosart.cntotros.cbotipo.Value = '%', '', Thisform.cntdatosart.cntotros.cbotipo.Value),;
+	idcategoria With Iif(Thisform.cntdatosart.cntotros.cbomgmt.Value = -1, '0', Alltrim(Str(Thisform.cntdatosart.cntotros.cbomgmt.Value))),;
+	marca With Iif(Thisform.cntdatosart.cntotros.cbomarcas.Value<>-1,Alltrim(Thisform.cntdatosart.cntotros.cbomarcas.DisplayValue),''),;
+	producido With Iif(Thisform.cntdatosart.cntotros.cbomna.Value='T','',Thisform.cntdatosart.cntotros.cbomna.Value),;
+	idbcd With Iif(Empty(Thisform.cntdatosart.cntotros.cntlogistica.cbopd.Value),0,Thisform.cntdatosart.cntotros.cntlogistica.cbopd.Value),;
+	vigente With Iif(Empty(Thisform.cntdatosart.cntotros.cntlogistica.cbosac.Value),'',Thisform.cntdatosart.cntotros.cntlogistica.cbosac.Value)
+
+*-- Armo XML con campos Fijos
+lores = Createobject('CRes')
+lores.Reset
+lores.addcursor('Fijos')
+*-- siempre que paso un xml
+lores.reqformats = 'TS.ATT'
+
+lxfijos = lores.Save('Fijos')
+lxtagfijos = 'Fijos'
+lores = Null
+
+*-- Xml de articulos a los q el usuario puede acceder
+If Thisform.lcxmlacc
+	lores = Createobject('CRes')
+	lores.Reset
+	lores.addcursor('Articulos')
+	*-- siempre que paso un xml
+	lores.reqformats = 'TS.ATT'
+
+	lxart = lores.Save('Articulos')
+	lxtagart = 'Articulos'
+
+	lores = Null
+Else
+	lxart = ''
+	lxtagart = ''
+Endif
+
+If Used('Articulos_Selec')
+	Use In articulos_selec
+Endif
+
+
+*-- Invoco Servicio q me trae articulos segun filtros de la pantalla
+Thisform.resrptxfiltros.Reset
+Thisform.pxyrptxfiltros.invocar(Thisform.resrptxfiltros, "RPTxFiltros",lxart,lxtagart,;
+	lxfijos,lxtagfijos,lxregionales,lxtagreg,;
+	lcdesde,lcrefd,lchasta,lcrefh,lcdescrip,lnsubflia,;
+	lcscann,lcuxb,lcscauxb)
+
+If !Empty(Thisform.pxyrptxfiltros.err.Value)
+	Thisform.err.setfrom(Thisform.pxyrptxfiltros.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+
+
+*-- Agrego o elimino segun se haya elegido
+If Reccount('Articulos_Selec') = 0
+	gopresentador.mensaje("No se han encontrado Articulos para los rangos seleccionados.",mb_ok+mb_iconinformation+mb_def2,Informa)
+	Return .F.
+Else
+	Select articulos_selec
+
+	If Thisform.scannuxb		&& Con Scann y Uxb
+		*-- Agrego o Elimino antes del Bandeo ya q en este caso tenemos Scann y Uxb
+		If lcquehace == 'A'	&& Agrega
+			Scan
+				Select resultaart
+				If !Seek(Str(articulos_selec.Id)+articulos_selec.scanning+Str(articulos_selec.uxb))
+					Insert Into resultaart(Id,scanning,uxb) Values(articulos_selec.Id,;
+						articulos_selec.scanning,articulos_selec.uxb)
+				Endif
+			Endscan
+		Else				&& Elimina
+			Scan
+				Select resultaart
+				If !Seek(Str(articulos_selec.Id)+articulos_selec.scanning+Str(articulos_selec.uxb))
+					Delete In resultaart
+				Endif
+			Endscan
+		Endif
+
+	Else				&& Sin Scann y Uxb
+		If lcquehace == 'A'	&& Agrega
+			Scan
+				Select resultaart
+				Seek articulos_selec.Id
+				*Locate for Id = Articulos_Selec.Id
+				If !Found()
+					Insert Into resultaart(Id) Values(articulos_selec.Id)
+				Endif
+			Endscan
+		Else				&& Elimina
+			Scan
+				Select resultaart
+				Seek articulos_selec.Id
+				*Locate for Id = Articulos_Selec.Id
+				If Found()
+					Delete In resultaart
+				Endif
+			Endscan
+		Endif
+
+	Endif
+
+Endif
+
+*-- El resultado lo muestro en la grilla
+If Not Thisform.CargarGrilla()
+	Return .F.
+EndIf
+
+Return .T.
+
+
+
+ENDPROC
+PROCEDURE traerarticimpo
+*-- Trae las descripciones de los articulos importados
+Local lcXmlArti, lcTagXmlArti, loRes
+
+Select Left(Artic,8) As IdArticulo, Right(Artic,3) As Referencia ;
+	From TempXls ;
+	Into Cursor ArticTemp
+
+loRes = CreateObject("Cres")
+loRes.DefaultTableType="C"
+loRes.SetReqFormats("TS.ATT")
+loRes.AddCursor("ArticTemp")
+lcXmlArti = loRes.Save()
+lcTagXmlArti = "ArticTemp"
+
+If Not Empty(loRes.Err.Value)	
+	Thisform.Err.SetFrom(loRes.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+*-- Invoco Servicio q me trae articulos segun filtros de la pantalla
+Thisform.resRptxFiltros.Reset
+Thisform.pxyRptxFiltros.Invocar(Thisform.resRptxFiltros, "ListarCodRefxXml", lcXmlArti, lcTagXmlArti)
+If !Empty(Thisform.pxyRptxFiltros.Err.Value)
+	Thisform.Err.SetFrom(Thisform.pxyRptxFiltros.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+
+ENDPROC
+PROCEDURE traerdescrip
+Lparameters lcidarticulo, lcref, lccual
+
+*-- Servicio q me trae la descrip del articulo segun id y ref
+
+If Len(Alltrim(Str(lcidarticulo))) = 8
+	If !Empty(lcidarticulo) And !Empty(lcref)
+		*-- Armo el Xml de articulos a los q el usuario tiene acceso
+		Thisform.resarticulosacc.Reset
+		Thisform.resarticulosacc.addcursor('Articulos')
+		*-- siempre que paso un xml
+		Thisform.resarticulosacc.reqformats = 'TS.ATT'
+		lcxmlart = Thisform.resarticulosacc.Save('Articulos')
+		lctag = 'Articulos'
+
+		Thisform.pxyarticulosbusqueda.invocar( Thisform.resarticulosbusqueda, "LeerDesc", lcxmlart, lctag, lcidarticulo, Alltrim(lcref))
+
+		If !Empty(Thisform.pxyarticulosacc.err.Value)
+			Thisform.err.setfrom(Thisform.pxyarticulosacc.err)
+			Thisform.errwarning()
+			Return .F.
+		Endif
+
+		If Used('DescripArt')
+			If Reccount('DescripArt') <> 0
+				If lccual == 'D'
+					Thisform.cntdatosart.cntrangoart.lbldesdedesc.Caption = Alltrim(descripart.descripcion)
+				Else
+					Thisform.cntdatosart.cntrangoart.lblhastadesc.Caption = Alltrim(descripart.descripcion)
+				Endif
+			Else
+				If lccual == 'D'
+					Thisform.cntdatosart.cntrangoart.lbldesdedesc.Caption = 'Nro. para la Busqueda'
+				Else
+					Thisform.cntdatosart.cntrangoart.lblhastadesc.Caption = 'Nro. para la Busqueda'
+				Endif
+***Bosky***					gopresentador.mensaje("Articulo/referencia Inexistente, o Verifique permisos para el articulo seleccionado.",mb_ok+mb_iconinformation+mb_def2,Informa)
+***Bosky***					Return .F.
+			Endif
+		Endif
+
+		Return .T.
+	EndIf
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE validacion
+*-- Prendo o apago botones segun corresponda
+DO Case
+	Case ThisForm.cntDatosArt.cntBusqueda.Value = 1	&& Por Codigo
+		If ThisForm.cntDatosArt.cntRangoArt.chkDesde.Value = 1
+			If !Empty(ThisForm.cntDatosArt.cntRangoaRT.txtDesde.Value) And ;
+				!Empty(ThisForm.cntDatosArt.cntRangoaRT.txtHasta.Value) And ;
+				!Empty(ThisForm.cntDatosArt.cntRangoaRT.txtRefD.Value) And ;
+				!Empty(ThisForm.cntDatosArt.cntRangoaRT.txtRefH.Value)
+										
+				If ThisForm.cntDatosArt.cntOtros.cntRegionales.chkProveedor.Value = 1
+					If Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.txtDesde.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.cboDivision.Value)
+
+						ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+						ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+						Return .F.
+					EndIf
+				EndIf
+				
+				If ThisForm.cntDatosArt.cntOtros.chkLogistica.Value = 1
+					If Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Value)
+
+						ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+						ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+						Return .F.						
+					EndIf
+				EndIf
+				
+				ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .T.
+				ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .T.	
+				Return .T.
+			EndIf
+		Else
+			If !Empty(ThisForm.cntDatosArt.cntRangoaRT.txtDesde.Value) And ;
+				!Empty(ThisForm.cntDatosArt.cntRangoaRT.txtRefD.Value)
+				
+				If ThisForm.cntDatosArt.cntOtros.cntRegionales.chkProveedor.Value = 1
+					If Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.txtDesde.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.cboDivision.Value)
+
+						ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+						ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+						Return .F.
+					EndIf
+				EndIf
+
+				If ThisForm.cntDatosArt.cntOtros.chkLogistica.Value = 1
+					If Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Value) Or ;
+						Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Value)
+
+						ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+						ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+						Return .F.						
+					EndIf
+				EndIf
+
+				ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .T.
+				ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .T.	
+				Return .T.
+			EndIf		
+		EndIf
+				
+	Case ThisForm.cntDatosArt.cntBusqueda.Value = 2	&& Por Scann/Uxb
+		If !Empty(ThisForm.cntDatosArt.cntScann.txtScanning.Value) And ;
+			!Empty(ThisForm.cntDatosArt.cntScann.cboUxb.Value)
+
+			If ThisForm.cntDatosArt.cntOtros.cntRegionales.chkProveedor.Value = 1
+				If Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.txtDesde.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.cboDivision.Value)
+
+					ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+					ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+					Return .F.
+				EndIf
+			EndIf
+
+			If ThisForm.cntDatosArt.cntOtros.chkLogistica.Value = 1
+				If Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Value)
+
+					ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+					ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+					Return .F.						
+				EndIf
+			EndIf
+
+			ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .T.
+			ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .T.	
+			Return .T.
+		EndIf			
+
+	Case ThisForm.cntDatosArt.cntBusqueda.Value = 3	&& Por Descrip
+		If !Empty(ThisForm.cntDatosArt.cntDescrip.txtDescripcion.Value)
+
+			If ThisForm.cntDatosArt.cntOtros.cntRegionales.chkProveedor.Value = 1
+				If Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.txtDesde.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.cboDivision.Value)
+
+					ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+					ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+					Return .F.
+				EndIf
+			EndIf
+
+			If ThisForm.cntDatosArt.cntOtros.chkLogistica.Value = 1
+				If Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Value)
+
+					ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+					ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+					Return .F.						
+				EndIf
+			EndIf
+
+			ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .T.
+			ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .T.				
+			Return .T.
+		EndIf			
+		
+	Case ThisForm.cntDatosArt.cntBusqueda.Value = 4	&& Por Sector/Seccion
+		If !Empty(ThisForm.cntDatosArt.cntEstructura.cboSector.Value) And ;
+			!Empty(ThisForm.cntDatosArt.cntEstructura.cboSeccion.Value)
+**LEO**				 And ;
+**LEO**				!Empty(ThisForm.cntDatosArt.cntEstructura.cboGranFlia.Value) And ;
+**LEO**				!Empty(ThisForm.cntDatosArt.cntEstructura.cboFlia.Value)
+
+			If ThisForm.cntDatosArt.cntOtros.cntRegionales.chkProveedor.Value = 1
+				If Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.txtDesde.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntRegionales.cntProveedor.cboDivision.Value)
+
+					ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+					ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+					Return .F.
+				EndIf
+			EndIf
+		
+			If ThisForm.cntDatosArt.cntOtros.chkLogistica.Value = 1
+				If Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboSac.Value) Or ;
+					Empty(ThisForm.cntDatosArt.cntOtros.cntLogistica.cboPD.Value)
+
+					ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+					ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+					Return .F.						
+				EndIf
+			EndIf
+
+			ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .T.
+			ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .T.				
+			Return .T.
+		EndIf			
+
+	Otherwise
+		Return .F.
+EndCase
+
+ThisForm.CntDatosArt.CntOtros.CmdAgregar.Enabled = .F.
+ThisForm.CntDatosArt.CntOtros.CmdEliminar.Enabled = .F.
+
+If Used('ResultaArt')
+	Select * ;
+		From ResultaArt ;
+		Into Cursor Validar
+
+	ThisForm.CmdEliminar.Enabled = Reccount('Validar') <> 0
+	ThisForm.CmdElimina_Todos.Enabled = Reccount('Validar') <> 0
+	ThisForm.cmdSeleccionar.Enabled = Reccount('Validar') <> 0
+	
+	USE in Validar
+Else
+	ThisForm.CmdEliminar.Enabled = .F.
+	ThisForm.CmdElimina_Todos.Enabled = .F.
+	ThisForm.cmdSeleccionar.Enabled = .F.
+EndIf
+
+ENDPROC
+PROCEDURE validarscanning
+LParameter AuxNumero
+
+Do Case
+   Case Len(Alltrim(Str(AuxNumero,20))) = 6 && UPC_E
+      *--  Formato
+      *--  n1 n2 n3 n4 n5 n6 dv
+
+      n6=SubStr(Str(AuxNumero,12),12,1)
+      n5=SubStr(Str(AuxNumero,12),11,1)
+      n4=SubStr(Str(AuxNumero,12),10,1)
+      n3=SubStr(Str(AuxNumero,12),09,1)
+      n2=SubStr(Str(AuxNumero,12),08,1)
+      n1=SubStr(Str(AuxNumero,12),07,1)
+
+      Do Case
+
+	      Case n6='0' Or n6='1' Or n6='2'
+	         *-- formato
+	         *-- n5 n4 n3 0 0 0 0 n6 n2 n1 0 0 0 0 dv
+		      m.valor=((Val(n5)*3) + (Val(n3)*3) + (Val(n2)*3)) + Val(n4) + Val(n6) + Val(n1)
+		      m.ValorRetorno=Alltrim(Str(AuxNumero,20)) + Alltrim(Str(Mod(100-m.Valor,10)))
+
+	      Case n6='3'
+	         *-- formato
+	         *-- n5 n4 0 0 0 0 0 n3 n2 n1 0 0 0 0 dv
+		      m.Valor=((Val(n5)*3) + (Val(n2)*3)) + Val(n4) + Val(n3) + Val(n1)
+		      m.ValorRetorno=Alltrim(Str(AuxNumero,20)) + Alltrim(Str(Mod(100-m.Valor,10)))
+
+	      Case n6='4'
+	         *-- formato
+	         *-- n5 0 0 0 0 0 n4 n3 n2 n1 0 0 0 0 dv
+		      m.Valor   = ((Val(n5)*3)+(Val(n4)*3)+(Val(n2)*3))+Val(n3)+Val(n1)
+		      m.ValorRetorno=Alltrim(Str(AuxNumero,20)) + Alltrim(Str(Mod(100-m.Valor,10)))
+
+	      OtherWise
+	         *-- formato
+	         *-- n6 0 0 0 0 n5 n4 n3 n2 n1 0 0 0 0 dv
+		      m.Valor   = ((Val(n6)*3)+(Val(n4)*3)+(Val(n2)*3))+Val(n5)+Val(n3)+Val(n1)
+		      m.ValorRetorno=Alltrim(Str(AuxNumero,20)) + Alltrim(Str(Mod(100-m.Valor,10)))
+
+ 	  EndCase
+
+   Case (Len(Alltrim(Str(AuxNumero,20))) > 6 And Len(Alltrim(Str(AuxNumero,20))) <= 12) Or ;
+   		Len(Alltrim(Str(AuxNumero,20))) < 6  && EAN 13 / INTERNO
+
+      *-- Rutina de Ean_13
+      a2  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',12,1))
+      a3  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',11,1))
+      a4  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',10,1))
+      a5  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',09,1))
+      a6  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',08,1))
+      a7  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',07,1))
+      a8  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',06,1))
+      a9  = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',05,1))
+      a10 = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',04,1))
+      a11 = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',03,1))
+      a12 = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',02,1))
+      a13 = Val(SubStr(ChrTran(Str(AuxNumero,12),' ','0')+'0',01,1))
+
+      m.Valor = (a2*3) + (a4*3) + (a6*3) + (a8*3) + (a10*3) + (a12*3) + a3 + a5 + a7 + a9 + a11 + a13
+	  m.ValorRetorno=Alltrim(Str(AuxNumero,12)) + Alltrim(Str(Mod(100-m.Valor,10)))
+
+   Case Len(Alltrim(Str(AuxNumero,20))) = 13 && DUN 14
+
+      *-- Rutina de Dun_14
+      a1  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',13,1))
+      a2  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',12,1))
+      a3  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',11,1))
+      a4  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',10,1))
+      a5  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',09,1))
+      a6  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',08,1))
+      a7  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',07,1))
+      a8  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',06,1))
+      a9  = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',05,1))
+      a10 = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',04,1))
+      a11 = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',03,1))
+      a12 = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',02,1))
+      a13 = Val(SubStr(ChrTran(Str(AuxNumero,13),' ','0')+'0',01,1))
+
+	  Pares=((a1 + a3 + a5 + a7 + a9 + a11 + a13) * 3)
+	  Impares=a2 + a4 + a6 + a8 + a10 + a12
+	
+	  Resultado=Pares + Impares
+	  If Mod(Resultado,10)<>0
+		  ParteEntera=Resultado + (10 - Mod(Resultado,10))
+		  Dv=ParteEntera - Resultado
+	  Else
+	   	  Dv=0
+	  EndIf
+
+	  m.ValorRetorno=Alltrim(Str(AuxNumero,13)) + Alltrim(Str(DV))
+
+EndCase
+
+Return Val(m.ValorRetorno)
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+lcxmlacc
+idempresa
+idregion
+scannuxb
+empresa_ant
+region_ant
+sinseleccion
+*validarscanning 
+*cargarcbo 
+*actualizar 
+*traerdescrip 
+*limpiar 
+*validacion 
+*rangos_seleccion 
+*importararchivo 
+*traerarticimpo 
+*mostrarerrimportar 
+*cargargrilla 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 490
+Left = 649
+TabIndex = 8
+Name = "Cmdsalir1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Used('ResultaArt')
+	USE In ResultaArt
+EndIf
+
+ThisForm.Release()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdEliminar
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 490
+Left = 372
+Picture = ..\generalint\media\b_eliminar.jpg
+DownPicture = ..\generalint\media\b_eliminar_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 5
+Name = "CmdEliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+lcEliminar = ArticulosDescrip.Id
+Select ResultaArt
+Locate for ResultaArt.Id = lcEliminar
+If Found()
+	Delete In ResultaArt
+EndIf
+
+Delete In ArticulosDescrip
+
+ThisForm.grdArticulos.Refresh()
+ThisForm.grdArticulosSca.Refresh()
+
+Thisform.Limpiar()
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatosArt
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 14
+Left = 7
+Width = 716
+Height = 320
+TabIndex = 1
+Name = "cntDatosArt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRangoArt
+[PARENT] frmSeleccionArt.cntDatosArt
+[START PROPERTIES]
+Top = 6
+Left = 250
+Width = 454
+Height = 110
+TabIndex = 4
+Name = "cntRangoArt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDesde
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "k"
+Height = 17
+InputMask = "99999999"
+Left = 95
+TabIndex = 2
+Top = 34
+Width = 58
+esobligatorio = .T.
+Name = "txtDesde"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.txtHasta.Value)
+		If This.Value > This.Parent.txtHasta.Value
+			GoPresentador.Mensaje("El Articulo 'Desde' no puede ser mayor al Articulo 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+			This.Value = 0
+			This.Parent.lblDesdeDesc.Caption = ''
+			Return .F.
+		EndIf
+	EndIf
+	
+	This.Parent.txtRefD.Value = Space(0)
+	
+	
+	ThisForm.Traerdescrip(This.Value, This.Parent.txtRefD.Value, 'D')
+***Bosky***		*-- Busco la descripcion del Articulo segun Id y ref
+***Bosky***		If !ThisForm.Traerdescrip(This.Value, This.Parent.txtRefD.Value, 'D')
+***Bosky***			This.Value = 0
+***Bosky***			This.Parent.txtRefD.Value = Space(0)
+***Bosky***			This.Parent.lblDesdeDesc.Caption = ''
+***Bosky***		EndIf
+Else
+	This.Parent.lblDesdeDesc.Caption = ''
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtHasta
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = "k"
+Height = 17
+InputMask = "99999999"
+Left = 95
+TabIndex = 8
+Top = 61
+Width = 58
+Name = "txtHasta"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.txtdesde.Value)
+		If This.Value < This.Parent.txtdesde.Value
+			gopresentador.mensaje("El Articulo 'Hasta' no puede ser menor al Articulo 'Desde'.",mb_ok+mb_iconexclamation+mb_def2,Informa)
+			This.Value = 0
+			This.Parent.lblhastadesc.Caption = ''
+			Return .F.
+		Endif
+	Endif
+
+	This.Parent.txtrefh.Value = Space(0)
+
+	Thisform.traerdescrip(This.Value, This.Parent.txtrefh.Value, 'H')
+***Bosky***		*-- Busco la descripcion del Articulo segun Id y ref
+***Bosky***		If !Thisform.traerdescrip(This.Value, This.Parent.txtrefh.Value, 'H')
+***Bosky***			This.Value = 0
+***Bosky***			This.Parent.txtrefh.Value = Space(0)
+***Bosky***		Endif
+
+Endif
+
+Thisform.validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 61
+Top = 35
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 63
+Top = 62
+TabIndex = 7
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesdeDesc
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "lblDesdeDesc"
+Height = 15
+Left = 232
+Top = 35
+Width = 65
+TabIndex = 5
+Name = "lblDesdeDesc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHastaDesc
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "lblHastaDesc"
+Height = 15
+Left = 232
+Top = 62
+Width = 63
+TabIndex = 11
+Name = "lblHastaDesc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdpuntos1
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Top = 29
+Left = 364
+Enabled = .F.
+TabIndex = 12
+Visible = .F.
+Name = "Cmdpuntos1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Private pcParam1,pcParam2
+pcParam1 = 'S'
+pcParam2 = 16
+
+lnIdArt = goPresentador.EjecutarFormulario("Do Form Forms\ArtiBusqueda with pcParam1, pcParam2", ThisForm, .T.)
+
+If !Empty(Nvl(lnIdArt,0))
+	This.Parent.txtDesde.Value = lnIdArt
+	This.Parent.txtDesde.Valid()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdpuntos2
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Top = 56
+Left = 364
+Enabled = .F.
+TabIndex = 13
+Visible = .F.
+Name = "Cmdpuntos2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Private pcParam1,pcParam2,pcParam3,pcParam4
+pcParam1 = 'S'
+pcParam2 = 16
+
+lnIdArt = goPresentador.EjecutarFormulario("Do Form Forms\ArtiBusqueda with pcParam1, pcParam2", ThisForm, .T.)
+
+If !Empty(Nvl(lnIdArt,0))
+	This.Parent.txtHasta.Value = lnIdArt
+	This.Parent.txtHasta.Valid()
+ENDIF
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRefD
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Alignment = 3
+Format = "k"
+Height = 17
+InputMask = "999"
+Left = 187
+TabIndex = 4
+Top = 34
+Width = 37
+esobligatorio = .T.
+Name = "txtRefD"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.txtRefH.Value)
+		If This.Parent.txtDesde.Value = This.Parent.txtHasta.Value
+			If This.Value > This.Parent.txtRefH.Value
+				GoPresentador.Mensaje("La Referencia 'Desde' no puede ser mayor a la Referencia 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = SPACE(0)
+				This.Parent.lblDesdeDesc.Caption = ''
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+	
+	ThisForm.Traerdescrip(This.Parent.txtDesde.Value, This.Value, 'D')
+	*-- Busco la descripcion del Articulo segun Id y ref
+***Bosky***		If !ThisForm.Traerdescrip(This.Parent.txtDesde.Value, This.Value, 'D')
+***Bosky***			This.Value = SPACE(0)
+***Bosky***			This.Parent.txtDesde.Value = 0
+***Bosky***			This.Parent.lblDesdeDesc.Caption = ''
+***Bosky***		EndIf
+
+Else
+	This.Parent.lblDesdeDesc.Caption = ''
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRefH
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Alignment = 3
+Enabled = .F.
+Format = "k"
+Height = 17
+InputMask = "999"
+Left = 187
+TabIndex = 10
+Top = 61
+Width = 37
+Name = "txtRefH"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.txtRefD.Value)
+		If This.Parent.txtDesde.Value = This.Parent.txtHasta.Value
+			If This.Value < This.Parent.txtRefD.Value
+				GoPresentador.Mensaje("La Referencia 'Hasta' no puede ser menor a la Referencia 'Desde'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = SPACE(0)
+				This.Parent.lblHastaDesc.Caption = ''
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+	
+	ThisForm.Traerdescrip(This.Parent.txtHasta.Value, This.Value, 'H')
+	*-- Busco la descripcion del Articulo segun Id y ref
+***Bosky***		If !ThisForm.Traerdescrip(This.Parent.txtHasta.Value, This.Value, 'H')
+***Bosky***			This.Value = SPACE(0)
+***Bosky***			This.Parent.txtHasta.Value = 0
+***Bosky***		EndIf
+
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRefD
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "Ref.:"
+Left = 162
+Top = 35
+TabIndex = 3
+Name = "lblRefD"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRefH
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "Ref.:"
+Left = 162
+Top = 62
+TabIndex = 9
+Name = "lblRefH"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "pxyArticulosAcc"
+Left = 293
+Top = 28
+TabIndex = 14
+autoinvocmetodo = 
+claseent = ACCESO
+claseres = ResArticulosAccLista
+sistema = ACC
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Caption = "pxyArticulosBusqueda"
+Left = 257
+Top = 45
+TabIndex = 15
+autoinvocmetodo = 
+claseent = ArticulosBusqueda
+claseres = ResArticulosBusqueda3Lista
+sistema = MNA
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkDesde
+[PARENT] frmSeleccionArt.cntDatosArt.cntRangoArt
+[START PROPERTIES]
+Top = 62
+Left = 46
+Alignment = 0
+Caption = ""
+TabIndex = 6
+Name = "chkDesde"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+*-- Habilito el Rango de Articulos
+If !Empty(This.Value)
+	This.Parent.txtHasta.Value = 0
+	This.Parent.txtRefH.Value = 0
+	This.Parent.txtHasta.Enabled = .T.
+	This.Parent.txtRefH.Enabled = .T.
+	This.Parent.txtHasta.esobligatorio = .T.
+	This.Parent.txtRefH.esobligatorio = .T.
+	This.Parent.lblHastaDesc.Caption = ''
+Else
+	This.Parent.txtHasta.Value = 0
+	This.Parent.txtRefH.Value = 0
+	This.Parent.txtHasta.Enabled = .F.
+	This.Parent.txtRefH.Enabled = .F.
+	This.Parent.txtHasta.esobligatorio = .F.
+	This.Parent.txtRefH.esobligatorio = .F.	
+	This.Parent.lblHastaDesc.Caption = ''
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntScann
+[PARENT] frmSeleccionArt.cntDatosArt
+[START PROPERTIES]
+Top = 6
+Left = 250
+Width = 454
+Height = 110
+Enabled = .F.
+Visible = .F.
+TabIndex = 2
+Name = "cntScann"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lbluxb
+[PARENT] frmSeleccionArt.cntDatosArt.cntScann
+[START PROPERTIES]
+Caption = "UxB:"
+Left = 271
+Top = 43
+TabIndex = 3
+Name = "lbluxb"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtScanning
+[PARENT] frmSeleccionArt.cntDatosArt.cntScann
+[START PROPERTIES]
+ControlSource = ""
+Height = 17
+InputMask = "99999999999999"
+Left = 115
+TabIndex = 2
+Top = 42
+Width = 144
+esobligatorio = .T.
+Name = "txtScanning"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If IsDigit(This.Value) And Val(This.Value) == 0
+	GoPresentador.mensaje("Scanning Inválido.",Mb_Ok+Mb_IconInformation, Informa)
+	This.Value = Space(0)
+	Return .F.
+EndIf
+
+If Empty(This.Value)
+	Return .T.
+Else
+	*-- Verifica si el Numero de Scanning es correcto
+	If Val(Alltrim(This.Value)) <> ThisForm.validarscanning(Val(Substr(This.Value,1,(Len(Alltrim(This.Value)))-1)))
+		GoPresentador.mensaje("Scanning Inválido",Mb_Ok+Mb_IconInformation, Informa)
+		This.Value = Space(0)
+		Return .F.
+	ELSE
+		*-- Traigo los Uxb segun el scanning para llenar el cbo
+		This.Parent.cboUxb.Esobligatorio = .T.
+		
+		This.Parent.cboUxb.RowSource = SPACE(0)
+		IF USED('ScanningUxBs')
+			USE IN ScanningUxBs
+		ENDIF
+		
+		ThisForm.ResScanningUxB2.Reset
+		ThisForm.pxyScanningUxB2.Invocar( ThisForm.ResScanningUxB2, "ListarUxBxSca", This.Value)
+
+		If !Empty(ThisForm.pxyScanningUxB2.Err.Value)
+			ThisForm.Err.SetFrom(ThisForm.pxyScanningUxB2.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+		
+		IF RECCOUNT('ScanningUxBs') = 0
+			GoPresentador.mensaje("No se encontraron UxB para el Scanning ingresado",Mb_Ok+Mb_IconInformation, Informa)
+			This.Value = Space(0)
+			Return .F.			
+		ELSE
+			This.Parent.cboUxb.RowSource = 'ScanningUxBs.Uxb'
+		ENDIF
+		
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblScanning
+[PARENT] frmSeleccionArt.cntDatosArt.cntScann
+[START PROPERTIES]
+Caption = "Scanning:"
+Left = 61
+Top = 43
+TabIndex = 1
+Name = "lblScanning"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboUxb
+[PARENT] frmSeleccionArt.cntDatosArt.cntScann
+[START PROPERTIES]
+BoundColumn = 1
+RowSourceType = 2
+RowSource = ""
+Height = 17
+Left = 299
+TabIndex = 4
+Top = 42
+Width = 84
+ZOrderSet = 8
+esobligatorio = .T.
+Name = "cboUxb"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] frmSeleccionArt.cntDatosArt.cntScann
+[START PROPERTIES]
+Caption = "pxyScanningUxB2"
+Left = 290
+Top = 53
+TabIndex = 5
+autoinvocmetodo = 
+claseres = ResScanningUxB2Lista
+claseent = ScanningUxB
+sistema = MNA
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDescrip
+[PARENT] frmSeleccionArt.cntDatosArt
+[START PROPERTIES]
+Top = 6
+Left = 250
+Width = 454
+Height = 110
+Enabled = .F.
+Visible = .F.
+TabIndex = 3
+Name = "cntDescrip"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDescripcion
+[PARENT] frmSeleccionArt.cntDatosArt.cntDescrip
+[START PROPERTIES]
+Format = "K"
+Height = 17
+InputMask = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+Left = 152
+MaxLength = 30
+SpecialEffect = 1
+TabIndex = 2
+Top = 46
+Width = 215
+ZOrderSet = 0
+esobligatorio = .T.
+Name = "txtDescripcion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDescripcion
+[PARENT] frmSeleccionArt.cntDatosArt.cntDescrip
+[START PROPERTIES]
+Alignment = 1
+Caption = "Descripción:"
+Left = 86
+Top = 47
+Width = 60
+TabIndex = 1
+ZOrderSet = 4
+Name = "lblDescripcion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntOtros
+[PARENT] frmSeleccionArt.cntDatosArt
+[START PROPERTIES]
+Top = 124
+Left = 12
+Width = 692
+Height = 188
+TabIndex = 6
+pccaption = Otros Filtros
+Name = "cntOtros"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipo
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Alignment = 1
+Caption = "Tipo:"
+Left = 50
+Top = 7
+Width = 26
+TabIndex = 1
+Name = "lblTipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMgmt
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Alignment = 1
+Caption = "Cat. Mgmt:"
+Left = 20
+Top = 28
+Width = 56
+TabIndex = 3
+Name = "lblMgmt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipo
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+RowSourceType = 2
+RowSource = "TiposArticulo.Descrip, IdTipoArticulo"
+Height = 17
+Left = 78
+TabIndex = 2
+Top = 6
+Width = 165
+Name = "cboTipo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMgmt
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+RowSourceType = 2
+RowSource = "ListaCategorias.Descrip,IdCategoria"
+ControlSource = ""
+Height = 17
+Left = 78
+TabIndex = 4
+Top = 27
+Width = 165
+Name = "cboMgmt"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkImportados
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 28
+Left = 417
+Alignment = 0
+Caption = "Solo Art. Imp."
+TabIndex = 9
+Name = "chkImportados"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Caption = "pxyTipoArticulo"
+Left = 151
+Top = 7
+TabIndex = 14
+claseent = TipoArticulo
+claseres = ResRPTTipoArticuloLista
+sistema = MNA
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Caption = "pxyCategoria"
+Left = 152
+Top = 28
+TabIndex = 15
+claseent = Categoria
+claseres = ResRPTCategoriaLista
+sistema = MNA
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMarca
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Caption = "Marca:"
+Left = 274
+Top = 7
+TabIndex = 5
+Name = "lblMarca"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMna
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+BoundColumn = 2
+Left = 311
+TabIndex = 8
+Top = 27
+Name = "cboMna"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMna
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Caption = "Prod. MNA:"
+Left = 252
+Top = 28
+TabIndex = 7
+Name = "lblMna"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMarcas
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+RowSourceType = 2
+RowSource = "Marcas.Descrip, IdMarca"
+ControlSource = ""
+Height = 17
+Left = 311
+TabIndex = 6
+Top = 6
+Width = 186
+Name = "cboMarcas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRegionales
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 67
+Left = 10
+Width = 583
+Height = 114
+TabIndex = 13
+Name = "cntRegionales"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCateg
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Alignment = 1
+Caption = "Categoría:"
+Left = 6
+Top = 37
+Width = 53
+TabIndex = 5
+Name = "lblCateg"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCateg
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+RowSourceType = 2
+RowSource = "CategoriaArts.Descrip,IdCategoria"
+Value = 0
+Enabled = .F.
+Left = 63
+TabIndex = 6
+Top = 35
+Width = 200
+Name = "cboCateg"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkConsignacion
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 91
+Left = 6
+Alignment = 0
+Caption = "Solo Articulos en Consignación"
+Enabled = .F.
+TabIndex = 11
+Name = "chkConsignacion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkBCompra
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 56
+Left = 6
+Alignment = 0
+Caption = "Bloqueados para la Compra"
+Enabled = .F.
+TabIndex = 7
+Name = "chkBCompra"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	If This.Value = 1
+		This.Parent.chkNOBCompra.Value = 0
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkBComprayVenta
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 56
+Left = 174
+Alignment = 0
+Caption = "Bloqueados para la Venta"
+Enabled = .F.
+TabIndex = 8
+Name = "chkBComprayVenta"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	If This.Value = 1
+		This.Parent.chkNOBComprayVenta.Value = 0
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Caption = "pxyCategoriaArt"
+Left = 145
+Top = 36
+TabIndex = 14
+claseent = CategoriaArt
+claseres = ResRPTCategoriaArtLista
+sistema = MNA
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntProveedor
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 54
+Left = 333
+Width = 243
+Height = 49
+TabIndex = 13
+Name = "cntProveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDesde
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales.cntProveedor
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = "k"
+Height = 17
+InputMask = "999999"
+Left = 68
+TabIndex = 6
+Top = 6
+Width = 50
+Name = "txtDesde"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(This.Parent.Parent.cboEmpresa.Value) And !Empty(This.Parent.Parent.cboRegion.Value)
+		This.Parent.cboDivision.RowSource = Space(0)
+
+		If Used('Divisones')
+			USE in Divisiones
+		EndIf
+		
+		*-- Busco la descripcion del Prov seleccionado
+		lnIdEmpresa = This.Parent.Parent.cboEmpresa.Value
+		lnIdRegion = This.Parent.Parent.cboRegion.Value
+		lnCodigoP = This.Value
+
+		ThisForm.pxyProvxEmpReg.Invocar( ThisForm.ResProvxEmpReg, "ListarxEmpReg", lnCodigoP,;
+																	lnIdEmpresa,lnIdRegion)
+		If !Empty(ThisForm.pxyProvxEmpReg.Err.Value)
+			ThisForm.Err.SetFrom(ThisForm.pxyProvxEmpReg.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+			
+		If Reccount('DescProv') <> 0
+			This.Parent.lblDesdeDesc.Caption = Alltrim(DescProv.RazonSocial)
+			
+			*-- Lleno el Cbo de Divisiones
+			Select Division, Denominacion ;
+				From DescProv ;
+				Into Cursor Divisiones
+			
+			This.Parent.cboDivision.RowSource = "Divisiones.Denominacion,Division"
+		Else
+			GoPresentador.Mensaje('Verifique si tiene permisos para las regiones del proveedor seleccionado.',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+			This.Parent.lblDesdeDesc.Caption = ''
+			This.Value = 0
+			Return .F.
+		EndIf
+	Else
+		goPresentador.Mensaje('Debe seleccionar Empresa - Región.',Mb_ok+Mb_IconInformation,Informa)
+		Return .F.
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales.cntProveedor
+[START PROPERTIES]
+Caption = "Codigo Prov.:"
+Left = 3
+Top = 7
+TabIndex = 5
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesdeDesc
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales.cntProveedor
+[START PROPERTIES]
+Caption = "lblDesdeDesc"
+Height = 15
+Left = 174
+Top = 7
+Width = 65
+TabIndex = 8
+Name = "lblDesdeDesc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdpuntos1
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales.cntProveedor
+[START PROPERTIES]
+Top = 1
+Left = 124
+Enabled = .F.
+TabIndex = 7
+Name = "Cmdpuntos1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Private Param1, Param2
+Local lnIdp
+
+Param1 = 'S'			&& CodAcc
+Param2 = This.Parent.Parent.cboEmpresa.Value	&& Empresa
+Param3 = This.Parent.Parent.cboRegion.Value	&& Region
+Param4 = ''
+Param5 = ''
+
+lnIdp = goPresentador.EjecutarFormulario('Do Form forms\_ProvConsABM With Param1, Param2, Param3, Param4, Param5', ThisForm, .T.)
+
+If !Empty(Nvl(lnIdp,0))
+	This.Parent.txtDesde.Value = lnIdp
+	This.Parent.txtDesde.Valid()
+ENDIF
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDiv
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales.cntProveedor
+[START PROPERTIES]
+Caption = "División:"
+Left = 24
+Top = 30
+TabIndex = 9
+Name = "lblDiv"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboDivision
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales.cntProveedor
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Enabled = .F.
+Left = 68
+TabIndex = 10
+Top = 29
+Name = "cboDivision"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkProveedor
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 34
+Left = 333
+Alignment = 0
+Caption = "Proveedor"
+Enabled = .F.
+TabIndex = 12
+Name = "chkProveedor"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !Empty(This.Value)
+	With This.Parent.cntProveedor
+		.txtDesde.Enabled = .T.
+		.Cmdpuntos1.Enabled = .T.
+		.cboDivision.Enabled = .T.
+		.lblDesdeDesc.Caption = ''
+		.txtDesde.Value = 0
+		.cboDivision.Value = 0
+		.cboDivision.RowSource = Space(0)
+	EndWith
+Else
+	With This.Parent.cntProveedor
+		.txtDesde.Enabled = .F.
+		.Cmdpuntos1.Enabled = .F.
+		.cboDivision.Enabled = .F.
+		.lblDesdeDesc.Caption = ''
+		.txtDesde.Value = 0
+		.cboDivision.Value = 0
+		.cboDivision.RowSource = Space(0)
+	EndWith
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 94
+Top = 10
+TabIndex = 1
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegion
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Caption = "Región:"
+Left = 322
+Top = 10
+TabIndex = 3
+Name = "lblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 6
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 363
+TabIndex = 4
+Top = 9
+Width = 156
+esobligatorio = .T.
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If This.Value <> ThisForm.Region_ant
+		If Empty(This.Parent.cboEmpresa.Value)
+			GoPresentador.Mensaje('No ha Seleccionado una Empresa',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+			This.Value = 0
+			Return .F.			
+		EndIf
+		This.Parent.chkProveedor.Enabled = .T.
+		This.Parent.chkProveedor.Value = 0
+		This.Parent.chkProveedor.Valid()
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+PROCEDURE When
+ThisForm.Region_ant = This.Value
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 6
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 143
+TabIndex = 2
+Top = 9
+Width = 156
+DisabledForeColor = 0,0,0
+esobligatorio = .T.
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+*- Genero el cursor para llenar cboRegion
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If This.Value <> ThisForm.Empresa_ant
+		This.Parent.chkProveedor.Value = 0
+		This.Parent.chkProveedor.Valid()
+		This.Parent.cboRegion.RowSource = Space(0)
+
+		If Used('RegionesAcc_1')
+			USE IN RegionesAcc_1
+		EndIf
+
+		Select IdRegion, Region ;
+			From EmpReg ;
+			Where IdEmpresa = This.Value ;
+			Into Cursor RegionesAcc_1 ReadWrite
+
+		This.Parent.cboRegion.RowSource = "RegionesAcc_1.Region, IdRegion"
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+PROCEDURE When
+ThisForm.Empresa_ant = This.Value
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QW0N6OM9
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkNOBCompra
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 73
+Left = 6
+Alignment = 0
+Caption = "NO Bloqueados para la Compra"
+Enabled = .F.
+TabIndex = 9
+Name = "chkNOBCompra"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	If This.Value = 1
+		This.Parent.chkBCompra.Value = 0
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QW0N6OMA
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkNOBComprayVenta
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntRegionales
+[START PROPERTIES]
+Top = 73
+Left = 174
+Alignment = 0
+Caption = "NO Bloqueados para la Venta"
+Enabled = .F.
+TabIndex = 10
+Name = "chkNOBComprayVenta"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	If This.Value = 1
+		This.Parent.chkBComprayVenta.Value = 0
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkRegionales
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 50
+Left = 12
+Alignment = 0
+Caption = "Filtros Regionales"
+TabIndex = 12
+Name = "chkRegionales"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*-- Des/Habilito el contenedor de Regionales
+If This.Value = 1
+	With This.Parent.cntRegionales
+		.cboRegion.Enabled = .T.
+		.cboEmpresa.Enabled = .T.
+		
+		.cboCateg.Enabled = .T.
+		.chkConsignacion.Enabled = .T.
+		.chkBCompra.Enabled = .T.
+		.chkBComprayVenta.Enabled = .T.
+		.chkNOBCompra.Enabled = .T.
+		.chkNOBComprayVenta.Enabled = .T.
+		
+		.cboRegion.Value = 0
+		.cboEmpresa.Value = 0
+		.cboCateg.Value = -1
+		.chkConsignacion.Value = 0
+		.chkBCompra.Value = 0
+		.chkBComprayVenta.Value = 0
+		.chkNOBCompra.Value = 0
+		.chkNOBComprayVenta.Value = 0
+		
+		.chkProveedor.Value = 0
+		.chkProveedor.Valid()
+	EndWith
+Else
+	With This.Parent.cntRegionales
+		.cboRegion.Enabled = .F.
+		.cboEmpresa.Enabled = .F.
+		
+		.cboCateg.Enabled = .F.
+		.chkConsignacion.Enabled = .F.
+		.chkBCompra.Enabled = .F.
+		.chkBComprayVenta.Enabled = .F.
+		.chkNOBCompra.Enabled = .F.
+		.chkNOBComprayVenta.Enabled = .F.
+		.chkProveedor.Enabled = .F.
+		
+		.cboRegion.Value = 0
+		.cboEmpresa.Value = 0
+		.cboCateg.Value = -1
+		.chkConsignacion.Value = 0
+		.chkBCompra.Value = 0
+		.chkBComprayVenta.Value = 0
+		.chkNOBCompra.Value = 0
+		.chkNOBComprayVenta.Value = 0
+
+		.chkProveedor.Value = 0
+		.chkProveedor.Valid()
+	EndWith
+EndIf
+
+*ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntLogistica
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 21
+Left = 505
+Width = 167
+Height = 41
+TabIndex = 11
+Name = "cntLogistica"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSac
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntLogistica
+[START PROPERTIES]
+BoundColumn = 2
+Enabled = .F.
+Left = 63
+TabIndex = 8
+Top = 2
+Name = "cboSac"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	Thisform.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoMarca
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntLogistica
+[START PROPERTIES]
+Caption = "Tipo Marca:"
+Left = 4
+Top = 3
+TabIndex = 7
+Name = "lblTipoMarca"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboPD
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntLogistica
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Enabled = .F.
+Left = 63
+TabIndex = 8
+Top = 21
+Name = "cboPD"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	Thisform.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblPD
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros.cntLogistica
+[START PROPERTIES]
+Caption = "PD:"
+Left = 43
+Top = 22
+TabIndex = 7
+Name = "lblPD"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkLogistica
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 6
+Left = 505
+Alignment = 0
+Caption = "Logística"
+TabIndex = 10
+Name = "chkLogistica"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If This.Value = 1
+	This.Parent.cntLogistica.cboSac.Value = Space(0)
+	This.Parent.cntLogistica.cboSac.Enabled = .T.
+	This.Parent.cntLogistica.cboPD.Value = 0
+	This.Parent.cntLogistica.cboPD.Enabled = .T.
+Else
+	This.Parent.cntLogistica.cboSac.Value = Space(0)
+	This.Parent.cntLogistica.cboSac.Enabled = .F.
+	This.Parent.cntLogistica.cboPD.Value = 0
+	This.Parent.cntLogistica.cboPD.Enabled = .F.	
+EndIf
+
+ThisForm.Validacion()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q90NH8SH
+[CLASS] cmdagregar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdagregar
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 90
+Left = 605
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_agregar.jpg
+DownPicture = ..\generalint\media\b_agregar_over.jpg
+DisabledPicture = ..\generalint\media\b_agregar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 7
+Name = "Cmdagregar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.cntDatosArt.cntOtros.chkRegionales.Value = 1
+	If Empty(Thisform.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+		Empty(Thisform.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value)
+
+		GoPresentador.Mensaje("Si seleccionó 'Filtros Regionales' debe seleccionar Empresa - Región.",Mb_Ok+Mb_IconInformation+MB_def2,INFORMA)
+		Return .F.		
+	EndIf
+EndIf
+
+*-- Agrego la seleccion del usuario al arbol
+ThisForm.Rangos_Seleccion('A')
+
+ThisForm.Limpiar()
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q90NH8SR
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdeliminar
+[PARENT] frmSeleccionArt.cntDatosArt.cntOtros
+[START PROPERTIES]
+Top = 126
+Left = 605
+Picture = ..\generalint\media\b_eliminar.jpg
+DownPicture = ..\generalint\media\b_eliminar_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 8
+Name = "Cmdeliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.cntDatosArt.cntOtros.chkRegionales.Value = 1
+	If Empty(Thisform.cntDatosArt.cntOtros.cntRegionales.cboEmpresa.Value) Or ;
+		Empty(Thisform.cntDatosArt.cntOtros.cntRegionales.cboRegion.Value)
+
+		GoPresentador.Mensaje("Si seleccionó 'Filtros Regionales' debe seleccionar Empresa - Región.",Mb_Ok+Mb_IconInformation+MB_def2,INFORMA)
+		Return .F.		
+	EndIf
+EndIf
+
+*-- Saco la seleccion del usuario del arbol
+ThisForm.Rangos_Seleccion('E')
+
+ThisForm.Limpiar()
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MC0XOOTN
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntEstructura
+[PARENT] frmSeleccionArt.cntDatosArt
+[START PROPERTIES]
+Top = 6
+Left = 250
+Width = 454
+Height = 110
+Enabled = .F.
+Visible = .F.
+TabIndex = 5
+pccaption = Estructura del MNA que le corresponde
+Name = "cntEstructura"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MC0XOOTO
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSector
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+Caption = "Sector:"
+Left = 113
+Top = 3
+TabIndex = 6
+Name = "lblSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSector
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Aux1.Descrip,Sector"
+Height = 17
+Left = 156
+TabIndex = 1
+Top = 2
+Width = 212
+esobligatorio = .T.
+Name = "cboSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	WAIT WINDOW "Cargando datos de la Sección..." NOWAIT
+	Thisform.MousePointer = 99
+	
+	*-- lleno el combo siguiente
+	i = 2
+	lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',i, ThisForm.Acciondefault, goApp.IdPais)
+	If !Empty(ThisForm.pxyEstructura.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+
+	lcAlias = 'Aux'+Alltrim(Str(i))
+
+	With CreateObject('CRes')
+		.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2), Descrip C(30)")
+		.Load(lcXML)
+		If !Empty(.Err.Value)
+			ThisForm.Err.SetFrom(.Err)
+			ThisForm.Errwarning()
+			Return .F.
+		EndIf
+		.Reset()
+	EndWith
+
+	*-- A la descripcion le concateno el codigo y filtro por sector
+	This.Parent.cboSeccion.RowSource = Space(0)
+	
+	Select * ;
+		From Aux2 ;
+		Where Sector = This.Value ;
+		Into Cursor Secciones ReadWrite
+
+	Select Secciones
+	Scan
+		Replace Descrip With Alltrim(Seccion)+'-'+Alltrim(Descrip)
+	EndScan
+
+	This.Parent.cboSeccion.RowSource = 'Secciones.Descrip,Seccion'
+	This.Parent.cboSeccion.Value = Space(0)
+	This.Parent.cboSeccion.Enabled = .T.
+	This.Parent.cboGranFlia.Value = Space(0)
+	This.Parent.cboGranFlia.Enabled = .F.
+	This.Parent.cboFlia.Value = Space(0)
+	This.Parent.cboFlia.Enabled = .F.
+	This.Parent.cboSubFlia.Value = Space(0)
+	This.Parent.cboSubFlia.Enabled = .F.
+EndIf
+
+ThisForm.Validacion()
+
+Wait Clear
+Thisform.MousePointer = 0
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M812ARTR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeccion
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+Caption = "Sección:"
+Left = 108
+Top = 25
+TabIndex = 7
+Name = "lblSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSeccion
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = ""
+Enabled = .F.
+Height = 17
+Left = 156
+TabIndex = 2
+Top = 24
+Width = 212
+esobligatorio = .T.
+Name = "cboSeccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	WAIT WINDOW "Cargando datos de Gran Familia..." NOWAIT
+	Thisform.MousePointer = 99
+	
+	*-- lleno el combo siguiente
+	i = 3
+	lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',i, ThisForm.acciondefault , goApp.IdPais)
+	If !Empty(ThisForm.pxyEstructura.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+
+	lcAlias = 'Aux'+Alltrim(Str(i))
+
+	With CreateObject('CRes')
+		.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2), Descrip C(30)")
+		.Load(lcXML)
+		If !Empty(.Err.Value)
+			ThisForm.Err.SetFrom(.Err)
+			ThisForm.Errwarning()
+			Return .F.
+		EndIf
+		.Reset()
+	EndWith
+
+	*-- A la descripcion le concateno el codigo y filtro por Seccion
+	This.Parent.cboGranFlia.RowSource = Space(0)
+	Select * ;
+		From Aux3 ;
+		Where Sector = This.Parent.cboSector.Value And Seccion = This.Value ;
+		Into Cursor GranFlias ReadWrite
+
+	Select GranFlias
+	Scan
+		Replace Descrip With Alltrim(GranFlia)+'-'+Alltrim(Descrip)
+	EndScan
+
+	This.Parent.cboGranFlia.RowSource = 'GranFlias.Descrip,GranFlia'
+	This.Parent.cboGranFlia.Value = Space(0)
+	This.Parent.cboGranFlia.Enabled = .T.
+	This.Parent.cboFlia.Value = Space(0)
+	This.Parent.cboFlia.Enabled = .F.
+	This.Parent.cboSubFlia.Value = Space(0)
+	This.Parent.cboSubFlia.Enabled = .F.
+EndIf
+
+ThisForm.Validacion()
+
+Wait Clear
+Thisform.MousePointer = 0
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblGranFlia
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+Caption = "Gran Familia:"
+Left = 86
+Top = 47
+TabIndex = 8
+Name = "lblGranFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboGranFlia
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = ""
+Enabled = .F.
+Height = 17
+Left = 156
+TabIndex = 3
+Top = 46
+Width = 212
+Name = "cboGranFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	WAIT WINDOW "Cargando datos de la Familia..." NOWAIT
+	Thisform.MousePointer = 99
+	
+	*-- lleno el combo siguiente
+	i = 4
+	lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',i, ThisForm.acciondefault, goApp.IdPais)
+	If !Empty(ThisForm.pxyEstructura.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+
+	lcAlias = 'Aux'+Alltrim(Str(i))
+
+	With CreateObject('CRes')
+		.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2), Descrip C(30)")
+		.Load(lcXML)
+		If !Empty(.Err.Value)
+			ThisForm.Err.SetFrom(.Err)
+			ThisForm.Errwarning()
+			Return .F.
+		EndIf
+		.Reset()
+	EndWith
+
+	*-- A la descripcion le concateno el codigo y filtro por GranFlia
+	This.Parent.cboFlia.RowSource = Space(0)
+	Select * ;
+		From Aux4 ;
+		Where Sector = This.Parent.cboSector.Value And Seccion = This.Parent.cboSeccion.Value ;
+		And GranFlia = This.Value ;
+		Into Cursor Flias ReadWrite
+
+	Select Flias
+	Scan
+		Replace Descrip With Alltrim(Flia)+'-'+Alltrim(Descrip)
+	EndScan
+
+	This.Parent.cboFlia.RowSource = 'Flias.Descrip,Flia'
+	This.Parent.cboFlia.Value = Space(0)
+	This.Parent.cboFlia.Enabled = .T.
+	This.Parent.cboSubFlia.Value = Space(0)
+	This.Parent.cboSubFlia.Enabled = .F.
+EndIf
+
+ThisForm.Validacion()
+
+Wait Clear
+Thisform.MousePointer = 0
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFlia
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+Caption = "Familia:"
+Left = 112
+Top = 69
+TabIndex = 9
+Name = "lblFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboFlia
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = ""
+Enabled = .F.
+Height = 17
+Left = 156
+TabIndex = 4
+Top = 68
+Width = 212
+Name = "cboFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	WAIT WINDOW "Cargando datos de la SubFamilia..." NOWAIT
+	Thisform.MousePointer = 99
+	
+	*-- lleno el combo siguiente
+	i = 5
+	lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',i, ThisForm.acciondefault, goApp.IdPais)
+	If !Empty(ThisForm.pxyEstructura.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+
+	lcAlias = 'Aux'+Alltrim(Str(i))
+
+	With CreateObject('CRes')
+		.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), GranFlia C(1), Flia C(1), SubFlia C(2), Descrip C(30)")
+		.Load(lcXML)
+		If !Empty(.Err.Value)
+			ThisForm.Err.SetFrom(.Err)
+			ThisForm.Errwarning()
+			Return .F.
+		EndIf
+		.Reset()
+	EndWith
+
+	*-- A la descripcion le concateno el codigo y filtro por Flia
+	This.Parent.cboSubFlia.RowSource = Space(0)
+	
+	Select * ;
+		From Aux5 ;
+		Where Sector = This.Parent.cboSector.Value And Seccion = This.Parent.cboSeccion.Value ;
+		And GranFlia = This.Parent.cboGranFlia.Value And Flia = This.Value ;
+		Into Cursor SubFlias ReadWrite
+
+	Select SubFlias
+	Scan
+		Replace Descrip With Alltrim(SubFlia)+'-'+Alltrim(Descrip)
+	EndScan
+	
+	This.Parent.cboSubFlia.RowSource = 'SubFlias.Descrip,SubFlia'
+	This.Parent.cboSubFlia.Value = Space(0)
+	This.Parent.cboSubFlia.Enabled = .T.
+EndIf
+
+ThisForm.Validacion()
+
+Wait Clear
+Thisform.MousePointer = 0
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubFlia
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+Caption = "Subfamilia:"
+Left = 96
+Top = 91
+TabIndex = 10
+Name = "lblSubFlia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSubFlia
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = ""
+Enabled = .F.
+Height = 17
+Left = 156
+TabIndex = 5
+Top = 90
+Width = 212
+Name = "cboSubFlia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmSeleccionArt.cntDatosArt.cntEstructura
+[START PROPERTIES]
+Caption = "pxyEstructura"
+Left = 128
+Top = 3
+TabIndex = 6
+claseent = Estructura
+sistema = MNA
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] cntBusqueda
+[PARENT] frmSeleccionArt.cntDatosArt
+[START PROPERTIES]
+ButtonCount = 4
+Height = 110
+Left = 12
+Top = 6
+Width = 209
+TabIndex = 1
+Name = "cntBusqueda"
+Option1.Caption = "Por Codigo"
+Option1.Left = 47
+Option1.Top = 12
+Option1.AutoSize = .T.
+Option1.Name = "Option1"
+Option2.Caption = "Por Scanning/Uxb"
+Option2.Left = 47
+Option2.Top = 35
+Option2.AutoSize = .T.
+Option2.Name = "Option2"
+Option3.FontName = "Tahoma"
+Option3.FontSize = 8
+Option3.BackStyle = 0
+Option3.Caption = "Por Descripción"
+Option3.Height = 15
+Option3.Left = 47
+Option3.Top = 60
+Option3.Width = 91
+Option3.AutoSize = .T.
+Option3.Name = "Option3"
+Option4.FontName = "Tahoma"
+Option4.FontSize = 8
+Option4.BackStyle = 0
+Option4.Caption = "Por Sector / Sección"
+Option4.Height = 15
+Option4.Left = 47
+Option4.Top = 83
+Option4.Width = 114
+Option4.AutoSize = .T.
+Option4.Name = "Option4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+*-- Prendo o Apago cnt segun corresponda
+
+DO Case
+	Case This.Value = 1	&& Por Codigo
+		This.Parent.cntRangoArt.Visible = .T.
+		This.Parent.cntScann.Visible = .F.
+		This.Parent.cntDescrip.Visible = .F.
+		This.Parent.cntEstructura.Visible = .F.
+		This.Parent.cntRangoArt.Enabled = .T.
+		This.Parent.cntScann.Enabled = .F.
+		This.Parent.cntDescrip.Enabled = .F.
+		This.Parent.cntEstructura.Enabled = .F.
+			
+	Case This.Value = 2	&& Por Scanning/UxB
+		This.Parent.cntRangoArt.Visible = .F.
+		This.Parent.cntScann.Visible = .T.
+		This.Parent.cntDescrip.Visible = .F.
+		This.Parent.cntEstructura.Visible = .F.
+		This.Parent.cntRangoArt.Enabled = .F.
+		This.Parent.cntScann.Enabled = .T.
+		This.Parent.cntDescrip.Enabled = .F.
+		This.Parent.cntEstructura.Enabled = .F.
+	
+	Case This.Value = 3	&& Por Descripcion
+		This.Parent.cntRangoArt.Visible = .F.
+		This.Parent.cntScann.Visible = .F.
+		This.Parent.cntDescrip.Visible = .T.
+		This.Parent.cntEstructura.Visible = .F.
+		This.Parent.cntRangoArt.Enabled = .F.
+		This.Parent.cntScann.Enabled = .F.
+		This.Parent.cntDescrip.Enabled = .T.
+		This.Parent.cntEstructura.Enabled = .F.
+	
+	Case This.Value = 4	&& Por Estructura
+		This.Parent.cntRangoArt.Visible = .F.
+		This.Parent.cntScann.Visible = .F.
+		This.Parent.cntDescrip.Visible = .F.
+		This.Parent.cntEstructura.Visible = .T.
+		This.Parent.cntRangoArt.Enabled = .F.
+		This.Parent.cntScann.Enabled = .F.
+		This.Parent.cntDescrip.Enabled = .F.
+		This.Parent.cntEstructura.Enabled = .T.
+	
+	Otherwise
+		Return .F.
+EndCase
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdArticulos
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+ColumnCount = 10
+Enabled = .F.
+Height = 126
+Left = 8
+ReadOnly = .T.
+RecordSource = "''"
+ScrollBars = 3
+TabIndex = 3
+Top = 355
+Visible = .F.
+Width = 716
+Name = "grdArticulos"
+Column1.ControlSource = ""
+Column1.Enabled = .F.
+Column1.Width = 60
+Column1.Movable = .F.
+Column1.Resizable = .F.
+Column1.ReadOnly = .T.
+Column1.Visible = .F.
+Column1.Name = "Column1"
+Column2.Alignment = 2
+Column2.ControlSource = ""
+Column2.Enabled = .F.
+Column2.Width = 45
+Column2.Movable = .F.
+Column2.Resizable = .F.
+Column2.ReadOnly = .T.
+Column2.Visible = .F.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.Enabled = .F.
+Column3.Width = 160
+Column3.Movable = .F.
+Column3.Resizable = .F.
+Column3.ReadOnly = .T.
+Column3.Visible = .F.
+Column3.Name = "Column3"
+Column4.Alignment = 2
+Column4.ControlSource = ""
+Column4.Enabled = .F.
+Column4.Width = 70
+Column4.Movable = .F.
+Column4.Resizable = .F.
+Column4.ReadOnly = .T.
+Column4.Visible = .F.
+Column4.Name = "Column4"
+Column5.ControlSource = ""
+Column5.Enabled = .F.
+Column5.Movable = .F.
+Column5.Resizable = .F.
+Column5.ReadOnly = .T.
+Column5.Visible = .F.
+Column5.Name = "Column5"
+Column6.Alignment = 2
+Column6.ControlSource = ""
+Column6.Enabled = .F.
+Column6.Width = 95
+Column6.Movable = .F.
+Column6.Resizable = .F.
+Column6.ReadOnly = .T.
+Column6.Visible = .F.
+Column6.Name = "Column6"
+Column7.ControlSource = ""
+Column7.Enabled = .F.
+Column7.Movable = .F.
+Column7.Resizable = .F.
+Column7.ReadOnly = .T.
+Column7.Visible = .F.
+Column7.Name = "Column7"
+Column8.ControlSource = ""
+Column8.Enabled = .F.
+Column8.Width = 95
+Column8.Movable = .F.
+Column8.Resizable = .F.
+Column8.ReadOnly = .T.
+Column8.Visible = .F.
+Column8.Name = "Column8"
+Column9.ControlSource = ""
+Column9.Enabled = .F.
+Column9.Movable = .F.
+Column9.Resizable = .F.
+Column9.ReadOnly = .T.
+Column9.Visible = .F.
+Column9.Name = "Column9"
+Column10.Enabled = .F.
+Column10.Width = 100
+Column10.Movable = .F.
+Column10.Resizable = .F.
+Column10.ReadOnly = .T.
+Column10.Visible = .F.
+Column10.Name = "Column10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column1
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Articulo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column2
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Ref."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column2
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column3
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column4
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column4
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column5
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Packaging"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column6
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo Variedad 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column6
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column7
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Variedad 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLFH
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column8
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo Variedad 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column9
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Variedad 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .F.
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N80KCKF1
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulos.Column10
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Marca"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N80KCKF2
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulos.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KL1164U4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblGrilla
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Rango de Articulos Seleccionados"
+Height = 15
+Left = 14
+Top = 341
+Width = 191
+TabIndex = 2
+Name = "lblGrilla"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KO11ISK3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyRPTxFiltros"
+Left = 97
+Top = 0
+TabIndex = 10
+autoinvocmetodo = 
+claseres = ResRPTxFiltrosLista
+claseent = AtributoBusqueda
+sistema = MNA
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyAtributoBusqueda"
+Left = 13
+Top = 487
+TabIndex = 11
+autoinvocmetodo = 
+claseent = AtributoBusqueda
+claseres = ResListarDescScaXMLLista
+sistema = MNA
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyAtributo"
+Left = 216
+Top = 337
+TabIndex = 12
+autoinvocmetodo = 
+claseent = AtributoBusqueda
+sistema = MNA
+claseres = ResListarDescXMLLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE6
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdElimina_Todos
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 490
+Left = 455
+Height = 26
+Width = 103
+Picture = ..\generalint\media\b_eliminartodos.jpg
+DownPicture = ..\generalint\media\b_eliminartodos_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminartodos_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 6
+ToolTipText = "Eliminar Todos"
+Name = "CmdElimina_Todos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+If Used('ResultaArt')
+	USE IN ResultaArt
+EndIf
+
+If Used('ArticulosDescrip')
+	Delete All In ArticulosDescrip
+EndIf
+
+ThisForm.grdArticulos.Refresh()
+ThisForm.grdArticulosSca.Refresh()
+
+Thisform.Limpiar()
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M814XERB
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyProvxEmpReg"
+Left = 216
+Top = 0
+TabIndex = 13
+autoinvocmetodo = 
+claseent = Prov
+claseres = ResRPTProveedorLista
+sistema = MNP
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4G
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdArticulosSca
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+ColumnCount = 12
+Height = 126
+Left = 8
+ReadOnly = .T.
+RecordSource = "''"
+ScrollBars = 3
+TabIndex = 4
+Top = 355
+Width = 716
+Name = "grdArticulosSca"
+Column1.ControlSource = ""
+Column1.Width = 60
+Column1.Movable = .F.
+Column1.Resizable = .F.
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.Alignment = 2
+Column2.ControlSource = ""
+Column2.Width = 45
+Column2.Movable = .F.
+Column2.Resizable = .F.
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.Width = 85
+Column3.Movable = .F.
+Column3.Resizable = .F.
+Column3.ReadOnly = .T.
+Column3.Name = "Column3"
+Column4.Alignment = 2
+Column4.ControlSource = ""
+Column4.Width = 55
+Column4.Movable = .F.
+Column4.Resizable = .F.
+Column4.ReadOnly = .T.
+Column4.Name = "Column4"
+Column5.ControlSource = ""
+Column5.Width = 160
+Column5.Movable = .F.
+Column5.Resizable = .F.
+Column5.ReadOnly = .T.
+Column5.Name = "Column5"
+Column6.Alignment = 2
+Column6.ControlSource = ""
+Column6.Width = 50
+Column6.Movable = .F.
+Column6.Resizable = .F.
+Column6.ReadOnly = .T.
+Column6.Name = "Column6"
+Column7.ControlSource = ""
+Column7.Movable = .F.
+Column7.Resizable = .F.
+Column7.ReadOnly = .T.
+Column7.Name = "Column7"
+Column8.ControlSource = ""
+Column8.Width = 95
+Column8.Movable = .F.
+Column8.Resizable = .F.
+Column8.ReadOnly = .T.
+Column8.Name = "Column8"
+Column9.ControlSource = ""
+Column9.Movable = .F.
+Column9.Resizable = .F.
+Column9.ReadOnly = .T.
+Column9.Name = "Column9"
+Column10.Width = 95
+Column10.ReadOnly = .T.
+Column10.Name = "Column10"
+Column11.ReadOnly = .T.
+Column11.Name = "Column11"
+Column12.Width = 100
+Column12.Movable = .F.
+Column12.Resizable = .F.
+Column12.ReadOnly = .T.
+Column12.Name = "Column12"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4H
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column1
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Articulo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4I
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4J
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column2
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Ref."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4K
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column2
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4Q
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column3
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Scanning"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4R
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4S
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column4
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "UxB"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4T
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column4
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4U
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column5
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4V
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4W
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column6
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4X
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column6
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4Y
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column7
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Packaging"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR4Z
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR50
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column8
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo Variedad 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR51
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR52
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column9
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Variedad 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR53
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR54
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column10
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo Variedad 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR55
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR56
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column11
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Variedad 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MH0VCR57
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column11
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N80KCKFB
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column12
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Marca"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N80KCKFC
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSeleccionArt.grdArticulosSca.Column12
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60ZWR2N
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSeleccionar
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 490
+Left = 567
+Picture = ..\generalint\media\b_seleccionar.jpg
+DownPicture = ..\generalint\media\b_seleccionar_over.jpg
+DisabledPicture = ..\generalint\media\b_seleccionar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 7
+Name = "cmdSeleccionar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Si con Scann y Uxb genero el resultado ahora ya q se devuelve lo q esta en la grilla
+If ThisForm.ScannUxb
+	Delete All in ResultaArt
+	
+	If Used('ArticulosDescrip')
+		Select ArticulosDescrip
+		Scan
+			Insert Into ResultaArt(Id, Scanning, Uxb) Values (ArticulosDescrip.Id,;
+						 			ArticulosDescrip.Scanning, ArticulosDescrip.Uxb)
+		EndScan
+	EndIf
+EndIf
+
+*-- Si no selecciono ningun Articulo borro las tablas q no sirven mas
+If Used('ResultaArt')
+	If Reccount('ResultaArt') = 0
+		USE In ResultaArt
+	EndIf
+EndIf
+
+ThisForm.Sinseleccion = .F.
+ThisForm.Release()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KJ12PLE5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyMarca"
+Height = 15
+Left = 372
+Top = 337
+Width = 58
+TabIndex = 13
+claseent = Marca
+claseres = ResMarcaLista
+sistema = MNA
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q410X8JF
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyPD"
+Left = 444
+Top = 337
+TabIndex = 13
+claseent = PD
+sistema = MNL
+claseres = ResRPTPdLista
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QI1408D1
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Caption = "pxyAtri"
+Left = 300
+Top = 337
+TabIndex = 12
+autoinvocmetodo = 
+claseent = AtributoBusqueda
+sistema = MNA
+claseres = ResListarDescXMLLista
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QI1486VV
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMostrarDescripciones
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 495
+Left = 75
+Height = 15
+Width = 123
+AutoSize = .T.
+Alignment = 0
+Caption = "Mostrar Descripciones"
+Value = 1
+TabIndex = 9
+Visible = .T.
+Name = "chkMostrarDescripciones"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1650XKO6L
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdImport
+[PARENT] frmSeleccionArt
+[START PROPERTIES]
+Top = 490
+Left = 287
+Picture = ..\generalint\media\b_importar.jpg
+DownPicture = ..\generalint\media\b_importar_over.jpg
+DisabledPicture = ..\generalint\media\b_importar_off.jpg
+Name = "cmdImport"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lcArchivo
+
+lcArchivo = GETFILE('XLS', 'Archivo con artículos:','Seleccionar', 0, 'Selección de archivo con Artículos')
+
+If !Empty(lcArchivo)
+	Wait window "Importando Artículos..." NoWait
+	ThisForm.MousePointer = 11
+
+	If !Thisform.ImportarArchivo(lcArchivo)
+		ThisForm.MousePointer = 0
+		Wait clear
+		Return .F.
+	EndIf
+	
+	ThisForm.MousePointer = 0
+	Wait clear
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Arial, 1, 9, 6, 15, 12, 32, 3, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h¶ „ˆå6[END RESERVED1]
+[EOF]

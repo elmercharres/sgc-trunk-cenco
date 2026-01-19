@@ -1,0 +1,1080 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7P
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] frmRepAnalisis
+[START PROPERTIES]
+Height = 301
+Width = 481
+DoCreate = .T.
+Caption = "Análisis de integridad contable"
+acciondefault = CIE_FHCONTABLE_CONSULTA
+accionpost = CIE_FHCONTABLE_CONSULTA
+Name = "frmRepAnalisis"
+Proxyloader1.Left = 396
+Proxyloader1.Top = 30
+Proxyloader1.TabIndex = 4
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Top = 10
+botonerarpt.controlrpt.Left = 4
+botonerarpt.controlrpt.report = Report\
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.pxyConectados.Name = "pxyConectados"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 250
+botonerarpt.Left = 164
+botonerarpt.Width = 216
+botonerarpt.Height = 48
+botonerarpt.TabIndex = 11
+botonerarpt.btn_exportar = .F.
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.Left = 396
+Proxyloader2.Top = 12
+Proxyloader2.TabIndex = 3
+Proxyloader2.claseent = Cierre
+Proxyloader2.claseres = ResCierreAnalisisLista
+Proxyloader2.sistema = FAC
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 251
+cmdCerrar.Left = 372
+cmdCerrar.TabIndex = 12
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE validacion
+If  thisform.cboComprobante.Value  = 2 or thisform.cboComprobante.Value = 3
+	If !Empty(Thisform.cbocomprobante.Value) ;
+	 and !Empty(Thisform.cntFechas.cntDesde.txtDate.Value) ;
+	 and !Empty(Thisform.cntFechas.cntHasta.txtDate.Value)
+		
+		Thisform.botonerarpt.cmdoptions1.Enabled= .T.
+	Else
+		Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+	EndIf
+Else
+	If !Empty(Thisform.cbocomprobante.Value) ;
+	 and !Empty(Thisform._cempreg1.cboEmpresa.Value) ;
+	 and !Empty(Thisform._cempreg1.cboRegion.Value) ;
+	 and !Empty(Thisform.cntFechas.cntDesde.txtDate.Value) ;
+	 and !Empty(Thisform.cntFechas.cntHasta.txtDate.Value)
+
+		Thisform.botonerarpt.cmdoptions1.Enabled= .T.
+	Else
+		Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+	EndIf
+EndIf 
+
+ENDPROC
+PROCEDURE obtener_fhcierre
+Local lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa				=	Thisform._cempreg1.cboEmpresa.Value 
+lnIdRegion				=	Thisform._cempreg1.cboRegion.Value 
+
+Thisform.lblFecha.Caption =	''
+Thisform.lblModulo.Caption = ''
+Thisform.fecha=Null
+
+If !Empty(lnIdEmpresa) or !Empty(lnIdRegion)
+
+	*-- Obtengo CC de Administracion para la Emp/Reg
+	If Used('CC')
+		Select CC
+		Zap
+	EndIf 
+
+	If Used('UltimoCierre')
+		Select UltimoCierre
+		Zap
+	EndIf 
+
+	*-- Fh de Cierre BP
+	Thisform.pxyCCAdmin.Invocar(Thisform.ResCCAdmin,"LeerAdminReg",lnIdEmpresa, lnIdRegion)
+	If !Empty(Thisform.pxyCCAdmin.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyCCAdmin.Err)
+		Thisform.errwarning()
+		Return .F.
+	EndIf
+
+	If Used('CC') and Reccount('CC')>0
+		*-- Obtengo ultima fecha de cierre del BP para el cc de Admisitracion
+
+		Thisform.pxyFhCont.Invocar(Thisform.ResFhCont,"Leer",CC.Idb,16)
+		If !Empty(Thisform.pxyFhCont.Err.Value)
+			Thisform.Err.SetFrom( Thisform.pxyFhCont.Err)
+			Thisform.errwarning()
+			Return .F.
+		EndIf
+
+		If Used('FechaContable') and Reccount('FechaContable')>0
+			Thisform.lblFecha.Caption =	Dtoc(FechaContable.Fecha)
+			Thisform.fecha = FechaContable.Fecha
+		EndIf 
+	EndIf 
+
+
+	*-- Fh de Cierre Facturación
+
+	If  !Empty(lnIdEmpresa) and !Empty(lnIdRegion)
+		Thisform.pxyFhCierre.Invocar(Thisform.ResFhCierre,"BuscarxModReg",2, lnIdEmpresa, lnIdRegion)
+		If !Empty(Thisform.pxyFhCierre.Err.Value)
+			Thisform.Err.SetFrom( Thisform.pxyFhCierre.Err)
+			Thisform.errwarning()
+			Return .F.
+		EndIf
+
+		If Used('UltimoCierre') and Reccount('UltimoCierre')>0
+			Thisform.lblModulo.Caption =	Dtoc(UltimoCierre.Fecha)
+		EndIf 
+	EndIf 
+EndIf 
+ENDPROC
+PROCEDURE armar_cabecera
+*-- Armo el cursor que sera la cabecera del reporte (Para Notas Empresa/ Proveedor)
+
+Local lnCuenta, lnSubCta, lnAsiento, lnOrden
+
+Create Cursor CabRPT (IdOrden Int, IdEmpresa Int, Cuenta char(50), Importe  n(18,2), Asiento n(18,2))
+
+*!*	*-- Uno los importes de los conceptos con la descripcion de la cuenta
+*!*	Select I.CuentaContable, C.Importe From CabVar  C ;
+*!*	 inner Join Imp I on C.IdConcepto = I.IdConcepto  into cursor Aux
+
+*-- Uno Conceptos Variables con sus asientos
+Select C.*, Abs(M.Importe) as ImpAsiento, M.Cuenta, M.Subcta From CabVar C Inner Join Motivos M on Upper(Alltrim(C.CuentaContable)) == Upper(Alltrim(M.Asiento)) where !Empty(Alltrim(C.Cuentacontable)) order by M.Cuenta, M.Subcta into cursor CabVarAsi 
+
+lnCuenta=-1
+lnSubCta=-1
+lnOrden = 3
+*-- Variables
+Select CabVarAsi
+Scan
+	*-- A los datos que se me duplican (al abrir las descripciones) les pongo 0 en importe
+	*-- Esto ocurre porque el transaccional lo contabiliza desglozado y el asiento totalizado 
+	If lnCuenta<>CabVarAsi.Cuenta or lnSubCta<>CabVarAsi.SubCta
+		lnCuenta=CabVarAsi.Cuenta
+		lnSubCta=CabVarAsi.SubCta
+		lnAsiento = CabVarAsi.ImpAsiento
+	Else
+		lnAsiento = 0
+	Endif
+	
+	Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (lnOrden, CabVarAsi.IdEmpresa, Upper(CabVarAsi.CuentaContable), CabVarAsi.Importe, lnAsiento)
+	lnOrden = lnOrden + 1
+EndScan
+
+*=======================================================================================
+Select Importe From Motivos where Cuenta=2012 and Subcta=18 into cursor Aux 
+*-- Borro los que estan en la cabecera
+Delete From Motivos where Cuenta=2012 and Subcta=18
+
+*-- Viene duplicado por las distintas descripciones para el iva
+If Thisform.cboComprobante.Value=4
+	Select Top 1 Importe From Motivos where Cuenta=1431 order by Cuenta into cursor Aux2 
+Else 
+	Select Top 1 Abs(Importe) as Importe From Motivos where Cuenta=1431 order by Cuenta into cursor Aux2 
+EndIf 
+
+*-- Borro los que estan en la cabecera
+Delete From Motivos where Cuenta=1431
+*!*	Insert into Motivos (IdEmpresa, IdRegion, Cuenta, Subcta, Importe, Asiento) Values (Aux2.IdEmpresa, Aux2.IdRegion, Aux2.Cuenta, Aux2.Subcta, Aux2.Importe, 'IVA')
+
+*-- Dejo solo lo que no esta en la cabecera (Prov+IVA+Variables)
+Select * From Motivos M where not exist (Select * from CabVarAsi C Where C.Cuenta == M.Cuenta and C.Subcta == M.Subcta) order by M.Cuenta, M.Subcta into cursor Motivos Readwrite
+
+Select * From Motivos Group by descrip, cuenta, subcta, importe into cursor Motivos Readwrite
+
+*-- Calculo Motivos de Fijos
+Select Sum(Importe) as Imp From Motivos M  into cursor Mot
+
+*--Fijos
+Select Cab
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (1, Cab.IdEmpresa, 'PROVEEDORES',Cab.PROVEEDORES,Abs(Aux.Importe))
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (2, Cab.IdEmpresa, 'IVA',Cab.IVA,Aux2.Importe)
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (lnOrden, Cab.IdEmpresa, 'MOTIVOS',Cab.MOTIVOS,Abs(Mot.Imp))
+
+Select * from CabRPT order by IdOrden into cursor CabRPT 
+*-- El orden es el siguiente:
+*-- Prov
+*-- Iva
+*-- Conceptos variables (Muchos)
+*-- Motivos
+
+*=======================================================================================
+Zap in Cab
+Zap in CabVar
+USE in Aux
+USE in Aux2
+USE in Mot
+
+ENDPROC
+PROCEDURE armar_cab_interco
+*--* Armo el cursor que sera la cabecera del reporte (Para Notas/Facturas Interco)     *--*
+
+Local lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa = thisform._cempreg1.cboEmpresa.Value 
+lnIdRegion  = thisform._cempreg1.cboRegion.Value 
+
+Create Cursor CabRPT (IdEmpresa Int, Cuenta char(50), Importe  n(18,2), Asiento n(18,2))
+
+Select sum(Importe) as Importe 	;
+	From Motivos 				;
+	where (		 				;
+			(					;
+				(Cuenta=1411 and Subcta=14 And DebeHaber='D' ) 	;
+			or  (Cuenta=1211 and Subcta=9  And DebeHaber='D' )	;
+			or  (Cuenta=1377 and Subcta=1  And DebeHaber='D' )	;
+			) 					;
+			) 					;
+	into cursor Aux 
+
+
+Select sum(Importe) as Importe  ;
+	From Motivos 				;
+	where ( 					;
+			(					;
+			   (Cuenta=1411 and Subcta=14 and DebeHaber='H' ) 	;
+			Or (Cuenta=1021 and Subcta=00 And DebeHaber='H' )	;
+			Or (Cuenta=1042 and Subcta=01 And DebeHaber='H' )	;
+			Or (Cuenta=1211 and Subcta=9  And DebeHaber='H' ) 	;
+			or (Cuenta=1377 and Subcta=1  And DebeHaber='H' )	;
+			or (Cuenta=1435 and Subcta=6  And DebeHaber='H' )	;
+			Or (Cuenta=2021 and Subcta=05 And DebeHaber='H' )	;
+			Or (Cuenta=4012 and Subcta=22 And DebeHaber='H' )	;
+			Or (Cuenta=4116 and Subcta=05 And DebeHaber='H' )	;
+			Or (Cuenta=4351 and Subcta=01 And DebeHaber='H' )	;
+			) 					;
+			) 					;
+	into cursor Aux4 
+*--*			Or (Cuenta=2162 and Subcta=01 And DebeHaber='H' )	;
+*--*			Or (Cuenta=2166 and Subcta=06 And DebeHaber='H' )	;
+
+
+If thisform.cboComprobante.Value  = 2 && Facturas
+	
+	Select Importe From Motivos where Cuenta=1421 and Subcta=1  into cursor Aux2 
+	Select Importe From Motivos where Cuenta=2162 and Subcta=1  and DebeHaber='H' and IdEmpresa=lnIdEmpresa and IdRegion=lnIdRegion   into cursor Aux3 
+	Select Importe From Motivos where Cuenta=1431 and Subcta=2  and DebeHaber='D' and IdEmpresa=lnIdEmpresa and IdRegion=lnIdRegion   into cursor Aux5 
+	
+Else && Notas (imputa al reves)
+	Select Importe From Motivos where Cuenta=4351 and Subcta=14 and DebeHaber='D' into cursor Aux2 
+	Select Importe From Motivos where Cuenta=2162 and Subcta=1  and DebeHaber='D' and IdEmpresa=lnIdEmpresa and IdRegion=lnIdRegion   into cursor Aux3 
+	Select Importe From Motivos where Cuenta=1431 and Subcta=2  and DebeHaber='H' and IdEmpresa=lnIdEmpresa and IdRegion=lnIdRegion   into cursor Aux5 
+
+	*-- Trae iva Cred. Fiscal (incorrecto) => Lo borro
+	Delete From	Motivos where Cuenta=1431 and Subcta=2 and DebeHaber='D' 
+	*-- Contra movimiento
+	Update Motivos Set Importe=Motivos.Importe*(-1) where Subcta=501
+EndIf 
+
+*-- Estoy contabilizando el debe y el haber => entonces hay que invertir el signo del haber
+Update Motivos Set Importe=Motivos.Importe*(-1) where IdRegion=0 and DebeHaber='H'
+
+
+*-- Borro cuentas que no van, quedan solo las de comosion
+Delete From	Motivos where Cuenta=4351 and Subcta<>10 and Subcta<>14 and Subcta<>110 and Subcta<>114
+
+Select * From Motivos order by Cuenta, Subcta into cursor Motivos ReadWrite
+
+*--Fijos
+Select Cab
+If  thisform.cboComprobante.Value  = 2 && Facturas
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Facturación a Terceros(Total Fact.)',Cab.DInterco,Aux.Importe)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Facturación a Terceros(CFactSImp + ImpInt + IVA Exento)',Cab.HInterco,Aux4.Importe)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Iva Ventas',Cab.HIvaVentas,Aux3.Importe)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Iva Exento',Cab.DIvaExento,Aux5.Importe)
+Else && Notas (imputa al reves)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Facturación a Terceros(Total Fact.)',Cab.HInterco,Aux.Importe)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Facturación a Terceros(CFactSImp + ImpInt + IVA Exento)',Cab.DInterco,Aux4.Importe)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Iva Ventas',Cab.DIvaExento,Aux5.Importe)
+	Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Iva Exento',Cab.HIvaVentas,Aux3.Importe)
+EndIf 
+
+
+
+Insert Into CabRPT (IdEmpresa, Cuenta , Importe, Asiento) Values (Cab.IdEmpresa, 'Comisión Interco',Cab.HInterArea,Aux2.Importe)
+*=======================================================================================
+Zap in Cab
+Zap in CabVar
+USE in Aux
+USE in Aux2
+USE in Aux3
+USE in Aux4
+USE in Aux5
+
+
+ENDPROC
+PROCEDURE armar_cab_boleto
+*-- Armo el cursor que sera la cabecera del reporte (Para BP)
+Local lnOrden, lnCuenta, lnSubCta, lnAsiento
+
+Create Cursor CabRPT (IdOrden Int, IdEmpresa Int, Cuenta char(50), Importe  n(18,2), Asiento n(18,2))
+
+*!*	*-- Uno los importes de los conceptos con la descripcion de la cuenta
+*!*	Select I.CuentaContable, C.Importe From CabVar  C ;
+*!*	 inner Join Imp I on C.IdConcepto = I.IdConcepto  into cursor Aux
+
+*-- Uno Conceptos Variables con sus asientos
+Select C.*,M.Importe as ImpAsiento, M.Cuenta, M.Subcta From CabVar C Inner Join Motivos M on Upper(Alltrim(C.CuentaContable)) == Upper(Alltrim(M.Asiento))  where !Empty(Alltrim(C.Cuentacontable)) order by M.Cuenta, M.Subcta into cursor CabVarAsi 
+
+lnCuenta=-1
+lnSubCta=-1
+lnOrden = 4
+*-- Variables
+Select CabVarAsi
+Scan
+	*-- A los datos que se me duplican (al abrir las descripciones) les pongo 0 en importe
+	*-- Esto ocurre porque el transaccional lo contabiliza desglozado y el asiento totalizado 
+	If lnCuenta<>CabVarAsi.Cuenta or lnSubCta<>CabVarAsi.SubCta
+		lnCuenta=CabVarAsi.Cuenta
+		lnSubCta=CabVarAsi.SubCta
+		lnAsiento = CabVarAsi.ImpAsiento
+	Else
+		lnAsiento = 0
+	Endif
+	
+	Insert Into CabRPT (IdOrden , IdEmpresa, Cuenta , Importe, Asiento) Values (lnOrden, CabVarAsi.IdEmpresa, Upper(CabVarAsi.CuentaContable), CabVarAsi.Importe, lnAsiento)
+	lnOrden = lnOrden +1
+EndScan
+
+*=======================================================================================
+Select Importe From Motivos where Cuenta=2012 and Subcta=18 into cursor Aux 
+*-- Borro los que estan en la cabecera
+Delete From Motivos where Cuenta=2012 and Subcta=18
+*-- Viene duplicado por las distintas descripciones para el iva
+
+Select Top 1 * From Motivos where Cuenta=1431 order by Cuenta into cursor Aux2 
+*-- Borro los que estan en la cabecera
+Delete From Motivos where Cuenta=1431
+
+
+Select Importe From Motivos where Cuenta=2012 and Subcta=19 into cursor Aux3 
+*-- Borro los que estan en la cabecera
+Delete From Motivos where Cuenta=2012 and Subcta=19
+
+*-- Dejo solo lo que no esta en la cabecera (Prov+IVA+Variables)
+Select * From Motivos M where not exist (Select * from CabVarAsi C Where C.Cuenta == M.Cuenta and C.Subcta == M.Subcta) order by M.Cuenta, M.Subcta into cursor Motivos Readwrite
+
+*-- Calculo Motivos de Fijos
+Select Sum(Importe) as Imp From Motivos M  into cursor Mot
+
+
+*--Fijos
+Select Cab
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (1, Cab.IdEmpresa, 'PROVEEDORES',Cab.PROVEEDORES,Abs(Aux.Importe))
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (3, Cab.IdEmpresa, 'IVA',Cab.IVA,Aux2.Importe)
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (2, Cab.IdEmpresa, 'FAR',Cab.Far,Aux3.Importe)
+Insert Into CabRPT (IdOrden, IdEmpresa, Cuenta , Importe, Asiento) Values (lnOrden, Cab.IdEmpresa, 'AJUSTE',Cab.Ajuste,Abs(Mot.Imp))
+
+Select * from CabRPT order by IdOrden into cursor CabRPT 
+*-- El orden es el siguiente:
+*-- Far
+*-- Iva
+*-- Conceptos variables (Muchos)
+*-- Ajuste
+
+*=======================================================================================
+Zap in Cab
+USE in Aux
+USE in Aux2
+USE in Aux3
+USE in Mot
+
+ENDPROC
+PROCEDURE exportar
+
+
+
+
+
+ENDPROC
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+ 
+Thisform._cempreg1.invocarproxy()
+If !Empty(Thisform.Err.Value)
+	Thisform.ErrWarning( "No pudo armar la información de Empresa - Región ", Thisform.Err)
+	Return .F.
+EndIf
+
+With Thisform.cboComprobante	
+	.RowSourceType 	=	1
+	.BoundColumn 	=	2
+	.AddItem('Boleto de Pago',1,1)
+	.AddListItem('1',1,2)
+	.AddItem('Facturas a Terceros',2,1)
+	.AddListItem('2',2,2)
+	.AddItem('Notas a Terceros',3,1)
+	.AddListItem('3',3,2)
+	.AddItem('NC Empresa',4,1)
+	.AddListItem('4',4,2)
+	.AddItem('ND Empresa',5,1)
+	.AddListItem('5',5,2)
+	.AddItem('NC Proveedor',6,1)
+	.AddListItem('6',6,2)
+	.AddItem('ND Proveedor',7,1)
+	.AddListItem('7',7,2)
+*!*		.AddItem('[Todos]',8,1)
+*!*		.AddListItem('-1',8,2)
+EndWith 
+
+
+Thisform.limpiar(.T.)
+
+ENDPROC
+PROCEDURE limpiar
+Lparameters lcInicio
+
+If !lcInicio
+	With Thisform._cempreg1
+		.cboEmpresa.value= 0
+		.cboRegion.value = 0
+		.cboEmpresa.Enabled = .T.
+		.cboRegion.Enabled = .T.
+	EndWith
+EndIf
+
+Thisform.lblFecha.Caption =	''
+Thisform.antemp = 0
+Thisform.antreg = 0
+
+With Thisform.cntFechas
+	.cntDesde.txtDate.Value= {}
+	.cntHasta.txtDate.Value = {}
+EndWith 
+
+Thisform.cboComprobante.value	=	0
+
+Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+
+
+
+ENDPROC
+PROCEDURE preparardatos
+Local lnIdModulo, lnIdEmpresa, lnIdRegion, ldFechaD, ldFechaH, lnIdtipoComp
+
+Thisform.MousePointer = 11
+Wait Window "Cargando Reporte " Nowait
+
+
+*--------------------------------------------------
+* Parametros del Sp                                
+*--------------------------------------------------
+lnIdEmpresa				=	Thisform._cempreg1.cboEmpresa.Value 
+lnIdRegion				=	Thisform._cempreg1.cboRegion.Value 
+ldFechaD 				=	Thisform.cntFechas.cntDesde.txtDate.Value
+ldFechaH				=	Thisform.cntFechas.cntHasta.txtDate.Value
+
+*-------------------------------------------------------------
+*         Invoco al Proxy del Reporte                         
+*-------------------------------------------------------------
+If thisform.cboComprobante.Value  <> 2 and thisform.cboComprobante.Value <> 3
+	*-- Si alguna de las fechas ingresadas es mayor a la fecha de Cierre
+	*-- no deberia consultar al sp                                      
+	*-- Si no hay fecha de cierre (Null) NO hace la consulta            
+	If IsNull(Thisform.fecha) or (ldFechaD>Thisform.Fecha) or (ldFechaH>Thisform.Fecha)
+		This.Err.SetNew(,SinDatos)
+		GoPresentador.Mensaje("El rango de fechas ingresado es mayor a la fecha de cierre",Mb_Ok+Mb_IconInformation,INFORMA)
+		Thisform.MousePointer = 0
+		Wait Clear
+		Return .F.
+	EndIf 
+EndIf 
+
+DO Case
+	Case Thisform.cboComprobante.Value = 1
+		lcSp = "RPTListarBoleto"
+	Case Thisform.cboComprobante.Value = 2
+		lcSp = "RPTListarInterco"
+		lnIdtipoComp = 5
+	Case Thisform.cboComprobante.Value = 3
+		lcSp = "RPTListarInterco"
+		lnIdtipoComp = 7
+	Case Thisform.cboComprobante.Value = 4
+		lcSp = "RPTListarNotas"
+		lnIdtipoComp = 7
+	Case Thisform.cboComprobante.Value = 5
+		lcSp = "RPTListarNotas"
+		lnIdtipoComp = 8
+	Case Thisform.cboComprobante.Value = 6
+		lcSp = "RPTListarNotas"
+		lnIdtipoComp = 38		
+	Case Thisform.cboComprobante.Value = 7
+		lcSp = "RPTListarNotas"
+		lnIdtipoComp = 39
+EndCase
+
+
+
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+If Thisform.cboComprobante.Value > 3 && Notas
+	    Thisform.pxyDatos.Invocar(Thisform.ResDatos, lcSp, lnIdEmpresa, lnIdRegion, ldFechaD, ldFechaH, lnIdtipoComp)
+Else
+	If Thisform.cboComprobante.Value = 2 or Thisform.cboComprobante.Value = 3 && Interco
+		*--* 20081221  - SE AGREGA EMPRESA + REGION
+		Thisform.pxyDatos.Invocar(Thisform.ResDatos, lcSp, lnIdEmpresa, lnIdRegion, ldFechaD, ldFechaH, lnIdtipoComp)	
+	Else && Boleto
+		Thisform.pxyDatos.Invocar(Thisform.ResDatos, lcSp, lnIdEmpresa, lnIdRegion, ldFechaD, ldFechaH)
+	EndIf 
+EndIf 
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDatos.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+*---------------------------------------------------------
+*Si no trajo datos para el reporte                        
+*---------------------------------------------------------
+If Reccount('CAB') = 0
+	Thisform.MousePointer = 0
+	Wait Clear
+	This.Err.SetNew(,SinDatos)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+Thisform.MousePointer = 0
+Wait Clear
+
+If Used('CabRPT')
+	USE in CabRPT
+EndIf 
+
+If 	Thisform.cboComprobante.Value = 1
+	Thisform.botonerarpt.controlrpt.pathrpt = "Reports\RepAnalisisBP.rpt"
+	Thisform.armar_cab_boleto
+Else
+	If 	Thisform.cboComprobante.Value = 2 or Thisform.cboComprobante.Value = 3
+		Thisform.botonerarpt.controlrpt.pathrpt = "Reports\RepAnalisisInter.rpt"
+		Thisform.armar_cab_interco
+	Else
+		Thisform.botonerarpt.controlrpt.pathrpt = "Reports\RepAnalisis.rpt"
+		Thisform.armar_cabecera
+	EndIf
+EndIf 
+
+
+
+Thisform.ResDatos.AddCursor('CabRPT')
+
+*--Devuelvo el Resource
+Return Thisform.ResDatos
+
+
+
+
+
+
+ENDPROC
+PROCEDURE prepararparametros
+With Thisform.botonerarpt.controlrpt
+	.AgregarParametro ("lcEmpresa",Alltrim(Thisform._cempreg1.cboEmpresa.DisplayValue))
+	.AgregarParametro ("lcRegion",Alltrim(Thisform._cempreg1.cboRegion.DisplayValue))
+	.agregarParametro ("FhDesde",Thisform.cntFechas.cntDesde.txtDate.Value)
+	.agregarParametro ("FhHasta",Thisform.cntFechas.cntHasta.txtDate.Value)
+	.agregarParametro ("TipoComp",Thisform.cboComprobante.DisplayValue)
+EndWith
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+antmod
+antreg
+antemp
+fecha
+*validacion 
+*obtener_fhcierre 
+*armar_cabecera 
+*armar_cab_interco 
+*armar_cab_boleto 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0PL8EE
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Top = 60
+Left = 108
+Width = 276
+Height = 60
+TabIndex = 7
+pccaption = Selección
+usatodas = .F.
+Name = "_cempreg1"
+cboEmpresa.Left = 84
+cboEmpresa.Top = 10
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 84
+cboRegion.Top = 32
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 35
+lblEmpresa.Top = 11
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 43
+lblRegion.Top = 33
+lblRegion.Name = "lblRegion"
+cboCC.Left = 72
+cboCC.Top = 84
+cboCC.Name = "cboCC"
+lblCC.Left = 7
+lblCC.Top = 85
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.antemp # This.Value and !Empty(Thisform._cempreg1.cboRegion.Value)
+	Thisform.antemp = This.Value
+	Thisform.obtener_fhcierre
+EndIf 
+
+Thisform.validacion
+ENDPROC
+PROCEDURE cboRegion.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.antreg # This.Value
+	Thisform.antreg = This.Value
+	Thisform.obtener_fhcierre
+EndIf 
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD0
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Top = 174
+Left = 108
+Width = 276
+Height = 60
+TabIndex = 10
+pccaption = Fecha Imputación Contable
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD1
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntDesde
+[PARENT] frmRepAnalisis.cntFechas
+[START PROPERTIES]
+Top = 9
+Left = 91
+TabIndex = 1
+Name = "cntDesde"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If !Thisform.estacancelando()
+***Bosky***		If This.Value >= GoApp.GetSvrDate('D')
+***Bosky***			gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+***Bosky***			This.Value = GoApp.GetSvrDate('D') - 1
+***Bosky***			Return .F.
+***Bosky***		EndIf
+	If !EMPTY(this.value) and ;
+ 	 !EMPTY(Thisform.cntFechas.cntHasta.txtDate.Value)
+		If this.value > Thisform.cntFechas.cntHasta.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			this.value = {//}
+			Return .F.
+		Else
+			If Thisform.cntFechas.cntHasta.txtDate.Value>Gomonth(this.value,1)
+				GoPresentador.Mensaje("'La diferencia entre fecha no puede ser mayor a 1 Mes'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				this.value = {//}
+				Return .F.
+			EndIf 
+		EndIf
+	EndIf
+	Thisform.Validacion()
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmRepAnalisis.cntFechas
+[START PROPERTIES]
+Caption = "Desde : "
+Left = 50
+Top = 11
+TabIndex = 3
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD3
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntHasta
+[PARENT] frmRepAnalisis.cntFechas
+[START PROPERTIES]
+Top = 33
+Left = 91
+TabIndex = 2
+Name = "cntHasta"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+***Bosky***		If This.Value >= GoApp.GetSvrDate('D')
+***Bosky***			gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+***Bosky***			This.Value = GoApp.GetSvrDate('D') - 1
+***Bosky***			Return .F.
+***Bosky***		EndIf
+	If !Empty(This.Value) and;
+	 !EMPTY(Thisform.cntFechas.cntDesde.txtDate.Value)
+		If This.Value < Thisform.cntFechas.cntDesde.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			This.Value = {//}
+			Return .F.
+	Else
+			If Thisform.cntFechas.cntHasta.txtDate.Value>Gomonth(Thisform.cntFechas.cntDesde.txtDate.Value,1)
+				GoPresentador.Mensaje("'La diferencia entre fecha no puede ser mayor a 1 Mes'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				this.value = {//}
+				Return .F.
+			EndIf 
+		EndIf
+	EndIf 
+	Thisform.Validacion()
+EndIf 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RDA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmRepAnalisis.cntFechas
+[START PROPERTIES]
+Caption = "Hasta : "
+Left = 52
+Top = 35
+TabIndex = 4
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0NMJIA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMax
+[PARENT] frmRepAnalisis.cntFechas
+[START PROPERTIES]
+Caption = "(Max. 1 mes)"
+Left = 204
+Top = 36
+Visible = .T.
+TabIndex = 5
+ForeColor = 0,0,255
+Name = "lblMax"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0VE0Z494T
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhCierre
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Caption = "Fecha de Cierre de BP.:"
+Left = 110
+Top = 131
+TabIndex = 8
+Name = "lblFhCierre"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0VE0Z494U
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFecha
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 224
+Top = 131
+Width = 84
+TabIndex = 9
+Name = "lblFecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Caption = "pxyFhCont"
+Left = 396
+Top = 60
+TabIndex = 5
+ZOrderSet = 9
+claseent = FechaContable
+autoinvocmetodo = 
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0XC0R7U77
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Caption = "pxyFhCierre"
+Left = 396
+Top = 132
+TabIndex = 11
+ZOrderSet = 9
+claseent = UltimoCierre
+claseres = ResUltimoCierreLista
+autoinvocmetodo = 
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0VE0Z1JQ3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Caption = "pxyCCAdmin"
+Left = 397
+Top = 77
+TabIndex = 6
+ZOrderSet = 9
+claseent = CC
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0VE10GW5A
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblComprobante
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Caption = "Tipo de Comprobante:"
+Left = 78
+Top = 25
+TabIndex = 1
+Name = "lblComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0VE10GW5B
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboComprobante
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Height = 17
+Left = 193
+TabIndex = 2
+Top = 24
+Width = 125
+Name = "cboComprobante"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+Thisform.lblFecha.Caption =	''
+Thisform.lblModulo.Caption = ''
+
+
+*--* JJVB 210051215 - Se requiere eliminar restricciones
+*--* para comp. terceros                                
+If this.Value = 200 or this.Value = 300 && Valores inexistentes;
+										&& para anular, restaurar 2 y 3
+										&& en vez de 200 y 300
+	With Thisform._cempreg1
+		.cboEmpresa.value= 0
+		.cboRegion.value = 0
+		.cboEmpresa.Enabled = .F.
+		.cboRegion.Enabled = .F.
+	EndWith
+	Thisform.antemp = 0
+	Thisform.antreg = 0
+Else
+	With Thisform._cempreg1
+		.cboEmpresa.Enabled = .T.
+		.cboRegion.Enabled = .T.
+	EndWith
+	
+	Thisform.obtener_fhcierre
+EndIf 
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0XC0PZGDB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblModulo2
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+Caption = "Fecha de Cierre de Facturación:"
+Left = 110
+Top = 150
+TabIndex = 12
+Name = "lblModulo2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0XC0PZGDL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblModulo
+[PARENT] frmRepAnalisis
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 266
+Top = 147
+Width = 84
+TabIndex = 13
+Name = "lblModulo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.höŸS)4 ..\generalint\libs\strings.hþ ¸zá0	 cierres.h¢S)4[END RESERVED1]
+[EOF]

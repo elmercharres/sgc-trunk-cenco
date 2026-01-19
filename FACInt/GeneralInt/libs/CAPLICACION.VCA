@@ -1,0 +1,851 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0991303IQ
+[CLASS] ccustom
+[CLASSLOC] cnativas.vcx
+[BASECLASS] custom
+[OBJNAME] capp
+[START PROPERTIES]
+Height = 72
+Width = 170
+utilizaaccesos = .F.
+err = .NULL.
+utilizacom = .T.
+comserver = 
+api = .NULL.
+nomapp = 
+logobjfile = 
+pxymgr = .NULL.
+masterid = 
+mastername = 
+caption = 
+colorsobrefondoblanco = 0,0,0
+colorfondotitulo = 0,0,0
+idpais = ARG
+pais = ARGENTINA
+nversion = 3.00.00
+pathbase = 
+usuario = 
+debugpxyreturn = 
+anchobanda = 256
+debugxmlparam = 
+updateformat = UP.ADO
+url = http://intradisco/
+obridge = .NULL.
+configsg_host = 
+clientgroup = 
+sgcclientpath = 
+masterhost = 
+onetproxy = .NULL.
+Name = "capp"
+[END PROPERTIES]
+[START PROTECTED]
+setearfox^
+errormain^
+borratemporarios^
+sacartoolbars^
+atoolbars^
+initlogobj
+initlogcrono
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Init
+Local loVers, lc, loXmlDom, laVec[1,5], loNode, loWScriptNetwork, laVec[1]
+Local lcError
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+This.EsModoPrg = Version(2) # 0
+This.EsPcDesarrollo = File("..\..\PcDesarrollo.Xml")
+This.SetearFox()
+This.PathBase = Addbs(Lower(Sys(5)+Curdir()))
+icono = Juststem(LEFT(This.PathBase,LEN(this.pathbase)-1))+'.ico'
+*{ANULADO JMM 22/04/02} _screen.Visible = .t.
+
+If File(This.PathBase+icono) Then
+	_Screen.Icon = This.PathBase+icono
+Endif
+
+loWScriptNetwork = Createobject("WScript.Network")
+This.Usuario = loWScriptNetwork.UserDomain + '\' + loWScriptNetwork.UserName
+If This.EsPcDesarrollo And Not Directory("Temp")  && crea directorio para output debugging
+	Md Temp
+Endif
+
+loVers = Createobject("MdacVer.Version")
+*GL*	If loVers.String < "2.60.6526.2"
+*GL*		Messagebox("Version incorrecta de ADO: "+loVers.String,48,"Avise a Tecnología")
+*GL*		Return .F.
+*GL*	Endif
+If Int(loVers.Major) <= 2
+	If Int(loVers.Major) < 2
+		Messagebox("Version incorrecta de ADO: "+loVers.String,48,"Avise a Tecnología")
+		Return .F.
+	Else
+		If Int(loVers.Minor) <= 60
+			If Int(loVers.Minor) < 60
+				Messagebox("Version incorrecta de ADO: "+loVers.String,48,"Avise a Tecnología")
+				Return .F.
+			Else
+				If Int(loVers.Build) <= 6526
+					If Int(loVers.Build) < 6526
+						Messagebox("Version incorrecta de ADO: "+loVers.String,48,"Avise a Tecnología")
+						Return .F.
+					Else
+						If Int(loVers.Qfe) < 2
+							Messagebox("Version incorrecta de ADO: "+loVers.String,48,"Avise a Tecnología")
+							Return .F.
+						EndIf
+					EndIf
+				Endif
+			EndIf
+		EndIf
+	EndIf
+EndIf
+
+Set Procedure To (This.PathBase+"Progs\SetLibs")   && anula cualquier procedure anterior
+lc = SetLibs()
+If Not Empty(lc)
+	This.MasterId = Upper(Mline(lc,1))   	&& Id aplicacion Server; ej. "MNL"
+	This.MasterName = Mline(lc,2) 			&& Nombre aplicacion Server; ej. "MNLBiz"
+	This.NomApp = This.MasterId				&& Id aplicacion cliente; ej. "MNL"
+Endif
+This.api = Createobject("wwApi")
+
+* [JMarcenaro/Sgc4] agregado desde acá
+#DEFINE CSIDL_PROGRAM_FILES 0x0026
+lc = GetSpecialFolder(CSIDL_PROGRAM_FILES)
+This.SgcClientPath = lc + "\SgcClient\"
+* hasta acá
+
+*-- lee configuracion de prueba
+loXmlDom = Null
+lc = "ConfigSG_"+Iif(This.EsModoPrg, "Prg", "Exe")+".xml"
+* [JMarcenaro/Sgc4] agregado desde acá
+If ADir(laVec,lc) = 0
+	lc = This.SgcClientPath + "SgcClient.config.xml" && SgcClient config
+EndIf
+* hasta acá
+If Adir(laVec,lc) = 1
+	loXmlDom = CreateObjectXmlDom()
+	loXmlDom.Load( lc)
+	If loXmlDom.parseError.errorCode # 0
+		Messagebox("Configuración incorrecta en "+lc+Chr(13)+loXmlDom.parseError.reason,48,"Error")
+		Return .F.
+	Endif
+
+	If This.EsPcDesarrollo
+		*-- verifica logging de objetos habilitado
+		loNode = loXmlDom.documentElement.selectSingleNode("Debug/LogObj")
+		If Not Isnull(loNode) And loNode.Text = "Y"
+			This.LogObjFile = This.PathBase+"LogObj\AppObj.dbf"
+			This.InitLogObj( This.LogObjFile)
+		Endif
+		*-- verifica logging de tiempos habilitado
+		loNode = loXmlDom.documentElement.selectSingleNode("Debug/LogCrono")
+		If Not Isnull(loNode) And loNode.Text = "Y"
+			This.LogCronoFile = This.PathBase+"LogCrono\AppCrono.dbf"
+			This.InitLogCrono( This.LogCronoFile)
+		Endif
+		*-- verifica compatibilidad anterior del Resource (no usar XMLToCursor)
+		loNode = loXmlDom.documentElement.selectSingleNode("Debug/ResCompat")
+		If Not Isnull(loNode) and not Empty(loNode.Text)  && sólo si está definido en N, lo pone en false
+			This.ResCompat = (loNode.Text # "N")
+		Endif
+		If Not This.ResCompat And Left(Version(),16)="Visual FoxPro 06"
+			Messagebox("No puede optimizarse la conversión de XML en VFP 6.0",64,"Mensaje informativo (no es error)")
+		Endif
+		*-- verifica otros flags de debugging
+		loNode = loXmlDom.documentElement.selectSingleNode("Debug/PxyReturn")
+		This.DebugPxyReturn = Iif(Isnull(loNode),"",loNode.Text)
+		loNode = loXmlDom.documentElement.selectSingleNode("Debug/XmlParam")
+		This.DebugXmlParam = Iif(Isnull(loNode),"",loNode.Text)
+	Endif
+
+	*-- verifica settings de terminal
+	loNode = loXmlDom.documentElement.selectSingleNode("Terminal/AnchoBanda")
+	If Not Isnull(loNode)
+		This.AnchoBanda = Val(loNode.Text)
+	Endif
+	*-- verifica otros settings
+	loNode = loXmlDom.documentElement.selectSingleNode("UpdateFormat")
+	If Not Isnull(loNode)
+		This.UpdateFormat = loNode.Text
+	Endif
+
+	*-- finalmente invoca a método específico de cada app para que
+	*   cargue otros valores propios que le interesen
+	This.LeerConfigParticular( loXmlDom)
+Endif
+
+* preparar traductores
+Public goTradAppInt, goTradGenInt, goTradGenSha
+*!*	goTradAppInt = Createobject("CTradInt", "TradAppInt", Null, "Trad\AppInt")
+*!*	goTradGenInt = Createobject("CTradInt", "TradGenInt", Null, "GeneralInt\Trad\GenInt")
+*!*	goTradGenSha = Createobject("CTradInt", "TradGenSha", Null, "GeneralSha\Trad\GenSha")
+
+
+This.err = Createobject("Err")
+This.NombreFecha = Createobject('NombreFecha')
+*!*	If Not Empty(This.LogObjFile)
+*!*		goTradAppInt.setlogobj( This.LogObjFile, "TradAppInt")
+*!*		goTradGenInt.setlogobj( This.LogObjFile, "TradGenInt")
+*!*		goTradGenSha.setlogobj( This.LogObjFile, "TradGenSha")
+*!*	Endif
+
+*-- Verifico que la aplicacion no este corriendo
+lcRet = This.yaestacorriendo()
+If lcRet = "Bye-Bye" Then
+	Return .F.
+Endif
+
+*-- Carga la propiedad para grabar temporarios
+This.dirtemp = Sys(2023)+'\'
+
+*-- Borro los posibles archivos temporarios
+This.borratemporarios
+
+*-- Inicia manager para invocacion de proxys
+This.pxymgr = Createobject("CPxyMgr")
+With This.pxymgr
+	If Not .prepare( This, loXmlDom)
+		This.err.setfrom( .err)
+		Return   && retorno con error almacenado en This.Err
+	Endif
+Endwith
+
+*-- obtiene número de version
+If This.EsModoPrg Or 0 = Agetfileversion(laVec, Sys(16,0))
+	This.Version = "Versión desconocida"
+Else
+	This.Version = laVec[3]
+Endif
+
+This.SacarToolbars
+This.Caption = _Screen.Caption
+Return .T.
+
+
+ENDPROC
+PROCEDURE borratemporarios
+Local lcOldErr, lcPath
+
+lcOldErr = On('Error')
+lcPath=Addbs(sys(2023))
+On ERROR Wait Clear
+Delete File (lcPath+'*.tmp')
+Delete File (lcPath+'*.cdx')
+On ERROR &lcOldErr.
+
+
+ENDPROC
+PROCEDURE do
+Local lc, llOk
+
+DoEvents   && refresh pantalla antes de iniciar tareas
+
+*--- Crea el Formulario TIPO SPLASH
+_Screen.Visible	= .F.
+Splash = Createobject("FormSplash")
+*--- Setea Propiedades del Splash
+Splash.TitleBar = 0
+Splash.Visible	= .T.
+*!*	Splash.pcnColorSobreFondoBlanco	= _screen.ColorSobreFondoBlanco
+*!*	Splash.pcnColorFondoTitulo		= _screen.ColorFondoTitulo
+Splash.Refrescar()
+Doevents
+
+
+*---- Crea objeto ORGANIZADOR como público
+Public goOrganizador
+goOrganizador = Createobject("COrganizador")
+If Vartype(goOrganizador) =='O' THEN
+	llOk = goOrganizador.Do()
+Endif
+
+*--- Hace desaparecer el Formulario TIPO SPLASH, y aparece la pantalla principal
+Splash.Release()
+
+If Not llOk
+	Return .F.  && salida por error
+Endif
+
+_Screen.Visible	= .T.
+goOrganizador.AjustarControles
+
+*-- Tareas propias antes del menú
+*   (metodo a utilizar en subclases)
+If This.TareasPreMenu()
+	Local Array lsvr(1)
+	Set DataSession To This.PxyMgr.DatasessionId
+	Select Host From configservers Where servertype = 'app' and LOwe(Id) = '(default)' Into Array lsvr
+	If VarType(lsvr(1))=='C' Then
+		If This.espcdesarrollo
+			With _Screen
+				.AddObject('lblAmbiente','label')
+				.lblAmbiente.Left =  _Screen.contenedorizquierdo.Left+_Screen.contenedorizquierdo.Width
+				.lblAmbiente.Visible = .T.
+				.lblAmbiente.BackStyle = 0
+				.lblAmbiente.FontBold = .T.
+				.lblAmbiente.ForeColor=65535
+				.lblAmbiente.FontName = 'Tahoma'
+				.lblAmbiente.FontSize = 12
+				.lblAmbiente.AutoSize = .T.
+				.lblAmbiente.Caption = 'Ud. esta utilizando el server '+Alltrim(lsvr)
+				Set DataSession To _screen.DataSessionId
+			Endwith
+		EndIf
+		_screen.AddProperty('servercom',lsvr)
+	Else
+		Messagebox('No se encontro el servidor de componentes',0+16,'Avise al HelpDesk!')
+		Return .f.
+	EndIf
+Else
+	Return .f.
+EndIf
+
+_Screen.Show
+
+*-- Iniciar el bucle de eventos
+Read Events
+
+ENDPROC
+PROCEDURE errormain
+IF VERSION(2) = 0
+	CLEAR EVENTS
+ELSE
+	do RestaurarEntornoDesarrollo in GeneralInt\Progs\Salir.Prg with .T.
+	CLEAR EVENTS
+ENDIF
+
+
+ENDPROC
+PROCEDURE fechadepuracion_access
+*To do: Modify this routine for the Access method
+If VarType(THIS.fechadepuracion) = 'L'
+	lcRet = goOrganizador.poFormOpciones.pxyDepSistema.invocar(,'ObtenerUltDep',This.masterid)
+	If not Empty(goOrganizador.poFormOpciones.pxyDepSistema.Err.value)  Then
+		goOrganizador.poFormOpciones.errwarning(goOrganizador.poFormOpciones.pxyDepSistema.Err.msg,goOrganizador.poFormOpciones.pxyDepSistema.Err)
+		goOrganizador.poFormOpciones.pxyDepSistema.Err.reset
+		THIS.fechadepuracion = {}
+	Else
+		THIS.fechadepuracion = Ctod(lcRet)
+	Endif
+EndIf
+
+RETURN THIS.fechadepuracion
+
+ENDPROC
+PROCEDURE getexename
+*************************************************************************
+* Obtiene el nombre del EXE, por ej., "mnpint.exe"
+*************************************************************************
+Local lcFileName
+
+lcFileName = This.api.GetEXEFile()
+Return SubStr(lcFileName, Rat("\", lcFileName) + 1)
+
+ENDPROC
+PROCEDURE getnetbridge
+* [JMarcenaro/Sgc4] se agrega este método
+Lparameters loErr
+Local loBridge, lcResult
+
+If isnull(this.oBridge)
+
+	SET PATH TO (This.SgcClientPath + "wwDotNetBridge") additive
+	SET PROCEDURE TO (This.SgcClientPath + "wwDotNetBridge\wwDotNetBridge.exe") additive
+	*** Load library and initialize wwDotnetBridge
+	do ("wwDotNetBridge.exe")
+
+	loBridge = loErr.Eval('CreateObject("wwDotNetBridge","V4")')
+	If loErr.Value # 0
+		loErr.SetNew(, "Error al instanciar wwDotNetBridge";
+			+ Chr(13) + loErr.Msg)
+		Return .null.
+	EndIf
+
+	** Load SgcClient assembly from disk
+	loBridge.LoadAssembly(This.SgcClientPath + "SgcClient.dll")
+	If loBridge.lError
+		loErr.SetNew(, "Error al cargar SgcClient.dll";
+			+ Chr(13) + loBridge.cErrorMsg)
+		Return .null.
+	EndIf
+	
+	** Call Prepare method
+	lcResult = loBridge.InvokeStaticMethod("Corp.Cencosud.Supermercados.Sgc4.SgcClient.Client", "Iniciar", this.ConfigSG_Host, this.ClientGroup)
+	If loBridge.lError
+		loErr.SetNew(, "Error al invocar SgcClient.Config.Prepare()";
+			+ Chr(13) + "Host: " + this.ConfigSG_Host;
+			+ Chr(13) + loBridge.cErrorMsg)
+		Return .null.
+	EndIf
+	*-- error retornado en lcResult (XML)
+	if Asc(lcResult) = 255    && chr(255) indica que viene error a continuacion
+		With CreateObject("CGenXml")
+			.XmlToObject(Substr(lcResult,2), loErr)
+			If .lError
+				loErr.SetNew( , "Error al recuperar XMLErr: "+.cErrorMsg+chr(13)+chr(10)+Substr(lcResult,2))
+			EndIf
+		EndWith
+		Return .null.
+	EndIf
+	this.oBridge = loBridge
+	this.oNetProxy = loBridge.CreateInstance("Corp.Cencosud.Supermercados.Sgc4.SgcClient.Proxy")
+EndIf
+
+Return this.oBridge
+
+ENDPROC
+PROCEDURE getsvrdate
+Lparameters tcFormato
+Local lcAlias, loRes, lcRet
+
+If Empty(tcFormato)
+	goPresentador.Mensaje('Falta el parametro de formato de fecha -getsvrdate-', MB_Ok + MB_IconInformation, Informa)
+	Return Null
+EndIf
+
+lcAlias = Alias()
+
+loRes = CreateObject("CRes")
+loRes.ReqFormats = "TS.ATT"
+loRes.SetTableDef(0, , , "FechaHora", "Fecha C(20)")
+
+goOrganizador.poFormOpciones.pxyWebSvrDate.Invocar(loRes, 'SgcGetSvrDate/SgcGetSvrDate.asp')
+If goOrganizador.poFormOpciones.pxyWebSvrDate.Err.Value = 0
+	Go Top In FechaHora
+	lcRet = FechaHora.Fecha
+	USE In FechaHora
+	If Not Empty(lcAlias)
+		Select(lcAlias)
+	EndIf
+Else
+	lcRet = goOrganizador.poFormOpciones.pxySvrDate.Invocar( , 'GetSvrDate')
+	If goOrganizador.poFormOpciones.pxySvrDate.Err.Value <> 0
+		goOrganizador.poFormOpciones.ErrWarning(goOrganizador.poFormOpciones.pxySvrDate.Err.Msg, goOrganizador.poFormOpciones.pxySvrDate.Err)
+		goOrganizador.poFormOpciones.pxysvrdate.Err.Reset
+		loRes.Reset()
+		loRes = Null
+		Return Null
+	EndIf
+EndIf
+loRes.Reset()
+loRes = Null
+
+Do Case
+	Case Upper(tcFormato) == 'D'
+		Return Ttod(Evaluate('{^'+lcRet+'}'))
+	Case Upper(tcFormato) == 'T'
+		Return Evaluate('{^'+lcRet+'}')
+	Case Upper(tcFormato) == 'C'
+		Return Dtos(Evaluate('{^'+lcRet+'}'))
+	Otherwise
+		goPresentador.Mensaje('El formato desconocido del parametro de formato de fecha -getsvrdate-', MB_Ok+MB_IconInformation, Informa)
+		Return Null
+EndCase
+
+
+
+*GL*	Lparameters tcFormato
+*GL*	Local lcRet
+
+*GL*	loRes = CreateObject("CRes")
+*GL*	loRes.ReqFormats = "TS.ATT"
+*GL*	loRes.SetTableDef(0, , , "FechaHora", "Fecha C(20)")
+
+*GL*	goOrganizador.poFormOpciones.pxyWebSvrDate.Invocar(loRes, 'SgcGetSvrDate/SgcGetSvrDate.asp')
+*GL*	If goOrganizador.poFormOpciones.pxyWebSvrDate.Err.value = 0  Then
+*GL*		Go Top In FechaHora
+*GL*		lcRet = FechaHora.Fecha
+*GL*		If Not Empty(tcFormato) Then
+*GL*			Do Case
+*GL*				Case Upper(tcFormato) == 'D'
+*GL*					Return Ttod(Evaluate('{^'+lcRet+'}'))
+*GL*				Case Upper(tcFormato) == 'T'
+*GL*					Return Evaluate('{^'+lcRet+'}')
+*GL*				Case Upper(tcFormato) == 'C'
+*GL*					Return Dtos(Evaluate('{^'+lcRet+'}'))
+*GL*				Otherwise
+*GL*					goPresentador.Mensaje('El formato desconocido del parametro de formato de fecha -getsvrdate-', MB_Ok+MB_IconInformation, Informa)
+*GL*					Return Null
+*GL*				Endcase
+*GL*		Else
+*GL*			goPresentador.Mensaje('Falta el parametro de formato de fecha -getsvrdate-', MB_Ok+MB_IconInformation, Informa)
+*GL*			Return Null
+*GL*		Endif
+*GL*	Else
+*GL*		lcRet = goOrganizador.poFormOpciones.pxysvrdate.invocar(,'getsvrdate')
+*GL*		If goOrganizador.poFormOpciones.pxysvrdate.Err.value = 0  Then
+*GL*			If Not Empty(tcFormato) Then
+*GL*				Do Case
+*GL*					Case Upper(tcFormato) == 'D'
+*GL*						Return Ttod(Evaluate('{^'+lcRet+'}'))
+*GL*					Case Upper(tcFormato) == 'T'
+*GL*						Return Evaluate('{^'+lcRet+'}')
+*GL*					Case Upper(tcFormato) == 'C'
+*GL*						Return Dtos(Evaluate('{^'+lcRet+'}'))
+*GL*					Otherwise
+*GL*						goPresentador.Mensaje('El formato desconocido del parametro de formato de fecha -getsvrdate-', MB_Ok+MB_IconInformation, Informa)
+*GL*						Return Null
+*GL*					Endcase
+*GL*			Else
+*GL*				goPresentador.Mensaje('Falta el parametro de formato de fecha -getsvrdate-', MB_Ok+MB_IconInformation, Informa)
+*GL*				Return Null
+*GL*			Endif
+*GL*		Else
+*GL*			goOrganizador.poFormOpciones.errwarning(goOrganizador.poFormOpciones.pxysvrdate.Err.msg,goOrganizador.poFormOpciones.pxysvrdate.Err)
+*GL*			goOrganizador.poFormOpciones.pxysvrdate.Err.reset
+*GL*			Return Null
+*GL*		Endif
+*GL*	Endif
+
+
+
+ENDPROC
+PROCEDURE iniciarcrono
+Lparameters lcProceso, lcIdent
+* Inicia un registro de tiempo, crea y retorna objeto con la info
+* lcProceso - ej. "Pxy.Invocar"
+* lcIdent - ej. "Cliente.LeerCompleto"
+
+Local loCrono
+If Empty(This.LogCronoFile)  && Logging de cronometro deshabilitado
+	Return Null
+EndIf
+loCrono = CreateObject("CCrono", This, This.LogCronoFile, lcProceso, lcIdent)
+loCrono.Iniciar()
+Return loCrono
+ENDPROC
+PROCEDURE initlogcrono
+* Inicia (una sola vez en cada ejecucion) el logging de cronometros
+*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Lparameters lcLogCronoFile
+
+Local lc
+
+lc = JustPath(lcLogCronoFile)
+If not Directory(lc)
+	Md (lc)
+EndIf
+Delete File (lcLogCronoFile)
+Delete File (ForceExt(lcLogCronoFile,"cdx"))
+
+
+ENDPROC
+PROCEDURE initlogobj
+* Inicia (una sola vez en cada ejecucion) el logging de objetos
+*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Lparameters lcLogObjFile
+
+Local lc
+
+lc = JustPath(lcLogObjFile)
+If not Directory(lc)
+	Md (lc)
+EndIf
+Delete File (lcLogObjFile)
+Delete File (ForceExt(lcLogObjFile,"cdx"))
+This.SetLogObj( lcLogObjFile)
+
+ENDPROC
+PROCEDURE leerconfigparticular
+*
+*	Método HOOK para interceptar en las subclases de CAPP
+*
+*   Recibe el parámetro loXmlDom con la configuracion cargada (archivo ConfigSg_???.xml)
+*   Puede extraer de ahi lo que necesita, y asignarlo a propiedades que se agreguen
+*   en la misma subclase.
+*   Por ejemplo:
+*
+*	loNode = loXmlDom.documentElement.selectSingleNode("ImpresoraEtiquetas")
+*	If Not Isnull(loNode)
+*		This.ImpresoraEtiquetas = loNode.Text
+*	Endif
+Lparameters loXmlDom as MSXML2.DOMDocument30
+
+ENDPROC
+PROCEDURE prepararsesion
+Lparameters lnDataSessionId
+
+*-- los cambios van a realizarse sobre la sesion indicada
+*   (no sobre la sesion del objeto goApp)
+If not Empty(lnDataSessionId)
+	Set DATASESSION TO lnDataSessionId
+EndIf
+
+*-- realiza los sets
+DO _Cbase_PrepSession in GeneralSha\Libs\Cbase with Empty(lnDataSessionId)
+
+*-- vuelve el objeto goApp a su sesion (global)
+If not Empty(lnDataSessionId)
+	Set DATASESSION TO 1
+EndIf
+
+
+ENDPROC
+PROCEDURE registrarcrono
+Lparameters loCrono, lcPaso
+* Registro de un paso intermedio en un cronómetro
+
+If not IsNull(loCrono)
+	loCrono.Registrar( lcPaso)
+EndIf
+
+
+ENDPROC
+PROCEDURE releasemembers
+If Vartype(This.PxyMgr) = 'O'
+	This.PxyMgr.Release
+EndIf
+If type('goTradAppInt') = 'O'
+	goTradAppInt.Release
+EndIf
+Release goTradAppInt
+If type('goTradGenInt') = 'O'
+	goTradGenInt.Release
+EndIf
+Release goTradGenInt
+If type('goTradGenSha') = 'O'
+	goTradGenSha.Release
+EndIf
+Release goTradGenSha
+
+ENDPROC
+PROCEDURE sacartoolbars
+*-- Nombres de barra de herramientas de Visual FoxPro en castellano
+#Define TB_FORMDESIGNER_E      "Generador de formularios"
+#Define TB_STANDARD_E          "Estándar"
+#Define TB_LAYOUT_E            "Distribución"
+#Define TB_QUERY_E             "Generador de consultas"
+#Define TB_VIEWDESIGNER_E      "Generador de vistas"
+#Define TB_COLORPALETTE_E      "Paleta de colores"
+#Define TB_FORMCONTROLS_E      "Controles de formularios"
+#Define TB_DATADESIGNER_E      "Generador de bases de datos"
+#Define TB_REPODESIGNER_E      "Generador de informes"
+#Define TB_REPOCONTROLS_E      "Controles de informes"
+#Define TB_PRINTPREVIEW_E      "Presentaci¢n preliminar"
+
+*-- Nombres de barra de herramientas de Visual FoxPro en ingles
+#Define TB_FORMDESIGNER_I      "FORMDESIGNER"
+#Define TB_STANDARD_I          "STANDARD"
+#Define TB_LAYOUT_I            "LAYOUT"
+#Define TB_QUERY_I             "QUERY"
+#Define TB_VIEWDESIGNER_I      "VIEWDESIGNER"
+#Define TB_COLORPALETTE_I      "COLORPALETTE"
+#Define TB_FORMCONTROLS_I      "FORMCONTROLS"
+#Define TB_DATADESIGNER_I      "DATADESIGNER"
+#Define TB_REPODESIGNER_I      "REPODESIGNER"
+#Define TB_REPOCONTROLS_I      "REPOCONTROLS"
+#Define TB_PRINTPREVIEW_I      "PRINTPREVIEW"
+
+*-- Libera todas las barras de herramientas de Visual FoxPro
+Local i, lnMax, lnCant
+Local laToolbars[22]
+laToolbars[1] = TB_FORMDESIGNER_E
+laToolbars[2] = TB_STANDARD_E
+laToolbars[3] = TB_LAYOUT_E
+laToolbars[4] = TB_QUERY_E
+laToolbars[5] = TB_VIEWDESIGNER_E
+laToolbars[6] = TB_COLORPALETTE_E
+laToolbars[7] = TB_FORMCONTROLS_E
+laToolbars[8] = TB_DATADESIGNER_E
+laToolbars[9] = TB_REPODESIGNER_E
+laToolbars[10] = TB_REPOCONTROLS_E
+laToolbars[11] = TB_PRINTPREVIEW_E
+laToolbars[12] = TB_FORMDESIGNER_I
+laToolbars[13] = TB_STANDARD_I
+laToolbars[14] = TB_LAYOUT_I
+laToolbars[15] = TB_QUERY_I
+laToolbars[16] = TB_VIEWDESIGNER_I
+laToolbars[17] = TB_COLORPALETTE_I
+laToolbars[18] = TB_FORMCONTROLS_I
+laToolbars[19] = TB_DATADESIGNER_I
+laToolbars[20] = TB_REPODESIGNER_I
+laToolbars[21] = TB_REPOCONTROLS_I
+laToolbars[22] = TB_PRINTPREVIEW_I
+lnMax = Alen(laToolbars,1)+1
+
+*-- dimensiona el array (la primera vez)
+If not PemStatus(_Screen, "aToolbars", 5)
+	_Screen.AddProperty("aToolbars["+Transform(lnMax)+"]")
+EndIf
+
+*-- oculta toolbars visibles y las agrega al vector
+lnCant = 0
+For i = 1 To Alen(laToolbars)
+	If WVISIBLE(laToolbars[i])
+		lnCant = lnCant+1
+		_Screen.aToolbars[lnCant] = laToolbars[i]
+		Hide Window (laToolbars[i])
+	Endif
+Endfor
+_Screen.aToolbars[lnCant+1] = Null
+
+ENDPROC
+PROCEDURE setearfox
+* Asigna (en esta funcion) los sets GLOBALES para la aplicacion Fox
+* e invoca a PrepararSesion para los sets necesarios en CADA sesion de datos privada
+
+*-- Manejo de la salida
+On Shutdown Do GeneralINT\PROGS\Salir
+
+If This.EsModoPrg
+	DO set_ide IN generalint\progs\IDE.prg
+ELSE
+	*-- Manejo de errores
+	On Error Do GeneralINT\PROGS\ERRORES
+Endif
+
+*-- Sets globales
+Insmode(.T.)
+If File('help\'+alltrim(This.nomapp)+'.chm') then
+	Set Help To 'help\'+alltrim(This.nomapp)+'.chm')
+Endif
+
+*-- Sets de cada sesion de datos: invoca para sesion global
+This.PrepararSesion()
+ENDPROC
+PROCEDURE terminarcrono
+Lparameters loCrono
+* Fin de registro normal de un cronometro
+
+If not IsNull(loCrono)
+	loCrono.Terminar
+	loCrono.Release
+EndIf
+
+
+ENDPROC
+PROCEDURE yaestacorriendo
+Local objWMIService, colProcessList, objProcess, lcRunningExeName, lcApp, strNameOfUser, strUserDomain
+Local lcOldErr, lcRet
+
+lcRet = ""
+If Not This.EsModoPrg
+	lcOldErr = On("Error")
+	On Error Wait Clear
+
+	objWMIService = Getobject("winmgmts:{impersonationLevel=impersonate}!\\.\root\cimv2")
+	colProcessList = objWMIService.ExecQuery ("Select * from Win32_Process")
+
+	lcRunningExeName = Lower(This.GetExeName())
+
+	For Each objProcess In colProcessList
+		If  objProcess.Properties_.Item("ProcessId").Value <> Application.ProcessID
+			strNameOfUser = ""
+			strUserDomain = ""
+			objProcess.GetOwner(@strNameOfUser, @strUserDomain)
+			If Upper(Alltrim(lcRunningExeName)) == Upper(Alltrim(objProcess.Name)) And Upper(Alltrim(strUserDomain) + "\" + Alltrim(strNameOfUser)) == Upper(Alltrim(This.Usuario))
+				On Error &lcOldErr
+				lcApp = _Screen.Caption
+				_Screen.Caption = ''
+				This.Api.OpenProcess(objProcess.Properties_.Item("ProcessId").Value)
+				This.Api.MostrarMax(lcApp)
+				lcRet = "Bye-Bye"
+				Exit
+			EndIf
+		EndIf
+	EndFor
+	On Error &lcOldErr
+
+	objProcess = Null
+	colProcessList = Null
+	objWMIService = Null
+EndIf
+
+Return lcRet
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+utilizaaccesos
+err Info de error al procesar uno de sus metodos
+utilizacom Asignada al invocar maintest; instancia objetos via Fox 
+comserver Nombre del COM principal donde obtener los objetos de negocios
+esmodoprg .T. si está ejecutando Prg desde el entorno VFP
+nombrefecha
+api Objeto para acceso a funciones de API
+dirtemp Directorio temporal.
+nomapp Sigla de la aplicacion (3 letras); ej "MNL"
+logobjfile Path del archivo para log objetos
+pxymgr Ref. a objeto proxy manager
+masterid Id de la app principal asignada en Xxxx_proj.xml (ej. MNL)
+mastername Name de la app principal asignada en Xxxx_proj.xml (ej. MNLBiz)
+caption Specifies the text displayed in an object's caption.
+colorsobrefondoblanco
+colorfondotitulo
+idpais
+pais
+nversion
+pathbase Directorio base de la aplicacion, con '\' final
+espcdesarrollo .t. si corre en Pc de desarrollo (modo prg o exe)
+usuario domain\name del usuario en Windows
+debugpxyreturn En .t. da opción de revisar o suspender antes de load en el retorno de un Pxy
+rescompat Compatibilidad con conversion anterior del resource (no usar XMLToCursor)
+version Versión actual, obtenida del EXE
+anchobanda Si es # 0, indica ancho de banda reducido (ancho teorico en Kbps, ej. 256)
+debugxmlparam En .t. da opción de grabar a disco el XML a enviar como 1er. param. de invocacion
+updateformat 'UP.ADO' (anterior) o 'UP.AD2' (nuevo formato)
+logservices En .T. activa log de llamadas a servicios.
+url Hace referencia a la Pagina de la Intranet de la Compania en cada pais...
+fechadepuracion
+logcronofile
+masterisnet En .T. indica invocar a servicio .NET para el biz de esta app
+obridge Referencia al objeto wwDotNetBridge (Sgc4)
+configsg_host Server que expone el servicio  .NET/ componente COM para ConfigSG
+clientgroup Grupo de clientes para traer config en el servicio .NET
+sgcclientpath Ruta a la carpeta de instalación del SgcClient (Sgc4)
+masterhost Host en el cual invocar la aplicacion master (si no usa el default)
+onetproxy
+*setearfox 
+*errormain 
+*yaestacorriendo 
+*borratemporarios 
+*do 
+*sacartoolbars 
+^atoolbars[1,1] 
+*volverafox Solo para desarrollo restaura el entorno de desarrollo
+*prepararsesion Asigna todos los sets de cada sesion de datos.
+*tareaspremenu Selecciones o preguntas antes del menu; HOOK para subclases
+*initlogobj Inicia (una sola vez en cada ejecucion) el logging de objetos
+*iniciarcrono Inicia un cronometrador de tiempos
+*registrarcrono Marca paso intermedio en un cronometrador de tiempos
+*terminarcrono Finaliza un cronometrador de tiempos
+*initlogcrono -de uso interno-
+*getsvrdate 
+*getexename 
+*leerconfigparticular *HOOK* Permite extraer del archivo configsg_???.xml los parámetros propios que se necesiten
+*getfhdepuracion 
+*fechadepuracion_access 
+*getnetbridge Método que instancia el runtime .NET y el componente SgcClient - [JMarcenaro/Sgc4]
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+genint.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] capp
+[START RESERVED1]
+  genint.hÆGÝs8L	 strings.hÎHÝs8L[END RESERVED1]
+[EOF]

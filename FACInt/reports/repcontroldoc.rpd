@@ -1,0 +1,93 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<FacturaNota>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='iddoc' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocomp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocompdet' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cc' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrosecuencia' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipodoc' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nlegal' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='proveedor' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fechageneracion' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iva' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ivaex' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impint' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cfactsimp' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='otros' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='comision' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='percepcioniva' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='total' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='flag' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row iddoc='20' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000020' tipodoc='0' nlegal='020' proveedor='278P.r. argentina s.a.' fechageneracion='2002-06-08' iva='0.0000' ivaex='0.0000' impint='0.0000' cfactsimp='3.2258' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='17' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000017' tipodoc='0' nlegal='017' proveedor='108Juan Pablo' fechageneracion='2002-06-06' iva='0.0000' ivaex='0.0000' impint='1.6129' cfactsimp='0.0000' otros='50.0000' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='16' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000016' tipodoc='0' nlegal='016' proveedor='108Juan Pablo' fechageneracion='2002-06-06' iva='0.0000' ivaex='0.0000' impint='1.6129' cfactsimp='0.0000' otros='11.2300' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='302' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000302' tipodoc='0' nlegal='800352' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-22' iva='1.3500' ivaex='0.0000' impint='0.0000' cfactsimp='6.4500' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='7.8000' flag='N' />
+<z:row iddoc='13' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000013' tipodoc='0' nlegal='800318' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='306' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000306' tipodoc='0' nlegal='800322' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-25' iva='313.0600' ivaex='0.0000' impint='11.5700' cfactsimp='1490.7400' otros='29.8200' comision='15.2200' percepcioniva='15.2200' total='1845.1900' flag='N' />
+<z:row iddoc='21' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000021' tipodoc='0' nlegal='021' proveedor='278P.r. argentina s.a.' fechageneracion='2002-06-08' iva='0.0000' ivaex='0.0000' impint='0.0000' cfactsimp='0.0323' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='0.0323' flag='N' />
+<z:row iddoc='28' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000028' tipodoc='0' nlegal='028' proveedor='858Cellier aguas y bebidas s.a.' fechageneracion='2002-06-12' iva='0.0000' ivaex='0.0000' impint='0.0000' cfactsimp='0.3226' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='0.3226' flag='N' />
+<z:row iddoc='27' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000027' tipodoc='0' nlegal='027' proveedor='278P.r. argentina s.a.' fechageneracion='2002-06-12' iva='0.0000' ivaex='0.0000' impint='0.0000' cfactsimp='3.9032' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='3.9032' flag='N' />
+<z:row iddoc='36' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000036' tipodoc='0' nlegal='036' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-21' iva='1.6935' ivaex='0.0000' impint='0.0000' cfactsimp='8.0645' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='9.7581' flag='N' />
+<z:row iddoc='14' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000014' tipodoc='0' nlegal='800319' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='16' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000016' tipodoc='0' nlegal='016' proveedor='108Juan Pablo' fechageneracion='2002-06-06' iva='0.0000' ivaex='0.0000' impint='1.6129' cfactsimp='0.0000' otros='15.2200' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='30' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000030' tipodoc='0' nlegal='030' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-18' iva='0.6774' ivaex='0.0000' impint='0.0000' cfactsimp='3.2258' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='3.9032' flag='N' />
+<z:row iddoc='33' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000033' tipodoc='0' nlegal='033' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-18' iva='3.3871' ivaex='0.0000' impint='0.0000' cfactsimp='16.1290' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='19.5161' flag='N' />
+<z:row iddoc='309' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000309' tipodoc='0' nlegal='800325' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-25' iva='313.0600' ivaex='0.0000' impint='11.5700' cfactsimp='1490.7400' otros='29.8200' comision='15.2200' percepcioniva='15.2200' total='1845.1900' flag='N' />
+<z:row iddoc='19' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000019' tipodoc='0' nlegal='019' proveedor='108Juan Pablo' fechageneracion='2002-06-07' iva='0.6774' ivaex='0.0000' impint='0.0000' cfactsimp='3.2258' otros='89.0000' comision='15.2200' percepcioniva='15.2200' total='6.7742' flag='N' />
+<z:row iddoc='304' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000304' tipodoc='0' nlegal='800354' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-22' iva='42.0000' ivaex='0.0000' impint='0.0000' cfactsimp='200.0000' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='242.0000' flag='N' />
+<z:row iddoc='24' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000024' tipodoc='0' nlegal='024' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-11' iva='0.6774' ivaex='0.0000' impint='0.2903' cfactsimp='3.2258' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='4.1935' flag='N' />
+<z:row iddoc='2' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000002' tipodoc='0' nlegal='80037' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='16' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000016' tipodoc='0' nlegal='016' proveedor='108Juan Pablo' fechageneracion='2002-06-06' iva='0.0000' ivaex='0.0000' impint='1.6129' cfactsimp='0.0000' otros='4.2000' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='8' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000008' tipodoc='0' nlegal='800313' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='16' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000016' tipodoc='0' nlegal='016' proveedor='108Juan Pablo' fechageneracion='2002-06-06' iva='0.0000' ivaex='0.0000' impint='1.6129' cfactsimp='0.0000' otros='50.0000' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='22' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000022' tipodoc='0' nlegal='022' proveedor='278P.r. argentina s.a.' fechageneracion='2002-06-10' iva='0.0000' ivaex='0.0000' impint='0.0000' cfactsimp='0.3226' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='0.3226' flag='N' />
+<z:row iddoc='312' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000312' tipodoc='0' nlegal='80001' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-25' iva='45.0800' ivaex='0.0000' impint='0.0000' cfactsimp='214.7000' otros='4.3000' comision='15.2200' percepcioniva='15.2200' total='264.0800' flag='N' />
+<z:row iddoc='18' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000018' tipodoc='0' nlegal='018' proveedor='108Juan Pablo' fechageneracion='2002-06-07' iva='1.6129' ivaex='0.0000' impint='0.0000' cfactsimp='0.0000' otros='50.0000' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='303' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000303' tipodoc='0' nlegal='800353' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-22' iva='42.0000' ivaex='0.0000' impint='0.0000' cfactsimp='200.0000' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='242.0000' flag='N' />
+<z:row iddoc='301' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000301' tipodoc='0' nlegal='800321' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-22' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='23' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000023' tipodoc='0' nlegal='023' proveedor='278P.r. argentina s.a.' fechageneracion='2002-06-10' iva='0.6452' ivaex='0.0000' impint='0.9677' cfactsimp='1.6129' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='3.2258' flag='N' />
+<z:row iddoc='4' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000004' tipodoc='0' nlegal='80039' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='7' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000007' tipodoc='0' nlegal='800312' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='6' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000006' tipodoc='0' nlegal='800311' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+<z:row iddoc='319' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000319' tipodoc='0' nlegal='80001' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-25' iva='21.0000' ivaex='0.0000' impint='0.0000' cfactsimp='100.0000' otros='2.0000' comision='15.2200' percepcioniva='15.2200' total='124.0000' flag='N' />
+<z:row iddoc='31' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000031' tipodoc='0' nlegal='031' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-18' iva='0.6774' ivaex='0.0000' impint='0.0000' cfactsimp='3.2258' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='3.9032' flag='N' />
+<z:row iddoc='319' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000319' tipodoc='0' nlegal='80001' proveedor='1071Ramon chozas formularios s.a.' fechageneracion='2002-06-25' iva='21.0000' ivaex='0.0000' impint='0.0000' cfactsimp='100.0000' otros='1.0000' comision='15.2200' percepcioniva='15.2200' total='124.0000' flag='N' />
+<z:row iddoc='29' idtipocomp='7' idb='4001' idtipocompdet='146' cc='4001Factu Local 1' nrosecuencia='07-4001-00000029' tipodoc='0' nlegal='029' proveedor='278P.r. argentina s.a.' fechageneracion='2002-06-12' iva='0.0000' ivaex='0.0000' impint='0.0000' cfactsimp='7.8065' otros='0.0000' comision='15.2200' percepcioniva='15.2200' total='7.8065' flag='N' />
+<z:row iddoc='12' idtipocomp='8' idb='4001' idtipocompdet='149' cc='4001Factu Local 1' nrosecuencia='08-4001-00000012' tipodoc='0' nlegal='800317' proveedor='1089Industrias grafex san luis s.a.' fechageneracion='2002-06-21' iva='98.7000' ivaex='0.0000' impint='0.0000' cfactsimp='470.0000' otros='10.0000' comision='15.2200' percepcioniva='15.2200' total='578.1000' flag='N' />
+</rs:data>
+</xml>
+</FacturaNota>
+</Tables>
+</Root>

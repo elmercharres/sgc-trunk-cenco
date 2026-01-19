@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Root>
+    <DocInfo>
+    	<Version>1.0</Version>
+    </DocInfo>
+
+    <RunAt Label='PC Desarrollo'>
+    	<RequiredFile RelPath='..\..\PcDesarrollo.Xml' />
+    </RunAt>
+
+   <AppConfig>
+
+        <Identity Prompt='N' AllowInteractiveUser='Y'>
+    	    <User />
+    	    <Password />
+        </Identity>
+
+		<Export Type='Proxy' RelPath='..\Exportables\'/>
+
+        <LibApp Name='TDispatchers' ModNameContains='Biz.Dll' ReplaceWith="Lib.Dll"  AppType='L' />
+
+        <DllConfig>
+            <Component Name='(default)' Transaction='Supported' />
+            <Component Name='TDispatcher' Transaction='Required' />
+	</DllConfig>
+
+    </AppConfig>
+
+    <Command Type='Install'>
+        <ModList Single='Y'>
+            <Mod Name='.' Type='App'><Dll RelPath='[Mod].Dll'/></Mod>
+        </ModList>
+    </Command>
+</Root>

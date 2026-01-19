@@ -1,0 +1,736 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE0ZKMCX
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE0ZKMCY
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] cFechaHasta
+[START PROPERTIES]
+DataSession = 1
+Top = 19
+Left = 37
+Height = 533
+Width = 589
+DoCreate = .T.
+BackColor = 255,255,255
+acciondefault = NO TIENE
+accion = NO TIENE
+accionpost = NO TIENE
+alias = Diferencia
+Name = "cFechaHasta"
+grdSelec.ColumnCount = 4
+grdSelec.Column1.Width = 128
+grdSelec.Column1.BackColor = 255,255,255
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.Width = 88
+grdSelec.Column2.BackColor = 255,255,255
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.Width = 112
+grdSelec.Column3.BackColor = 255,255,255
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.Width = 106
+grdSelec.Column4.BackColor = 255,255,255
+grdSelec.Column4.Name = "Column4"
+grdSelec.Height = 312
+grdSelec.Left = 24
+grdSelec.Panel = 1
+grdSelec.Top = 148
+grdSelec.Width = 456
+grdSelec.BackColor = 255,255,255
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 492
+Proxyloader1.Top = 73
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 432
+cmdCerrar.Left = 492
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 60
+cntBot.Left = 600
+cntBot.Visible = .F.
+cntBot.Name = "cntBot"
+proxyloader.Left = 492
+proxyloader.Top = 49
+proxyloader.claseres = ResDiferenciaDep
+proxyloader.claseent = CtrlDepuracion
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 109
+cmdTraer.Left = 492
+cmdTraer.Enabled = .F.
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+LPARAMETERS tcAccion
+
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+ThisForm.Llenarcombo
+
+ENDPROC
+PROCEDURE actualizargrilla
+*-------------------------------------------------------------------
+* Actualizar la grilla de datos
+*-------------------------------------------------------------------
+
+With Thisform.grdSelec
+	.Bind( Thisform.Alias )
+	.Refresh
+	.AfterRowColChange
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+
+ThisForm.LimpiarDatos
+
+IF ! DODEFAULT()
+	RETURN .F.
+ENDIF
+
+
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	If Not Isnull( lcAlias )
+		.RecordSourceType		= 1
+		.RecordSource			= lcAlias
+		.ReadOnly				= .T.
+		.column1.ControlSource	= .RecordSource + ".tabla"
+		.column2.ControlSource	= .RecordSource + ".cant"
+		.column3.ControlSource	= .RecordSource + ".cantResg"
+		.column4.ControlSource	= .RecordSource + ".cantConsolida"
+	Else
+		.RecordSource = ""
+	ENDIF
+	.column1.width = 128
+	.column2.width = 88
+	.column3.width = 112
+	.column4.width = 106
+Endwith
+
+This.Refresh
+
+ENDPROC
+PROCEDURE invocarproxy
+
+LOCAL ldFhDesde, ldFhHasta, lnGrupoResg, lnEtapa, lcMetodo
+
+ldFhDesde = thisform.cntFechas.cFechaDesde.txtDate.Value
+ldFhHasta = thisform.cntFechas.cFechaHasta.txtDate.Value
+
+IF !ThisForm.ValidarFechas(ldFhDesde, ldFhHasta)
+	RETURN .F.
+ENDIF
+
+lnGrupoResg = ThisForm.cGrupoResguardo.cboGrupoResguardo.ListIndex
+lnEtapa		= ThisForm.cEtapaControl.cboEtapa.ListIndex
+lcMetodo	= ""
+SET STEP ON
+*!*	TERCEROS
+IF lnGrupoResg = 2 OR lnGrupoResg = 1
+
+	IF lnEtapa = 1
+		lcMetodo = "RESGListarControlTerceros"
+	ELSE
+		lcMetodo = "DEPListarControlTerceros"
+	ENDIF
+	
+	IF !EMPTY(lcMetodo)
+		Thisform.pxyLista.Invocar(ThisForm.ResLista, lcMetodo, ldFhDesde, ldFhHasta)
+		If Not Empty( Thisform.pxyLista.Err.Value )
+			Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+			Thisform.ErrWarning()
+			Return .F.
+		ENDIF
+	ENDIF
+	
+	IF lnGrupoResg = 1
+		This.LlenadoCursorAux
+	ENDIF
+ENDIF
+
+*!*	GUÍA FISCAL GANADERA
+IF lnGrupoResg = 3 OR lnGrupoResg = 1
+
+	IF lnEtapa = 1
+		lcMetodo = "RESGListarControlGFG"
+	ELSE
+		lcMetodo = "DEPListarControlGFG"
+	ENDIF
+	
+	IF !EMPTY(lcMetodo)
+		Thisform.pxyLista.Invocar(ThisForm.ResLista, lcMetodo, ldFhDesde, ldFhHasta)
+		If Not Empty( Thisform.pxyLista.Err.Value )
+			Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+			Thisform.ErrWarning()
+			Return .F.
+		ENDIF
+	ENDIF
+	
+	IF lnGrupoResg = 1
+		This.LlenadoCursorAux
+	ENDIF
+ENDIF
+
+*!*	NOTAS
+IF lnGrupoResg = 4 OR lnGrupoResg = 1
+
+	IF lnEtapa = 1
+		lcMetodo = "RESGListarControlNotas"
+	ELSE
+		lcMetodo = "DEPListarControlNotas"
+	ENDIF
+	
+	IF !EMPTY(lcMetodo)	
+		Thisform.pxyLista.Invocar(ThisForm.ResLista, lcMetodo, ldFhDesde, ldFhHasta)
+		If Not Empty( Thisform.pxyLista.Err.Value )
+			Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+			Thisform.ErrWarning()
+			Return .F.
+		ENDIF
+	ENDIF
+	
+	IF lnGrupoResg = 1
+		This.LlenadoCursorAux
+	ENDIF
+ENDIF
+
+*!*	BP
+IF lnGrupoResg = 5 OR lnGrupoResg = 1
+	
+	IF lnEtapa = 1
+		lcMetodo = "RESGListarControlBP"
+	ELSE
+		lcMetodo = "DEPListarControlBP"
+	ENDIF
+	
+	IF !EMPTY(lcMetodo)
+		Thisform.pxyLista.Invocar(ThisForm.ResLista, lcMetodo, ldFhDesde, ldFhHasta)
+		If Not Empty( Thisform.pxyLista.Err.Value )
+			Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+			Thisform.ErrWarning()
+			Return .F.
+		ENDIF
+	ENDIF
+	
+	IF lnGrupoResg = 1
+		This.LlenadoCursorAux
+	ENDIF
+ENDIF
+
+*!*	AJUSTES
+IF lnGrupoResg = 6 OR lnGrupoResg = 1
+	
+	IF lnEtapa = 1
+		lcMetodo = "RESGListarControlAjustes"
+	ELSE
+		lcMetodo = "DEPListarControlAjustes"
+	ENDIF
+	
+	IF !EMPTY(lcMetodo)
+		Thisform.pxyLista.Invocar(ThisForm.ResLista, lcMetodo, ldFhDesde, ldFhHasta)
+		If Not Empty( Thisform.pxyLista.Err.Value )
+			Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+			Thisform.ErrWarning()
+			Return .F.
+		ENDIF
+	ENDIF
+	
+	IF lnGrupoResg = 1
+		This.LlenadoCursorAux
+	ENDIF
+ENDIF
+
+IF USED ("DiferenciaAux") AND lnGrupoResg = 1
+	SELECT * FROM DiferenciaAux INTO CURSOR Diferencia ReadWrite
+ENDIF
+
+If Reccount( Thisform.Alias ) = 0
+	goPresentador.Mensaje( "El resguardo se ha realizado con éxito.", MB_ICONINFORMATION, Informa )
+ENDIF
+
+Return .T.
+
+
+
+
+ENDPROC
+PROCEDURE limpiardatos
+
+
+IF USED ("Diferencia")
+	DELETE FROM Diferencia
+ENDIF
+
+IF USED ("DiferenciaAux")
+	DELETE FROM DiferenciaAux
+ENDIF
+ENDPROC
+PROCEDURE llenadocursoraux
+
+IF !USED("DiferenciaAux")
+	CREATE CURSOR DiferenciaAux (tabla c(30), cant I, cantResg I, cantConsolida I)
+ENDIF
+
+IF USED ("Diferencia")
+	SELECT Diferencia
+	SCAN
+		INSERT INTO DiferenciaAux (Tabla, Cant, CantResg, CantConsolida);
+		VALUES (Diferencia.Tabla, Diferencia.Cant, Diferencia.CantResg, Diferencia.CantConsolida)
+	ENDSCAN
+ENDIF
+
+
+ENDPROC
+PROCEDURE llenarcombo
+
+
+ThisForm.cGrupoResguardo.cboGrupoResguardo.AddItem ("<Todos>", 1)
+ThisForm.cGrupoResguardo.cboGrupoResguardo.AddItem ("Terceros", 2)
+ThisForm.cGrupoResguardo.cboGrupoResguardo.AddItem ("Guía Fiscal Ganadera", 3)
+ThisForm.cGrupoResguardo.cboGrupoResguardo.AddItem ("Notas", 4)
+ThisForm.cGrupoResguardo.cboGrupoResguardo.AddItem ("Boletos de Pago", 5)
+ThisForm.cGrupoResguardo.cboGrupoResguardo.AddItem ("Ajustes", 6)
+
+ThisForm.cEtapaControl.cboEtapa.AddItem ("Resguardo", 1)
+ThisForm.cEtapaControl.cboEtapa.AddItem ("Depuración", 2)
+
+ENDPROC
+PROCEDURE validarfechas
+*-------------------------------------------------------------------
+* Validar que las fechas sean coherentes.
+*-------------------------------------------------------------------
+Lparameters tdFechaDesde, tdFechaHasta
+
+Local lcMSG
+lcMSG = ""
+
+Do Case
+	Case Empty( tdFechaDesde )
+		lcMSG = "Debe indicar la fecha 'Desde'"
+	Case Empty( tdFechaHasta )
+		lcMSG = "Debe indicar la fecha 'Hasta'"
+	Case tdFechaDesde > tdFechaHasta
+		lcMSG = "La fecha 'Desde' no puede ser mayor a la fecha 'Hasta'"
+	Case (Month( tdFechaHasta ) - Month( tdFechaDesde ) > 3) OR (YEAR(tdFechaHasta) - YEAR(tdFechaDesde) > 0)
+		lcMSG = "El rango de fechas no puede ser mayor a 3 meses"
+Endcase
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_IconExclamation, Informa )
+Endif
+
+Return Empty( lcMSG )
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*validarfechas 
+*actualizargrilla 
+*llenarcombo 
+*limpiardatos 
+*llenadocursoraux 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE10IHFZ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] cFechaHasta
+[START PROPERTIES]
+Top = 105
+Left = 24
+Width = 456
+Height = 36
+Enabled = .F.
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE10IHG0
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaDesde
+[PARENT] cFechaHasta.cntFechas
+[START PROPERTIES]
+Top = 12
+Left = 84
+TabIndex = 3
+fecha = .T.
+Name = "cFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE10IHG1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cFechaHasta.cntFechas
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Height = 15
+Left = 12
+Top = 14
+Width = 68
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE10IHG2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl4
+[PARENT] cFechaHasta.cntFechas
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Height = 15
+Left = 265
+Top = 14
+Width = 66
+Name = "Clbl4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE10IHG3
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaHasta
+[PARENT] cFechaHasta.cntFechas
+[START PROPERTIES]
+Top = 12
+Left = 337
+TabIndex = 4
+Name = "cFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE0ZKMCX
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cGrupoResguardo
+[PARENT] cFechaHasta
+[START PROPERTIES]
+Top = 61
+Left = 24
+Width = 284
+Height = 36
+Enabled = .F.
+Name = "cGrupoResguardo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE0ZKMCY
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboGrupoResguardo
+[PARENT] cFechaHasta.cGrupoResguardo
+[START PROPERTIES]
+Height = 17
+Left = 121
+Top = 10
+Width = 143
+esobligatorio = .T.
+Name = "cboGrupoResguardo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+IF This.ListIndex > 0
+	THISFORM.cntFechas.Enabled = .T.
+	ThisForm.cmdTraer.Enabled = .T.
+ENDIF
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IE10IHFZ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cFechaHasta.cGrupoResguardo
+[START PROPERTIES]
+Caption = "Grupo de Resguardo:"
+Left = 12
+Top = 12
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IJ0YKJBV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblAclaracion
+[PARENT] cFechaHasta
+[START PROPERTIES]
+AutoSize = .F.
+FontSize = 9
+WordWrap = .T.
+Caption = "Recuerde que al depurar el último día, el proceso automaticamente elimina los registros del resguardo. Por lo tanto no podrá controlar si se depuró correctamente. Se recomienda que lo haga hasta el día anterior al planificado, controle y luego finalice."
+Height = 60
+Left = 24
+Top = 468
+Visible = .F.
+Width = 456
+ForeColor = 0,0,255
+Name = "lblAclaracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IL0QU1KF
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cEtapaControl
+[PARENT] cFechaHasta
+[START PROPERTIES]
+Top = 12
+Left = 24
+Width = 284
+Height = 36
+Name = "cEtapaControl"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IL0QU1KG
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEtapa
+[PARENT] cFechaHasta.cEtapaControl
+[START PROPERTIES]
+Height = 17
+Left = 121
+Top = 10
+Width = 143
+esobligatorio = .T.
+Name = "cboEtapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+IF This.ListIndex > 0
+	ThisForm.cGrupoResguardo.Enabled = .T.
+ENDIF
+
+IF This.ListIndex = 2
+	ThisForm.lblAclaracion.Visible = .T.
+ELSE
+	ThisForm.lblAclaracion.Visible = .F.
+ENDIF
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IL0QU1KH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cFechaHasta.cEtapaControl
+[START PROPERTIES]
+Caption = "Etapa de Control:"
+Left = 12
+Top = 12
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LEO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] cFechaHasta.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Tabla"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LEP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] cFechaHasta.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LEQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] cFechaHasta.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Cant. Transac."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LER
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] cFechaHasta.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LES
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] cFechaHasta.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Cant. Resguardada"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LET
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] cFechaHasta.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LEU
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] cFechaHasta.grdSelec.Column4
+[START PROPERTIES]
+Caption = "Cant. Consolidada"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2IF0P5LEV
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] cFechaHasta.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h¡G†µ6 ..\generalint\libs\strings.h¢‡†µ6 ..\libs\_facturacion.h&£K†µ6 ..\libs\fac_shared.h.¤K†µ6[END RESERVED1]
+[EOF]

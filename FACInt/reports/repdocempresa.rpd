@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<Notas>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idnota' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocomp' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ccemite' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='60' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ccimput' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='60' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='proveedor' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='60' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descdiv' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='60' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='legal' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrosecuencia' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motivo' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocomp' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='apeynom' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iva' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='total' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cfactsimp' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impint' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='otros' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idp' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fechaleg' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuenta' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='3004' idnota='22' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='0588-00000009' nrosecuencia='37-3004-00000022' motivo='Ajuste al BP' tipocomp='ND por diferencia en BP' apeynom='Leonardo Barisio' iva='3447.1800' total='19862.3900' cfactsimp='16415.2100' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-10' idp='266' division='1' estado='Generada' fechaleg='2002-07-10' cuenta='1021-Caja' />
+<z:row idb='3004' idnota='23' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='0588-00000010' nrosecuencia='37-3004-00000023' motivo='Dto. por Manejo de Artículos Fragiles' tipocomp='ND por acuerdos no materializados en OC' apeynom='Leonardo Barisio' iva='30.2400' total='174.2400' cfactsimp='144.0000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-10' idp='266' division='1' estado='Generada' fechaleg='2002-07-10' cuenta='4014-Ventas brutas Frescos' />
+<z:row idb='3004' idnota='24' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000019' nrosecuencia='37-3004-00000024' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='4.1200' total='23.7200' cfactsimp='19.6000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='26' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000002' nrosecuencia='37-3004-00000026' motivo='Ajuste al BP' tipocomp='ND por diferencia en BP' apeynom='Britos Cynthia (Disco)' iva='6009.5300' total='34662.9500' cfactsimp='28616.7900' impint='36.6300' otros='0.0000' fhgeneracion='2002-07-10' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1021-Caja' />
+<z:row idb='3004' idnota='27' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000003' nrosecuencia='37-3004-00000027' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Juan Pablo Rodríguez' iva='2.3600' total='13.5800' cfactsimp='11.2200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='28' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000004' nrosecuencia='37-3004-00000028' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='2.3600' total='13.5800' cfactsimp='11.2200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='29' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000005' nrosecuencia='37-3004-00000029' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='2.3600' total='13.5800' cfactsimp='11.2200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='30' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000006' nrosecuencia='37-3004-00000030' motivo='Ajuste al BP' tipocomp='ND por diferencia en BP' apeynom='Britos Cynthia (Disco)' iva='0.0000' total='493.7800' cfactsimp='493.7800' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-10' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1021-Caja' />
+<z:row idb='3004' idnota='31' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000007' nrosecuencia='37-3004-00000031' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='2.3600' total='13.5800' cfactsimp='11.2200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='32' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000008' nrosecuencia='37-3004-00000032' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='2.3600' total='13.5800' cfactsimp='11.2200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='33' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000009' nrosecuencia='37-3004-00000033' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='4.7100' total='27.1500' cfactsimp='22.4400' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='34' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000010' nrosecuencia='37-3004-00000034' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='2.3600' total='13.5800' cfactsimp='11.2200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-08' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='44' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000014' nrosecuencia='37-3004-00000044' motivo='Dto. por Manejo de Artículos Fragiles' tipocomp='ND por acuerdos no materializados en OC' apeynom='Britos Cynthia (Disco)' iva='39.3500' total='226.7400' cfactsimp='187.3900' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='4014-Ventas brutas Frescos' />
+<z:row idb='3004' idnota='45' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000015' nrosecuencia='37-3004-00000045' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='6.1700' total='35.5700' cfactsimp='29.4000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='46' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000016' nrosecuencia='37-3004-00000046' motivo='Dto. por Manejo de Artículos Fragiles' tipocomp='ND por acuerdos no materializados en OC' apeynom='Britos Cynthia (Disco)' iva='68.8700' total='396.8000' cfactsimp='327.9300' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='4014-Ventas brutas Frescos' />
+<z:row idb='3004' idnota='47' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000017' nrosecuencia='37-3004-00000047' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Britos Cynthia (Disco)' iva='10.8000' total='62.2200' cfactsimp='51.4200' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='48' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000018' nrosecuencia='37-3004-00000048' motivo='Ajuste al BP' tipocomp='ND por diferencia en BP' apeynom='Britos Cynthia (Disco)' iva='0.0000' total='28.0000' cfactsimp='27.0000' impint='1.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' fechaleg='2002-07-12' cuenta='1021-Caja' />
+<z:row idb='3004' idnota='49' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000020' nrosecuencia='37-3004-00000049' motivo='Dto. por Manejo de Artículos Fragiles' tipocomp='ND por acuerdos no materializados en OC' apeynom='Leonardo Barisio' iva='18.2200' total='105.0000' cfactsimp='86.7800' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' fechaleg='2002-07-15' cuenta='4014-Ventas brutas Frescos' />
+<z:row idb='3004' idnota='50' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000021' nrosecuencia='37-3004-00000050' motivo='Ajuste al BP' tipocomp='ND por diferencia en BP' apeynom='Leonardo Barisio' iva='0.0000' total='1010.0300' cfactsimp='1000.0300' impint='10.0000' otros='0.0000' fhgeneracion='2002-07-15' idp='266' division='1' estado='Generada' fechaleg='2002-07-15' cuenta='1021-Caja' />
+<z:row idb='3004' idnota='51' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000023' nrosecuencia='37-3004-00000051' motivo='Dto. por Manejo de Artículos Fragiles' tipocomp='ND por acuerdos no materializados en OC' apeynom='Leonardo Barisio' iva='39.3500' total='226.7400' cfactsimp='187.3900' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-15' idp='266' division='1' estado='Generada' fechaleg='2002-07-25' cuenta='4014-Ventas brutas Frescos' />
+<z:row idb='3004' idnota='52' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='0000-00000000' nrosecuencia='37-3004-00000052' motivo='ND Descuento de Caja' tipocomp='ND por descuento de Caja' apeynom='Alejandro Valente' iva='6.1700' total='35.5700' cfactsimp='29.4000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-12' idp='266' division='1' estado='Generada' cuenta='1040-DEL SUQUIA' />
+<z:row idb='3004' idnota='55' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000024' nrosecuencia='37-3004-00000055' motivo='Emisión de ND Manual' tipocomp='ND Manual' apeynom='Leonardo Barisio' iva='945.0000' total='5445.0000' cfactsimp='4500.0000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-25' idp='266' division='1' estado='Generada' fechaleg='2002-07-25' cuenta='1235-CABAL' />
+<z:row idb='3004' idnota='56' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='3210-00000027' nrosecuencia='37-3004-00000056' motivo='Emisión de ND Manual' tipocomp='ND Manual' apeynom='Leonardo Barisio' iva='315.0000' total='1815.0000' cfactsimp='1500.0000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-26' idp='266' division='1' estado='Generada' fechaleg='2002-07-26' cuenta='1235-CABAL' />
+<z:row idb='3004' idnota='57' idtipocomp='37' ccemite='' ccimput='3004' proveedor='1080' descdiv='1' legal='0000-00000000' nrosecuencia='37-3004-00000057' motivo='Emisión de ND Manual' tipocomp='ND Manual' apeynom='Leonardo Barisio' iva='21.0000' total='121.0000' cfactsimp='100.0000' impint='0.0000' otros='0.0000' fhgeneracion='2002-07-26' idp='266' division='1' estado='Pendiente' cuenta='1235-CABAL' />
+</rs:data>
+</xml>
+</Notas>
+</Tables>
+</Root>

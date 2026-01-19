@@ -1,0 +1,505 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0MUSVQ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ccboempresaregion
+[START PROPERTIES]
+Width = 356
+Height = 24
+idempresa = 0
+idregion = 0
+oldidempresa = 0
+oldidregion = 0
+tipocons = R
+idempresaant = 0
+idregionant = 0
+filtrarinactivas = .F.
+Name = "ccboempresaregion"
+[END PROPERTIES]
+[START PROTECTED]
+oldidempresa
+oldidregion
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Destroy
+*-- Borra las tablas temporales
+If Not this.existecursor And Used("Empresas")
+	If Used("Empresas")
+		USE in Empresas
+	EndIf
+	If Used("regiones")
+		USE in regiones
+	endif
+	If Used("EmpresaRegion")
+		USE in EmpresaRegion
+	endif
+Endif
+
+If Not DoDefault()
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE Init
+if !dodefault()
+   return .F.
+EndIf
+
+this.idempresa = 0
+this.idregion = 0
+this.idempresaant = 0
+this.idregionant = 0
+
+ENDPROC
+PROCEDURE agregarempresastodas
+Local cAlias
+cAlias=Alias()
+
+
+Select Empresas
+Locate for idEmpresa=999
+
+If Not Found()
+	Append Blank
+	replace idEmpresa with 999
+	replace Empresa with "<Todas>"
+	Go bottom
+EndIf
+
+	
+Select &cAlias
+
+ENDPROC
+PROCEDURE agregarregionestodas
+Local cAlias
+cAlias=Alias()
+		
+Select regiones
+Locate for idRegion=999
+
+If Not Found()
+	Append Blank
+	replace idregion with 999
+	replace region with "<Todas>"
+	Go bottom
+EndIf
+		
+Select &cAlias
+ENDPROC
+PROCEDURE invocarproxy
+Lparameters nRegion
+
+If Type("nRegion")="L"
+	nRegion='R'
+Endif
+
+This.tipocons = nRegion
+
+If Used("Empresas")
+	This.existecursor = .T.
+Else
+*-- Realiza la invocacion empresa / Region
+	If Empty(Thisform.Err.Value)
+		Thisform.MousePointer = 99
+		Thisform.pxyListarxAcc.Invocar( Thisform.resListarxAcc,'ListarEmpRegxPaisUsrOp', goApp.IdPais, goapp.nomapp + '_Consulta')
+
+		Thisform.MousePointer = 0
+		If !Empty(Thisform.pxyListarxAcc.Err.Value) Then
+			Thisform.Err.SetFrom( Thisform.pxyListarxAcc.Err)
+			Thisform.ErrWarning()
+			Return .F.
+		Endif
+	Endif
+
+	cAlias=Alias()
+
+*--Cargo CboEmpresa
+	Select IdEmpresa, Empresa, Estado ;
+		From EmpresaRegion ;
+		Where Estado = Iif(this.FiltrarInactivas, "A", Estado) ;
+		Group By IdEmpresa ;
+		Order By Empresa ;
+		Into Cursor Empresas Readwrite
+	Select &cAlias
+	
+	If This.EmpMostrarTodas
+		This.agregarempresastodas()
+	Endif
+
+	This.existecursor = .F.
+Endif
+
+This.cboEmpresa.RowSource = 'Empresas.Empresa, IdEmpresa'
+
+If This.tipocons = 'N'
+	goApp.IdRegionActiva = 0
+	cAlias=Alias()
+	Select IdRegion,Region ;
+		From EmpresaRegion ;
+		Where IdEmpresa = 0 ;
+		Order By Region ;
+		Into Cursor Regiones Readwrite
+
+	Select Regiones
+	Append Blank
+	Replace IdRegion With 0
+	Replace Region With 'Nacional'
+
+	This.cboRegion.RowSourceType = 2 && Alias
+	This.cboRegion.BoundColumn = 2
+	This.cboRegion.RowSource = "Regiones.Region, IdRegion"
+	This.cboRegion.ListIndex = 1
+	This.cboRegion.Enabled = .F.
+
+	Select &cAlias
+Endif
+
+If goApp.IdEmpresaActiva <> 0
+	cAlias=Alias()
+	Select Empresas
+	If goApp.IdEmpresaActiva=999
+		This.agregarempresastodas()
+	Endif
+
+	Locate For IdEmpresa=goApp.IdEmpresaActiva
+	This.cboEmpresa.ListIndex = Recno()
+
+	Select &cAlias
+
+	This.cboEmpresa.Valid()
+Endif
+
+If (Reccount('Empresas') = 1) Then
+	This.cboEmpresa.ListIndex = 1
+	This.cboEmpresa.Enabled = .F.
+	This.cboEmpresa.Valid()
+
+	This.cboEmpresa.ListIndex = 1
+Endif
+
+If This.Esconsulta
+	This.cboEmpresa.Enabled =.F.
+	This.cboRegion.Enabled =.F.
+Endif
+
+*!*	Solo hay que habilitar el combo de empresa en el alta
+*!*	Como el fomulario base "CFORM" no tiene la propiedad "CODACC", Verificar que
+*!*	se esta sobre un formulario subclasado del CFORM que si tiene la propiedad
+If vartype(Thisform.codacc) <> "U"
+	This.cboEmpresa.Enabled = (Thisform.codacc = "A")
+Endif
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+6[END RESERVED2]
+[START RESERVED3]
+idempresa
+idregion
+empmostrartodas Si esta activo muestra en el combo de empresas un registro con la leyenda "Todas"
+regmostrartodas Si esta activo muestra en el combo de regiones un registro con la leyenda "Todas"
+oldidempresa
+oldidregion
+esconsulta Si esta en .t. los combos quedan deshabilitados
+tipocons Parametro recibido 0 = Nacional <> 0 Regional
+existecursor
+descripempresa
+descripregion
+idempresaant
+idregionant
+filtrarinactivas
+*empalcambiar Se ejecuta con el interactivechange del combo de la empresa
+*invocarproxy 
+*setearcombo 
+*regalcambiar Se ejecuta con el interactivechange del combo de la region
+*agregarempresastodas 
+*agregarregionestodas 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0MW8ZI
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblRegion
+[PARENT] ccboempresaregion
+[START PROPERTIES]
+Caption = "Región:"
+Height = 15
+Left = 183
+Top = 5
+Width = 39
+Name = "LblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0MW8ZJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblEmpresa
+[PARENT] ccboempresaregion
+[START PROPERTIES]
+Caption = "Empresa:"
+Height = 15
+Left = 5
+Top = 5
+Width = 47
+Name = "LblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0Z6PY7
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] ccboempresaregion
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Height = 17
+Left = 55
+TabIndex = 2
+Top = 4
+Width = 116
+ZOrderSet = 6
+esobligatorio = .T.
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+
+If !DoDefault()
+	Return .f.
+EndIf
+
+This.Parent.idempresaant = This.Parent.idempresa
+ENDPROC
+PROCEDURE InteractiveChange
+*!*	Local cAlias,iIdEmpresa
+
+*!*	If this.value <> this.Parent.idempresaant
+
+*!*		DoDefault()
+
+*!*		cAlias=Alias()
+*!*		Select Empresas
+
+*!*		iIdEmpresa=This.Value
+*!*		Locate for idEmpresa=iIdEmpresa
+
+*!*		goApp.IdEmpresaActiva=Empresas.IdEmpresa
+*!*		goApp.DescripEmpresaActiva=Empresas.Empresa
+
+*!*		this.Parent.idempresa = Empresas.IdEmpresa
+*!*		this.Parent.descripempresa = Empresas.Empresa
+
+*!*		Select &cAlias
+
+*!*		this.Parent.empalcambiar()
+*!*		
+*!*	EndIf
+
+ENDPROC
+PROCEDURE Valid
+Local cAlias,iFiltro
+
+If this.value <> this.Parent.idempresaant
+
+	If !Empty(This.Value)
+
+*!*		Se sacó del interactivechange para unificar codigo
+		cAlias=Alias()
+		Select Empresas
+
+		iIdEmpresa=This.Value
+		Locate for idEmpresa=iIdEmpresa
+
+		goApp.IdEmpresaActiva=Empresas.IdEmpresa
+		goApp.DescripEmpresaActiva=Empresas.Empresa
+
+		this.Parent.idempresa = Empresas.IdEmpresa
+		this.Parent.descripempresa = Empresas.Empresa
+
+		Select &cAlias
+
+*!*			this.Parent.empalcambiar()
+*!*		Se sacó del interactivechange para unificar codigo
+
+
+		If This.Parent.tipocons ='R'
+			This.Parent.cboRegion.RowSource = Space(0)
+
+			iFiltro=This.Value
+			cAlias=Alias()
+			Select IdRegion, Region ;
+			From EmpresaRegion ;
+			Where IdEmpresa = iFiltro ;
+			Order By Region ;
+			Into Cursor Regiones readwrite
+			Select &cAlias	
+
+			If this.Parent.regmostrartodas or goApp.IdEmpresaActiva=999
+				This.Parent.agregarregionestodas()
+			EndIf
+
+			If this.Value <> goApp.IdEmpresaActiva
+				goApp.IdRegionActiva = 0
+			EndIf
+
+	*!*			If goApp.IdRegionActiva <> 0
+	*!*				cAlias=Alias()
+	*!*							
+	*!*				Select Regiones
+
+	*!*				Locate for idRegion=goApp.IdRegionActiva
+	*!*				This.Parent.cboRegion.ListIndex = Recno()
+	*!*				Select &cAlias
+	*!*				
+	*!*			EndIf
+		endif
+
+	EndIf
+
+	If Used('Regiones')
+		This.Parent.cboRegion.RowSourceType = 2 && Alias
+		This.Parent.cboRegion.BoundColumn = 2
+		This.Parent.cboRegion.RowSource = "Regiones.Region, IdRegion"
+
+		If Reccount('Regiones') = 1
+			This.Parent.cboRegion.Enabled = .F.
+			This.Parent.cboRegion.ListIndex = 1
+			This.Parent.cboRegion.Value =Regiones.IdRegion
+			goApp.IdRegionActiva = Regiones.IdRegion
+			goApp.DescripRegionActiva=Regiones.Region
+			This.Parent.idregion = Regiones.IdRegion
+			this.Parent.descripregion = Regiones.Region
+		Else
+			This.Parent.cboRegion.Enabled = .T.
+		EndIf
+		this.Parent.empalcambiar()
+		If not Empty(Alltrim(This.Parent.cboRegion.DisplayValue))
+			this.Parent.regalcambiar()
+		EndIf
+	Endif
+
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0Z6PY9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] ccboempresaregion
+[START PROPERTIES]
+BoundColumn = 2
+Value = 0
+ControlSource = ""
+Enabled = .F.
+Height = 17
+Left = 223
+TabIndex = 4
+Top = 4
+Width = 116
+ZOrderSet = 7
+esobligatorio = .T.
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+
+If !DoDefault()
+	Return .f.
+EndIf
+
+This.Parent.idregionant = This.Parent.idregion
+ENDPROC
+PROCEDURE InteractiveChange
+Local cAlias,iIdRegion
+
+If this.value <> this.Parent.idregionant
+
+	If !DoDefault()
+		Return .f.
+	endif
+
+	If This.Parent.tipocons = 'R'
+		cAlias=Alias()
+		Select Regiones
+
+		iIdRegion =this.Value
+		Locate for idRegion=iIdRegion
+
+		goApp.IdRegionActiva=Regiones.IdRegion
+		goApp.DescripRegionActiva=Regiones.Region
+
+		this.Parent.idregion = Regiones.IdRegion
+		this.Parent.descripregion = Regiones.Region
+
+		Select &cAlias
+
+		this.Parent.regalcambiar()
+	Else
+		this.Parent.idregion = 0
+		this.Parent.descripregion = ""
+	EndIf
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0PVUU6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] ccboempresaregion
+[START PROPERTIES]
+Caption = "pxyListarxAcc"
+Left = 300
+Top = 0
+TabIndex = 7
+ZOrderSet = 15
+claseent = Acceso
+claseres = ResAcceso_Lista
+sistema = ACC
+autoinvocmetodo = 
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccboempresaregion
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[EOF]

@@ -1,0 +1,638 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<FacturaCab>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocomprobante' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='scanning' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idempresa' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocompdet' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocomp' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocompdet' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrofactura' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocompr' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cc' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocaiemp' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='17' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhvtocaiemp' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motivo' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idcuenta' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuenta' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='dnrp' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idcliente' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nombre' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='domicilio' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='254' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='telefono' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuit' rs:number='25' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhimpcontable' rs:number='26' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ingbrutosemp' rs:number='27' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='18' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impinternosemp' rs:number='28' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='18' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='montopendiente' rs:number='29' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='montooriginal' rs:number='30' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='observaciones' rs:number='31' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='254' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocompasoc' rs:number='32' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tcdetasoc' rs:number='33' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhvigencia' rs:number='34' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='35' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='254' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='motcontable' rs:number='36' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuentaobjeto' rs:number='37' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='desccuenta' rs:number='38' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idbasoc' rs:number='39' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='origen' rs:number='40' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocompdes' rs:number='41' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ccdes' rs:number='42' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nroremito' rs:number='43' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ccorigen' rs:number='44' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhiniact' rs:number='45' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='46' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocopia' rs:number='47' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='copiadescrip' rs:number='48' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idb='208' idfact='4275' nrocomprobante='0208-00004103' scanning='05-0208-00004275' idempresa='1' idregion='1' idtipocompdet='47' tipocomp='Factura de empresa' tipocompdet='Factura A' nrofactura='4103' fhgeneracion='2005-10-06' tipocompr='' cc='208 - Administración BsAs' nrocaiemp='58458754777' fhvtocaiemp='2005-12-31' motivo='Venta de Carne' idcuenta='1242' cuenta='Caja Prov. x Premios CtaCtrol.' dnrp='EX C 223110' idcliente='169' nombre='CLIENTE DE FACTURACIÓN A 3EROS' domicilio='ROJAS 1055' telefono='' cuit='27261157395' fhimpcontable='2005-10-06' ingbrutosemp='901' impinternosemp='30' montopendiente='1185.0000' montooriginal='1185.0000' observaciones='' nrocompasoc='' tcdetasoc='' descrip='' motcontable='' cuentaobjeto='' desccuenta='' idbasoc='0' origen='C' nrocompdes='' ccdes='' nroremito='' ccorigen='' fhiniact='1998-09-07' estado='E' nrocopia='3' copiadescrip='Triplicado' />
+</rs:data>
+</xml>
+</FacturaCab>
+</Tables>
+<Tables Format='DS.ADO'>
+<FacturaRef>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocompdes' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ccdes' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nroremito' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ccorigen' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+</rs:data>
+</xml>
+</FacturaRef>
+</Tables>
+<Tables Format='DS.ADO'>
+<FacturaFijos>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='total' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cbruto' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cprecio' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cfact' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cfactsimp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cneto' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='rec' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='recfin' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='otrosgastos' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='dtocaja' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iva' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ivaexento' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impint' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idb='208' idfact='4275' total='1185.0000' cbruto='0.0000' cprecio='0.0000' cfact='0.0000' cfactsimp='1000.0000' cneto='0.0000' rec='0.0000' recfin='0.0000' otrosgastos='0.0000' dtocaja='0.0000' iva='105.0000' ivaexento='0.0000' impint='0.0000' />
+</rs:data>
+</xml>
+</FacturaFijos>
+</Tables>
+<Tables Format='DS.ADO'>
+<FacturaVar>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idconcepto' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='desctipo' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='importebase' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='importe' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idb='208' idfact='4275' idconcepto='46' desctipo='Percepción IIBB Bs. As' importebase='20.0000' importe='20.0000' />
+<z:row idtipocomp='5' idb='208' idfact='4275' idconcepto='48' desctipo='Percepción IIBB Mendoza' importebase='30.0000' importe='30.0000' />
+<z:row idtipocomp='5' idb='208' idfact='4275' idconcepto='49' desctipo='Percepción IVA' importebase='30.0000' importe='30.0000' />
+</rs:data>
+</xml>
+</FacturaVar>
+</Tables>
+<Tables Format='DS.ADO'>
+<FacturaArt>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cantidad' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='3' rs:precision='14' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='costounitario' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='total' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='id' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='scanning' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='uxb' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idarticulo' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='8' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='referencia' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='8' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripcion' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='packaging' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipovariedad1' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='variedad1' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='400.000' costounitario='1.0000' total='400.0000' id='1009' scanning='' uxb='0' idarticulo='22110102' referencia='001' descripcion='Tapa de bife novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='300.000' costounitario='0.3300' total='100.0000' id='1010' scanning='' uxb='0' idarticulo='22110103' referencia='001' descripcion='chiquizuela de novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='300.000' costounitario='1.6700' total='500.0000' id='1013' scanning='' uxb='0' idarticulo='22110104' referencia='001' descripcion='lomo de novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='300.000' costounitario='2.3300' total='700.0000' id='1018' scanning='' uxb='0' idarticulo='22110107' referencia='001' descripcion='Peceto novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1025' scanning='' uxb='0' idarticulo='22110111' referencia='001' descripcion='Milanesa bola de lomo novill.' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1027' scanning='' uxb='0' idarticulo='22110112' referencia='001' descripcion='nalga en milanesa  de novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1030' scanning='' uxb='0' idarticulo='22110114' referencia='001' descripcion='tapa de nalga de novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1034' scanning='' uxb='0' idarticulo='22110116' referencia='001' descripcion='paleta de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1035' scanning='' uxb='0' idarticulo='22110117' referencia='001' descripcion='tortuguita de novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1039' scanning='' uxb='0' idarticulo='22110119' referencia='001' descripcion='roast beef de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1043' scanning='' uxb='0' idarticulo='22110121' referencia='001' descripcion='Matambre novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='1054' scanning='' uxb='0' idarticulo='22110127' referencia='001' descripcion='carne picada comun de novillo' packaging='BJA-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='200.321' costounitario='3.2600' total='653.4000' id='58159' scanning='979337' uxb='1' idarticulo='22110311' referencia='001' descripcion='1/2 res de novillo faena DISCO' packaging='S/E-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='300.420' costounitario='2.2200' total='666.0000' id='79063' scanning='979436' uxb='1' idarticulo='22170301' referencia='001' descripcion='1/2 res de novillito' packaging='S/E-1-Kg' tipovariedad1='Tipo' variedad1='Gondola' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.567' costounitario='4.4000' total='442.0000' id='86099' scanning='671422' uxb='1' idarticulo='22110102' referencia='003' descripcion='Tapa de bife novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Interno b.a.' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='400.000' costounitario='0.5000' total='200.0000' id='86101' scanning='' uxb='0' idarticulo='22110103' referencia='002' descripcion='chiquizuela de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='400.000' costounitario='1.5000' total='600.0000' id='86103' scanning='' uxb='0' idarticulo='22110104' referencia='007' descripcion='lomo de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86110' scanning='' uxb='0' idarticulo='22110107' referencia='002' descripcion='Peceto novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86112' scanning='' uxb='0' idarticulo='22110112' referencia='003' descripcion='nalga en milanesa  de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86120' scanning='' uxb='0' idarticulo='22110114' referencia='006' descripcion='tapa de nalga de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86122' scanning='' uxb='0' idarticulo='22110117' referencia='004' descripcion='tortuguita de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86125' scanning='' uxb='0' idarticulo='22110121' referencia='003' descripcion='Matambre novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86130' scanning='' uxb='0' idarticulo='22110127' referencia='005' descripcion='carne picada comun de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='86649' scanning='' uxb='0' idarticulo='22110121' referencia='006' descripcion='Matambre novillo' packaging='S/E-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='300.000' costounitario='1.0000' total='300.0000' id='108642' scanning='' uxb='0' idarticulo='22110102' referencia='002' descripcion='Tapa de bife novillo' packaging='S/E-1-un.' tipovariedad1='Presentacion' variedad1='I' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='120806' scanning='' uxb='0' idarticulo='22110116' referencia='003' descripcion='paleta de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Churrasco' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='120807' scanning='' uxb='0' idarticulo='22110119' referencia='002' descripcion='roast beef de novillo' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Churrasco' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.761' costounitario='6.9000' total='694.8200' id='169553' scanning='202497' uxb='1' idarticulo='22111505' referencia='001' descripcion='Peceto novillo pp' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='200.100' costounitario='6.0500' total='1209.7600' id='169555' scanning='202503' uxb='1' idarticulo='22111506' referencia='001' descripcion='Nalga novillo pp' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='200.000' costounitario='3.7000' total='740.7400' id='199027' scanning='275927' uxb='1' idarticulo='22111539' referencia='001' descripcion='1/4 trasero novillo pp' packaging='S/E-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='3.0500' total='305.3400' id='199028' scanning='275798' uxb='1' idarticulo='22111538' referencia='001' descripcion='1/4 delantero novillo PP' packaging='S/E-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+<z:row idtipocomp='5' idb='208' idfact='4275' cantidad='100.000' costounitario='0.2000' total='20.0000' id='201402' scanning='' uxb='0' idarticulo='22110111' referencia='003' descripcion='Milanesa bola de lomo novill.' packaging='BJA-1-Kg' tipovariedad1='Presentacion' variedad1='Sin Atributo' />
+</rs:data>
+</xml>
+</FacturaArt>
+</Tables>
+<Tables Format='DS.ADO'>
+<CodigoBarras>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='charcodigo' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='40' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idb='208' idfact='4275' charcodigo='(NÃÔÝ:Ê:DÞ0È]åÄÛÖ0ÁGC)' />
+</rs:data>
+</xml>
+</CodigoBarras>
+</Tables>
+<Tables Format='DS.ADO'>
+<FacturaMot>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmotivo' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idb='208' idfact='4275' idmotivo='157' descrip='Venta de Carne' />
+</rs:data>
+</xml>
+</FacturaMot>
+</Tables>
+<Tables Format='DS.ADO'>
+<IdbImputa>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nombre' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='domicilio' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='150' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='localidad' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tel' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='208' nombre='0208 - Administración BsAs' domicilio='TUCUMAN 3720 Of. 106 0 ° Piso Of.  C.P.C1189AAV' localidad='CAPITAL FEDERAL - CAPITAL FEDERAL' tel='5861-7600' />
+</rs:data>
+</xml>
+</IdbImputa>
+</Tables>
+<Tables Format='DS.ADO'>
+<DatosEmpresa>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idempresa' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='empresa' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='direccion' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='localidad' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idorden' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='telefono' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fax' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='region' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cuit' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iibb' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhinicioact' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='iva' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idempresa='1' empresa='Disco S.A.' direccion='Larrea 847 2° Piso Of. 206 Dto.     C.P. 1147' localidad='CAPITAL FEDERAL - CAPITAL FEDERAL' idorden='0' telefono='4964 8000' fax='4964 8001' region='Buenos Aires' cuit='30-53707910-6' iibb='901-912228-7' fhinicioact='1971-04-16' iva='Responsable Inscripto' />
+</rs:data>
+</xml>
+</DatosEmpresa>
+</Tables>
+<Tables Format='DS.ADO'>
+<Impuestos1>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='key' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='valor' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocomp' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row key='1' descrip='Comisión' valor='0.0000' idtipocomp='5' idb='208' idfact='4275' />
+</rs:data>
+</xml>
+</Impuestos1>
+</Tables>
+<Tables Format='DS.ADO'>
+<Impuestos2>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='key' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='valor' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocomp' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row key='2' descrip='Exento' valor='0.0000' idtipocomp='5' idb='208' idfact='4275' />
+<z:row key='3' descrip='No Gravado' valor='0.0000' idtipocomp='5' idb='208' idfact='4275' />
+<z:row key='4' descrip='Gravado' valor='1000.0000' idtipocomp='5' idb='208' idfact='4275' />
+</rs:data>
+</xml>
+</Impuestos2>
+</Tables>
+<Tables Format='DS.ADO'>
+<Impuestos3>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='key' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='valor' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocomp' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='letras' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='254' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row key='5' descrip='Imp. Internos' valor='0.0000' idtipocomp='5' idb='208' idfact='4275' letras='' />
+<z:row key='6' descrip='I.V.A.' valor='105.0000' idtipocomp='5' idb='208' idfact='4275' letras='' />
+<z:row key='7' descrip='I.V.A. No Inscripto' valor='0.0000' idtipocomp='5' idb='208' idfact='4275' letras='' />
+<z:row key='8' descrip='Percepción IIBB Bs. As' valor='20.0000' idtipocomp='5' idb='208' idfact='4275' letras='' />
+<z:row key='8' descrip='Percepción IIBB Mendoza' valor='30.0000' idtipocomp='5' idb='208' idfact='4275' letras='' />
+<z:row key='8' descrip='Percepción IVA' valor='30.0000' idtipocomp='5' idb='208' idfact='4275' letras='' />
+</rs:data>
+</xml>
+</Impuestos3>
+</Tables>
+<Tables Format='DS.ADO'>
+<TotalFacturas>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idfact' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totalfactura' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='letras' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='200' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='208' idfact='4275' totalfactura='8057.0600' letras='PESOS OCHO MIL CINCUENTA Y SIETE con 6/100' />
+</rs:data>
+</xml>
+</TotalFacturas>
+</Tables>
+<Tables Format='DS.ADO'>
+<Cond_Iva>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idcliente' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='condiva' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idcliente='169' condiva='Iva responsable inscripto' />
+</rs:data>
+</xml>
+</Cond_Iva>
+</Tables>
+<Tables Format='DS.ADO'>
+<Clientes>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idcliente' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocliente' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nombre' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='81' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='sexo' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='1' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipopersona' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipopersona' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipodoc' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='docdescrip' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrodocumento' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipodomicilio' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipodomicilio' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='calle' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nro' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='piso' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='5' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='oficina' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='codpostal' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idorden' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='pais' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='provincia' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='municipio' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='localidad' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='telcompleto' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='97' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='condiva' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idvalor' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhnacimiento' rs:number='25' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nacionalidad' rs:number='26' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idcliente='169' nrocliente='169' nombre='CLIENTE DE FACTURACIÓN A 3EROS' sexo='' idtipopersona='2' tipopersona='Persona Juridica' idtipodoc='2' docdescrip='CUIT' nrodocumento='27261157395' tipodomicilio='Legal' idtipodomicilio='3' calle='ROJAS' nro='1055' piso='' oficina='' codpostal='C1405ABQ' idorden='59652' pais='ARGENTINA' provincia='CAPITAL FEDERAL' municipio='CAPITAL FEDERAL' localidad='CIUDAD AUTONOMA BUENOS AIRES' telcompleto='011-49827085' condiva='Iva responsable inscripto' idvalor='4' nacionalidad='SISTEMA MNC' />
+<z:row idcliente='169' nrocliente='169' nombre='CLIENTE DE FACTURACIÓN A 3EROS' sexo='' idtipopersona='2' tipopersona='Persona Juridica' idtipodoc='2' docdescrip='CUIT' nrodocumento='27261157395' tipodomicilio='Legal' idtipodomicilio='3' calle='ROJAS' nro='1055' piso='' oficina='' codpostal='C1405ABQ' idorden='59652' pais='ARGENTINA' provincia='CAPITAL FEDERAL' municipio='CAPITAL FEDERAL' localidad='CIUDAD AUTONOMA BUENOS AIRES' telcompleto='011-49827085' condiva='Iva responsable inscripto' idvalor='4' nacionalidad='No Cargado en MNC' />
+</rs:data>
+</xml>
+</Clientes>
+</Tables>
+</Root>

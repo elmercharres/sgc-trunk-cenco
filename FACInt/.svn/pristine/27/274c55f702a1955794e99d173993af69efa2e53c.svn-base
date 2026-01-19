@@ -1,0 +1,927 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCOU
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCOV
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmModFecVencBoletasPagos
+[START PROPERTIES]
+DataSession = 2
+Top = 0
+Left = 0
+Height = 267
+Width = 601
+DoCreate = .T.
+Caption = "Modificación de la Fecha de Vencimiento de Boletas de Pago"
+acciondefault = PAG_ModiComp_Actualizar
+accionpost = PAG_ModiComp_Actualizar
+entidaddefault = ModiComp
+Name = "frmModFecVencBoletasPagos"
+Proxyloader1.Left = 372
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE aceptar
+Local lnTipoComp, lnIdb, lnIdMovComp, ldFhVto
+
+If Not ThisForm.ValidarControles( ThisForm )
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_Ok+Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+
+lnTipoComp	= CabeceraOP.IdTipoCompInt
+lnIdb		= CabeceraOP.IDbCompInt
+lnIdMovComp	= CabeceraOP.IDMovint
+ldFhVto 	= Thisform.cntFechaVto.cntNueva.txtDate.Value
+
+With Thisform
+	* Si el comprobante es una Factura llamo al servicio para cambiar la
+	* fecha de vencimiento de la factura, sino llamo al servicio para
+	* cambiar la fecha de vencimiento de Notas de Credito y Debito
+	If lnTipoComp = TIPOCOMP_FACTURA 
+		.pxyModFactura.Invocar( , "ModificarFhVto", lnTipoComp, lnIdb, lnIdMovComp, ldFhVto )
+		If Not Empty(.pxyModFactura.Err.Value)
+			.Err.SetFrom( .pxyModFactura.Err )
+			.ErrWarning()
+			Return .F.
+		Endif
+	Else
+		.pxyModNcNd.Invocar( , "ModificarFhVto", lnTipoComp, lnIdb, lnIdMovComp, ldFhVto )
+		If Not Empty(.pxyModNcNd.Err.Value)
+			.Err.SetFrom( .pxyModNcNd.Err )
+			.ErrWarning()
+			Return .F.
+		Endif
+	EndIf
+EndWith
+
+goPresentador.Mensaje("La fecha de vencimiento se ha modificado.",Mb_Ok + Mb_IconInformation,INFORMA)
+
+If Type("goPresentador") != "O"
+	Do Form Forms\ModFecVencBoletasPagos
+Else
+	goPresentador.EjecutarFormulario ([Do Form forms\ModFecVencBoletasPagos])
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE cancelar
+If ThisForm.cntFechaVto.cntNueva.txtDate.Value # Thisform.fhvencanterior Or Used("CabeceraOP")
+	If Not goPresentador.Mensaje("Cancela las Modificaciones?",Mb_YesNo+Mb_IconQuestion+MB_def2,INFORMA) = 6 Then
+		Return .F.
+	Endif
+Endif
+
+If Used("CabeceraOP")
+	If Type("goPresentador") != "O"
+		Do Form Forms\ModFecVencBoletasPagos
+	Else
+		goPresentador.EjecutarFormulario ([Do Form forms\ModFecVencBoletasPagos])
+	Endif
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE buscar_datos_ctacte
+Lparameters tnTipoComp, tnCCComp, tnIdMovComp 
+Local lnCol, lnRow
+
+lnCol = 18 &&(Sysmetric(1) / 2) - 15
+lnRow = 53 &&(Sysmetric(2) / 2) - 1
+Wait Window "Espere un instante por favor ..." At lnCol, lnRow Nowait
+
+With Thisform
+	.pxyOPCabecera.Invocar( .ResOPCabecera, "ObtenerCabecera", tnTipoComp, tnCCComp, tnIdMovComp )
+	If Not Empty(.pxyOPCabecera.Err.Value)
+		Wait Clear
+		If .pxyOPCabecera.Err.Value = 1
+			goPresentador.Mensaje("El número de secuencia no es válido o no corresponde a un boleto de pago.", MB_OK + MB_IconExclamation, Informa)
+		Else
+			If .pxyOPCabecera.Err.Value = 2
+				goPresentador.Mensaje("El número de secuencia corresponde a un boleto cancelado o no se trata de un boleto de pago.", MB_OK + MB_IconExclamation, Informa)
+			Else
+				.Err.SetFrom( .pxyOPCabecera.Err )
+				.ErrWarning()
+				.err.reset
+			EndIf
+		Endif
+		.blanquearcampos()
+		Return .F.
+	Endif
+
+	If Reccount("CabeceraOP") = 0
+		Wait Clear
+		goPresentador.Mensaje("El número de documento no se encontró.", MB_OK + MB_IconExclamation, Informa)
+		.blanquearcampos()
+		Return .F.
+	Endif
+
+*!*	Si no tiene acceso a la empresa asociada al documento tiene que dar un error.
+	lnIdEmpresa = CabeceraOP.idEmpresa
+	Select *							;
+		from Empresas					;
+		where idEmpresa = lnIdEmpresa	;
+		into cursor permiso_x_empresa
+
+	If Reccount("permiso_x_empresa") = 0
+		Wait Clear
+		goPresentador.Mensaje("Usted no tiene acceso a la Empresa del documento.", MB_OK + MB_IconExclamation, Informa)
+		.blanquearcampos()
+		Return .F.
+	EndIf 
+
+	lnIdRegion = CabeceraOP.IdRegion
+	Select *							;
+		from EmpresaRegion				;
+		where idEmpresa = lnIdEmpresa	;
+		And idRegion = lnIdRegion		;
+		into cursor permiso_x_Region
+
+	If Reccount("permiso_x_Region") = 0
+		Wait Clear
+		goPresentador.Mensaje("Usted no tiene acceso a la Region de la Empresa del documento.", MB_OK + MB_IconExclamation, Informa)
+		.blanquearcampos()
+		Return .F.
+	EndIf 
+
+	Wait Clear
+	With ThisForm.cntBoletoPago
+		.cntEmpresaRegion.idEmpresa		= CabeceraOp.idEmpresa
+		.cntEmpresaRegion.idRegion		= CabeceraOp.idRegion
+	
+		.cntProveedor.idEmpresa			= CabeceraOp.idEmpresa
+		.cntProveedor.idRegion			= CabeceraOp.idRegion
+		.cntProveedor.idProveedor		= CabeceraOP.idP
+		.cntProveedor.idDivision		= CabeceraOP.Division
+
+		If Not .cntEmpresaRegion.invocarproxy()
+			ThisForm.blanquearcampos()
+			Return .F.
+		Endif
+		
+*!*		SETEO LOS DATOS DEL PROVEEDOR
+		If Not Empty(CabeceraOP.idP) And Not Empty(CabeceraOP.Division)
+			If Not .cntProveedor.InvocarProxy(CabeceraOP.idP, CabeceraOP.Division)
+				ThisForm.blanquearcampos()
+				Return .F.
+			EndIf
+		EndIf
+		.cntProveedor.cboDivision.Enabled = .F.
+	Endwith
+Endwith
+Wait Clear
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+Local lnIdEmpresa, lnIdRegion, lnIdPais, lcNomApp , lcMSG
+
+lnIdEmpresa	= ThisForm.cntBoletoPago.cntEmpresaRegion.idempresa 
+lnIdRegion	= ThisForm.cntBoletoPago.cntEmpresaRegion.idregion
+lnIdPais	= GoApp.IdPais
+lcNomApp	= GoApp.NomApp
+lcMSG		= ""
+
+With Thisform
+*!*	SE LLAMAN A DOS SERVICIOS DISTINTOS, DEPENDIENDO DEL TIPO DE CONSULTA (NACIONAL/REGIONAL)
+	If Empty(lnIdRegion) && NACIONAL
+
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxTipo
+*!*	PARAMETROS: "A"
+*!*	ACCION:  Devuelve un Cursor CC con los CC que son Administraciones. Al cursor hay que filtrarlo por empresa
+*!*	Campos del Res (Idb, IdEmpresa)
+*!*	Obtener en una variable el idb para la empresa de la pantalla.
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxTipo", GoApp.IdPais, GoApp.NomApp, "PAG_Consulta", "H")
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select * From AuxCC				;
+			WHERE Estado = "A"			;
+			And idempresa = lnIdEmpresa	;
+			INTO Cursor Empresa_CC
+
+*!*		VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Reccount("Empresa_CC") = 0
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración de Holding."
+			Case Reccount("Empresa_CC") > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos de Administración de Holding activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG,MB_OK+MB_ICONEXCLAMATION,Informa)
+			Return .F.
+		Endif
+	Else && REGIONAL
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxERTipo
+*!*	PARAMETROS: Empresa,Region,"A", .T., Goapp.IdPais, Goapp.NomApp
+*!*	ACCION:  Devuelve un cursor CC con el CC de Administracion Regional
+
+*!*	Campos del Res (Idb)
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxERTipo", lnIdEmpresa, lnIdRegion, "A", .T., GoApp.IdPais, GoApp.NomApp)
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select * From AuxCC		;
+			WHERE Estado = "A"	;
+			INTO Cursor Empresa_CC
+
+*!*		VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Reccount("Empresa_CC") = 0
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración para la Empresa - Región."
+			Case Reccount("Empresa_CC") > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG,MB_OK+MB_ICONEXCLAMATION,Informa)
+			Return .F.
+		Endif
+	Endif
+
+	.cntBoletoPago.cntProveedor.idb	= AuxCC.idb
+	.cntBoletoPago.cntProveedor.cc	= AuxCC.cc
+
+Endwith
+Return .T.
+
+ENDPROC
+PROCEDURE blanquearcampos
+With Thisform
+	.cntFechaVto.txtOriginal.Value = {}
+	.cntFechaVto.cntNueva.txtDate.Value = {}
+	.cntFechaVto.cntNueva.deshabilitar()
+	.fhvencanterior = {}
+	With .cntBoletoPago
+		.txtTipoComp.Value = ""
+		.txtNumero.Value = ""
+		.txtFhGeneracion.Value = {}
+		.txtMonto.Value = ""
+		.cntEmpresaRegion.blanquearempresa()
+		.cntEmpresaRegion.blanquearregion()
+		.cntProveedor.blanquearproveedor()
+	EndWith
+EndWith
+*!*	LLAMO AL PROXY DE EMPRESA REGION
+Thisform.cntBoletoPago.cntEmpresaRegion.invocarproxy()
+
+ENDPROC
+PROCEDURE Init
+If ! DoDefault()
+	Return .F.
+EndIf
+
+With Thisform
+	.blanquearcampos()
+	.cntFechaVto.cntNueva.deshabilitar()
+	.cntSecuencia.scnNroSecuencia.Iniciar("Nro. Secuencia:",0)	
+	.cntSecuencia.scnNroSecuencia.SetearFoco()
+
+*!*	LLAMO AL PROXY DE EMPRESA REGION
+	With .cntBoletoPago.cntEmpresaRegion
+		If Not .invocarproxy()
+			Return .F.
+		Endif
+	EndWith
+EndWith
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+fhvencanterior
+*aceptar 
+*cancelar 
+*buscar_datos_ctacte 
+*invocarproxycc 
+*blanquearcampos 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCOW
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntSecuencia
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 252
+Height = 38
+TabIndex = 2
+Name = "cntSecuencia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RL0QQSJS
+[CLASS] scanning
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] scnNroSecuencia
+[PARENT] frmModFecVencBoletasPagos.cntSecuencia
+[START PROPERTIES]
+Top = 8
+Left = 12
+Width = 223
+Height = 26
+Name = "scnNroSecuencia"
+chkScanning.TabStop = .F.
+chkScanning.ZOrderSet = 2
+chkScanning.Name = "chkScanning"
+lblEtiqueta.ZOrderSet = 3
+lblEtiqueta.Name = "lblEtiqueta"
+Proxyloader1.ZOrderSet = 4
+Proxyloader1.Name = "Proxyloader1"
+TxtIdMov.ZOrderSet = 1
+TxtIdMov.Name = "TxtIdMov"
+TxtTipoComp.ZOrderSet = 6
+TxtTipoComp.Name = "TxtTipoComp"
+TxtCC.ZOrderSet = 5
+TxtCC.Name = "TxtCC"
+TxtScanning.ZOrderSet = 0
+TxtScanning.Name = "TxtScanning"
+Proxyloader6.Name = "Proxyloader6"
+cmdVerBoletoPago.ZOrderSet = 7
+cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE validar
+*******************************************************************************
+* Ingreso de un documentos mediante el tipeo o scanneo de su Nº secuencia
+* Se ingresa junto a todos sus documentos asociados, se ajustan las fechas de 
+* la OP si es necesario, etc.  
+*******************************************************************************
+Local lnTipoComp, lnCCComp, lnIdMovComp, llActualizar
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+lnTipoComp	= This.TipoComp
+lnCCComp	= This.CC
+lnIdMovComp	= This.IdMov
+
+*!* Solo se permite la modificación de boletos de pago
+If Not Empty(lnTipoComp) and lnTipoComp <> TIPOCOMP_FACTURA
+	goPresentador.Mensaje("El numero de secuencia no corresponde a un boleto de Pago.",Mb_Ok + Mb_IconStop,INFORMA)
+	Return .F.
+EndIf
+
+If Not (Empty(lnTipoComp) And Empty(lnCCComp) And Empty(lnIdMovComp))
+	llActualizar = .F.
+
+	Thisform.LockScreen = .T.
+	llActualizar = Thisform.buscar_datos_ctacte(lnTipoComp, lnCCComp, lnIdMovComp)
+	Thisform.LockScreen = .F.
+
+	If Not llActualizar
+		Return .F.
+	ENDIF
+	
+	With Thisform.cntFechaVto
+		IF llActualizar
+			.cntNueva.habilitar()
+		ELSE
+			.cntNueva.deshabilitar()
+		ENDIF
+		.cntNueva.txtDate.esobligatorio = llActualizar
+		.cntNueva.txtDate.Value 		= goApp.GetsvrDate("D")
+		.txtOriginal.Value 				= CabeceraOP.FhVto
+		Thisform.fhvencanterior 		= .cntNueva.txtDate.Value
+	EndWith
+
+	With Thisform.cntBoletoPago
+		.txtTipoComp.Value 		= CabeceraOp.Descrip
+		.txtNumero.Value 		= CabeceraOP.NroCompExt
+		.txtFhGeneracion.Value 	= CabeceraOP.FhGener
+		.txtMonto.Value 		= CabeceraOP.MontoBruto * -1
+	Endwith	
+Else
+	Thisform.blanquearcampos()
+Endif
+
+ENDPROC
+PROCEDURE TxtIdMov.LostFocus
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Parent.Scanning)
+	This.Parent.Blanquear()
+	This.Parent.Habilitar(.T.)
+EndIf
+
+ENDPROC
+PROCEDURE TxtScanning.LostFocus
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Parent.Scanning)
+	This.Parent.Blanquear()
+	This.Parent.Habilitar(.T.)
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCOZ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaVto
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Top = 12
+Left = 276
+Width = 312
+Height = 38
+TabIndex = 3
+pccaption = Fecha de vencimiento
+Name = "cntFechaVto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCP0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNueva
+[PARENT] frmModFecVencBoletasPagos.cntFechaVto
+[START PROPERTIES]
+Caption = "Nueva:"
+Left = 146
+Top = 13
+TabIndex = 3
+Name = "lblNueva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCP4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblOriginal
+[PARENT] frmModFecVencBoletasPagos.cntFechaVto
+[START PROPERTIES]
+Caption = "Original:"
+Left = 20
+Top = 13
+TabIndex = 1
+Name = "lblOriginal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCP5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtOriginal
+[PARENT] frmModFecVencBoletasPagos.cntFechaVto
+[START PROPERTIES]
+Enabled = .F.
+Left = 65
+TabIndex = 2
+Top = 12
+Width = 60
+Name = "txtOriginal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0RMTQM
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntNueva
+[PARENT] frmModFecVencBoletasPagos.cntFechaVto
+[START PROPERTIES]
+Top = 12
+Left = 185
+Name = "cntNueva"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCP6
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntBoletoPago
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Top = 60
+Left = 12
+Width = 576
+Height = 163
+TabIndex = 4
+pccaption = Datos del comprobante
+Name = "cntBoletoPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCP7
+[CLASS] cntproveedor
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntProveedor
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Top = 12
+Left = 228
+Width = 336
+Height = 80
+TabIndex = 10
+esconsulta = .T.
+mostrardivision = .T.
+Name = "cntProveedor"
+Clbl3.Name = "Clbl3"
+lblDivision.Name = "lblDivision"
+txtProv.Name = "txtProv"
+CmdBuscarProv.Name = "CmdBuscarProv"
+cboDivision.Name = "cboDivision"
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader1.Name = "Proxyloader1"
+Ccuit1.lblCuit.Name = "lblCuit"
+Ccuit1.txtCuit.Name = "txtCuit"
+Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+Ccuit1.Name = "Ccuit1"
+LblDescProv.Name = "LblDescProv"
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader5.Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPE
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpresaRegion
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Top = 60
+Left = 12
+Width = 204
+Height = 44
+BorderWidth = 0
+TabIndex = 5
+esconsulta = .T.
+Name = "cntEmpresaRegion"
+LblRegion.Left = 35
+LblRegion.Top = 25
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 27
+LblEmpresa.Top = 3
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Enabled = .F.
+cboEmpresa.Left = 80
+cboEmpresa.Top = 0
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 96
+Proxyloader8.Top = 26
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 80
+cboRegion.Top = 24
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE regprealcambiar
+If not thisform.invocarproxycc()
+	Return .F.
+EndIf 
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPF
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoComp
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Caption = "Tipo de Comp:"
+Left = 15
+Top = 12
+TabIndex = 1
+Name = "lblTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPG
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTipoComp
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Enabled = .F.
+Left = 92
+TabIndex = 2
+Top = 12
+Width = 116
+Name = "txtTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPO
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumero
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Caption = "Número:"
+Left = 43
+Top = 36
+TabIndex = 3
+Name = "lblNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPP
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumero
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 92
+TabIndex = 4
+Top = 36
+Width = 116
+Name = "txtNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhGeneracion
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Caption = "Fh Generación:"
+Left = 12
+Top = 110
+TabIndex = 6
+Name = "lblFhGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPR
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtFhGeneracion
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 92
+TabIndex = 7
+Top = 108
+Width = 60
+Name = "txtFhGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPS
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMonto
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Caption = "Monto total:"
+Left = 25
+Top = 134
+TabIndex = 8
+Name = "lblMonto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPT
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtMonto
+[PARENT] frmModFecVencBoletasPagos.cntBoletoPago
+[START PROPERTIES]
+Enabled = .F.
+Format = ""
+InputMask = "999999999999.99"
+Left = 92
+TabIndex = 9
+Top = 132
+Width = 116
+Name = "txtMonto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPU
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdaceptar1
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Top = 233
+Left = 215
+TabIndex = 5
+Name = "Ccmdaceptar1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0PFCPV
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdcancelar1
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Top = 233
+Left = 311
+TabIndex = 6
+Name = "Ccmdcancelar1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB11WFOV
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Caption = "pxyOPCabecera"
+Left = 12
+Top = 228
+TabIndex = 7
+claseres = ResOPCabeceraFullLista
+claseent = OP
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB13KHZT
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Caption = "pxyListarxTipoCC"
+Left = 12
+Top = 240
+TabIndex = 8
+sistema = MNL
+claseent = CC
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OC10G4BX
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Caption = "pxyModFactura"
+Left = 120
+Top = 228
+TabIndex = 9
+sistema = FAC
+claseent = FacProv
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OC10G4BY
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Caption = "pxyModNcNd"
+Left = 120
+Top = 240
+TabIndex = 10
+sistema = FAC
+autoinvocmetodo = 
+claseent = Nota
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T80MYMA0
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] frmModFecVencBoletasPagos
+[START PROPERTIES]
+Top = 233
+Left = 514
+Name = "Cmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.hnñd(/ ..\generalint\libs\strings.hve(/ ..\libs\pagos.h~ù‚J0[END RESERVED1]
+[EOF]

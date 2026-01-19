@@ -1,0 +1,2648 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L60ULDIN
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L60ULDIO
+[CLASS] selartifiltidb
+[CLASSLOC] ..\generalint\libs\cseleccion.vcx
+[BASECLASS] form
+[OBJNAME] frmSelecArtiComp
+[START PROPERTIES]
+DataSession = 1
+Height = 410
+Width = 688
+DoCreate = .T.
+WindowState = 0
+permitecambiarstock = .T.
+usasurtido = .T.
+Name = "frmSelecArtiComp"
+shpFiltros.Top = 10
+shpFiltros.Left = 3
+shpFiltros.Name = "shpFiltros"
+cntDescripcion.chkExacta.TabIndex = 2
+cntDescripcion.chkExacta.Name = "chkExacta"
+cntDescripcion.lblDescripcion.TabIndex = 3
+cntDescripcion.lblDescripcion.Name = "lblDescripcion"
+cntDescripcion.txtDescripcion.SelectOnEntry = .T.
+cntDescripcion.txtDescripcion.TabIndex = 1
+cntDescripcion.txtDescripcion.Name = "txtDescripcion"
+cntDescripcion.Top = 81
+cntDescripcion.Left = 124
+cntDescripcion.Width = 554
+cntDescripcion.TabIndex = 8
+cntDescripcion.Name = "cntDescripcion"
+cboEmpresa.TabIndex = 19
+cboEmpresa.Top = 1000
+cboEmpresa.Visible = .F.
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.TabIndex = 20
+cboRegion.Top = 1000
+cboRegion.Visible = .F.
+cboRegion.Name = "cboRegion"
+lblEmpresa.Top = 1000
+lblEmpresa.Visible = .F.
+lblEmpresa.TabIndex = 24
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Top = 1000
+lblRegion.Visible = .F.
+lblRegion.TabIndex = 25
+lblRegion.Name = "lblRegion"
+optFiltro.ButtonCount = 5
+optFiltro.Option1.Left = 3
+optFiltro.Option1.TabIndex = 1
+optFiltro.Option1.Top = 8
+optFiltro.Option1.Name = "Option1"
+optFiltro.Option2.Left = 3
+optFiltro.Option2.TabIndex = 2
+optFiltro.Option2.Top = 26
+optFiltro.Option2.Name = "Option2"
+optFiltro.Option3.Left = 3
+optFiltro.Option3.TabIndex = 3
+optFiltro.Option3.Top = 44
+optFiltro.Option3.Name = "Option3"
+optFiltro.Option4.Height = 15
+optFiltro.Option4.Left = 3
+optFiltro.Option4.TabIndex = 4
+optFiltro.Option4.Top = 63
+optFiltro.Option4.Width = 82
+optFiltro.Option4.Name = "Option4"
+optFiltro.Option5.FontName = "Tahoma"
+optFiltro.Option5.FontSize = 8
+optFiltro.Option5.BackStyle = 0
+optFiltro.Option5.Caption = "Por Imagen/Lote"
+optFiltro.Option5.Enabled = .T.
+optFiltro.Option5.Height = 14
+optFiltro.Option5.Left = 3
+optFiltro.Option5.SpecialEffect = 1
+optFiltro.Option5.TabIndex = 5
+optFiltro.Option5.Top = 81
+optFiltro.Option5.Width = 98
+optFiltro.Option5.Name = "Option5"
+optFiltro.TabIndex = 1
+optFiltro.Name = "optFiltro"
+grdSelec.ColumnCount = 13
+grdSelec.Column1.HEADER1.Name = "HEADER1"
+grdSelec.Column1.Text1.Name = "Text1"
+grdSelec.Column1.Ccheckbox1.Name = "Ccheckbox1"
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.HEADER1.Name = "HEADER1"
+grdSelec.Column2.Text1.Name = "Text1"
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.HEADER1.Name = "HEADER1"
+grdSelec.Column3.Text1.Name = "Text1"
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.HEADER1.Name = "HEADER1"
+grdSelec.Column4.Text1.Name = "Text1"
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.HEADER1.Name = "HEADER1"
+grdSelec.Column5.Text1.Name = "Text1"
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.HEADER1.Name = "HEADER1"
+grdSelec.Column6.Text1.Name = "Text1"
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.HEADER1.Name = "HEADER1"
+grdSelec.Column7.Text1.Name = "Text1"
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.HEADER1.Name = "HEADER1"
+grdSelec.Column8.Text1.Name = "Text1"
+grdSelec.Column8.Name = "Column8"
+grdSelec.Column9.HEADER1.Name = "HEADER1"
+grdSelec.Column9.Text1.Name = "Text1"
+grdSelec.Column9.Name = "Column9"
+grdSelec.Column10.HEADER1.Name = "HEADER1"
+grdSelec.Column10.Text1.Name = "Text1"
+grdSelec.Column10.Name = "Column10"
+grdSelec.Column11.ColumnOrder = 12
+grdSelec.Column11.Width = 58
+grdSelec.Column11.ReadOnly = .T.
+grdSelec.Column11.Name = "Column11"
+grdSelec.Column12.ColumnOrder = 13
+grdSelec.Column12.Width = 58
+grdSelec.Column12.ReadOnly = .T.
+grdSelec.Column12.Name = "Column12"
+grdSelec.Column13.ColumnOrder = 11
+grdSelec.Column13.ReadOnly = .T.
+grdSelec.Column13.Name = "Column13"
+grdSelec.Panel = 1
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 13
+grdSelec.Name = "grdSelec"
+Proxyloader3.Left = 36
+Proxyloader3.Top = 264
+Proxyloader3.TabIndex = 26
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader2.Left = 168
+Proxyloader2.Top = 264
+Proxyloader2.TabIndex = 21
+Proxyloader2.Name = "Proxyloader2"
+cntCodigo.lblCodigo.TabIndex = 3
+cntCodigo.lblCodigo.Name = "lblCodigo"
+cntCodigo.lblRef.TabIndex = 4
+cntCodigo.lblRef.Name = "lblRef"
+cntCodigo.txtCodigo.SelectOnEntry = .T.
+cntCodigo.txtCodigo.TabIndex = 1
+cntCodigo.txtCodigo.Name = "txtCodigo"
+cntCodigo.txtRef.SelectOnEntry = .T.
+cntCodigo.txtRef.TabIndex = 2
+cntCodigo.txtRef.Name = "txtRef"
+cntCodigo.Top = 81
+cntCodigo.Left = 124
+cntCodigo.Width = 554
+cntCodigo.TabIndex = 7
+cntCodigo.Name = "cntCodigo"
+cntScanning.lblScanning.TabIndex = 4
+cntScanning.lblScanning.Name = "lblScanning"
+cntScanning.txtScanning.SelectOnEntry = .T.
+cntScanning.txtScanning.TabIndex = 2
+cntScanning.txtScanning.Name = "txtScanning"
+cntScanning.cboTipoScanning.SelectOnEntry = .T.
+cntScanning.cboTipoScanning.TabIndex = 1
+cntScanning.cboTipoScanning.Name = "cboTipoScanning"
+cntScanning.Clbl1.TabIndex = 3
+cntScanning.Clbl1.Name = "Clbl1"
+cntScanning.Top = 81
+cntScanning.Left = 124
+cntScanning.Width = 554
+cntScanning.TabIndex = 6
+cntScanning.Name = "cntScanning"
+Proxyloader1.Left = 168
+Proxyloader1.Top = 216
+Proxyloader1.TabIndex = 22
+Proxyloader1.Name = "Proxyloader1"
+cmdcerrar.TabIndex = 17
+cmdcerrar.Name = "cmdcerrar"
+cntBot.cmdModif.TabIndex = 5
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.TabIndex = 4
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdseleccionar.TabIndex = 1
+cntBot.cmdseleccionar.Name = "cmdseleccionar"
+cntBot.cmdeliminar.TabIndex = 2
+cntBot.cmdeliminar.Name = "cmdeliminar"
+cntBot.cmdConsultar.TabIndex = 3
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.TabIndex = 11
+cntBot.Name = "cntBot"
+proxyloader.Left = 168
+proxyloader.Top = 228
+proxyloader.TabIndex = 23
+proxyloader.sistema = 
+proxyloader.claseent = Stock
+proxyloader.Name = "proxyloader"
+chkMarcar.Top = 378
+chkMarcar.Left = 5
+chkMarcar.TabIndex = 14
+chkMarcar.Name = "chkMarcar"
+cmdTraer.Left = 595
+cmdTraer.Height = 26
+cmdTraer.Width = 74
+cmdTraer.TabIndex = 9
+cmdTraer.Name = "cmdTraer"
+Cntestructura1.Proxyloader3.TabIndex = 12
+Cntestructura1.Proxyloader3.Name = "Proxyloader3"
+Cntestructura1.Proxyloader1.TabIndex = 13
+Cntestructura1.Proxyloader1.Name = "Proxyloader1"
+Cntestructura1.Proxyloader4.TabIndex = 11
+Cntestructura1.Proxyloader4.Name = "Proxyloader4"
+Cntestructura1.cboSector.SelectOnEntry = .T.
+Cntestructura1.cboSector.TabIndex = 1
+Cntestructura1.cboSector.Top = 9
+Cntestructura1.cboSector.Name = "cboSector"
+Cntestructura1.cboSeccion.SelectOnEntry = .T.
+Cntestructura1.cboSeccion.TabIndex = 2
+Cntestructura1.cboSeccion.Top = 9
+Cntestructura1.cboSeccion.Name = "cboSeccion"
+Cntestructura1.cboGranFlia.SelectOnEntry = .T.
+Cntestructura1.cboGranFlia.TabIndex = 3
+Cntestructura1.cboGranFlia.Top = 9
+Cntestructura1.cboGranFlia.Name = "cboGranFlia"
+Cntestructura1.cboFlia.SelectOnEntry = .T.
+Cntestructura1.cboFlia.TabIndex = 4
+Cntestructura1.cboFlia.Top = 9
+Cntestructura1.cboFlia.esobligatorio = .F.
+Cntestructura1.cboFlia.Name = "cboFlia"
+Cntestructura1.lblSector.Top = 10
+Cntestructura1.lblSector.TabIndex = 6
+Cntestructura1.lblSector.Name = "lblSector"
+Cntestructura1.cboSubFlia.SelectOnEntry = .T.
+Cntestructura1.cboSubFlia.TabIndex = 5
+Cntestructura1.cboSubFlia.Top = 9
+Cntestructura1.cboSubFlia.esobligatorio = .F.
+Cntestructura1.cboSubFlia.Name = "cboSubFlia"
+Cntestructura1.lblSeccion.Top = 10
+Cntestructura1.lblSeccion.TabIndex = 7
+Cntestructura1.lblSeccion.Name = "lblSeccion"
+Cntestructura1.lblGranFlia.Top = 10
+Cntestructura1.lblGranFlia.TabIndex = 8
+Cntestructura1.lblGranFlia.Name = "lblGranFlia"
+Cntestructura1.lblFlia.Top = 10
+Cntestructura1.lblFlia.TabIndex = 9
+Cntestructura1.lblFlia.Name = "lblFlia"
+Cntestructura1.lblSubFlia.Top = 10
+Cntestructura1.lblSubFlia.TabIndex = 10
+Cntestructura1.lblSubFlia.Name = "lblSubFlia"
+Cntestructura1.Top = 81
+Cntestructura1.Left = 124
+Cntestructura1.Width = 554
+Cntestructura1.Height = 36
+Cntestructura1.TabIndex = 5
+Cntestructura1.Name = "Cntestructura1"
+cntProveedor.lblProveedor.TabIndex = 5
+cntProveedor.lblProveedor.Name = "lblProveedor"
+cntProveedor.lblDivision.TabIndex = 6
+cntProveedor.lblDivision.Name = "lblDivision"
+cntProveedor.txtProveedor.SelectOnEntry = .T.
+cntProveedor.txtProveedor.TabIndex = 2
+cntProveedor.txtProveedor.Name = "txtProveedor"
+cntProveedor.cboDivision.SelectOnEntry = .T.
+cntProveedor.cboDivision.TabIndex = 4
+cntProveedor.cboDivision.Name = "cboDivision"
+cntProveedor.Proxyloader2.TabIndex = 7
+cntProveedor.Proxyloader2.Name = "Proxyloader2"
+cntProveedor.Proxyloader3.TabIndex = 8
+cntProveedor.Proxyloader3.Name = "Proxyloader3"
+cntProveedor.cmdBuscarProv.TabIndex = 3
+cntProveedor.cmdBuscarProv.Name = "cmdBuscarProv"
+cntProveedor.lblDescProveedor.TabIndex = 9
+cntProveedor.lblDescProveedor.Name = "lblDescProveedor"
+cntProveedor.Clbl1.TabIndex = 10
+cntProveedor.Clbl1.Name = "Clbl1"
+cntProveedor.chkFiltroProv.TabIndex = 1
+cntProveedor.chkFiltroProv.Name = "chkFiltroProv"
+cntProveedor.Top = 17
+cntProveedor.Left = 124
+cntProveedor.Width = 554
+cntProveedor.TabIndex = 2
+cntProveedor.Name = "cntProveedor"
+Proxyloader4.Left = 168
+Proxyloader4.Top = 252
+Proxyloader4.TabIndex = 30
+Proxyloader4.Name = "Proxyloader4"
+Cmdbuscargrilla.TabIndex = 16
+Cmdbuscargrilla.Name = "Cmdbuscargrilla"
+cboCC.Left = 489
+cboCC.TabIndex = 27
+cboCC.Top = 428
+cboCC.Visible = .T.
+cboCC.Name = "cboCC"
+Clbl1.Top = 1000
+Clbl1.Visible = .F.
+Clbl1.TabIndex = 28
+Clbl1.Name = "Clbl1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE seteargrilla
+If not DoDefault()
+	Return .f.
+EndIf
+
+If Thisform.IdBOriEsPD == 'S'
+	Thisform.GrdSelec.column11.ControlSource = 'ArtiGeneric.Scanning'
+	Thisform.GrdSelec.column12.ControlSource = 'ArtiGeneric.UxB'
+EndIf
+
+Thisform.GrdSelec.column13.ControlSource = 'ArtiGeneric.StockFiDescrip'
+
+
+ENDPROC
+PROCEDURE obtenerscanninguxb
+***VER ESTE METODO***VER ESTE METODO***VER ESTE METODO***VER ESTE METODO***VER ESTE METODO***
+Local loRes, lcAlias, lcXml
+
+lcAlias = ThisForm.Alias
+
+loRes = CreateObject("CRes")
+loRes.ReqFormats = 'TS.ATT'
+loRes.DefaultTableType = 'C'
+Select id From &lcAlias. Where Chk = 1 Into Cursor TempId ReadWrite	
+loRes.AddCursor('TempId')
+
+lcXml = loRes.Save()
+
+ThisForm.pxylista2.Invocar(ThisForm.reslista2,"ListarVigentexId",ThisForm.cboEmpresa.Value,ThisForm.cboregion.Value,lcXml,'TempId')
+If not Empty(ThisForm.pxylista2.Err.Value)
+	ThisForm.ErrWarning('Error al Recuperar Scanning-Uxb',ThisForm.pxyLista2.Err)
+	Return .F.
+EndIf
+
+Select Scanning
+Index On Id Tag A
+
+Select &lcAlias.
+Set Relation To Id Into Scanning
+
+Replace Scanning With Scanning.Scanning, Uxb With Scanning.Uxb For Id = TempId.Id
+
+USE In TempId
+
+USE In Scanning
+
+ENDPROC
+PROCEDURE traerximagenylote
+ThisForm.MousePointer = 11
+Wait Window 'Cargando Datos...' NoWait
+ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxImagenyLote",;
+											 Val(Transform(ThisForm.cntimagen.cboImagen.Value)) ,;
+											 Val(Transform(ThisForm.cntImagen.txtnroLote.Value)) ,;
+											 ThisForm.oFormLlamador.idBD ,;
+											 Val(Transform(ThisForm.cntObtenerStock.cboStockDesde.Value)),;
+											 ThisForm.cntObtenerStock.cboStockDesde.DisplayValue ,;
+											 ThisForm.oFormLlamador.idB)
+If not Empty(ThisForm.pxylista.Err.Value)
+	ThisForm.MousePointer = 0
+	Wait Clear 
+	Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+ThisForm.MousePointer = 0
+Wait Clear 
+
+ENDPROC
+PROCEDURE volveralfiltro
+*-- FRZ - Luk - 13-08-2002
+*-- Se agregó este método para vovler el foco al control del filtro seleccionado
+DO case 
+*-- Si filtra por código
+Case ThisForm.optFiltro.Value = 1
+	If ThisForm.cntCodigo.txtCodigo.Enabled
+		ThisForm.cntCodigo.txtCodigo.SetFocus()
+	EndIf
+*-- Si filtra por descripción
+Case ThisForm.optFiltro.Value = 2
+	If ThisForm.cntDescripcion.txtDescripcion.Enabled
+		ThisForm.cntDescripcion.txtDescripcion.SetFocus()
+	EndIf
+*-- Si filtra por scanning
+Case ThisForm.optFiltro.Value = 3
+	If ThisForm.cntScanning.txtScanning.Enabled
+		ThisForm.cntScanning.txtScanning.SetFocus()
+	EndIf
+*-- Si filtra por jerarquía
+*-- FRZ - Luk - 15-08-2002
+*-- Para que vuelva al último combo no vacío
+Case ThisForm.optFiltro.Value = 4
+	Local lcCombo, lnCont, lcControl
+	lcCombo = '*cboSubFlia *cboFlia    *cboGranFlia*cboSeccion *cboSector  '
+	For lnCont = 1 to 5
+		lcControl = 'ThisForm.cntEstructura1.' + Alltrim(Substr(lcCombo, At('*', lcCombo, lnCont) + 1, 11)) + '.Value'
+		If Not Empty(&lcControl)
+			Exit
+		EndIf
+	EndFor
+	lcControl = Left(lcControl, Len(lcControl) - 6) + '.Enabled'
+	If &lcControl
+		lcControl = Left(lcControl, Len(lcControl) - 8) + '.SetFocus()'
+		&lcControl
+	EndIf
+*-- FIN FRZ - Luk - 15-08-2002
+*-- Si filtra por imagen/lote
+Case ThisForm.optFiltro.Value = 5
+	If ThisForm.cntImagen.cboImagen.Enabled
+		ThisForm.cntImagen.cboImagen.SetFocus()
+	EndIf
+EndCase
+*-- FIN FRZ - Luk - 13-08-2002
+ENDPROC
+PROCEDURE agregarenvases
+If not Used('Envases')
+	Return .F.
+EndIf
+
+Select a.* ;
+From Envases a;
+Inner Join ArtiGeneric b on a.chk = b.chk and a.id = b.idenvrel and a.CostoRep > 0;
+Group by a.Id ;
+Into Cursor ArgegarEnv Readwrite
+
+Select ArtiGeneric 
+Append From Dbf('ArgegarEnv')
+
+If Reccount('ArgegarEnv') > 0
+	GoPresentador.Mensaje('Se Incorporarán además Envases Relacionados a los Artículos Seleccionados.', MB_OK+MB_ICONINFORMATION,INFORMA)
+EndIf
+
+ENDPROC
+PROCEDURE validarseleccionados
+Local lcAliasCheck 
+
+If Used('check')
+	lcAliasCheck = 'check'
+	lcAliasDesc = 'TransferArtiDesc'
+Else
+	lcAliasCheck = 'movrelacion'
+	lcAliasDesc  = 'TransferArtiDesc'
+EndIf
+
+*!*	Select a.IdArticulo, a.Referencia, a.Descripcion, b.IdEnvRel, a.id ;
+*!*	From (lcAliasDesc) a ;
+*!*	Inner Join (lcAliasCheck) b on a.id = b.id ;
+*!*	Where not Empty(b.IdEnvRel) And Consignacion = 'N' ;
+*!*	Union All ;
+*!*	Select a.IdArticulo, a.Referencia, a.Descripcion, a.IdEnvRel, a.id ;
+*!*	From Artigeneric a ;
+*!*	Where not Empty (idenvrel) And Consignacion = 'N'  And chk = 1;
+*!*	Into Cursor Articonenvases ReadWrite
+
+Select a.IdArticulo, a.Referencia, a.Descripcion, b.IdEnvRel, a.id ;
+From (lcAliasDesc) a ;
+Inner Join (lcAliasCheck) b on a.id = b.id ;
+Where not Empty(b.IdEnvRel)  ;
+Union All ;
+Select a.IdArticulo, a.Referencia, a.Descripcion, a.IdEnvRel, a.id ;
+From Artigeneric a ;
+Where not Empty (idenvrel)  And chk = 1;
+Into Cursor Articonenvases ReadWrite
+
+
+Select idenvrel, count(idenvrel) as cant ;
+from Articonenvases ;
+group by idenvrel having cant > 1 ;
+Into Cursor Articonenvasesrepet
+
+Select *, 'Z' As Envase ;
+from Articonenvases ;
+where idenvrel ;
+in (Select idenvrel from Articonenvasesrepet) ;
+Into Cursor Contenidosrepet ReadWrite
+
+*!*	Select idarticulo, referencia, descripcion, 'S' As Envase, id ;
+*!*	From (lcAliasDesc) ;
+*!*	Where id In (Select idenvRel From  Contenidosrepet) ;
+*!*	Union All ;
+
+Select idarticulo, referencia, descripcion, 'S' As Envase, id  ;
+From EnvEsq ;
+Where id In (Select idenvRel From  Contenidosrepet) And Consignacion = 'S';
+Into Cursor EnvasesRepet
+
+If Reccount('EnvasesRepet') > 0
+	Select Contenidosrepet
+	Append From Dbf('EnvasesRepet')
+Else
+	Select * From Contenidosrepet Where .F. Into Cursor Contenidosrepet ReadWrite
+EndIf
+
+If Reccount('Contenidosrepet') > 0 
+	If ThisForm.submodulo = 'TRANSFER' And ThisForm.oFormLlamador.UsaCCDestino
+		gopresentador.ejecutarformulario('do form forms\errorarticomodato.scx with "Artículos no asociables","Los siguientes envases en comodato (resaltados en rojo) tienen asociado más de un artículo, " + "Debe volver a realizar la selección !!!","Contenidosrepet"',thisform,.T.)
+		Return .F.
+	Else
+		gopresentador.ejecutarformulario('do form forms\errorarticomodato.scx with "Artículos no asociables","Los siguientes envases en comodato (resaltados en rojo) tienen asociado más de un artículo, " + "Debe volver a realizar la selección !!!","Contenidosrepet"',thisform,.T.)
+		Return .F.
+	EndIf
+EndIf	
+
+ENDPROC
+PROCEDURE importararticulos
+Lparameters tcArchivo
+Local lcMsg
+
+*-- Importa archivo de excel con CCs
+*--Valido que haya seleccionado un archivo de excel.
+If Upper(JustExt(tcArchivo)) <> "XLS"
+	goPresentador.Mensaje("Solo se deben seleccionar archivos de Excel.",Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+*--Valido que exista el archivo ya que se lo puede haber completado a mano.
+If Not File(tcArchivo)
+	goPresentador.Mensaje("Archivo seleccionado inexistente.",Mb_Ok+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+Create cursor ArticulosImport (articulo C(11))
+Create cursor ArticulosImportAux (articulo C(11))
+lcExpresion = "Append From ('" + Alltrim(tcArchivo) + "') Type Xls"
+
+llOk = .T.
+*-- guardo error anterior
+lcOldError = On( "ERROR" )
+*-- atrapo error
+On Error llOk = .F.
+	&lcExpresion
+	
+	
+	*-- Escaeneo el cursor y si hay algun registro que no tiene tamaño de 11 digitos lo
+	*-- agrego al mensaje de error.
+	lcMsg=''
+
+	Select ArticulosImportAux
+	Scan
+		If Len(Alltrim(Transform(Val(articulo)))) <> 11
+			lcMsg = lcMsg + Alltrim(Str(Recno())) + Chr(13)
+		Else
+			Insert Into ArticulosImport(Articulo) values (ArticulosImportAux.Articulo)
+		EndIf
+	EndScan
+	*--Preparo y muestro el mensaje de error con la información de las filas que no pudieron
+	*--ser importadas
+	If !Empty(lcMsg)
+		lcMsg = "No se pudieron importar los registros de las siguientes posiciones:" + Chr(13) + lcMsg
+		lcMsg = lcMsg + "Verifique que haya 11 digitos representando artículo y referencia."
+		gopresentador.mensaje(lcMsg,mb_ok+mb_iconexclamation,"No se pudieron importar todos los Artículos")
+	EndIf
+	
+	
+	*-- Controlo error
+	If Not llOk
+		GoPresentador.Mensaje("No se pudo importar el archivo. Compruebe que el archivo exista, que el formato de los datos sea el correcto y que no se encuentre abierto.",Mb_OK+MB_ICONEXCLAMATION,"Importar")			
+		On Error &lcOldError	
+		Return .F.
+	EndIf
+* Restaur0 el error como estaba antes.
+On Error &lcOldError
+
+ENDPROC
+PROCEDURE traerxjerarquia
+ThisForm.MousePointer = 11
+Wait Window 'Cargando Datos...' NoWait
+LOCAL lcTipoRutaDevolucion 
+DO case
+	Case Thisform.SubModulo == 'DEVDECOM'
+		If Thisform.IdBOriEsPD == 'S'
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'A', IIF(ThisForm.IdDevdecom == 164,'C','E'))
+		Else
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'B', IIF(ThisForm.IdDevdecom == 164,'D','F'))
+		EndIf
+
+		lcJerarquia = Alltrim(Thisform.cntestructura1.cboSector.Value + ;
+							  Thisform.cntestructura1.cboSeccion.Value + ;
+							  Thisform.cntestructura1.cboGranFlia.Value + ;
+							  Thisform.cntestructura1.cboFlia.Value +;
+							  Thisform.CntEstructura1.cboSubFlia.Value )
+
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisico", 'COD',  Iif(Thisform.IdBoriespd== 'S',.T.,.F.),;
+									 Thisform.IDB,Thisform.CntObtenerStock.CboStockDesde.Value,'S',;
+									 GoApp.IdPais, Thisform.accionform,;
+									 Thisform.IdEmpresa,Thisform.Idregion, lcTipoRutaDevolucion,Thisform.IdP,;
+									 Thisform.IdDiv, lcJerarquia,;
+									 '', ThisForm.oformllamador.esManual;
+								 )
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+		
+		*-- Parche por scanning blanco en SIP
+		Local lcCond
+		lcCond = Iif(Thisform.IdBOriEsPD == 'S', "Not Empty(Scanning)", "Empty(Scanning)")
+
+		Select * From ArtiGeneric ;
+		Where &lcCond Into Cursor ArtiGeneric Readwrite
+				
+	Case Thisform.SubModulo == 'TRANSFER'
+		Local lcCod
+		
+		lcCod = Alltrim(Transform(ThisForm.cntestructura1.cboSector.DisplayValue) + ;
+				Transform(ThisForm.cntestructura1.cboSeccion.DisplayValue) + ;
+				Transform(ThisForm.cntestructura1.cboGranFlia.DisplayValue) + ;
+				Transform(ThisForm.cntestructura1.cboFlia.DisplayValue) + ;
+				Transform(ThisForm.cntestructura1.cboSubFlia.DisplayValue))
+				 
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+									 'COD', ;
+									 Thisform.oFormLlamador.idEmpresaD ,;
+									 ThisForm.oFormLlamador.idRegionD ,;
+									 ThisForm.oFormLlamador.idBD ,;
+									 Thisform.oFormLlamador.idEmpresaO ,;
+									 ThisForm.oFormLlamador.idRegionO ,;
+									 ThisForm.oFormLlamador.idB ,;
+									 Thisform.cntObtenerStock.cboStockDesde.Value,;
+									 GoApp.IdPais,;
+									 ThisForm.oFormLlamador.AccionPost,;
+									 Thisform.oFormLlamador.tipoori ,;
+									 Thisform.oFormLlamador.tipodest ,;
+									 '' ,;
+									 lcCod ,;
+									 '',;
+									 ThisForm.oformllamador.esManual+Iif(Thisform.oformllamador.validastock,'S','N')+Transform(Thisform.oformllamador.cntTipoTransfer.cboTipoTransfer.Value))
+								 
+
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+	Case Thisform.SubModulo == 'TRANSFDEV'
+		Local lcCod
+		
+		lcCod = Transform(ThisForm.cntestructura1.cboSector.Value) + ;
+				Transform(ThisForm.cntestructura1.cboSeccion.Value) + ;
+				Transform(ThisForm.cntestructura1.cboGranFlia.Value) + ;
+				Transform(ThisForm.cntestructura1.cboFlia.Value) + ;
+				Transform(ThisForm.cntestructura1.cboSubFlia.Value)
+				 
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+									 'COD', ;
+									 Thisform.oFormLlamador.IdEmpresaDest ,;
+									 ThisForm.oFormLlamador.idRegionDest ,;
+									 ThisForm.oFormLlamador.idBDest ,;
+									 Thisform.oFormLlamador.idEmpresaOri ,;
+									 ThisForm.oFormLlamador.idRegionOri ,;
+									 ThisForm.oFormLlamador.idBOri ,;
+									 Thisform.cntObtenerStock.cboStockDesde.Value,;
+									 GoApp.IdPais,;
+									 ThisForm.oFormLlamador.AccionPost,;
+									 Iif(Thisform.oFormLlamador.CCPDOri='S','PD','SM') ,;
+									 Iif(Thisform.oFormLlamador.CCPDDest='S','PD','SM') ,;
+									 'E',;
+									 lcCod ,;
+									 '',;
+									 ThisForm.oformllamador.esManual)
+								 
+
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+	Otherwise
+		Return DoDefault()
+EndCase
+
+ThisForm.MousePointer = 0
+Wait Clear 
+
+ENDPROC
+PROCEDURE traerxdesripcion
+ThisForm.MousePointer = 11
+Wait Window 'Cargando Datos...' NoWait
+LOCAL lcTipoRutaDevolucion
+DO case 
+Case Thisform.SubModulo == 'DEVDECOM'
+	*-- Devoluciones
+		If Thisform.IdBOriEsPD == 'S'
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'A', IIF(ThisForm.IdDevdecom == 164,'C','E'))
+		Else
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'B', IIF(ThisForm.IdDevdecom == 164,'D','F'))
+		EndIf
+	ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisico", 'DES',  Iif(Thisform.IdBoriespd== 'S',.T.,.F.),;
+								 Thisform.IDB,Thisform.CntObtenerStock.CboStockDesde.Value,'S',;
+								 GoApp.IdPais, Thisform.accionform,;
+								 Thisform.IdEmpresa,Thisform.Idregion, lcTipoRutaDevolucion ,Thisform.IdP,;
+								 Thisform.IdDiv, Alltrim(Thisform.cntdescripcion.txtDescripcion.Value),;
+								 Iif(Thisform.cntDescripcion.chkExacta.Value ==1,'S','N'), ThisForm.oformllamador.esManual ;
+							 )
+
+	If not Empty(ThisForm.pxylista.Err.Value)
+		ThisForm.MousePointer = 0
+		Wait Clear 
+		Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+
+	*-- Parche por scanning blanco en SIP
+	Local lcCond
+	lcCond = Iif(Thisform.IdBOriEsPD == 'S', "Not Empty(Scanning)", "Empty(Scanning)")
+
+	Select * From ArtiGeneric ;
+	Where &lcCond Into Cursor ArtiGeneric Readwrite
+			
+Case Thisform.SubModulo == 'TRANSFER'
+	*-- Transferencias
+	ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+								 'DES', ;
+								 Thisform.oFormLlamador.idEmpresaD ,;
+								 ThisForm.oFormLlamador.idRegionD ,;
+								 ThisForm.oFormLlamador.idBD ,;
+								 Thisform.oFormLlamador.idEmpresaO ,;
+								 ThisForm.oFormLlamador.idRegionO ,;
+								 ThisForm.oFormLlamador.idB ,;
+								 Thisform.cntObtenerStock.cboStockDesde.Value,;
+								 GoApp.IdPais,;
+								 ThisForm.oFormLlamador.AccionPost,;
+								 Thisform.oFormLlamador.tipoori ,;
+								 Thisform.oFormLlamador.tipodest ,;
+								 '' ,;
+								 Alltrim(Thisform.cntdescripcion.txtDescripcion.Value),;
+								 Iif(Thisform.cntDescripcion.chkExacta.Value ==1,'S','N'),;
+								 ThisForm.oformllamador.esManual+Iif(Thisform.oformllamador.validastock,'S','N')+Transform(Thisform.oformllamador.cntTipoTransfer.cboTipoTransfer.Value))
+							 
+
+	If not Empty(ThisForm.pxylista.Err.Value)
+		ThisForm.MousePointer = 0
+		Wait Clear 
+		Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+Case Thisform.SubModulo == 'TRANSFDEV'
+	*-- Utilizado para Transferencias para Devoluciones / Decomisos.
+	ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+								 'DES', ;
+								 Thisform.oFormLlamador.IdEmpresaDest ,;
+								 ThisForm.oFormLlamador.idRegionDest ,;
+								 ThisForm.oFormLlamador.idBDest ,;
+								 Thisform.oFormLlamador.idEmpresaOri ,;
+								 ThisForm.oFormLlamador.idRegionOri ,;
+								 ThisForm.oFormLlamador.idBOri ,;
+								 Thisform.cntObtenerStock.cboStockDesde.Value,;
+								 GoApp.IdPais,;
+								 ThisForm.oFormLlamador.AccionPost,;
+								 Iif(Thisform.oFormLlamador.CCPDOri='S','PD','SM') ,;
+								 Iif(Thisform.oFormLlamador.CCPDDest='S','PD','SM') ,;
+								 'E',;
+								 Alltrim(Thisform.cntdescripcion.txtDescripcion.Value),;
+								 Iif(Thisform.cntDescripcion.chkExacta.Value ==1,'S','N'),;
+								 ThisForm.oformllamador.esManual)
+	If not Empty(ThisForm.pxylista.Err.Value)
+		ThisForm.MousePointer = 0
+		Wait Clear 
+		Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf
+Otherwise
+	Return DoDefault()
+EndCase
+
+ThisForm.MousePointer = 0
+Wait Clear 
+
+ENDPROC
+PROCEDURE filtrarseleccionados
+DO case
+	Case Thisform.SubModulo = 'DEVDECOM' or Thisform.SubModulo = 'TRANSFER' or Thisform.SubModulo = 'TRANSFDEV'
+		Local loRes, lcAlias
+		loRes = CreateObject("CRes")
+		loRes.SetTableDef( 0, , ,"ArtiAFiltrar", "Id I, Scanning C(20), UxB I, IdStockD I")
+		If Not loRes.Load(ThisForm.XmlArti)
+			ThisForm.errwarning(,loRes.err)
+			Return .F.
+		EndIf
+		lcAlias = ThisForm.Alias
+
+		*-- Para las Dev/dec, se guarda un cursor con el contenido inicial del TRAER.
+		*-- De esta forma, se determinará cuáles artículos fueron ya ingresados en el
+		*-- comprobante. (Ver "SetearDespuesdeTraer")
+		If Thisform.Submodulo == 'DEVDECOM'
+			If ((Thisform.cntCodigo.Visible and ;
+			Len(Alltrim(Thisform.cntCodigo.txtCodigo.Value)) == 8 and;
+			Len(Alltrim(Thisform.cntCodigo.txtRef.Value)) == 3) ;
+				or;
+			(Thisform.cntScanning.Visible and !empty(Thisform.cntScanning.txtScanning.Value)));
+			and;
+			Val(Thisform.cntObtenerStock.cboStockDesde.Value) # 0
+				Select * From &lcAlias Into Cursor "ArtsDevDecom" ReadWrite
+			EndIf
+		EndIf
+
+		If Thisform.TraerSoloCotizados
+			*-- Obtengo los artículos que están cotizados. Guardo en un cursor.
+
+			Select A.Id ;
+				From &lcAlias A ;
+				left outer join ArtiaFiltrar B ;
+				on A.Id = B.ID and A.Scanning = B.Scanning and A.UxB = B.UxB and A.IdStock = B.IdStockD;
+			    Order By A.IdArticulo, A.Referencia, A.Scanning, A.UxB ;	
+			    where IsNull(B.Id) ;
+				group by A.Id ;
+			Into Cursor ArtsACotizar
+			
+			Local lcACotizarXml
+			loRes.AddCursor('ArtsACotizar')
+			loRes.ReqFormats = 'TS.ATT'
+			lcACotizarXml = loRes.Save('ArtsACotizar')
+
+			USE in ArtsACotizar
+			*-- Obtengo los CostoRep, subo a cursor 'Costos'.
+			Thisform.resCotCosto.Reset()
+			Thisform.pxyCotCosto.Invocar(Thisform.resCotCosto, "ListarxXml", 'ArtsACotizar', lcACotizarXml, Thisform.IdEmpresa , Thisform.IdRegion)
+			If not Empty(ThisForm.pxyCotCosto.Err.Value)
+				Thisform.Err.SetFrom(ThisForm.pxyCotCosto.Err)
+				ThisForm.ErrWarning()
+				Return .F.
+			EndIf &&Cursor 'Costos'
+
+			Select A.*,Cot.CostoPrecio as CostoRep ;
+				From &lcAlias A ;
+				left outer join ArtiaFiltrar B ;
+					on A.Id = B.ID and A.Scanning = B.Scanning and A.UxB = B.UxB and A.IdStock = B.IdStockD;
+				INNER join Costos Cot ;
+					on Cot.Id = A.Id ;
+			    Order By A.IdArticulo, A.Referencia, A.Scanning, A.UxB ;	
+			    where IsNull(B.Id) ;
+			Into Cursor &lcAlias ReadWrite
+			
+			USE in Costos
+		Else
+			Select A.* ;
+				From &lcAlias A ;
+				left outer join ArtiaFiltrar B ;
+				on A.Id = B.ID and A.Scanning = B.Scanning and A.UxB = B.UxB and A.IdStock = B.IdStockD;
+			    Order By A.IdArticulo, A.Referencia, A.Scanning, A.UxB ;	
+			    where IsNull(B.Id) ;
+			Into Cursor &lcAlias ReadWrite
+		EndIf
+
+		loRes.Release()
+		loRes = null
+		
+	Otherwise
+		Return DoDefault()
+EndCase
+
+*-- FRZ - Luk - 14-08-2002
+*-- Si existen artículos que fueron aplicados los borra de la selección
+Local lcAlias
+lcAlias = ThisForm.Alias
+*!*	Select A.* ;
+*!*		From &lcAlias A ;
+*!*		Left outer join ArtiAplicados B ;
+*!*		On A.Id = B.Id and A.Scanning = B.Scanning and A.UxB = B.UxB and A.IdStock = B.IdStock;
+*!*		Order By A.IdArticulo, A.Referencia, A.Scanning, A.UxB ;
+*!*		Where IsNull(B.Id) ;
+*!*		Into Cursor &lcAlias ReadWrite
+	
+Select A.* ;
+	From &lcAlias A ;
+	Left outer join ArtiAplicados B ;
+	On A.Id = B.Id and A.Scanning = B.Scanning and A.UxB = B.UxB and A.IdStock = B.IdStock;
+	Order By A.IdArticulo, A.Referencia, A.Scanning, A.UxB ;
+	Where IsNull(B.Id) ;
+	Group by  A.IdArticulo, A.Referencia, A.Scanning, A.UxB, A.IdStock;
+	Into Cursor &lcAlias ReadWrite
+	
+*-- FIN FRZ - Luk - 14-08-2002
+ENDPROC
+PROCEDURE seleccionararticulos
+Local lcMensaje
+*-- Si no marcó ningún artículo.
+If Thisform.HaySeleccionados = 0
+	GoPresentador.Mensaje('Debe marcar al menos un registro.', Mb_OK+Mb_IconInformation, Informa)
+	Return .F.
+Endif
+
+ThisForm.MousePointer = 11
+
+*-- Hago la inserción en el cursor del ABM llamador de los registros seleccionados.-
+*-- En la función InsertarArticulos devolver siempre '' si salió todo bien, de lo contrario devolver el mensaje
+*-- de error a mostrar.
+
+
+Select (Thisform.Alias)
+Thisform.oFormLlamador.InsertarArticulos(Thisform.Alias)
+
+ThisForm.MousePointer = 0
+Return .T.
+ENDPROC
+PROCEDURE Init
+lParameters tcAccionConDerechos, tlSeleccionIndividual, tnIdEmpresa, tnIdRegion, tcXmlArti,;
+			tnIdP, lnCodProv, tnIdDivision, tnIdb, tcSubModulo, lcAliasInsert,lcAliasllamador,;
+			toFormLlamador, llInhabilitarCC, lcTipoStock, tcEsPD, tnIdDevDecom,tlTraerSoloCotizados,;
+			tlPermiteBusquedaxImg, tlUsaAplicar
+
+*-- tnIdDevDecom -> es exclusivo de DevDecom, indica Decomiso (39) o Devolución (40)
+*-- lcAliasInsert -> Indica el cursor de donde se van a filtrar los artículos ya seleccionados
+*				   y donde se van a plasmar los registros seleccionados.
+If not DoDefault(tcAccionConDerechos, tlSeleccionIndividual, tnIdEmpresa, tnIdRegion, ;
+			tcXmlArti, lnCodProv, tnIdDivision, tnIdb, tcSubModulo, llInhabilitarCC)
+	Return .F.
+EndIf
+
+
+*-Thisform.AliasInsert -> Indica el cursor de donde se van a filtrar los artículos ya 
+*					   seleccionados y donde se van a plasmar los registros seleccionados.
+*-Thisform.SubModulo   -> Tiene el submodulo que llama a esta pantalla: Por ej. "DevDecom".
+*						Cada submódulo deberá sobreescribir los métodos que necesite, aclarando
+*						que es él quien está sobreescribiendo. 
+*					Ej.: case thisform.submodulo == 'DevDecom'
+*							Thisform.DoMetododeDevDecom()
+
+*-- FRZ - Luk - 14-08-2002
+*-- Propiedad para poder usar el botón Aplicar
+ThisForm.UsaAplicar = tlUsaAplicar
+*-- FIN FRZ - Luk - 14-08-2002
+
+Thisform.TraerSoloCotizados = tlTraerSoloCotizados
+
+Thisform.AliasInsert   = lcAliasInsert
+Thisform.AliasLlamador = lcAliasllamador
+Thisform.oFormllamador = toFormLlamador
+Thisform.IDEmpresa     = tnIdEmpresa
+Thisform.IdRegion      = tnIdRegion
+Thisform.IdP           = tnIdP
+Thisform.IdDiv         = tnIdDivision
+Thisform.IdB           = tnIdb &&Idb Origen
+Thisform.IdBOriespd    = tcEsPD
+
+*-- Si el CC Origen Permite busqueda por Imagen habilito el Filtro
+tlPermiteBusquedaxImg = ThisForm.submodulo = 'TRANSFER' And ThisForm.oFormLlamador.UsaCCDestino
+ThisForm.optFiltro.option5.Enabled = tlPermiteBusquedaxImg
+If tlPermiteBusquedaxImg
+	Thisform.pxyImagen.invocar(ThisForm.resImagen, "ListarxCCRespCon", Thisform.IdB, 'C')
+	If !Empty(ThisForm.pxyImagen.Err.Value)
+		Thisform.ErrWarning('No pudo traer las Imagenes', Thisform.pxyImagen.err)
+	EndIf
+EndIf
+
+
+*-- FRZ - Luk - 14-08-2002
+*-- Cursor para ir guardando los artículos seleccionados con el botón Aplicar
+Create Cursor ArtiAplicados (Id I, Scanning C(20), UxB I, IdStock I)
+*-- FIN FRZ - Luk - 14-08-2002
+
+*-- Para locales saco Scanning y UxB
+If Thisform.idbOriEsPD == 'N'
+	Thisform.grdSelec.ColumnCount = Thisform.grdSelec.ColumnCount -2
+EndIf
+ 
+*-- Invocación al Servicio de StockFisico.. El combo lista Stock Apto, no Apto o Todos, según 
+*-- param. del Init().-
+If lcTipoStock <> 'T'
+	ThisForm.pxyStockFisico.Invocar(ThisForm.resStockFisico,"ListarxStock", lcTipoStock)
+	If not Empty(ThisForm.pxyStockFisico.Err.Value)
+		Thisform.Err.SetFrom(ThisForm.pxyStockFisico.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf &&Devuelve cursor 'StockFisico'
+Else
+	ThisForm.pxyStockFisico.Invocar(ThisForm.resStockFisico,"ListarxStock", 'S')
+	If not Empty(ThisForm.pxyStockFisico.Err.Value)
+		Thisform.Err.SetFrom(ThisForm.pxyStockFisico.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf &&Devuelve cursor 'StockFisico'
+	Select * From StockFisico Into Cursor StApto
+	ThisForm.pxyStockFisico.Invocar(ThisForm.resStockFisico,"ListarxStock", 'N')
+	If not Empty(ThisForm.pxyStockFisico.Err.Value)
+		Thisform.Err.SetFrom(ThisForm.pxyStockFisico.Err)
+		ThisForm.ErrWarning()
+		Return .F.
+	EndIf &&Devuelve cursor 'StockFisico'
+	Select * From StockFisico Into Cursor StNoApto
+	USE In StockFisico
+	Select * From StApto Union All Select * From StNoApto Into Cursor StockFisico ReadWrite
+	USE In StApto
+	USE In StNoApto
+EndIf
+
+*-- Agrego al final el registro que indica TODOS
+If Reccount ('StockFisico') # 0
+	Insert into StockFisico (idStock, Descrip) VALUES (0,'<Todos (Sólo Aptos)>')
+	Thisform.cntObtenerStock.cboStockDesde.ListIndex = 1
+Else
+	Thisform.cntObtenerStock.cboStockDesde.Enabled = .F.
+	goPresentador.Mensaje('No se encontraron Stocks!', Mb_IconStop + Mb_Ok, Informa)
+	Return .F.
+EndIf
+
+If PemStatus(Thisform.oFormllamador,'cntStocks',5) And not Empty(Thisform.oFormllamador.cntStocks.cboStockOrigen.Value) 
+	Select StockFisico
+	Go top
+	Locate For IdStock = Thisform.oFormllamador.cntStocks.cboStockOrigen.Value
+
+	If !Found() or Empty(Alltrim(Thisform.cntObtenerStock.cboStockDesde.DisplayValue))
+		goPresentador.Mensaje('No se encontró la descripción del Stock. Seleccione nuevamente el Stock de Origen.', Mb_IconStop + Mb_Ok, Informa)
+		Return .F.
+	EndIf
+	
+	ThisForm.cntobtenerStock.cboStockDesde.ListIndex = Recno('StockFisico')
+	ThisForm.cntObtenerStock.cboStockDesde.Enabled = .F.
+	ThisForm.permitecambiarstock = .F.
+EndIf
+
+DO case 
+	Case Thisform.Submodulo == 'DEVDECOM'
+		Thisform.IdDevdecom = tnIdDevDecom
+
+	Case Thisform.Submodulo == 'TRANSFER'
+		If thisform.oformllamador.idtipocompdet == 4 
+			thisform.cmdimportar.visible = .t.
+		EndIf
+		*-- Seteos propios para Transferencias
+		ThisForm.oFormLlamador = toFormLlamador
+		If ThisForm.oFormLlamador.IdTipoCompDet = 60 Or ThisForm.oFormLlamador.IdTipoCompDet = 62
+			ThisForm.EsPrenumerada = .T.
+		EndIf
+		ThisForm.cntProveedor.SetAll("Enabled",.F.)
+		
+		If InList(ThisForm.oFormLlamador.IdTipoCompDet,60 ,62)	&& PreNumerados
+			*-- Deshabilitar todo y llamar directamente al servicio - FALTA
+			Thisform.cntObtenerStock.cboStockDesde.Value = 0
+			Thisform.cntObtenerStock.cboStockDesde.DisplayValue = ''
+						
+			ThisForm.optFiltro.SetAll("Enabled",.F.)
+			ThisForm.cntObtenerStock.SetAll("Enabled",.F.)
+			ThisForm.cntDescripcion.SetAll("Enabled",.F.)
+			ThisForm.cntEstructura1.SetAll("Enabled",.F.)
+			ThisForm.cntCodigo.SetAll("Enabled",.F.)
+			ThisForm.cntScanning.SetAll("Enabled",.F.)
+			
+			If not ThisForm.cmdTraer.Click()
+				Return .F.
+			EndIf
+			
+			
+		EndIf
+		
+EndCase
+
+*-- FRZ - Luk - 13-08-2002
+*-- Pone el foco en el control del filtro seleccionado
+ThisForm.VolverAlFiltro()
+*-- FIN FRZ - Luk - 13-08-2002
+
+
+ENDPROC
+PROCEDURE traerxcodigo
+ThisForm.MousePointer = 11
+Wait Window 'Cargando Datos...' NoWait
+LOCAL lcTipoRutaDevolucion
+DO case
+	Case Thisform.SubModulo == 'DEVDECOM'		&& Devoluciones
+		If Thisform.IdBOriEsPD == 'S'
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'A', IIF(ThisForm.IdDevdecom == 164,'C','E'))
+		Else
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'B', IIF(ThisForm.IdDevdecom == 164,'D','F'))
+		EndIf
+
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisico", 'COD', Iif(Thisform.IdBoriespd == 'S',.T.,.F.),;
+									 Thisform.IDB,Thisform.CntObtenerStock.CboStockDesde.Value,'S',;
+									 GoApp.IdPais, Thisform.accionform ,;
+									 Thisform.IdEmpresa,Thisform.Idregion, lcTipoRutaDevolucion,Thisform.IdP,;
+									 Thisform.IdDiv, Thisform.cntCodigo.txtCodigo.Value,;
+									 Thisform.cntCodigo.txtref.Value, ThisForm.oformllamador.esManual;
+								 )
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+		
+	Case Thisform.SubModulo == 'TRANSFER'		
+
+		If ThisForm.EsPrenumerada = .T.
+			*--le defino la CalseEnt porque el form está hecho para que trabaje directamente
+			*--con la entidad Stock, yo no necesito eso.
+			ThisForm.pxyLista.ClaseEnt = 'StockPreNum'
+			ThisForm.pxyLista.Invocar(ThisForm.resLista,"ListarxPrenum",; 
+										ThisForm.idb,; 
+										thisform.oFormLLamador.idbd,; 
+										GoApp.IdPais,;
+										ThisForm.oFormLlamador.AccionPost,;
+										Thisform.oFormLlamador.idEmpresaD,;
+										ThisForm.oFormLlamador.idRegionD  )
+			If not Empty(ThisForm.pxyLista.Err.Value)
+				ThisForm.MousePointer = 0
+				Wait Clear 			
+				Thisform.Err.SetFrom(ThisForm.pxyLista.Err)
+				ThisForm.ErrWarning()
+				Return .F.
+			EndIf
+		Else
+			*-- Transferencias		
+*			If not 'con_asch' $ Id()	
+				ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+											 'COD', ;
+											 Thisform.oFormLlamador.idEmpresaD ,;
+											 ThisForm.oFormLlamador.idRegionD ,;
+											 ThisForm.oFormLlamador.idBD ,;
+											 Thisform.oFormLlamador.idEmpresaO ,;
+											 ThisForm.oFormLlamador.idRegionO ,;
+											 ThisForm.oFormLlamador.idB ,;
+											 Thisform.cntObtenerStock.cboStockDesde.Value,;
+											 GoApp.IdPais,;
+											 ThisForm.oFormLlamador.AccionPost,;
+											 Thisform.oFormLlamador.tipoori ,;
+											 Thisform.oFormLlamador.tipodest ,;
+											 '' ,;
+											 Alltrim(Thisform.cntCodigo.txtCodigo.Value),;
+											 Alltrim(Thisform.cntCodigo.txtref.Value),;
+											 ThisForm.oformllamador.esManual+Iif(Thisform.oformllamador.validastock,'S','N')+Transform(Thisform.oformllamador.cntTipoTransfer.cboTipoTransfer.Value))
+				If not Empty(ThisForm.pxylista.Err.Value)
+					Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+					ThisForm.ErrWarning()
+					Return .F.
+				EndIf
+		EndIf		
+	Case Thisform.SubModulo == 'TRANSFDEV'
+		*-- Utilizado para Transferencias para Devoluciones / Decomisos.
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+									 'COD',;
+									 Thisform.oFormLlamador.IdEmpresaDest ,;
+									 ThisForm.oFormLlamador.idRegionDest ,;
+									 ThisForm.oFormLlamador.idBDest ,;
+									 Thisform.oFormLlamador.idEmpresaOri ,;
+									 ThisForm.oFormLlamador.idRegionOri ,;
+									 ThisForm.oFormLlamador.idBOri ,;
+									 Thisform.cntObtenerStock.cboStockDesde.Value,;
+									 GoApp.IdPais,;
+									 ThisForm.oFormLlamador.AccionPost,;
+									 Iif(Thisform.oFormLlamador.CCPDOri='S','PD','SM') ,;
+									 Iif(Thisform.oFormLlamador.CCPDDest='S','PD','SM') ,;
+									 'E',;
+									 Alltrim(Thisform.cntCodigo.txtCodigo.Value),;
+									 Alltrim(Thisform.cntCodigo.txtref.Value),;
+									 ThisForm.oformllamador.esManual)
+
+	
+		If not Empty(ThisForm.pxylista.Err.Value)
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			ThisForm.MousePointer = 0
+			Wait Clear			
+			Return .F.
+		EndIf
+	Otherwise
+		ThisForm.MousePointer = 0
+		Wait Clear 
+		Return DoDefault()
+EndCase
+
+ThisForm.MousePointer = 0
+Wait Clear 
+
+ENDPROC
+PROCEDURE Unload
+*AVP*	Select * from ArtiGeneric where chk = 1 into cursor 'DevolTMP'
+
+*AVP*	Select (Thisform.AliasLlamador)
+*AVP*	Append From Dbf('DevolTMP')
+
+
+Return  Thisform.HuboSeleccion
+ENDPROC
+PROCEDURE seteardespuesdetraer
+*-- FRZ - Luk - 13-08-2002
+*-- Se subclasó este método para que no borre los filtros cuando no trae datos
+
+**	If not DoDefault()
+**		Return .f.
+**	EndIf
+
+*--Si no trajo datos
+If Reccount(Thisform.Alias) = 0
+	*-- Para el Submódulo DEVDECOM, se pidió que si se elije UN artículo, y un Stock 
+	*-- determinado, y éste está ingresado en el comprobante con anterioridad, se
+	*-- indique el mensaje	"Este Artículo ya está ingresado en el comprobante".
+	DO case 
+	Case Thisform.Submodulo == 'DEVDECOM'
+		If ((Thisform.cntCodigo.Visible and ;
+		Len(Alltrim(Thisform.cntCodigo.txtCodigo.Value)) == 8 and;
+		Len(Alltrim(Thisform.cntCodigo.txtRef.Value)) == 3) ;
+			or;
+		(Thisform.cntScanning.Visible and !empty(Thisform.cntScanning.txtScanning.Value)));
+		and;
+		Val(Thisform.cntObtenerStock.cboStockDesde.Value) # 0
+			lcAlias = Alias()
+			Select ArtsDevDecom
+			Locate for Alltrim(IdArticulo) = Alltrim(Thisform.cntCodigo.txtCodigo.Value) ;
+					and Alltrim(Referencia) = Alltrim(Thisform.cntCodigo.txtRef.Value) ;
+					and IdStock = Val(Thisform.cntObtenerStock.cboStockDesde.Value)
+			If Found()
+				goPresentador.Mensaje("El Artículo "+ Alltrim(ArtsDevDecom.IdArticulo) +;
+									  "-"+Alltrim(ArtsDevDecom.Referencia) +;
+									  " para el Stock Físico " + Alltrim(thisform.cntObtenerStock.cboStockDesde.DisplayValue) +;
+									  " ya se encuentra en el comprobante." ;
+									  ,Mb_OK+Mb_IconInformation,Informa)
+			else
+				goPresentador.Mensaje(SinDatos,Mb_OK+Mb_IconInformation,Informa)
+			EndIf
+			USE in ArtsDevDecom
+			Select (lcAlias)
+		Else
+			goPresentador.Mensaje(SinDatos,Mb_OK+Mb_IconInformation,Informa)	
+		EndIf
+	Otherwise 
+		goPresentador.Mensaje(SinDatos,Mb_OK+Mb_IconInformation,Informa)
+	EndCase
+
+	*--Deshabilito controles y limpio datos
+	Thisform.chkMarcar.Enabled = .F.
+	ThisForm.chkMarcar.Value = 0	
+	Thisform.cntBot.cmdSeleccionar.Enabled = .F.
+*	Thisform.ResetFiltro()
+	Return .F.
+Endif
+
+*-- Si es una transferencia, valido que el Sector Seccion de los Artículos 
+*-- seleccionados sean manejados en el sip por los idb origen y destino
+
+*-- FRZ - Adrian Poplavsky 29-10-2002
+*-- Se agregó también para DevDecom. Se agregó el flag llvalidarartsss, que indica si valida
+*-- que los artículos estén administrados por el cc origen-destino.
+
+Local llValidarArtsSS, lnidbOrigen, lnIdBDestino
+llValidarArtsSS = .f.
+
+DO case 
+	Case InList(ThisForm.submodulo,'TRANSFER') 
+		llValidarArtsSS = .t.
+		lnidbOrigen  = ThisForm.idb
+		lnIdBDestino = Iif(InList(Thisform.oFormLlamador.IdTipoCompDet, 5, 15, 62), ThisForm.idb, Thisform.oFormLLamador.idbd)
+		lnCantSM = Iif(InList(Thisform.oFormLlamador.IdTipoCompDet, 5, 15, 62),1,2)
+	Case ThisForm.submodulo == 'DEVDECOM'
+		llValidarArtsSS = .t.
+		lnidbOrigen  = ThisForm.idb
+		lnIdBDestino = ThisForm.idb
+		lnCantSM = 1
+	Case ThisForm.submodulo == 'TRANSFDEV'
+		llValidarArtsSS = .t.
+		lnidbOrigen  = ThisForm.idb
+		lnIdBDestino = Thisform.oFormLLamador.IDBDest
+		lnCantSM = 2
+EndCase
+
+If llValidarArtsSS
+	Select Distinct Left(IdArticulo,2) As ss From (ThisForm.Alias) Into Cursor SecSecc
+	Local loRes, lcXmlSecSecc
+	loRes = CreateObject('CRes')	
+	loRes.ReqFormats = 'TS.ATT'
+	loRes.AddCursor('SecSecc')
+	lcXmlSecSecc = loRes.Save('SecSecc')
+	ThisForm.pxySSxCC.Invocar(ThisForm.resSSxCC,'ListarxSSOriDest',lnidbOrigen,lnIdBDestino,lcXmlSecSecc,'SecSecc')
+	If not Empty(ThisForm.pxySSxCC.Err.Value)
+		ThisForm.Errwarning('Error al Recuperar Sectores-Secciones Habilitados', ThisForm.pxySSxCC.Err)
+		Return .F.
+	EndIf
+	Select SsxCC
+	If Empty(Set("Index"))
+		Index On SS Tag a
+	EndIf
+	Select (ThisForm.Alias)
+	Set Relation To Left(Idarticulo,2) Into SsxCC
+	Replace Marcable With Iif(SsxCC.Existe='N' or SsxCC.Cantidad = lnCantSM,'S','N') ;
+		For  Left(Idarticulo,2) = SsxCC.SS In (ThisForm.Alias)
+	Set Relation To
+	Go Top IN (ThisForm.Alias)
+	ThisForm.grdSelec.Refresh()
+Else
+	Update (ThisForm.Alias) Set Marcable = 'S'
+	Go Top In (ThisForm.Alias)
+	ThisForm.grdSelec.Refresh()
+EndIf
+
+*-- FIN FRZ - Adrian Poplavsky 29-10-2002
+*-- FRZ - Luk - 02-10-2002
+*-- Si es imputación contable y el motivo es 122 o 123 (motivos discoplus)
+*-- sólo debe dejar seleccionar los artículos con SS = "91"
+If Thisform.Submodulo == 'TRANSFER'
+	If InList(Thisform.oFormLlamador.IdTipoCompDet, 5, 15, 62) and ;
+				InList(Thisform.oFormLlamador.cntMotivo.cboMotivo.Value, 122, 123)
+		Local lcAlias
+		lcAlias = Thisform.Alias
+		Replace Marcable With 'N' For Left(&lcAlias..IdArticulo, 2) # '91' In (ThisForm.Alias)
+		*Delete From &lcAlias where Left(&lcAlias..IdArticulo, 2) # '91'
+		Go Top in (ThisForm.Alias)
+		ThisForm.grdSelec.Refresh()
+	EndIf
+EndIf
+*-- FIN FRZ - Luk - 02-10-2002
+
+*--Si trajo datos
+*--Muestro la grilla y habilito controles
+With ThisForm.grdSelec
+	.RecordSource = ThisForm.Alias	
+	.column1.ControlSource = ThisForm.Alias + ".Chk"
+	.column2.ControlSource = ThisForm.Alias + ".IdArticulo"
+	.column3.ControlSource = ThisForm.Alias + ".Referencia"
+	.column4.ControlSource = ThisForm.Alias + ".Descripcion"
+	.column5.ControlSource = ThisForm.Alias + ".TipoArticulo"
+	.column6.ControlSource = ThisForm.Alias + ".Packaging"
+	.column7.ControlSource = ThisForm.Alias + ".TipoVariedad1"
+	.column8.ControlSource = ThisForm.Alias + ".Variedad1"
+	.column9.ControlSource = ThisForm.Alias + ".TipoVariedad2"
+	.column10.ControlSource = ThisForm.Alias + ".Variedad2"
+
+*	.Refresh
+*	.SetFocus
+EndWith 
+
+ThisForm.cntBot.cmdSeleccionar.Enabled = .T.
+If Not Thisform.SeleccionIndividual
+	Thisform.chkMarcar.Enabled = .T.
+Endif
+
+Thisform.HaySeleccionados = 0	&& Cantidad de artículos seleccionados
+Thisform.chkMarcar.Value = 0	&& Pongo Marcar/Desmarcar checkbox desmarcado
+
+
+If Thisform.IdBOriEsPD == 'S'
+	Thisform.GrdSelec.column11.ControlSource = 'ArtiGeneric.Scanning'
+	Thisform.GrdSelec.column12.ControlSource = 'ArtiGeneric.UxB'
+EndIf
+
+Thisform.GrdSelec.column13.ControlSource = 'ArtiGeneric.StockFiDescrip'
+
+
+*-- Si quedó un artículo sólo en la grilla, lo selecciono
+If Reccount(Thisform.Alias) = 1 And Marcable = 'S'
+	ThisForm.chkMarcar.Value = 1
+	ThisForm.chkMarcar.Click()
+EndIf
+
+
+*-- END FRZ - Luk - 13-08-2002
+
+
+ENDPROC
+PROCEDURE traerxscanning
+ThisForm.MousePointer = 11
+Wait Window 'Cargando Datos...' NoWait
+LOCAL lcTipoRutaDevolucion
+DO case
+	Case Thisform.SubModulo == 'DEVDECOM'
+		If Thisform.IdBOriEsPD == 'S'
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'A', IIF(ThisForm.IdDevdecom == 164,'C','E'))
+		Else
+			lcTipoRutaDevolucion = Iif(Thisform.IdDevdecom == 40,'B', IIF(ThisForm.IdDevdecom == 164,'D','F'))
+		EndIf
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisico", 'SCA',  Iif(Thisform.IdBoriespd== 'S',.T.,.F.),;
+									 Thisform.IDB,Thisform.CntObtenerStock.CboStockDesde.Value,'S',;
+									 GoApp.IdPais, Thisform.accionform,;
+									 Thisform.IdEmpresa,Thisform.Idregion, lcTipoRutaDevolucion,Thisform.IdP,;
+									 Thisform.IdDiv, Thisform.cntScanning.cboTipoScanning.Value,;
+									 Alltrim(Thisform.cntScanning.txtScanning.Value),ThisForm.oformllamador.esManual;
+								 )
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+		
+		*-- Parche por scanning blanco en SIP
+		Local lcCond
+		lcCond = Iif(Thisform.IdBOriEsPD == 'S', "Not Empty(Scanning)", "Empty(Scanning)")
+
+		Select * From ArtiGeneric ;
+		Where &lcCond Into Cursor ArtiGeneric Readwrite
+				
+	Case Thisform.SubModulo == 'TRANSFER'
+		*-- Transferencias
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+									 'SCA', ;
+									 Thisform.oFormLlamador.idEmpresaD ,;
+									 ThisForm.oFormLlamador.idRegionD ,;
+									 ThisForm.oFormLlamador.idBD ,;
+									 Thisform.oFormLlamador.idEmpresaO ,;
+									 ThisForm.oFormLlamador.idRegionO ,;
+									 ThisForm.oFormLlamador.idB ,;
+									 Thisform.cntObtenerStock.cboStockDesde.Value,;
+									 GoApp.IdPais,;
+									 ThisForm.oFormLlamador.AccionPost,;
+									 Thisform.oFormLlamador.tipoori ,;
+									 Thisform.oFormLlamador.tipodest ,;
+									 '' ,;
+									 Thisform.cntScanning.cboTipoScanning.Value,;
+									 Alltrim(ThisForm.cntScanning.txtScanning.Value),;
+									 ThisForm.oformllamador.esManual+Iif(Thisform.oformllamador.validastock,'S','N')+Transform(Thisform.oformllamador.cntTipoTransfer.cboTipoTransfer.Value))
+								 
+
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+	Case Thisform.SubModulo == 'TRANSFDEV'
+		*-- Utilizado para Transferencias para Devoluciones / Decomisos.
+		ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxStockFisicoTRA",;
+									 'SCA', ;
+									 Thisform.oFormLlamador.IdEmpresaDest ,;
+									 ThisForm.oFormLlamador.idRegionDest ,;
+									 ThisForm.oFormLlamador.idBDest ,;
+									 Thisform.oFormLlamador.idEmpresaOri ,;
+									 ThisForm.oFormLlamador.idRegionOri ,;
+									 ThisForm.oFormLlamador.idBOri ,;
+									 Thisform.cntObtenerStock.cboStockDesde.Value,;
+									 GoApp.IdPais,;
+									 ThisForm.oFormLlamador.AccionPost,;
+									 Iif(Thisform.oFormLlamador.CCPDOri='S','PD','SM') ,;
+									 Iif(Thisform.oFormLlamador.CCPDDest='S','PD','SM') ,;
+									 'E',;
+									 Thisform.cntScanning.cboTipoScanning.Value,;
+									 Alltrim(ThisForm.cntScanning.txtScanning.Value),;
+									 ThisForm.oformllamador.esManual)
+		If not Empty(ThisForm.pxylista.Err.Value)
+			ThisForm.MousePointer = 0
+			Wait Clear 
+			Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+			ThisForm.ErrWarning()
+			Return .F.
+		EndIf
+	Otherwise
+		Return DoDefault()
+EndCase
+
+ThisForm.MousePointer = 0
+Wait Clear 
+
+ENDPROC
+PROCEDURE resetfiltro
+If not DoDefault()
+	Return .F.
+EndIf
+
+If ThisForm.optFiltro.Value = 5	&& Por Imagen
+	With ThisForm.cntImagen
+		.txtNroLote.Value = 0
+		.cboImagen.Value = 0
+	EndWith
+EndIf
+ENDPROC
+PROCEDURE optFiltro.Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+With This.Parent
+
+	If This.Value = 5
+		Thisform.cntObtenerStock.cboStockDesde.ListIndex = 1
+		ThisForm.cntObtenerStock.cboStockDesde.Enabled = .F.
+	Else
+		ThisForm.cntObtenerStock.cboStockDesde.Enabled = ThisForm.permitecambiarstock And .T.
+	EndIf
+
+	.cntCodigo.Visible = This.Value = 1
+	.cntCodigo.SetAll("Enabled", This.Value = 1)
+	If This.Value = 1
+		.cntCodigo.txtCodigo.SetFocus()
+	EndIf
+	
+	.cntDescripcion.Visible = This.Value = 2
+	.cntDescripcion.SetAll("Enabled", This.Value = 2)
+	If This.Value = 2
+		.cntDescripcion.txtDescripcion.SetFocus()
+	EndIf
+	
+	.cntScanning.Visible = This.Value = 3
+	.cntScanning.SetAll("Enabled", This.Value = 3)
+	If This.Value = 3
+		.cntscanning.CboTipoScanning.SetFocus()
+	EndIf
+
+	.cntEstructura1.Visible = This.Value = 4
+	.cntEstructura1.SetAll("Enabled",  This.Value = 4)
+	If This.Value = 4
+		.cntEstructura1.cboSector.SetFocus()
+	EndIf
+
+	.cntImagen.Visible = This.Value = 5
+	.cntImagen.SetAll("Enabled",  This.Value = 5)
+	If This.Value = 5
+		.cntImagen.cboImagen.SetFocus()
+		If Used('Imagen')
+			If Reccount('Imagen')<=0	
+				.cntImagen.cboImagen.RowSource = ''
+				goPresentador.Mensaje('No hay Imágenes asociadas con Pedidos Consolidados para el CC.',Mb_Ok + Mb_IconInformation, Informa)
+			Else
+				.cntImagen.cboImagen.RowSource = 'Alltrim(Imagen.Descrip),IdImagen'
+			EndIf
+		EndIf		
+	EndIf
+	
+EndWith
+
+Return.T.
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Ccheckbox1.Click
+Local llRecNo
+
+*--Actualizo la propiedad de si hay registros seleccionados o no.
+If Empty(This.Value) or Marcable = 'S'
+	If ThisForm.SeleccionIndividual && Si es carga individual
+		If This.Value = 1	&& Marco
+			If ThisForm.HaySeleccionados = 0	&& No había ningún registro seleccionado
+				*--Agrego 1 a hayseleccionados y establezco el número de registro actual
+				ThisForm.HaySeleccionados = 1
+				ThisForm.RecNo = RecNo(ThisForm.Alias)
+			Else	&& ThisForm.hayseleccionados = 1	&& Había un registro seleccionado
+				*--Guardo en un auxiliar el registro actual, deselecciono el registro
+				*--anterior, y vuelvo al registro actual
+				llRecNo = RecNo(ThisForm.Alias)
+				GoTo Thisform.Recno In Thisform.Alias
+				Replace Chk With 0
+				GoTo llRecNo In ThisForm.Alias
+				ThisForm.RecNo = llRecNo
+			EndIf
+		Else	&&	Desmarco
+			ThisForm.HaySeleccionados = ThisForm.HaySeleccionados - 1
+		Endif
+	Else	&& Si es carga masiva
+		If This.Value = 1
+			ThisForm.HaySeleccionados = ThisForm.HaySeleccionados + 1
+		Else
+			ThisForm.HaySeleccionados = ThisForm.HaySeleccionados - 1
+		EndIf
+	EndIf
+
+	*--Actualizo el estado del Check de abajo
+	If ThisForm.HaySeleccionados = 0
+		ThisForm.chkMarcar.Value = 0
+	Else
+		If ThisForm.HaySeleccionados = RecCount(ThisForm.Alias)
+			ThisForm.chkMarcar.Value = 1
+		Else
+			ThisForm.chkMarcar.Value = 2
+		EndIf
+	EndIf
+Else
+	*-- FRZ - Luk - 02-10-2002
+	*-- Si es imputación contable y hay artículos en rojo,
+	*-- es por los motivos de "Discoplus"
+	*-- FRZ - Adrian Poplavsky 29-10-2002
+	*-- Se agregó también para DevDecom.
+	DO case
+		Case Thisform.Submodulo == 'TRANSFER'
+			If InList(Thisform.oFormLlamador.IdTipoCompDet, 5, 15, 62)
+				goPresentador.Mensaje('El artículo no corresponde al motivo seleccionado para la transferencia, o el CC origen y/o Destino de la Transferencia no administra/n stock para este Artículo.', MB_OK + MB_ICONINFORMATION, INFORMA)
+			Else
+				goPresentador.Mensaje('El CC origen y/o Destino de la Transferencia no administra/n stock para este Artículo. Debe realizar una imputación contable.',MB_OK+MB_ICONINFORMATION,INFORMA)
+			EndIf
+		Case Thisform.Submodulo == 'DEVDECOM'
+			goPresentador.Mensaje('El artículo no puede ser agregado ya que no es administrado por el CC seleccionado.', MB_OK + MB_ICONINFORMATION, INFORMA)	
+		Case Thisform.Submodulo == 'TRANSFDEV'
+			goPresentador.Mensaje('El artículo no puede ser agregado ya que no es administrado por el CC Origen y/o Destino.', MB_OK + MB_ICONINFORMATION, INFORMA)
+	EndCase
+	*-- FIM FRZ - Adrian Poplavsky 29-10-2002
+	*-- FIN FRZ - Luk - 02-10-2002			
+	This.Value = 0
+	This.Refresh()
+EndIf	
+
+ENDPROC
+PROCEDURE grdSelec.recordsource_assign
+LPARAMETERS vNewVal
+
+If not DoDefault(vNewVal)
+	Return .F.
+EndIf
+
+
+For Each loColumna In ThisForm.grdselec.Columns
+	*--- Establece el color de lineas, una verde, otra blanca, etc. 
+*!*		loColumna.DynamicBackColor = "Iif(Estado=1,Rgb(255,0,0),Iif(ConfirmadoDis = 'T', Rgb(152,209,171), Iif(ConfirmadoDis = 'P', Rgb(168,185,255), Iif( Recno() = This.CurrentRecord, " + ;
+*!*			This.activebackcolor + ",Rgb(255,255,255)))))"
+	loColumna.DynamicForeColor = "Iif(Marcable='N',Rgb(255,0,0),RGB(0,0,0))"
+Next
+This.Refresh()
+ENDPROC
+PROCEDURE cmdcerrar.Click
+Thisform.HuboSeleccion = .F.
+
+Return DoDefault()
+ENDPROC
+PROCEDURE cntBot.cmdseleccionar.Click
+Thisform.HuboSeleccion = .T.
+
+If Used('EnvEsq')
+	If Used ('EnvEsq') And (ThisForm.submodulo = 'TRANSFER' or Thisform.SubModulo == 'TRANSFDEV')
+		If not Thisform.ValidarSeleccionados()
+			Return .F.
+		EndIf
+	EndIf
+	ThisForm.agregarenvases()
+EndIf
+
+Return DoDefault()
+ENDPROC
+PROCEDURE proxyloader.setuptables2
+Lparameters loRes  && Resource a modificar
+
+Local lcStruc
+
+lcStruc = "Chk I, IdArticulo C(8),Referencia C(3), Descripcion C(254), Scanning C(20), Uxb I, TipoArticulo C(30),IdTipoArticulo C(1),"
+lcStruc = lcStruc + "Packaging C(30),TipoVariedad1 C(35),Variedad1 C(30),TipoVariedad2 C(35),Variedad2 C(30),Pesable C(1), IngresoPiezas C(1),"
+lcStruc = lcStruc + "Id I, MNA C(1), CantStock I, NroDesde I, NroHasta I,StockFIdescrip C(30), IdStock I, Bultos I, IdInt I, Umv I, Unidades I, CantPedida I, Marcable C(1),"
+lcStruc = lcStruc + "IdEnvRel I, EnvaseAgregado C(1), NroPedido I"
+loRes.SetTableDef(0, , ,"ArtiGeneric" , lcStruc)
+lcStruc = "Chk I, IdArticulo C(8),Referencia C(3), Descripcion C(254), Scanning C(20), Uxb I, TipoArticulo C(30),IdTipoArticulo C(1),"
+lcStruc = lcStruc + "Packaging C(30),TipoVariedad1 C(35),Variedad1 C(30),TipoVariedad2 C(35),Variedad2 C(30),Pesable C(1), IngresoPiezas C(1),"
+lcStruc = lcStruc + "Id I, StockFIdescrip C(30), IdStock I, CostoRep N(10,3), IdRel I, ScanningRel C(20), UxbRel I, Consignacion C(1),EnvaseAgregado C(1) "
+loRes.SetTableDef(1, , ,"EnvEsq" , lcStruc)
+lcStruc = "Id I, Consignacion C(1) "
+loRes.SetTableDef(2, , ,"ComEmp" , lcStruc)
+
+ENDPROC
+PROCEDURE chkMarcar.Click
+Local lnRecno
+lnRecno = RecNo(ThisForm.Alias)
+If This.Value = 1	&& Marco Todos
+	Select Id From (ThisForm.Alias) Where Marcable = 'S' Into Cursor Marcables
+	If Reccount('Marcables') = 0
+		*-- FRZ - Luk - 02-10-2002
+		*-- Si es imputación contable y hay artículos en rojo,
+		*-- es por los motivos de "Discoplus"
+		*-- FRZ - Adrian Poplavsky 29-10-2002
+		*-- Se agregó también para DevDecom.
+		DO case 
+			Case Thisform.submodulo == 'TRANSFER'
+				If InList(Thisform.oFormLlamador.IdTipoCompDet, 5, 15, 62)
+					goPresentador.Mensaje('No se puede seleccionar ningún artículo, ya que no corresponden al motivo seleccionado para la transferencia, o el CC origen y/o Destino de la Transferencia no administra/n stock para estos Artículos.', MB_OK + MB_ICONINFORMATION, INFORMA)
+				Else
+					goPresentador.Mensaje('No se puede seleccionar ningún artículo, ya que el CC origen y/o Destino de la Transferencia no administra/n stock para estos Artículos. Debe realizar una imputación contable.', MB_OK + MB_ICONINFORMATION, INFORMA)
+				EndIf
+			Case Thisform.Submodulo == 'DEVDECOM'
+				goPresentador.Mensaje('No se puede seleccionar ningún artículo, ya que no son administrados por el CC seleccionado.', MB_OK + MB_ICONINFORMATION, INFORMA)	
+			Case ThisForm.submodulo == 'TRANSFDEV'
+				goPresentador.Mensaje('No se puede seleccionar ningún artículo, ya que no son administrados por el CC Origen y/o Destino.', MB_OK + MB_ICONINFORMATION, INFORMA)
+		EndCase
+
+		*-- FIN FRZ - Adrian Poplavsky 29-10-2002
+		*-- FIN FRZ - Luk - 02-10-2002
+		This.Value = 0
+		This.Refresh()
+	Else
+		Update (ThisForm.Alias);
+			Set Chk = 1 Where Marcable = 'S'
+		ThisForm.HaySeleccionados = Reccount('Marcables')
+		If Reccount('Marcables') # Reccount(ThisForm.Alias)
+			*-- FRZ - Luk - 02-10-2002
+			*-- Si es imputación contable y hay artículos en rojo,
+			*-- es por los motivos de "Discoplus"
+			*-- FRZ - Adrian Poplavsky 29-10-2002
+			*-- Se agregó también para DevDecom.
+			DO case
+			Case Thisform.submodulo == 'TRANSFER'
+				If InList(Thisform.oFormLlamador.IdTipoCompDet, 5, 15, 62)
+					goPresentador.Mensaje('Los artículos marcados en rojo no se seleccionaron, ya que no corresponden al motivo seleccionado para la transferencia o el CC origen y/o Destino de la Transferencia no administra/n stock para esos Artículos.', MB_OK + MB_ICONINFORMATION, INFORMA)
+				Else
+					goPresentador.Mensaje('Los artículos marcados en rojo no se seleccionaron, ya que el CC origen y/o Destino de la Transferencia no administra/n stock para esos Artículos. Debe realizar una imputación contable.', MB_OK + MB_ICONINFORMATION, INFORMA)
+				EndIf
+			Case Thisform.Submodulo == 'DEVDECOM'
+				goPresentador.Mensaje('Los artículos marcados en rojo no se seleccionaron ya que no son administrados por el CC seleccionado.', MB_OK + MB_ICONINFORMATION, INFORMA)	
+			Case ThisForm.submodulo == 'TRANSFDEV'
+				goPresentador.Mensaje('Los artículos marcados en rojo no se seleccionaron ya que no son administrados por el CC Origen y/o Destino.', MB_OK + MB_ICONINFORMATION, INFORMA)
+			EndCase
+			*-- FIN FRZ - Adrian Poplavsky 29-10-2002
+			*-- FIN FRZ - Luk - 02-10-2002			
+			This.Value = 2
+			This.Refresh()
+		EndIf
+	EndIf
+	USE IN Marcables
+Else				&& Desmarco Todos
+	Update (ThisForm.Alias);
+		Set Chk = 0
+	ThisForm.HaySeleccionados = 0
+EndIf
+GoTo lnRecno In ThisForm.Alias
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+*-Inhabilito los botens
+ThisForm.DisableButtons(ThisForm)
+
+*-- Limpia la grilla, etc.
+If Not ThisForm.PrepararParaTraer()
+	ThisForm.EnableButtons()
+	ThisForm.MousePointer = 0 
+	Return .F.
+Endif
+
+If Used('ArtiGeneric')
+	USE In ArtiGeneric
+EndIf
+
+ThisForm.ResLista.Reset()
+
+DO Case
+	Case ThisForm.optFiltro.Value = 1
+		If Not ThisForm.TraerXCodigo()
+			ThisForm.enablebuttons()
+			Return .F.
+		EndIf
+
+	Case ThisForm.optFiltro.Value = 2
+		If Not ThisForm.TraerXDesripcion()
+			ThisForm.enablebuttons()
+			Return .F.
+		EndIf
+
+	Case ThisForm.optFiltro.Value = 3
+		If Not ThisForm.TraerXScanning()
+			ThisForm.enablebuttons()
+			Return .F.
+		EndIf
+		
+	Case ThisForm.optFiltro.Value = 4
+		If Not ThisForm.traerXJerarquia()
+			ThisForm.enablebuttons()
+			Return .F.
+		EndIf
+		
+	Case ThisForm.optFiltro.Value = 5
+		If Not ThisForm.traerximagenylote()
+			ThisForm.enablebuttons()
+			Return .F.
+		EndIf
+
+EndCase
+
+*-- Parche por scanning blanco en SIP
+*!*	Local lcCond
+*!*	lcCond = Iif(Thisform.IdBOriEsPD == 'S', "Not Empty(Scanning)", "Empty(Scanning)")
+
+If Thisform.IdBOriEsPD == 'S'
+	Select * From ArtiGeneric ;
+	Where Not Empty(Scanning) Into Cursor ArtiGeneric Readwrite
+EndIf
+
+**If Reccount(ThisForm.Alias) # 0
+*-- Armo Cursor Completo con campo Consignacion
+If ThisForm.submodulo = 'TRANSFER' or Thisform.SubModulo == 'TRANSFDEV'
+	If Used('comEmp')
+		Select a.*, b.consignacion ;
+		From Artigeneric a ;
+		Left Outer Join ComEmp b on a.id = b.id ;
+		Into Cursor ArtiGeneric ReadWrite
+	Else
+		Select a.*, 'N' As consignacion ;
+		From Artigeneric a ;
+		Into Cursor ArtiGeneric ReadWrite
+	EndIf
+EndIf
+
+*-- Si es devolución o decomiso
+If Used('EnvEsq') And Reccount('EnvEsq') > 0
+
+	If Thisform.IdBOriEsPD = 'N' and Thisform.submodulo == "DEVDECOM"
+		Update EnvEsq  Set Scanning = '', Uxb = 1, Chk = 1
+	Else
+		Update EnvEsq  Set Chk = 1
+	EndIf
+	
+	Select EnvEsq 
+	Index On IdRel  Tag a
+	Select artigeneric
+	Set Relation To Id Into EnvEsq 
+	
+
+	Replace IdEnvRel With EnvEsq.id For Artigeneric.Id = EnvEsq.IdRel In ArtiGeneric
+
+	Select ArtiGeneric
+	Set Relation To 
+	Index On Id Tag a
+	
+	Select EnvEsq
+	Set Relation To IdRel Into ArtiGeneric
+	
+	Replace IdStock With ArtiGeneric.IdStock, StockFiDescrip With ArtiGeneric.StockFiDescrip ;
+	For EnvEsq.IdRel = ArtiGeneric.Id ;
+	In EnvEsq
+	
+	Select ArtiGeneric
+	Append From Dbf('EnvEsq')
+	
+	
+EndIf
+
+
+*-- Filtro los articulos Seleccionados en el Formulario Padre
+ThisForm.FiltrarSeleccionados()
+
+*-- Retiro los Artículos de Envase
+If Used('EnvEsq') And Reccount('EnvEsq') > 0
+	If Used('Envases')
+		USE In Envases
+	EndIf
+	
+	Select * from ArtiGeneric  ;
+	Where Id in (Select Id From EnvEsq);
+	Into Cursor Envases READWRITE 
+
+	Select * from ArtiGeneric  ;
+	Where Id not in (Select Id From EnvEsq);
+	Into Cursor ArtiGeneric READWRITE 
+EndIf
+**EndIf
+
+*-- Pone los datos en la grilla y acomoda los otros otros controles
+ThisForm.SetearDespuesDeTraer()
+
+ThisForm.EnableButtons()
+
+*-- FRZ - Luk - 14-08-2002
+*-- Agregado para el botón Aplicar
+If Reccount(ThisForm.Alias) = 0
+	Thisform.cmdAplicar.Enabled = .F.
+Else
+	Thisform.cmdAplicar.Enabled = ThisForm.UsaAplicar
+EndIf
+*-- END FRZ - Luk - 14-08-2002
+
+*-- FRZ - Luk - 13-08-2002
+*-- Vuelve a poner el foco en el filtro seleccionado
+If Reccount(Thisform.Alias) = 1
+	ThisForm.cmdAplicar.SetFocus()
+Else
+	ThisForm.VolverAlFiltro()
+EndIf
+*-- FIN FRZ - Luk - 13-08-2002
+
+Return .T.
+ENDPROC
+PROCEDURE Cntestructura1.cboSector.Valid
+If not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.SetAll('Enabled',.T.)
+ENDPROC
+PROCEDURE Cntestructura1.cboSeccion.Valid
+If not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.SetAll('Enabled',.T.)
+ENDPROC
+PROCEDURE Cntestructura1.cboGranFlia.Valid
+If not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.SetAll('Enabled',.T.)
+ENDPROC
+PROCEDURE Cntestructura1.cboFlia.Valid
+If not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.SetAll('Enabled',.T.)
+ENDPROC
+PROCEDURE Cntestructura1.cboSubFlia.Valid
+If not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.SetAll('Enabled',.T.)
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+empregidbori
+puntoentrada
+idstock
+idboriespd
+xmlartidel
+aliasinsert Indica el cursor de donde se van a filtrar los artículos ya seleccionados y donde se van a plasmar los registros seleccionados.
+aliasllamador Alias de la pantalla llamadora, donde se guardarán los registros seleccionados
+oformllamador Es el form Llamador (Thisform)
+huboseleccion Indica si se presionó Seleccionar o si se salió
+idempresa idEmpresa recibida por param
+idregion IdRegionn por param
+idp ID del proveedor recibido por param
+iddiv Id División recibida por param.
+idb Idb recibido por param.
+iddevdecom 39 decomiso, 40 Devolucion
+esprenumerada
+traersolocotizados Indica si se van a traer sólo los artículos que estén cotizados...
+usaaplicar Si se setea en .T. se puede usar la funcionalidad del botón "Aplicar".
+estaaplicando Contiene .T. si se clickeó el botón "Aplicar"
+permitecambiarstock
+*seteargrilla 
+*obtenerscanninguxb 
+*insercionxsubmodulo 
+*traerximagenylote 
+*volveralfiltro Hace foco en el control del filtro seleccionado actualmente.
+*agregarenvases 
+*validarseleccionados 
+*importararticulos 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L60ULDIN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxyStockFisico"
+Left = 36
+Top = 216
+TabIndex = 29
+autoinvocmetodo = 
+sistema = MNL
+claseent = StockFisico
+claseres = ResStockFisicoLista
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LY0LFTZC
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntObtenerStock
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Top = 52
+Left = 124
+Width = 554
+Height = 26
+TabIndex = 3
+Name = "CntObtenerStock"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LY0LFTZD
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboStockDesde
+[PARENT] frmSelecArtiComp.CntObtenerStock
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "StockFisico.Descrip, IdStock"
+Height = 17
+Left = 111
+SelectOnEntry = .T.
+TabIndex = 1
+Top = 4
+Width = 179
+esobligatorio = .T.
+Name = "cboStockDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LY0LFTZE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmSelecArtiComp.CntObtenerStock
+[START PROPERTIES]
+Caption = "Obtener Stock de:"
+Height = 15
+Left = 16
+Top = 6
+Width = 90
+TabIndex = 2
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L60ULDIN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxyPRUEBA"
+Left = 36
+Top = 276
+TabIndex = 32
+claseent = Stock
+autoinvocmetodo = 
+claseres = ResPRUEBALista
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N90Y4QY0
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxyStockPrenum"
+Left = 36
+Top = 252
+TabIndex = 33
+claseent = StockPrenum
+claseres = ResStockPrenumLista
+autoinvocmetodo = 
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L60ULDIN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxyLista2"
+Left = 168
+Top = 240
+TabIndex = 34
+claseent = Stock
+autoinvocmetodo = 
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PH13292R
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxyCotCosto"
+Left = 36
+Top = 240
+TabIndex = 35
+claseent = CotCosto
+autoinvocmetodo = 
+sistema = COT
+claseres = ResCOTCostoLista
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q30XQ38A
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntImagen
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Top = 81
+Left = 124
+Width = 554
+Height = 36
+Visible = .F.
+TabIndex = 4
+Name = "cntImagen"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q30XQ38K
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmSelecArtiComp.cntImagen
+[START PROPERTIES]
+Caption = "Imagen:"
+Height = 15
+Left = 92
+Top = 10
+Width = 42
+TabIndex = 3
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q30XQ38L
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmSelecArtiComp.cntImagen
+[START PROPERTIES]
+Caption = "Número de Lote:"
+Height = 15
+Left = 330
+Top = 10
+Width = 82
+TabIndex = 4
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q30XQ38M
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboImagen
+[PARENT] frmSelecArtiComp.cntImagen
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Enabled = .F.
+Height = 17
+Left = 135
+SelectOnEntry = .T.
+TabIndex = 1
+Top = 9
+Width = 180
+esobligatorio = .T.
+Name = "cboImagen"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q30XQ38N
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroLote
+[PARENT] frmSelecArtiComp.cntImagen
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+InputMask = "9999"
+Left = 412
+SelectOnEntry = .T.
+TabIndex = 2
+Top = 9
+Width = 50
+esobligatorio = .T.
+Name = "txtNroLote"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q3106I37
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader10
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxyImagen"
+Left = 36
+Top = 228
+TabIndex = 18
+claseent = Imagen
+autoinvocmetodo = 
+claseres = ResImagenLista
+Name = "Proxyloader10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO0M36Y3
+[CLASS] cmdaplicar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdAplicar
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Top = 248
+Left = 595
+Enabled = .F.
+TabIndex = 12
+Name = "CmdAplicar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- FRZ - Luk - 14-08-2002
+
+Thisform.HuboSeleccion = .T.
+
+If Used('EnvEsq')
+	If Used ('EnvEsq') And (ThisForm.submodulo = 'TRANSFER' or Thisform.SubModulo == 'TRANSFDEV')
+		If not Thisform.ValidarSeleccionados()
+			Return .F.
+		EndIf
+	EndIf
+	ThisForm.agregarenvases()
+EndIf
+
+*-- Selecciona artículos
+ThisForm.EstaAplicando = .T.
+If Not ThisForm.SeleccionarArticulos()
+	Return .F.
+EndIf
+ThisForm.EstaAplicando = .F.
+
+*-- Inserta los artículos en cursor de "Aplicados"
+Local lcId, lcScanning, lcUxB, lcIdStock 
+lcId = ThisForm.Alias + '.Id'
+lcScanning = ThisForm.Alias + '.Scanning'
+lcUxB = ThisForm.Alias + '.UxB'
+lcIdStock = ThisForm.Alias + '.IdStock'
+Select (ThisForm.Alias)
+Scan for Chk = 1
+	Insert into ArtiAplicados (Id, Scanning, UxB, IdStock) ;
+		values (&lcId, &lcScanning, &lcUxB, &lcIdStock)
+EndScan
+
+*-- Borra de la grilla los que fueron seleccionados
+Delete from (ThisForm.Alias) where Chk = 1
+Go top in ThisForm.Alias
+If Eof(ThisForm.Alias)
+	ThisForm.chkMarcar.Enabled = .F.
+	ThisForm.cntBot.cmdSeleccionar.Enabled = .F.
+	ThisForm.cmdAplicar.Enabled = .F.
+EndIf
+ThisForm.chkMarcar.Value = 0
+Thisform.HaySeleccionados = 0
+ThisForm.grdSelec.Refresh()
+
+ThisForm.VolverAlFiltro()
+
+*-- FIN FRZ - Luk - 14-08-2002
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RI0O6F4Z
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "pxySSxCC"
+Left = 168
+Top = 276
+TabIndex = 31
+claseent = SSxCC
+autoinvocmetodo = 
+claseres = ResSSxCCLista
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RI0PIBZ6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Caption = "Artículos no Seleccionables"
+Height = 15
+Left = 21
+Top = 393
+Width = 130
+TabIndex = 15
+ForeColor = 255,0,0
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1MP0N9JBI
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdImportar
+[PARENT] frmSelecArtiComp
+[START PROPERTIES]
+Top = 167
+Left = 595
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_importar.jpg
+DownPicture = ..\generalint\media\b_importar_off.jpg
+DisabledPicture = ..\generalint\media\b_importar_off.jpg
+TabIndex = 10
+Visible = .F.
+Name = "cmdImportar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lcArchivo, loResAux, lcAlcanceXML, llIsOK, lcMsg, lcXMLImport
+
+
+*-Inhabilito los botens
+ThisForm.DisableButtons(ThisForm)
+
+
+*-- Limpiar la grilla
+ThisForm.grdSelec.RecordSource = Space(0)
+
+If Used('ArtiGeneric')
+	USE In ArtiGeneric
+EndIf
+
+thisform.reslista.reset()
+
+*--Una ventana de selección de archivo aparece y alli se debe elegir el archivo xls que se quiere importar
+llIsOK = .T.
+lcMsg = ''
+lcArchivo = GETFILE('XLS', 'Archivo con articulos:','Seleccionar', 0, 'Selección de archivo con articulos')
+If !Empty(lcArchivo)
+		Wait window "Importando articulos..." NoWait noclear
+		ThisForm.MousePointer = 11
+	
+		If !Thisform.importararticulos(lcArchivo)
+			ThisForm.MousePointer = 0
+			Wait Clear 			
+			ThisForm.enablebuttons()
+			Return .F.
+		EndIf
+		*-- REALIZAR UN XML PARA MANDAR CON COLUMNA IDARTI Y REF --*
+		loResAux = CreateObject('CRES')
+		loResAux.ReqFormats = 'TS.ATT'
+		loResAux.DefaultTableType = 'C'
+		loResAux.AddCursor("ArticulosImport") 
+		lcXMLImport = loResAux.Save()
+		loResAux = NULL
+	
+		*-- INVOCAR AL SERVICIO PARA OBTENER LOS DATOS --*
+		
+		If ThisForm.EsPrenumerada = .T.
+			*--le defino la CalseEnt porque el form está hecho para que trabaje directamente
+			*--con la entidad Stock, yo no necesito eso.
+			ThisForm.pxyLista.ClaseEnt = 'StockPreNum'
+			ThisForm.pxyLista.Invocar(ThisForm.resLista,"ListarxPrenum",; 
+										ThisForm.idb,; 
+										thisform.oFormLLamador.idbd,; 
+										GoApp.IdPais,;
+										ThisForm.oFormLlamador.AccionPost,;
+										Thisform.oFormLlamador.idEmpresaD,;
+										ThisForm.oFormLlamador.idRegionD  )
+			If not Empty(ThisForm.pxyLista.Err.Value)
+				ThisForm.MousePointer = 0
+				Wait Clear 			
+				Thisform.Err.SetFrom(ThisForm.pxyLista.Err)
+				ThisForm.ErrWarning()
+				Return .F.
+			EndIf
+		Else
+			*-- Transferencias		
+*			If not 'con_asch' $ Id()	
+
+
+				ThisForm.pxylista.Invocar(ThisForm.reslista,"ListarxSFTRAImport",;
+											 'COD', ;
+											 Thisform.oFormLlamador.idEmpresaD ,;
+											 ThisForm.oFormLlamador.idRegionD ,;
+											 ThisForm.oFormLlamador.idBD ,;
+											 Thisform.oFormLlamador.idEmpresaO ,;
+											 ThisForm.oFormLlamador.idRegionO ,;
+											 ThisForm.oFormLlamador.idB ,;
+											 Thisform.cntObtenerStock.cboStockDesde.Value,;
+											 GoApp.IdPais,;
+											 ThisForm.oFormLlamador.AccionPost,;
+											 Thisform.oFormLlamador.tipoori ,;
+											 Thisform.oFormLlamador.tipodest ,;
+											 '' ,;
+											 lcXMLImport,;
+											 "ArticulosImport",;
+											 ThisForm.oformllamador.esManual+Iif(Thisform.oformllamador.validastock,'S','N')+Transform(Thisform.oformllamador.cntTipoTransfer.cboTipoTransfer.Value))
+											 
+				If not Empty(ThisForm.pxylista.Err.Value)
+					ThisForm.MousePointer = 0
+					Wait Clear 			
+					Thisform.Err.SetFrom(ThisForm.pxylista.Err)
+					ThisForm.ErrWarning()
+					Return .F.
+				EndIf
+		EndIf		
+	
+	
+	Else
+		ThisForm.MousePointer = 0
+		Wait Clear 			
+
+		ThisForm.enablebuttons()
+		Return .F.
+EndIf
+
+
+
+
+*-- Parche por scanning blanco en SIP
+*!*	Local lcCond
+*!*	lcCond = Iif(Thisform.IdBOriEsPD == 'S', "Not Empty(Scanning)", "Empty(Scanning)")
+
+If Thisform.IdBOriEsPD == 'S'
+	Select * From ArtiGeneric ;
+	Where Not Empty(Scanning) Into Cursor ArtiGeneric Readwrite
+EndIf
+
+**If Reccount(ThisForm.Alias) # 0
+*-- Armo Cursor Completo con campo Consignacion
+If ThisForm.submodulo = 'TRANSFER' or Thisform.SubModulo == 'TRANSFDEV'
+	If Used('comEmp')
+		Select a.*, b.consignacion ;
+		From Artigeneric a ;
+		Left Outer Join ComEmp b on a.id = b.id ;
+		Into Cursor ArtiGeneric ReadWrite
+	Else
+		Select a.*, 'N' As consignacion ;
+		From Artigeneric a ;
+		Into Cursor ArtiGeneric ReadWrite
+	EndIf
+EndIf
+
+*-- Si es devolución o decomiso
+If Used('EnvEsq') And Reccount('EnvEsq') > 0
+
+	If Thisform.IdBOriEsPD = 'N' and Thisform.submodulo == "DEVDECOM"
+		Update EnvEsq  Set Scanning = '', Uxb = 1, Chk = 1
+	Else
+		Update EnvEsq  Set Chk = 1
+	EndIf
+	
+	Select EnvEsq 
+	Index On IdRel  Tag a
+	Select artigeneric
+	Set Relation To Id Into EnvEsq 
+	
+
+	Replace IdEnvRel With EnvEsq.id For Artigeneric.Id = EnvEsq.IdRel In ArtiGeneric
+
+	Select ArtiGeneric
+	Set Relation To 
+	Index On Id Tag a
+	
+	Select EnvEsq
+	Set Relation To IdRel Into ArtiGeneric
+	
+	Replace IdStock With ArtiGeneric.IdStock, StockFiDescrip With ArtiGeneric.StockFiDescrip ;
+	For EnvEsq.IdRel = ArtiGeneric.Id ;
+	In EnvEsq
+	
+	Select ArtiGeneric
+	Append From Dbf('EnvEsq')
+	
+	
+EndIf
+
+*-- Filtro los articulos Seleccionados en el Formulario Padre
+ThisForm.FiltrarSeleccionados()
+
+*-- Retiro los Artículos de Envase
+If Used('EnvEsq') And Reccount('EnvEsq') > 0
+	If Used('Envases')
+		USE In Envases
+	EndIf
+	
+	Select * from ArtiGeneric  ;
+	Where Id in (Select Id From EnvEsq);
+	Into Cursor Envases READWRITE 
+
+	Select * from ArtiGeneric  ;
+	Where Id not in (Select Id From EnvEsq);
+	Into Cursor ArtiGeneric READWRITE 
+EndIf
+**EndIf
+
+*-- Pone los datos en la grilla y acomoda los otros otros controles
+ThisForm.SetearDespuesDeTraer()
+
+ThisForm.EnableButtons()
+
+*-- FRZ - Luk - 14-08-2002
+*-- Agregado para el botón Aplicar
+If Reccount(ThisForm.Alias) = 0
+	Thisform.cmdAplicar.Enabled = .F.
+Else
+	Thisform.cmdAplicar.Enabled = ThisForm.UsaAplicar
+EndIf
+*-- END FRZ - Luk - 14-08-2002
+
+*-- FRZ - Luk - 13-08-2002
+*-- Vuelve a poner el foco en el filtro seleccionado
+If Reccount(Thisform.Alias) = 1
+	ThisForm.cmdAplicar.SetFocus()
+Else
+	ThisForm.VolverAlFiltro()
+EndIf
+*-- FIN FRZ - Luk - 13-08-2002
+
+
+ThisForm.MousePointer = 0
+Wait Clear 			
+
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L80KRAAQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSelecArtiComp.grdSelec.Column11
+[START PROPERTIES]
+Caption = "Scanning"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L80KRAAR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSelecArtiComp.grdSelec.Column11
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L80KRAAS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSelecArtiComp.grdSelec.Column12
+[START PROPERTIES]
+Caption = "Uxb"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0L80KRAAT
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSelecArtiComp.grdSelec.Column12
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80JBICM
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmSelecArtiComp.grdSelec.Column13
+[START PROPERTIES]
+Caption = "Stock"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M80JBICN
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmSelecArtiComp.grdSelec.Column13
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h6ËÁc%3[END RESERVED1]
+[EOF]

@@ -1,0 +1,1232 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0LTEXM
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+ThisForm.checksession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0LTEXN
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Top = 0
+Left = 0
+Height = 463
+Width = 515
+DoCreate = .T.
+Caption = "Administración de Fechas de cierres de Comprobantes"
+acciondefault = CIE_FHCONTABLE_CONSULTA
+defaultaccion = M
+formdat = Forms\CierreCompMasivoDat
+accionpost = CIE_FHCONTABLE_CONSULTA
+alias = TipoCompGrilla
+expclave = Fecha
+entidaddefault = FhContable
+Name = "frmFechaOperacionABMFilt"
+grdSelec.ColumnCount = 3
+grdSelec.Column1.FontName = "Tahoma"
+grdSelec.Column1.FontSize = 8
+grdSelec.Column1.Width = 16
+grdSelec.Column1.Resizable = .F.
+grdSelec.Column1.Sparse = .F.
+grdSelec.Column1.Name = "colSel"
+grdSelec.Column2.FontName = "Tahoma"
+grdSelec.Column2.FontSize = 8
+grdSelec.Column2.Width = 44
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "colCC"
+grdSelec.Column3.FontName = "Tahoma"
+grdSelec.Column3.FontSize = 8
+grdSelec.Column3.Width = 327
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "colDescrip"
+grdSelec.Height = 203
+grdSelec.Left = 12
+grdSelec.RecordSource = "CCGrilla"
+grdSelec.TabIndex = 3
+grdSelec.Top = 65
+grdSelec.Width = 410
+grdSelec.ZOrderSet = 0
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 440
+Proxyloader1.Top = 67
+Proxyloader1.TabIndex = 6
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 419
+cmdCerrar.Left = 434
+cmdCerrar.TabIndex = 5
+cmdCerrar.ZOrderSet = 2
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Enabled = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Enabled = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Enabled = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 242
+cntBot.Left = 431
+cntBot.TabIndex = 4
+cntBot.ZOrderSet = 3
+cntBot.Name = "cntBot"
+proxyloader.Left = 431
+proxyloader.Top = 82
+proxyloader.TabIndex = 7
+proxyloader.ZOrderSet = 4
+proxyloader.autoinvocmetodo = 
+proxyloader.claseent = FechaContable
+proxyloader.claseres = ResFechaContableLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 12
+cmdTraer.Left = 432
+cmdTraer.Enabled = .F.
+cmdTraer.TabIndex = 2
+cmdTraer.ZOrderSet = 5
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setearempregcc
+With ThisForm._cempreg
+	.usatodas = .F. && Indica si se agrega la opción <Todas>  a los combos
+	.cboempresa.Esobligatorio = .T.
+	.cboRegion.Esobligatorio = .T.
+	.cboCC.esobligatorio = .F.
+EndWith
+
+*-- Carga las Empresas y Regiones a las cuales se tiene acceso
+If Not ThisForm._cempreg.invocarproxy()
+	Return .F.
+EndIf
+Return .T.
+ENDPROC
+PROCEDURE traerdatos
+Lparameters tlRefrescarCC
+Local lcRec
+If tlRefrescarCC
+	If Used("CCGrilla")
+		ThisForm.grdSelec.RecordSource = ''
+		USE In CCGrilla
+	EndIf
+
+*-- Ariel W. Se agrego filtro por Tipo CC
+	If Empty(Thisform._cempreg.cboTipoCC.Value)
+		Select 0 As Sel, CC, Descrip, Idb ;
+			From CCBis ;
+			Into Cursor CCGrilla ReadWrite
+	Else
+		Select 0 As Sel, CC, Descrip, Idb ;
+			From CCBis ;
+			Where IdTipo = Thisform._cempreg.cboTipoCC.Value ;
+			Into Cursor CCGrilla ReadWrite
+	EndIf 
+Else
+	Select CCGrilla
+	If Not Eof()
+		lcRec = Recno()
+	Else
+		lcRec = 0
+	EndIf
+EndIf
+
+With CreateObject("cRes")
+	.ReqFormats = "TS.ATT"
+	.AddCursor("CCGrilla")
+	lcXmlIdb = .Save()
+EndWith
+
+ThisForm.InvocarListarxIdb(lcXmlIdb, "CCGrilla")
+
+If tlRefrescarCC
+	ThisForm.grdSelec.RecordSource = 'CCGrilla'
+	ThisForm.grdSelec.colSel.ControlSource = 'CCGrilla.Sel'
+	ThisForm.grdSelec.colCC.ControlSource = 'CCGrilla.CC'
+	ThisForm.grdSelec.colDescrip.ControlSource = 'CCGrilla.Descrip'
+	ThisForm.grdSelec.Refresh
+	ThisForm.chkCC.Enabled = Not Empty(Reccount('CCGrilla'))
+Else
+	Select CCGrilla
+	If Not Empty(lcRec)
+		Go lcRec
+	EndIf
+EndIf
+
+If Used("TipoCompOriginal")
+	ThisForm.grdTipoComp.RecordSource = ''
+	USE In TipoCompOriginal
+EndIf
+
+Select CCGrilla
+If Not Eof()
+	lcRec = Recno()
+Else
+	lcRec = 0
+EndIf
+
+Append Blank
+
+*Nico*			((T.IdModulo = 4 And ThisForm.PermisoSGL) Or (T.IdModulo = 2 And ThisForm.PermisoFAC)) As Permiso;
+
+Select 0 as Sel, C.Idb, T.IdTipoComp, T.Descripcomp, ;
+		Iif(IsNull(F.Fecha), Ctod("  /  /    "), F.Fecha) As Fecha, ;
+		(T.IdModulo = 4 And ThisForm.PermisoSGL) Or (T.IdModulo = 2 And ThisForm.PermisoFAC) As Permiso,;
+		Iif(IsNull(F.Fecha), '', F.Ts) As TS;
+	from CCGrilla C ;
+		inner join TipoComp T on .T. ;
+		left join Fechascontables F On C.Idb = F.Idb And T.idTipocomp = f.idtipocomp;
+	Into Cursor TipoCompOriginal ReadWrite
+
+Select CCGrilla
+Delete For Empty(Idb)
+
+ThisForm.VariosCC = 0
+ThisForm.chkTipoComp.Enabled = Not Empty(Reccount('CCGrilla'))
+
+If Not Empty(lcRec)
+	Go lcRec
+Else
+	If tlRefrescarCC
+		Go Top
+	EndIf
+EndIf
+
+If Reccount("CCBis") = 1
+	Update CCGrilla Set Sel = 1
+	ThisForm.ConfigurarGrillaTipoComp()
+	ThisForm.chkCC.Enabled = .F.
+	ThisForm.grdSelec.colSel.ReadOnly = .T.
+Else
+	ThisForm.chkCC.Enabled = .T.
+	ThisForm.grdSelec.colSel.ReadOnly = .F.
+EndIf
+
+ThisForm.Posiciongrilla = 0
+ThisForm.grdSelec.SetFocus
+ENDPROC
+PROCEDURE configurargrillatipocomp
+Local lnRec, lnCantTot, lnCantSel
+
+Select CCGrilla
+If Not Eof()
+	lnRec = Recno()
+Else
+	lnRec = 0
+EndIf
+
+Count To lnCantTot
+Count For Sel = 1 To lnCantSel
+If lnCantSel = 1
+	Locate For Sel = 1
+	ThisForm.SeleccionCC = CCGrilla.Idb
+	ThisForm.lblCCSeleccionado.Caption = Alltrim(Str(CCGrilla.CC,4,0)) + " - " + Alltrim(CCGrilla.Descrip)
+Else
+	ThisForm.SeleccionCC = 0
+	If lnCantSel # 0
+		ThisForm.lblCCSeleccionado.Caption = "Varios"
+	EndIf
+EndIf
+
+ThisForm.VariosCC = lnCantSel
+Select CCGrilla
+If Not Empty(lnRec)
+	Go lnRec
+EndIf
+
+If Empty(lnCantTot) Or Empty(lnCantSel)
+	ThisForm.chkCC.Value = 0
+	ThisForm.lblCCSeleccionado.Caption = "Ninguno"
+Else
+	If lnCantSel = lnCantTot
+		ThisForm.chkCC.Value = 1
+		If lnCantSel # 1
+			ThisForm.lblCCSeleccionado.Caption = "Todos los CC de la Empresa " + Alltrim(Empresa.Empresa) + " y Región " + Alltrim(Region.Region)
+		EndIf
+	Else
+		ThisForm.chkCC.Value = 2
+	EndIf
+EndIf
+
+If Used("TipoCompGrilla")
+	ThisForm.grdTipoComp.RecordSource = ''
+	USE In TipoCompGrilla
+EndIf
+
+
+Select * ;
+	From TipoCompOriginal;
+	Where Idb = ThisForm.SeleccionCC;
+	Into Cursor TipoCompGrilla ReadWrite
+
+ThisForm.grdTipoComp.RecordSource = 'TipoCompGrilla'
+ThisForm.grdTipoComp.colSel.ControlSource = 'TipoCompGrilla.Sel'
+ThisForm.grdTipoComp.colTipoComp.ControlSource = 'TipoCompGrilla.DescripComp'
+ThisForm.grdTipoComp.colFecha.ControlSource = 'TipoCompGrilla.Fecha'
+
+ThisForm.grdTipoComp.colFecha.CurrentControl = Iif(Empty(lnCantSel), '', 'Text1')
+
+ThisForm.grdTipoComp.colSel.ReadOnly = Empty(lnCantSel)
+ThisForm.grdTipoComp.colSel.ccheckbox1.ReadOnly = ThisForm.grdTipoComp.colSel.ReadOnly
+
+ThisForm.chkTipoComp.Enabled = Not Empty(lnCantSel)
+
+Go Top In TipoCompGrilla
+ThisForm.Configurarchktipocomp()
+ThisForm.GrdTipoComp.Refresh()
+ENDPROC
+PROCEDURE configurarchktipocomp
+Local lnRec, lnCantTot, lnCantSel
+
+Select TipoCompGrilla
+If Not Eof()
+	lnRec = Recno()
+Else
+	lnRec = 0
+EndIf
+
+Count To lnCantTot
+Count For Sel = 1 To lnCantSel
+If Not Empty(lnRec)
+	Go lnRec
+EndIf
+
+If lnCantSel = 1 Or Empty(lnCantSel)
+	Thisform.VariosTipoComp = .F.
+Else
+	Thisform.VariosTipoComp = .T.
+EndIf
+
+If Empty(lnCantTot) Or Empty(lnCantSel)
+	ThisForm.chkTipoComp.Value = 0
+Else
+	If lnCantSel = lnCantTot
+		ThisForm.chkTipoComp.Value = 1
+	Else
+		ThisForm.chkTipoComp.Value = 2
+	EndIf
+EndIf
+
+ThisForm.CntBot.cmdModif.Enabled = Not Empty(lnCantSel)
+ENDPROC
+PROCEDURE invocarlistarxidb
+Lparameters tcXml, tcTagXml
+ThisForm.MousePointer = 11
+ThisForm.pxyLista.Invocar(ThisForm.ResLista , 'ListarxIdbXml', tcXml, tcTagXml)
+If Not Empty(ThisForm.pxyLista.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyLista.Err)
+	ThisForm.ErrWarning()
+	ThisForm.MousePointer = 0
+	Return .F.
+EndIf
+ThisForm.MousePointer = 0
+Return .T.
+
+ENDPROC
+PROCEDURE Init
+LPARAMETERS tcAccion
+If Not DoDefault(tcAccion)
+	Return .F.
+EndIf
+
+ThisForm.lblCCSeleccionado.Caption = 'Ninguno'
+
+If Not ThisForm.Setearempregcc()
+	Return .F.
+EndIf
+
+ThisForm.PermisoFAC = (ThisForm.pxyAcceso.Invocar( , "AccederOP", "CIE_FHContable_FAC_Modificacion" ) = "S")
+ThisForm.PermisoSGL = (ThisForm.pxyAcceso.Invocar( , "AccederOP", "CIE_FHContable_SGL_Modificacion" ) = "S")
+
+If Reccount("Empresa") = 1 And Reccount("Region") = 1
+	If Not ThisForm.TraerDatos(.T.)
+		Return .F.
+	EndIf
+EndIf
+
+
+*-- Ariel W. Se agrego filtro por Tipo CC
+Insert into TiposCC (IdTipo, Descrip) Values ('','<Todos>')
+Thisform._cempreg.cboTipoCC.RowSource = 'TiposCC.Descrip, IdTipo'
+Thisform._cempreg.cboTipoCC.Value = ''
+ENDPROC
+PROCEDURE grdSelec.colSel.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+PROCEDURE grdSelec.colSel.Resize
+This.Parent.ResizeColumnas()
+ENDPROC
+PROCEDURE grdSelec.colCC.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+PROCEDURE grdSelec.colCC.Resize
+This.Parent.ResizeColumnas()
+ENDPROC
+PROCEDURE grdSelec.colDescrip.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+PROCEDURE grdSelec.colDescrip.Resize
+This.Parent.ResizeColumnas()
+ENDPROC
+PROCEDURE grdSelec.BeforeRowColChange
+LPARAMETERS nColIndex
+If Not DoDefault(nColIndex)
+	Return .F.
+EndIf
+ThisForm.PosicionGrilla = This.RelativeRow
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+If Not DoDefault(nColIndex)
+	Return .F.
+EndIf
+
+*-- Si es el mismo registro donde esta posicionado despues de "moverse", entonces no hace nada
+If ThisForm.PosicionGrilla # This.RelativeRow
+	ThisForm.ConfigurarGrillaTipoComp()
+EndIf
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+Local lvRet
+Private pcFormDat, pxExpClave, pxVariosCC, pxVariosTipoComp, pxPermisoSGL, pxPermisoFAC
+pcFormDat = (ThisForm.FormDat)
+pxExpClave= (ThisForm.Alias)
+pxVariosCC = (ThisForm.Varioscc > 1)
+pxVariosTipoComp = ThisForm.VariosTipoComp
+pxPermisoSGL = ThisForm.PermisoSGL
+pxPermisoFAC = ThisForm.PermisoFAC
+lvRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'M', pxExpClave, pxVariosCC, pxVariosTipoComp, pxPermisoSGL, pxPermisoFAC], Thisform, .T. )
+If Not lvRet
+	If Not ThisForm.TraerDatos(.F.)
+		If Used("AuxModificar")
+			USE In AuxModificar
+		EndIf
+		Return .F.
+	EndIf
+
+	If Used("AuxModificar")
+		ThisForm.ConfigurarGrillaTipoComp()
+		ThisForm.GrdTipoComp.SetFocus
+	EndIf
+EndIf
+If Used("AuxModificar")
+	USE In AuxModificar
+EndIf
+Return .T.
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+If Not ThisForm.ValidarControles( ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation+MB_OK,INFORMA)
+	Return .F.
+EndIf
+
+If Not DoDefault()
+	Return .F.
+EndIf 
+
+If Not ThisForm.TraerDatos(.T.)
+	Return .F.
+EndIf
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+posiciongrilla
+seleccioncc
+varioscc
+variostipocomp
+permisofac
+permisosgl
+*setearempregcc 
+*traerdatos 
+*configurargrillatipocomp 
+*configurarchktipocomp 
+*invocarlistarxidb 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0LTEXM
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\utilssgl.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Top = 2
+Left = 4
+Width = 416
+Height = 58
+TabIndex = 1
+ZOrderSet = 6
+tiposdecc = AHCDEFPRST
+usacc = .T.
+estadosdecc = A
+estadosdeemp = A
+usatodas = .F.
+Name = "_cempreg"
+cboEmpresa.Left = 68
+cboEmpresa.TabIndex = 2
+cboEmpresa.Top = 10
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 258
+cboRegion.TabIndex = 4
+cboRegion.Top = 9
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 19
+lblEmpresa.Top = 7
+lblEmpresa.TabIndex = 1
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 219
+lblRegion.Top = 10
+lblRegion.TabIndex = 3
+lblRegion.Name = "lblRegion"
+cboCC.Left = 74
+cboCC.TabIndex = 7
+cboCC.Top = 105
+cboCC.Visible = .F.
+cboCC.Name = "cboCC"
+lblCC.Left = 9
+lblCC.Top = 106
+lblCC.Visible = .F.
+lblCC.TabIndex = 8
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Valid
+If This.Parent.oldempresa # This.Value
+	ThisForm.grdSelec.RecordSource = ''
+	ThisForm.grdTipoComp.RecordSource = ''
+EndIf
+
+ThisForm.cmdTraer.Enabled = DoDefault()
+ThisForm.chkCC.Enabled = (This.Parent.oldempresa = This.Value And Not Empty(ThisForm.GrdSelec.RecordSource))
+
+ENDPROC
+PROCEDURE cboRegion.Valid
+If This.Parent.oldregion # This.Value
+	ThisForm.grdSelec.RecordSource = ''
+	ThisForm.grdTipoComp.RecordSource = ''
+EndIf
+
+ThisForm.cmdTraer.Enabled = DoDefault()  
+ThisForm.chkCC.Enabled = (This.Parent.oldregion = This.Value And Not Empty(ThisForm.GrdSelec.RecordSource))
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _10110N2SU
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoCC
+[PARENT] frmFechaOperacionABMFilt._cempreg
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "''"
+Value = ''
+Height = 17
+Left = 68
+SpecialEffect = 1
+TabIndex = 6
+Top = 34
+Width = 180
+Name = "cboTipoCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+ThisForm.cmdTraer.Enabled = DoDefault()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _10110N2SV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoCC
+[PARENT] frmFechaOperacionABMFilt._cempreg
+[START PROPERTIES]
+Caption = "Tipo de CC:"
+Left = 8
+Top = 34
+TabIndex = 5
+Name = "lblTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0LTEXM
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkCC
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Top = 275
+Left = 12
+Enabled = .F.
+ZOrderSet = 7
+alias = CCGrilla
+campo = Sel
+Name = "chkCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+ThisForm.ConfigurarGrillaTipoComp()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0S2Q0Z
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkTipoComp
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Top = 445
+Left = 12
+Enabled = .F.
+ZOrderSet = 8
+alias = TipoCompGrilla
+campo = Sel
+Name = "chkTipoComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+If This.Value = 1
+	Replace Sel With 0 For Not Permiso In TipoCompGrilla
+EndIf
+Select TipoCompGrilla
+Go Top
+ThisForm.ConfigurarChkTipoComp()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0S2Q10
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdTipoComp
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+ColumnCount = 3
+Height = 132
+Left = 12
+Panel = 1
+Top = 312
+Width = 410
+ZOrderSet = 9
+Name = "grdTipoComp"
+Column1.FontName = "Tahoma"
+Column1.FontSize = 8
+Column1.Width = 16
+Column1.Resizable = .F.
+Column1.Sparse = .F.
+Column1.ForeColor = 0,0,0
+Column1.Name = "colSel"
+Column2.FontName = "Tahoma"
+Column2.FontSize = 8
+Column2.Width = 288
+Column2.ReadOnly = .T.
+Column2.ForeColor = 0,0,0
+Column2.Name = "colTipoComp"
+Column3.FontName = "Tahoma"
+Column3.FontSize = 8
+Column3.Width = 84
+Column3.ReadOnly = .T.
+Column3.ForeColor = 0,0,0
+Column3.Name = "colFecha"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE AfterRowColChange
+LPARAMETERS nColIndex
+If Not DoDefault(nColIndex)
+	Return .F.
+EndIf
+
+*-- Se habilita o no el ReadOnly del Seleccionar
+This.colSel.ReadOnly = Not (ThisForm.VariosCC > 0 And TipoCompGrilla.Permiso)
+ENDPROC
+PROCEDURE recordsource_assign
+LPARAMETERS vNewVal
+
+If not DoDefault(vNewVal)
+	Return .F.
+EndIf
+
+*To do: Modify this routine for the Assign method
+This.RecordSource = m.vNewVal
+
+If This.ColumnCount > 0 And This.ColorActiveRow
+	For Each loCol In This.Columns 
+		loCol.DynamicForeColor = "Iif(TipoCompGrilla.Permiso, " + This.ActiveForeColor + ",Rgb(255,0,0))"
+*Nico*			loCol.DynamicBackColor = " Iif(TipoCompGrilla.Permiso, Rgb(255,255,255), Rgb(255,245,45))"
+	Next
+EndIf
+ENDPROC
+PROCEDURE colSel.Resize
+This.Parent.ResizeColumnas()
+ENDPROC
+PROCEDURE colSel.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+PROCEDURE colTipoComp.Resize
+This.Parent.ResizeColumnas()
+ENDPROC
+PROCEDURE colTipoComp.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+PROCEDURE colFecha.Resize
+This.Parent.ResizeColumnas()
+ENDPROC
+PROCEDURE colFecha.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0S2Q11
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFechaOperacionABMFilt.grdTipoComp.colSel
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.Ordenar(This.Parent.Parent.colSel)
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0WQJLB
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] frmFechaOperacionABMFilt.grdTipoComp.colSel
+[START PROPERTIES]
+Top = 141
+Left = 459
+Caption = ""
+ForeColor = 0,0,0
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Replace Sel With This.Value In TipoCompGrilla
+
+ThisForm.COnfigurarChkTipoComp()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0S2Q13
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFechaOperacionABMFilt.grdTipoComp.colTipoComp
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Tipo Comprobante"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.Ordenar(This.Parent.Parent.colTipoComp)
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0S2Q14
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmFechaOperacionABMFilt.grdTipoComp.colTipoComp
+[START PROPERTIES]
+FontName = "Tahoma"
+FontSize = 8
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0S2Q19
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFechaOperacionABMFilt.grdTipoComp.colFecha
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Fecha"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If Not DoDefault()
+	Return .F.
+EndIf
+If Not Empty(This.Parent.Parent.colFecha.ControlSource)
+	This.Parent.Parent.Ordenar(This.Parent.Parent.colFecha)
+EndIf
+
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0WUX2L
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmFechaOperacionABMFilt.grdTipoComp.colFecha
+[START PROPERTIES]
+BorderStyle = 0
+Left = 297
+ReadOnly = .T.
+Top = 186
+ForeColor = 0,0,0
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0QN2F9
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Caption = "pxyTipoComp"
+Left = 312
+Top = 288
+TabIndex = 8
+ZOrderSet = 10
+claseent = TipoComp
+claseres = ResTipoCompLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0LTEXM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 305
+Top = 58
+TabIndex = 8
+ZOrderSet = 11
+claseent = CC
+claseres = ResCCLista
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PX0XU7E6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCCSelTit
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Caption = "CC Seleccionado:"
+Left = 14
+Top = 294
+Name = "lblCCSelTit"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PX0XU7E7
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCCSeleccionado
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+FontBold = .T.
+Left = 100
+Top = 294
+Name = "lblCCSeleccionado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PY0QT9A3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSinPermisos
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Caption = "Tipo de Comprobantes sin permisos"
+Left = 170
+Top = 445
+ForeColor = 255,0,0
+Name = "lblSinPermisos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0LTEXM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmFechaOperacionABMFilt
+[START PROPERTIES]
+Caption = "pxyTiposCC"
+Left = 432
+Top = 125
+TabIndex = 24
+claseent = TipoCC
+claseres = ResTipoCCLista
+sistema = MNL
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0PUMZG
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFechaOperacionABMFilt.grdSelec.colSel
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.Ordenar(This.Parent.Parent.colSel)
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0PYUYD
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] frmFechaOperacionABMFilt.grdSelec.colSel
+[START PROPERTIES]
+Top = 300
+Left = 240
+FontName = "Tahoma"
+FontSize = 8
+Caption = ""
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Replace Sel With This.Value In CCGrilla
+ThisForm.ConfigurarGrillaTipoComp()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0PUMZI
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFechaOperacionABMFilt.grdSelec.colCC
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.Ordenar(This.Parent.Parent.colCC)
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0PUMZJ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmFechaOperacionABMFilt.grdSelec.colCC
+[START PROPERTIES]
+FontName = "Tahoma"
+FontSize = 8
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0PUMZK
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFechaOperacionABMFilt.grdSelec.colDescrip
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.Ordenar(This.Parent.Parent.colDescrip)
+
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU0PUMZL
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmFechaOperacionABMFilt.grdSelec.colDescrip
+[START PROPERTIES]
+FontName = "Tahoma"
+FontSize = 8
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+DoDefault(nButton, nShift, nXCoord, nYCoord)
+If Vartype(This.Parent)=="O" Then
+	This.Parent.Mousemove(nbutton,nshift,nxcoord,nycoord)
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hÆ$ÍQ•.[END RESERVED1]
+[EOF]

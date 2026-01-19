@@ -1,0 +1,2182 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 0
+Top = 0
+Width = 0
+Height = 0
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM7
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frm_ConsultaCta
+[START PROPERTIES]
+DataSession = 1
+Top = 4
+Left = 2
+Height = 444
+Width = 684
+DoCreate = .T.
+Caption = "Consulta Cuenta Contable"
+WindowType = 1
+acciondefault = No Tiene
+Name = "frm_ConsultaCta"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 10
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE invocarcc
+Lparameters pnIdEmpresa,pnIdRegion, pnIdFc
+
+Local lxEmpReg, lcTagEmpReg
+
+
+If pnIdEmpresa<>0 and pnIdRegion<>0 and pnIdFc<>0
+	Thisform.MousePointer = 11
+	Wait Window "Cargando Centros de Costo..." NoWait
+
+	*-- Vacio el cursor para que no me queden datos viejos
+	If Used('CC')
+		Select  CC
+		Zap
+	EndIf 
+	
+	*-- Traigo CC x Empresa - Region seleccionados
+	ThisForm.ResCCxEmpReg.Reset
+	ThisForm.pxyCCxEmpReg.Invocar(ThisForm.ResCCxEmpReg,"ListarxEmpReg",pnIdEmpresa,pnIdRegion)
+
+	Thisform.MousePointer = 0
+	Wait Clear 
+	
+	If !Empty(ThisForm.pxyCCxEmpReg.Err.Value)
+		Thisform.Err.SetFrom(ThisForm.pxyCCxEmpReg.Err)
+		Thisform.errwarning
+		Return .F.
+	EndIf
+	
+	*-- Filtro la Función Contable y estado Activo
+	If Used('CC')
+		Select * From CC where Idfc=pnIdFc and Estado='A' ;
+		 Order by CC into cursor CC Readwrite
+	EndIf 
+	
+	*--Devuelve cursor <CC>
+EndIf
+
+ENDPROC
+PROCEDURE validacion
+If !Empty(Thisform.cntHasta._cempreg1.cboEmpresa.Value) ;
+	and !Empty(Thisform.cntHasta._cempreg1.cboRegion.Value)
+	
+	Thisform.cntHasta.cboFuncion.Enabled= .T.
+EndIf 
+
+
+If !Empty(Thisform.cntDesde._cempreg1.cboEmpresa.Value) ;
+	 and (!Empty(Thisform.cntDesde._cempreg1.cboRegion.Value) or (Empty(Thisform.cntDesde._cempreg1.cboRegion.Value) and thisform.tieneempreg ))
+	 
+	 Thisform.armar_cuentas
+
+ 	 Thisform.cmdagregar.Enabled= .T.
+  	 Thisform.cmdeliminar.Enabled= .T.
+
+	 *-- Hasta Marcado
+	 If thisform.chkHasta.Value=1
+	 
+	 	If ( Empty(Thisform.cntHasta._cempreg1.cboEmpresa.Value) or Empty(Thisform.cntHasta._cempreg1.cboRegion.Value)) ;
+	 		or (!Empty(Thisform.cntDesde.cboFuncion.Value) and Empty(Thisform.cntHasta.cboFuncion.Value)) ;
+	 		or (!Empty(Thisform.cntDesde.cboCC.Value) and Empty(Thisform.cntHasta.cboCC.Value)) ;
+	 		or (!Empty(Thisform.cntDesde.txtctaobj.Value) and Empty(Thisform.cntHasta.txtctaobj.Value));
+			or (!Empty(Thisform.cntDesde.txtSub.Value)  and Empty(Thisform.cntHasta.txtSub.Value))
+ 		  	 Thisform.cmdagregar.Enabled= .F.
+		  	 Thisform.cmdeliminar.Enabled= .F.
+	 		 Return .F.
+	 	EndIf 
+	EndIf 	
+Else
+  	 Thisform.cmdagregar.Enabled= .F.
+  	 Thisform.cmdeliminar.Enabled= .F.
+Endif
+ENDPROC
+PROCEDURE cargar_grillacta
+Lparameters tcAccion
+Local lnCantGrilla
+*-- Boundeo la GrillaCta
+
+*-- A Agregar
+*-- E Eliminar
+Count to lncount 
+If Used('CtaContable') and reccount('CtaContable')>0		
+	*-- Agregar / Eliminar
+	If Used('GrillaCta') 
+		Select GrillaCta
+		Count to lnCantGrilla
+		If lnCantGrilla>0
+		*-- Grilla con Datos
+			Thisform.grdReportes.RecordSource = ""
+			Select CtaContable
+			If tcAccion='A'
+				Scan
+					Select GrillaCta
+					If !Seek(Alltrim(CtaContable.Nr))
+						*-- Si no lo encuentra lo agrega
+						Insert Into GrillaCta(chk,Nr,De) Values(0,CtaContable.Nr,CtaContable.De)
+					Endif
+				Endscan				
+			Else
+				Scan
+					Select GrillaCta
+					If Seek(Alltrim(CtaContable.Nr))
+						*-- Si lo encuentra lo borra
+						Delete In GrillaCta
+					Endif
+				Endscan				
+			EndIf
+		Else
+			*-- Grilla Vacia
+			If tcAccion='A'
+				Thisform.grdReportes.RecordSource = ""
+				Select 0 as chk ,Nr, De From CtaContable into cursor GrillaCta ReadWrite
+				Index On Alltrim(Nr) Tag Nr
+			Else
+				Return .F.
+			Endif		
+		EndIf 
+	Else
+	*-- Grilla Vacia
+		If tcAccion='A'
+			Thisform.grdReportes.RecordSource = ""
+			Select 0 as chk ,Nr, De From CtaContable into cursor GrillaCta ReadWrite
+			Index On Alltrim(Nr) Tag Nr
+		Else
+			Return .F.
+		Endif
+	Endif
+
+	Select GrillaCta
+	Count to lnCantGrilla
+	If lnCantGrilla>0
+		Thisform.chkMarcar.Enabled = .T.
+	Else
+		Thisform.cmdseleccionar.Enabled = .F.	
+		Thisform.chkMarcar.Enabled = .F.
+	EndIf 
+
+	ThisForm.grdReportes.RecordSource = 'GrillaCta'
+Else
+	Thisform.cmdseleccionar.Enabled= .F.
+	GoPresentador.Mensaje("No se han encontrado datos.",Mb_Ok+Mb_IconInformation,INFORMA)
+EndIf 
+
+
+
+ENDPROC
+PROCEDURE traer_datos_grilla
+Local lcCuentaD, lcCuentaH
+
+lcCuentaD = Thisform.lccuentaD 
+lcCuentaH = Thisform.lccuentaH 
+
+*-- Controlo que la cuenta hasta no sea menor
+If Thisform.chkHasta.Value=1 and Val(lcCuentaH)<Val(lcCuentaD)
+	GoPresentador.Mensaje("El número de cuenta hasta: "+lcCuentaH+Chr(13)+" es menor al número desde: "+lcCuentaD+" .",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+	Return .F.	
+EndIf 
+
+*-- Para que busque todo el rango y no solo lo ingresado (porque el campo es string)
+lcCuentaH = lcCuentaH+'99'
+
+Wait Window "Buscando datos de cuentas..." NoWait
+ThisForm.MousePointer = 11
+
+ThisForm.ResCta.Reset
+ThisForm.ResCta.CreateFromStruct()
+ThisForm.pxyCta.Invocar(ThisForm.ResCta,"CtaContableListar",lcCuentaD, lcCuentaH)
+
+If !Empty(ThisForm.pxyCta.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyCta.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+Thisform.chkMarcar.Enabled= .F.
+
+ENDPROC
+PROCEDURE traer_nrocontable
+Lparameters lnIdb
+
+Local lnNroContable
+
+*-- Trae el Nro contable del cc
+Thisform.ResLeerxCC.reset
+Thisform.pxyLeerxCC.Invocar(Thisform.ResLeerxCC,'LeerxIdb',lnIdb)
+If !Empty(Thisform.pxyLeerxCC.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyLeerxCC.Err)
+	Return .F.
+EndIf
+
+
+If Used('CC')
+	lnNroContable	= CC.NroContable
+Else
+	lnNroContable	= 0
+EndIf 
+
+Return lnNroContable
+ENDPROC
+PROCEDURE armar_cuentas
+Local lcCuentaD, lcCuentaH
+
+*-- Armo los numeros de cuentas con los datos de la pantalla
+*-- Numero de Cta Contable : 
+*--Emp (2)+ Reg (2) + FC (2) + CC (4) + CtaObj (4) + Subcta (2)
+
+Thisform.cntDesde.lblNroCuenta.Caption = ''
+Thisform.cntHasta.lblNroCuenta.Caption = ''
+
+Select * from EmpresaDesde ;
+ where IdEmpresa=Thisform.cntDesde._cempreg1.cboEmpresa.Value into cursor Aux
+ 
+lcEmpD    = Alltrim(Str(Aux.IdEmpCon))
+
+*-- Si la funcion es un holding => la Región es '00'
+If Thisform.cntDesde.cboFuncion.Value=4
+	lcRegD    = '00'
+Else
+	Select * from RegionDesde ;
+	 where IdRegion=Thisform.cntDesde._cempreg1.cboRegion.Value into cursor Aux
+	 
+	lcRegD    = Padl(Alltrim(Str(Aux.IdRegCon)),2,'0') 
+EndIf 
+
+lcFCD     = Iif(Empty(Thisform.cntDesde.cboFuncion.Value),'',Alltrim(Str(Thisform.cntDesde.cboFuncion.Value)))
+If !Empty(lcFCD)
+	lcFCD     = Padl(lcFCD,2,'0')
+EndIf 
+
+
+If Empty(Thisform.cntDesde.cboCC.Value)
+	lcCCD = ''
+Else
+	Select * from CC into cursor CCBK
+	USE in CC
+
+	*-- Va el Nro Contable del cc
+	lnNro = thisform.traer_nrocontable(Thisform.cntDesde.cboCC.Value)
+	
+	Select * from CCBK into cursor CC Readwrite
+	USE in CCBK 
+
+    If Vartype(lnNro) = 'L'
+  		*-- Dio error
+  		Return .F.  
+    EndIf  
+
+    lcCCD = Alltrim(Str(lnNro))
+endif	
+
+If !Empty(lcCCD)
+	lcCCD     = Padl(lcCCD,4,'0')
+EndIf 
+
+lcCtaD    = Iif(Empty(Thisform.cntDesde.txtctaobj.Value),'',Alltrim(Str(Thisform.cntDesde.txtctaobj.Value)))
+If !Empty(lcCtaD)
+	lcCtaD    = Padl(lcCtaD,4,'0')
+EndIf 
+
+lcSubD    = Thisform.cntDesde.txtSub.Value
+*!*	Iif(Empty(Thisform.cntDesde.txtSub.Value),'',Alltrim(Str(Thisform.cntDesde.txtSub.Value)))
+*!*	If !Empty(lcSubD)
+*!*		lcSubD    = Padl(lcSubD,2,'0') 
+*!*	EndIf 
+
+lcCuentaD = Alltrim(lcEmpD+lcRegD+lcFCD+lcCCD+lcCtaD+lcSubD)
+
+*-- Hasta Marcado
+If Thisform.chkHasta.Value=1
+	Select * from EmpresasAcc ;
+	 where IdEmpresa=Thisform.cntHasta._cempreg1.cboEmpresa.Value into cursor Aux
+	 
+	lcEmpH    = Alltrim(Str(Aux.IdEmpCon))
+
+	*-- Si la funcion es un holding => la Región es '00'
+	If Thisform.cntDesde.cboFuncion.Value=4
+		lcRegH    = '00'
+	Else
+		Select * from RegionDesde ;
+		 where IdRegion=Thisform.cntHasta._cempreg1.cboRegion.Value into cursor Aux
+		 
+		lcRegH    = Padl(Alltrim(Str(Aux.IdRegCon)),2,'0') 
+	EndIf 
+
+	lcFCH     = Iif(Empty(Thisform.cntHasta.cboFuncion.Value),'',Alltrim(Str(Thisform.cntHasta.cboFuncion.Value)))
+	If !Empty(lcFCH)
+		lcFCH     = Padl(lcFCH,2,'0')
+	EndIf 
+	
+	If Empty(Thisform.cntHasta.cboCC.Value)
+		lcCCH = ''
+	Else
+		Select * from CC into cursor CCBK
+		USE in CC
+	
+		*-- Va el Nro Contable del cc
+		lnNro = thisform.traer_nrocontable(Thisform.cntHasta.cboCC.Value)
+
+		Select * from CCBK into cursor CC Readwrite
+		USE in CCBK 
+
+	    If Vartype(lnNro) = 'L'
+	  		*-- Dio error
+	  		Return .F.  
+	    EndIf  
+
+	    lcCCH = Alltrim(Str(lnNro))
+	EndIf 	 
+	
+	If !Empty(lcCCH)
+		lcCCH     = Padl(lcCCH,4,'0')
+	EndIf 
+
+	lcCtaH    = Iif(Empty(Thisform.cntHasta.txtctaobj.Value),'',Alltrim(Str(Thisform.cntHasta.txtctaobj.Value)))
+	If !Empty(lcCtaH)
+		lcCtaH    = Padl(lcCtaH,4,'0')
+	EndIf 
+
+	lcSubH    = Thisform.cntHasta.txtSub.Value
+	lcCuentaH = Alltrim(lcEmpH+lcRegH+lcFCH+lcCCH+lcCtaH+lcSubH)
+	
+	Thisform.cntHasta.lblNroCuenta.Caption = Alltrim(lcCuentaH)
+	
+Else
+	lcCuentaH = lcCuentaD
+EndIf 
+
+Thisform.cntDesde.lblNroCuenta.Caption = Alltrim(lcCuentaD)
+
+If Used('Aux')
+	USE in Aux 
+EndIf 
+
+Thisform.lccuentaD = lcCuentaD
+Thisform.lccuentaH = lcCuentaH
+
+ENDPROC
+PROCEDURE Unload
+*!*	With thisform.cntDesde
+*!*		._cempreg1.cboEmpresa.Rowsource = ''
+*!*		._cempreg1.cboRegion.Rowsource = ''
+*!*		.cboFuncion.Rowsource = ''
+*!*		.cboCC.Rowsource = ''
+*!*	EndWith 
+
+*!*	With thisform.cntHasta
+*!*		._cempreg1.cboEmpresa.Rowsource = ''
+*!*		._cempreg1.cboRegion.Rowsource = ''
+*!*		.cboFuncion.Rowsource = ''
+*!*		.cboCC.Rowsource = ''
+*!*	EndWith 
+
+*-- Destruyo cursores que no se usan mas 
+
+
+If  not thisform.tieneempreg
+	If Used('CCDesde')
+		USE in CCDesde
+	EndIf 
+
+	If Used('CChasta')
+		USE in CChasta
+	EndIf 
+
+	If Used('Empresasacc')
+		USE in Empresasacc
+	EndIf 
+
+	If Used('RegionAcc')
+		USE in RegionAcc
+	EndIf 
+
+	*-- restituyo los que guarde de la pantalla
+	If Used('EmpregBkCta')
+		Select * from EmpregBkCta into cursor Empreg Readwrite
+		USE in EmpregBkCta
+	Else
+		If Used('Empreg')
+			USE in Empreg
+		Endif
+	EndIf 
+
+
+	If Used('EmpresaBkCta')
+		Select * from EmpresaBkCta into cursor Empresa Readwrite
+		USE in EmpresaBkCta
+	Else
+		If Used('Empresa')
+			USE in Empresa
+		Endif
+	EndIf 
+
+	If Used('RegionBkCta')
+		Select * from RegionBkCta into cursor Region Readwrite
+		USE in RegionBkCta
+	Else
+		If Used('Region')
+			USE in Region
+		Endif
+	EndIf 
+
+	If Used('CCBkCta')
+		Select * from CCBkCta into cursor CC Readwrite
+		USE in CCBkCta
+	Else
+		If Used('CC')
+			USE in CC
+		Endif
+	EndIf 
+EndIf
+
+If !DoDefault()
+	Return .F.
+Endif
+ENDPROC
+PROCEDURE Init
+Lparameters tcAccion , tlTieneEmpReg, tiIdEmpresa, tiIdRegion
+
+
+*-- Segun de que modulo es llamada la pantalla, se asignan las acciones
+Thisform.acciondefault = tcAccion
+Thisform.accionpost    = tcAccion
+
+If !DoDefault()
+	Return .f.
+EndIf
+
+thisform.tieneempreg = tlTieneEmpReg
+
+
+*-- Traigo Numeros de Empresa y de Region para las cuentas (no usa el id para los nro de cuenta)
+ThisForm.ResJDE.Reset
+ThisForm.ResJDE.CreateFromStruct()
+ThisForm.pxyJDE.Invocar(ThisForm.ResJDE,"TraerCodigoJDE")
+
+If !Empty(ThisForm.pxyJDE.Err.Value)
+	Thisform.Err.SetFrom(ThisForm.pxyJDE.Err)
+	Thisform.errwarning
+	Return .F.
+EndIf
+
+
+
+
+If  not thisform.tieneempreg
+*-- Si existen guardo cursores de la pantalla para no pisarlos
+	If Used('Empreg')
+		Select * from Empreg into cursor EmpregBkCta
+	Endif
+
+	If Used('Empresa')
+		Select * from Empresa into cursor EmpresaBkCta
+	EndIf 
+
+	If Used('Region')
+		Select * from Region into cursor  RegionBkCta
+	EndIf 
+
+	If Used('CC')
+		Select * from CC into cursor CCBkCta	
+	EndIf 
+	
+	ThisForm.pxyAcceso.Invocar( ThisForm.resAcceso,'ListarEmpRegxPaisUsrOp',goApp.IdPais,ThisForm.AccionPost)
+	If !Empty(ThisForm.pxyAcceso.Err.Value)
+		Thisform.ErrWarning('Error al Recuperar Empresa-Región-CC', ThisForm.pxyAcceso.Err)
+		*ThisForm.Err.SetFrom( ThisForm.pxyAcceso.Err)
+		Return .F.
+	EndIf
+
+	If Reccount('EmpReg') = 0
+		GoPresentador.Mensaje('No Tiene Permiso a Ninguna Empresa-Región',MB_OK+MB_ICONEXCLAMATION,INFORMA)
+		Return .F.
+	EndIf
+	
+
+endif
+
+*-- Cruzo SGC con JDE 
+
+*!*	Empreg IdEmpresa, Idregion
+*!*	AscCodigosJDE',"IdTipoDato c(1), IdSGC I, IdCon I")
+
+*-- Cruzo Empresas
+Select * From AscCodigosJDE where IdTipoDato='E' into cursor EmpJDE 
+
+If  not thisform.tieneempreg
+	Select E.*, J.IdCon as IdEmpCon  From Empreg E ;
+	 inner join EmpJDE J on E.IdEmpresa=J.IdSGC  into cursor Empreg2 Readwrite
+else
+	Select E.*, J.IdCon as IdEmpCon  From Empreg E ;
+	 inner join EmpJDE J on E.IdEmpresa=J.IdSGC  where idempresa = tiIdEmpresa and idregion = TiIdregion into cursor Empreg2 Readwrite
+endif
+USE in EmpJDE 
+
+*--Cruzo Regiones
+Select * From AscCodigosJDE where IdTipoDato='R' into cursor RegJDE 
+
+If  not thisform.tieneempreg
+	Select E.*, J.IdCon as IdRegCon  From Empreg2 E ;
+	 inner join RegJDE J on E.IdRegion=J.IdSGC  into cursor Empreg2 Readwrite
+Else
+	Select E.*, J.IdCon as IdRegCon  From Empreg2 E ;
+	 inner join RegJDE J on E.IdRegion=J.IdSGC  where idempresa = tiIdEmpresa and idregion = TiIdregion into cursor Empreg2 Readwrite
+endif
+USE in RegJDE 
+
+*-- Lleno el cbo de Empresa Desde
+*-- Ordeno el cursor
+Select Distinct IdEmpresa,Empresa, IdEmpCon ;
+	From EmpReg2 ;
+	Where Estado = 'A' ;
+	Order By IdEmpCon ;
+	Into Cursor EmpresaDesde
+
+Thisform.cntDesde._cempreg1.cboEmpresa.RowSource = "Alltrim(Str(EmpresaDesde.IdEmpCon))+'-'+EmpresaDesde.Empresa, IdEmpresa"
+
+*-- Para el segundo par de combos --
+*-- Lleno el cbo de Empresas
+
+Select * From EmpresaDesde into cursor EmpresasAcc 
+	
+ThisForm.cntHasta._cempreg1.cboEmpresa.RowSource = "Alltrim(Str(EmpresasAcc.IdEmpCon))+'-'+EmpresasAcc.Empresa,IdEmpresa"
+
+
+Thisform.chkHasta.Valid
+
+If Used('GrillaCta') and Used('ResultaCta') and Reccount('ResultaCta')>0
+	*-- Cruzo los ultimos datos de la grilla con la seleccion del usuario
+	Select A.* From GrillaCta A inner join ResultaCta B on A.Nr=B.NroCuenta into cursor GrillaCta Readwrite
+	Select GrillaCta
+	Index On Alltrim(Nr) Tag Nr
+	ThisForm.grdReportes.RecordSource = 'GrillaCta'
+	Thisform.cmdseleccionar.Enabled= .T.
+	Thisform.chkMarcar.Enabled= .T.
+Else
+	*-- Sin Seleccion anterior
+	Thisform.grdReportes.RecordSource = ""
+EndIf 
+
+
+*!*	If Used('ResultaCta')
+*!*		USE in ResultaCta
+*!*	EndIf 
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+lcnombre
+lccuentad
+lccuentah
+tieneempreg
+*invocarcc 
+*validacion 
+*cargar_grillacta 
+*traer_datos_grilla 
+*traer_nrocontable 
+*armar_cuentas 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM9
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 396
+Left = 372
+TabIndex = 9
+Name = "Cmdsalir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.grdReportes.bind(Null)
+
+If Used('ResultaCta')
+	USE in ResultaCta
+EndIf 
+
+If Used('GrillaCta')
+	USE in GrillaCta
+EndIf
+
+Thisform.Release
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00JTUVF
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Caption = "pxyFuncion"
+Left = 84
+Top = 0
+TabIndex = 11
+claseent = FuncionCont
+autoinvocmetodo = Listar
+sistema = MNL
+claseres = ResRPTFuncionContLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDesde
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 576
+Height = 72
+TabIndex = 1
+pccaption = Cuenta Desde
+Name = "cntDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboFuncion
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Padl(FuncionCont.IdFC,2,'0') +'-'+FuncionCont.Descrip, IdFC"
+Value = 0
+Enabled = .F.
+Left = 468
+TabIndex = 3
+Top = 12
+Name = "cboFuncion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando() and !Empty(This.Value)
+	With thisform.cntDesde
+		.cboCC.Value=0
+		.txtctaobj.Value=0
+		.txtSub.Value=''
+	EndWith 
+	Thisform.cntDesde.cboCC.RowSource = ""
+	If thisform.cntdesde._cempreg1.cboregion.Value = 0
+		Thisform.invocarcc(Thisform.cntDesde._cempreg1.cboEmpresa.Value,1,This.Value)
+	else
+		Thisform.invocarcc(Thisform.cntDesde._cempreg1.cboEmpresa.Value,Thisform.cntDesde._cempreg1.cboRegion.Value,This.Value)
+	endif
+	If Used('CC')
+		Select * From CC into cursor CCDesde Readwrite
+		If Reccount('CC') <> 0
+			Thisform.cntDesde.cboCC.Enabled= .T.
+			*-- El value en este caso es el CC
+			Thisform.cntDesde.cboCC.RowSource = "Padl(Alltrim(Str(CCDesde.CC)),4,'0') +' - '+Alltrim(CCDesde.Descrip),Idb"
+		Else
+			Thisform.cntDesde.cboCC.Enabled= .F.
+	 	EndIf	
+	EndIf 
+	Thisform.cntDesde.cboCC.Value=0
+EndIf
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJMA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFuncion
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Caption = "Función Cont.:"
+Left = 394
+Top = 12
+TabIndex = 2
+Name = "lblFuncion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00JTUVF
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Caption = "CC:"
+Left = 37
+Top = 36
+TabIndex = 4
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00M6W2X
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 60
+TabIndex = 5
+Top = 36
+Width = 144
+esobligatorio = .F.
+Name = "cboCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		With thisform.cntDesde
+			.txtctaobj.Enabled= .T.
+			.txtctaobj.Value=0
+			.txtSub.Value=''
+		EndWith 
+	EndIf 
+	Thisform.validacion
+EndIf
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00NDDTH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtctaobj
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+InputMask = "9999"
+Left = 276
+MaxLength = 4
+TabIndex = 7
+Top = 36
+Width = 36
+Name = "txtctaobj"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If This.Value < 0 
+
+	GoPresentador.Mensaje("El número de cuenta no puede ser negativo.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+	This.Value = 0
+	Return .F.
+
+Else
+*!*		If !Empty(Thisform.cntHasta.txtctaobj.Value) ;
+*!*		  and Thisform.cntHasta.txtctaobj.Value<Thisform.cntDesde.txtctaobj.Value
+
+*!*			GoPresentador.Mensaje("El número de cuenta hasta no puede ser menor al número desde.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+*!*			This.Value = 0
+*!*			Return .F.
+*!*		Else
+		If !Empty(This.Value)
+			Thisform.cntDesde.txtSub.Enabled= .T.
+			Thisform.cntDesde.txtSub.Value=''
+		EndIf 
+*!*		EndIf 
+EndIf
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00NDDTI
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSub
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Alignment = 3
+Enabled = .F.
+Height = 17
+InputMask = "99999999"
+Left = 469
+MaxLength = 8
+TabIndex = 9
+Top = 36
+Width = 59
+Name = "txtSub"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If Val(This.Value) < 0 
+
+	GoPresentador.Mensaje("El número de Subcuenta no puede ser negativo.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+	This.Value = ''
+	Return .F.
+
+*!*	Else
+*!*		If !Empty(Thisform.cntHasta.txtSub.Value) ;
+*!*		  and Thisform.cntHasta.txtSub.Value<Thisform.cntDesde.txtSub.Value
+
+*!*			GoPresentador.Mensaje("El número de Subcuenta hasta no puede ser menor al número desde.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+*!*			This.Value = 0
+*!*			Return .F.
+*!*		
+*!*		EndIf 
+EndIf
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00NDDTJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCtaObjeto
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Caption = "Cta. Objeto:"
+Left = 214
+Top = 36
+TabIndex = 6
+Name = "lblCtaObjeto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00NDDTK
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubCta
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Caption = "Sub Cuenta:"
+Left = 406
+Top = 36
+TabIndex = 8
+Name = "lblSubCta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TF0R0EKS
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+Top = 0
+Left = 0
+Width = 384
+Height = 36
+BorderWidth = 0
+TabIndex = 1
+Name = "_cempreg1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TF0R0EKT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] frm_ConsultaCta.cntDesde._cempreg1
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 12
+Top = 12
+TabIndex = 1
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TF0R0EKU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frm_ConsultaCta.cntDesde._cempreg1
+[START PROPERTIES]
+Caption = "Región:"
+Left = 237
+Top = 13
+TabIndex = 3
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TF0R0EKV
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] frm_ConsultaCta.cntDesde._cempreg1
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Left = 276
+TabIndex = 4
+Top = 12
+esobligatorio = .T.
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		If thisform.chkHasta.Value=1
+			Thisform.cntHasta._cempreg1.cboRegion.Value = Thisform.cntDesde._cempreg1.cboRegion.Value
+		EndIf 
+		
+		With thisform.cntDesde
+			.cboFuncion.Value=0
+			.cboCC.Value=0
+			.txtctaobj.Value=0
+			.txtSub.Value=''
+			.cboFuncion.Enabled= .T.
+		EndWith 
+	EndIf
+	If thisform.tieneempreg and this.value = 0
+		Thisform.cntDesde.cboFuncion.Value=4
+		thisform.cntdesde.cbofuncion.Valid
+		thisform.cntdesde.cbofuncion.Enabled = .f.
+	endif
+	Thisform.cntDesde.cboFuncion.Valid
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TF0R0EL2
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] frm_ConsultaCta.cntDesde._cempreg1
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Left = 60
+TabIndex = 2
+Top = 12
+esobligatorio = .T.
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lncant
+
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.EstaCancelando()
+
+	
+	Thisform.cntDesde._cempreg1.cboRegion.RowSource = ''
+	Thisform.cntHasta._cempreg1.cboRegion.RowSource = ''
+
+	With thisform.cntHasta
+		._cempreg1.cboRegion.Value=0
+		.cboFuncion.Value=0
+		.cboCC.Value=0
+		.txtctaobj.Value=0
+		.txtSub.Value=''
+	EndWith 
+	If !Empty(This.Value)
+	
+		If thisform.chkHasta.Value=1
+			Thisform.cntHasta._cempreg1.cboEmpresa.Value = Thisform.cntDesde._cempreg1.cboEmpresa.Value
+		EndIf 
+
+		With thisform.cntDesde
+			._cempreg1.cboRegion.Value=0
+			.cboFuncion.Value=0
+			.cboCC.Value=0
+			.txtctaobj.Value=0
+			.txtSub.Value=''
+		EndWith 
+		
+		*-- si nro empre menor a desde
+		If this.Value<Thisform.cntDesde._cempreg1.cboEmpresa.Value
+			This.Value=0
+			Thisform.cntDesde._cempreg1.cboRegion.Enabled= .F.
+			Thisform.validacion
+			GoPresentador.Mensaje("El número de empresa desde no puede ser mayor al de empresa hasta.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+			Return .f.
+		Else
+			*-- Armo Cursor Region
+			Select IdRegion, Region, IdRegCon ;
+				from EmpReg2 ;
+				Where  Estado = 'A' and IdEmpresa = This.Value ;
+				Group by IdRegion ;
+				Order by IdRegion ;
+				Into Cursor RegionDesde ReadWrite
+
+			Thisform.cntDesde._cempreg1.cboRegion.RowSource = "Padl(Alltrim(Str(RegionDesde.IdRegCon)),2,'0')+'-'+RegionDesde.Region, IdRegion"
+			Thisform.cntHasta._cempreg1.cboRegion.RowSource = "Padl(Alltrim(Str(RegionDesde.IdRegCon)),2,'0')+'-'+RegionDesde.Region, IdRegion"
+			
+			lncant = Reccount('RegionDesde')
+		EndIf 
+	Else
+		*-- no tiene que habilitarse porque no hay empresa seleccionada
+		lncant = 0
+	EndIf
+		
+	*-- Segun cantidad de item en el combo
+	With Thisform.cntDesde._cempreg1.cboRegion
+		Do Case
+		    Case lncant = 0
+		    *Gris y 1 selec
+					.Enabled = .F.
+					.Value = 0
+		    Case  lncant = 1
+		    *Gris
+		    		.ListIndex = 1 
+		    		.Enabled = .F.
+		    Otherwise
+		    *Habilitado
+		    		.Enabled = .T.
+					.Value = 0
+	    EndCase
+	EndWith
+	
+	If thisform.chkHasta.Value=1
+		Thisform.cntHasta._cempreg1.cboRegion.Value = Thisform.cntDesde._cempreg1.cboRegion.Value
+	EndIf 
+	
+	Thisform.cntDesde._cempreg1.cboRegion.Valid
+EndIf 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCuenta
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Cuenta:"
+Left = 12
+Top = 57
+TabIndex = 10
+ForeColor = 255,0,0
+Name = "lblCuenta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroCuenta
+[PARENT] frm_ConsultaCta.cntDesde
+[START PROPERTIES]
+AutoSize = .F.
+FontBold = .T.
+Caption = ""
+Height = 15
+Left = 62
+Top = 57
+Width = 262
+TabIndex = 11
+ForeColor = 255,0,0
+Name = "lblNroCuenta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALVV
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntHasta
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 108
+Left = 12
+Width = 576
+Height = 72
+TabIndex = 2
+pccaption = Cuenta Hasta
+Name = "cntHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALVX
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboFuncion
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Padl(FuncionCont.IdFC,2,'0') +'-'+FuncionCont.Descrip, IdFC"
+Value = 0
+Enabled = .F.
+Left = 468
+TabIndex = 4
+Top = 12
+Name = "cboFuncion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando() and !Empty(This.Value)
+	With thisform.cntHasta
+		.cboCC.Value=0
+		.txtctaobj.Value=0
+		.txtSub.Value=''
+	EndWith 
+
+	Thisform.cntHasta.cboCC.RowSource = ""
+	Thisform.invocarcc(Thisform.cntHasta._cempreg1.cboEmpresa.Value,Thisform.cntHasta._cempreg1.cboRegion.Value,This.Value)
+	If Used('CC')
+		Select * From CC into cursor CCHasta Readwrite
+		If Reccount('CC') <> 0
+			Thisform.cntHasta.cboCC.Enabled= .T.
+			*-- El value en este caso es el CC
+			Thisform.cntHasta.cboCC.RowSource = "Padl(Alltrim(Str(CCHasta.CC)),4,'0')+' - '+Alltrim(CCHasta.Descrip),Idb"
+		Else
+			Thisform.cntHasta.cboCC.Enabled= .F.
+	 	EndIf	
+	EndIf 
+	Thisform.cntHasta.cboCC.Value=0
+EndIf
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALW5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFuncion
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Caption = "Función Cont.:"
+Left = 390
+Top = 12
+TabIndex = 3
+Name = "lblFuncion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALW6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Caption = "CC:"
+Left = 36
+Top = 36
+TabIndex = 5
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALW7
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 60
+TabIndex = 6
+Top = 36
+Width = 144
+esobligatorio = .F.
+Name = "cboCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		With thisform.cntHasta
+			.txtctaobj.Enabled= .T.
+			.txtctaobj.Value=0
+			.txtSub.Value=''
+		EndWith 
+	EndIf 
+	Thisform.validacion
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALW8
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtctaobj
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+InputMask = "9999"
+Left = 276
+MaxLength = 4
+TabIndex = 8
+Top = 36
+Width = 36
+Name = "txtctaobj"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+
+If This.Value < 0 
+
+	GoPresentador.Mensaje("El número de cuenta no puede ser negativo.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+	This.Value = 0
+	Return .F.
+
+Else
+*!*		If !Empty(Thisform.cntDesde.txtctaobj.Value) ;
+*!*		  and Thisform.cntHasta.txtctaobj.Value<Thisform.cntDesde.txtctaobj.Value
+
+*!*			GoPresentador.Mensaje("El número de cuenta hasta no puede ser menor al número desde.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+*!*			This.Value = 0
+*!*			Return .F.
+*!*		Else
+		If !Empty(This.Value)
+			Thisform.cntHasta.txtSub.Enabled= .T.
+			Thisform.cntHasta.txtSub.Value=''
+		EndIf 
+*!*		EndIf 
+EndIf
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALW9
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSub
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Alignment = 3
+Enabled = .F.
+Height = 17
+InputMask = "99999999"
+Left = 469
+MaxLength = 8
+TabIndex = 1
+Top = 36
+Width = 59
+Name = "txtSub"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If !thisform.estacancelando()
+	If Val(This.Value) < 0 
+		GoPresentador.Mensaje("El número de Subcuenta no puede ser negativo.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+		This.Value = ''
+		Return .F.
+
+*!*		Else
+*!*			If !Empty(Thisform.cntDesde.txtSub.Value) ;
+*!*			  and Thisform.cntHasta.txtSub.Value<Thisform.cntDesde.txtSub.Value
+
+*!*				GoPresentador.Mensaje("El número de Subcuenta hasta no puede ser menor al número desde.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+*!*				This.Value = 0
+*!*				Return .F.
+*!*			
+*!*			EndIf 
+	EndIf
+EndIf 
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALWA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCtaObjeto
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Caption = "Cta. Objeto:"
+Left = 214
+Top = 36
+TabIndex = 7
+Name = "lblCtaObjeto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QALWB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubCta
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Caption = "Sub Cuenta:"
+Left = 402
+Top = 36
+TabIndex = 9
+Name = "lblSubCta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+Top = 0
+Left = 0
+Width = 384
+Height = 36
+BorderWidth = 0
+TabIndex = 2
+Name = "_cempreg1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM7
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] frm_ConsultaCta.cntHasta._cempreg1
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 12
+Top = 12
+TabIndex = 1
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frm_ConsultaCta.cntHasta._cempreg1
+[START PROPERTIES]
+Caption = "Región:"
+Left = 237
+Top = 13
+TabIndex = 3
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00JTUVF
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] frm_ConsultaCta.cntHasta._cempreg1
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Left = 276
+TabIndex = 4
+Top = 12
+esobligatorio = .T.
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value)
+		With thisform.cntHasta
+			.cboFuncion.Value=0
+			.cboCC.Value=0
+			.txtctaobj.Value=0
+			.txtSub.Value=''
+		EndWith 
+		Thisform.cntHasta.cboFuncion.Enabled= .T.
+	EndIf
+	Thisform.cntHasta.cboFuncion.Valid
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] frm_ConsultaCta.cntHasta._cempreg1
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Left = 60
+TabIndex = 2
+Top = 12
+esobligatorio = .T.
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+*!*	Local lncant
+
+*!*	If !dodefault()
+*!*		Return .F.
+*!*	Endif
+
+*!*	If !Thisform.EstaCancelando()
+
+*!*		
+*!*		
+
+*!*		If !Empty(This.Value)
+	
+		With thisform.cntHasta
+			._cempreg1.cboRegion.Value=0
+			.cboFuncion.Value=0
+			.cboCC.Value=0
+			.txtctaobj.Value=0
+			.txtSub.Value=''
+		EndWith 
+		
+
+*!*		Thisform.cntHasta._cempreg1.cboRegion.RowSource = ''
+*!*				*-- Armo Cursor Region
+*!*				Select IdRegion, Region, IdRegCon ;
+*!*					from EmpReg ;
+*!*					Where  Estado = 'A' and IdEmpresa = This.Value ;
+*!*					Group by IdRegion ;
+*!*					Order by IdRegion ;
+*!*					Into Cursor RegionAcc ReadWrite
+
+*!*				Thisform.cntHasta._cempreg1.cboRegion.RowSource = "Padl(Alltrim(Str(RegionAcc.IdRegCon)),2,'0')+'-'+RegionAcc.Region, IdRegion"
+
+*!*				lncant = Reccount('RegionAcc')
+*!*			EndIf 
+*!*			
+
+
+*!*		Thisform.cntHasta._cempreg1.cboRegion.Value = Thisform.cntDesde._cempreg1.cboRegion.Value
+*!*	*!*		Thisform.cntHasta._cempreg1.cboRegion.Valid
+*!*	EndIf 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1190ZSAP0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCuenta
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Cuenta:"
+Left = 12
+Top = 56
+TabIndex = 10
+ForeColor = 255,0,0
+Name = "lblCuenta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1190ZSAP1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroCuenta
+[PARENT] frm_ConsultaCta.cntHasta
+[START PROPERTIES]
+AutoSize = .F.
+FontBold = .T.
+Caption = ""
+Height = 15
+Left = 60
+Top = 56
+Width = 262
+TabIndex = 11
+ForeColor = 255,0,0
+Name = "lblNroCuenta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Caption = "pxyCCxEmpReg"
+Left = 168
+Top = 0
+TabIndex = 12
+ZOrderSet = 7
+autoinvocmetodo = 
+claseent = CC
+claseres = ResCCCLista
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0PMJM6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Caption = "pxyCta"
+Left = 312
+Top = 0
+TabIndex = 15
+ZOrderSet = 7
+autoinvocmetodo = 
+claseent = CuentaJDE
+claseres = ResCtaContableLista
+sistema = CIE
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TE0Z3G0W
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Caption = "pxyJDE"
+Left = 396
+Top = 0
+TabIndex = 13
+ZOrderSet = 7
+claseent = CuentaJDE
+sistema = CIE
+autoinvocmetodo = 
+claseres = ResCodigosJDELista
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1190RIPGM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Caption = "pxyLeerxCC"
+Left = 516
+Top = 396
+TabIndex = 14
+ZOrderSet = 7
+autoinvocmetodo = 
+claseent = CC
+sistema = MNL
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T013Z0XH
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarcar
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 396
+Left = 12
+Height = 15
+Width = 138
+Caption = "Marcar/Desmarcar Todos"
+Value = 0
+Enabled = .F.
+TabIndex = 6
+ZOrderSet = 9
+Name = "chkMarcar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Update GrillaCta Set Chk = This.Value
+ThisForm.grdReportes.Refresh 
+
+
+Local LnCantidad,lnRegistro
+
+Select GrillaCta
+lnRegistro = Recno()
+LnCantidad = 0
+Count to LnCantidad FOR chk = 1
+
+
+*-- Limitacion 30 Cuentas
+If this.Value = 1 
+	If  LnCantidad <=30
+		Thisform.cmdSeleccionar.Enabled= .T.
+	Else
+		Thisform.cmdSeleccionar.Enabled= .F.
+		GoPresentador.Mensaje("No se puede seleccionar más de 30 cuentas.",Mb_Ok+Mb_IconInformation,INFORMA)
+	EndIf 
+Else
+	Thisform.cmdSeleccionar.Enabled= .F.
+EndIf
+
+ 
+Go lnRegistro
+thisform.grdReportes.Refresh 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00QZIGA
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkHasta
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 86
+Left = 12
+Caption = ""
+TabIndex = 16
+Name = "chkHasta"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If This.Value=0
+
+	With thisform.cntHasta
+		._cempreg1.cboEmpresa.Value=0
+		._cempreg1.cboRegion.Value=0
+		.cboFuncion.Value=0
+		.cboCC.Value=0
+		.txtctaobj.Value=0
+		.txtSub.Value=''
+		._cempreg1.cboEmpresa.Enabled=.F.
+		._cempreg1.cboRegion.Enabled=.F.
+		.cboFuncion.Enabled=.F.
+		.cboCC.Enabled=.F.
+		.txtctaobj.Enabled=.F.
+		.txtSub.Enabled=.F.
+	EndWith 
+Else
+	With thisform.cntHasta
+			._cempreg1.cboEmpresa.Value = Thisform.cntDesde._cempreg1.cboEmpresa.Value
+			._cempreg1.cboRegion.Value  = Thisform.cntDesde._cempreg1.cboRegion.Value
+*!*			.cboFuncion.Enabled=.T.
+*!*			.cboCC.Enabled=.T.
+*!*			.txtctaobj.Enabled=.T.
+*!*			.txtSub.Enabled=.T.
+	EndWith 
+EndIf 
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL2
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdReportes
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+ColumnCount = 3
+Height = 192
+Left = 12
+Panel = 1
+RecordSource = ""
+TabIndex = 5
+Top = 192
+Width = 576
+Name = "grdReportes"
+Column1.ControlSource = ""
+Column1.Width = 15
+Column1.Resizable = .F.
+Column1.Sparse = .F.
+Column1.Name = "Column1"
+Column2.ControlSource = ""
+Column2.Width = 190
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.Width = 460
+Column3.ReadOnly = .T.
+Column3.Name = "Column3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL3
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frm_ConsultaCta.grdReportes.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL4
+[CLASS] checkbox
+[BASECLASS] checkbox
+[OBJNAME] Check1
+[PARENT] frm_ConsultaCta.grdReportes.Column1
+[START PROPERTIES]
+Top = 23
+Left = 11
+Height = 17
+Width = 60
+Caption = "Check1"
+Visible = .T.
+Name = "Check1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+Local LnCantidad,lnRegistro
+
+Select GrillaCta
+lnRegistro = Recno()
+LnCantidad = 0
+Count to LnCantidad FOR chk = 1
+
+*-- Limitacion 30 Cuentas
+
+If !Thisform.Estacancelando()
+	If LnCantidad > 0 
+		If LnCantidad <= 30
+			Thisform.cmdSeleccionar.Enabled= .T.
+		Else
+			GoPresentador.Mensaje("No se puede seleccionar mas de 30 cuentas.",Mb_Ok+Mb_IconInformation,INFORMA)
+			Thisform.cmdSeleccionar.Enabled= .F.
+		EndIf 
+	Else
+		Thisform.cmdSeleccionar.Enabled= .F.
+	Endif 
+	Go lnRegistro
+	thisform.grdReportes.Refresh 
+Endif 
+
+ENDPROC
+PROCEDURE Click
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frm_ConsultaCta.grdReportes.Column2
+[START PROPERTIES]
+Caption = "Cuenta"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frm_ConsultaCta.grdReportes.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL7
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frm_ConsultaCta.grdReportes.Column3
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00RHWL8
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frm_ConsultaCta.grdReportes.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T010VXFF
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSeleccionar
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 396
+Left = 180
+Picture = ..\generalint\media\b_seleccionar.jpg
+DownPicture = ..\generalint\media\b_seleccionar_over.jpg
+DisabledPicture = ..\generalint\media\b_seleccionar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 7
+Name = "cmdSeleccionar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Select nr as nrocuenta From GrillaCta where chk=1 into cursor ResultaCta
+Thisform.grdReportes.bind(Null)
+
+ThisForm.Release()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T011YUWI
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdLimpiar
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 396
+Left = 276
+Picture = ..\generalint\media\b_limpiardatos.jpg
+DownPicture = ..\generalint\media\b_limpiardatos_over.jpg
+DisabledPicture = ..\generalint\media\b_limpiardatos_off.jpg
+Caption = ""
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 8
+ToolTipText = "Limpiar Formulario"
+letra = C
+pnkeycode = 38
+Name = "cmdLimpiar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+With thisform.cntDesde
+	._cempreg1.cboEmpresa.Value=0
+	._cempreg1.cboRegion.Value=0
+	.cboFuncion.Value=0
+	.cboCC.Value=0
+	.txtctaobj.Value=0
+	.txtSub.Value=''
+	.cboFuncion.enabled = .F.
+	.cboCC.enabled = .F.
+	.txtctaobj.enabled = .F.
+	.txtSub.enabled = .F.
+EndWith 
+
+With thisform.cntHasta
+	._cempreg1.cboEmpresa.Value=0
+	._cempreg1.cboRegion.Value=0
+	.cboFuncion.Value=0
+	.cboCC.Value=0
+	.txtctaobj.Value=0
+	.txtSub.Value=''
+	.cboFuncion.enabled = .F.
+	.cboCC.enabled = .F.
+	.txtctaobj.enabled = .F.
+	.txtSub.enabled = .F.
+EndWith 
+
+Thisform.grdReportes.RecordSource = ""
+If Used('GrillaCta')
+	USE in GrillaCta
+EndIf 
+
+With Thisform
+	.cntDesde.lblNroCuenta.Caption = ''
+	.cntHasta.lblNroCuenta.Caption = ''
+	.cmdseleccionar.Enabled= .F.
+	.cmdagregar.Enabled= .F.
+	.cmdeliminar.Enabled= .F.
+	.chkMarcar.Enabled= .F.
+EndWith 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UU0NSQ4W
+[CLASS] cmdagregar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdagregar
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 117
+Left = 600
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_agregar.jpg
+DownPicture = ..\generalint\media\b_agregar_over.jpg
+DisabledPicture = ..\generalint\media\b_agregar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 3
+Name = "Cmdagregar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+Thisform.armar_cuentas
+
+If !Thisform.traer_datos_grilla()
+	Return .F.
+EndIf 
+
+Thisform.cargar_GrillaCta('A')
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UU0NSQ4X
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdeliminar
+[PARENT] frm_ConsultaCta
+[START PROPERTIES]
+Top = 153
+Left = 600
+Picture = ..\generalint\media\b_eliminar.jpg
+DownPicture = ..\generalint\media\b_eliminar_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 4
+Name = "Cmdeliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.traer_datos_grilla()
+	Return .F.
+EndIf 
+
+Thisform.cargar_GrillaCta('E')
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h~•’Œ*/[END RESERVED1]
+[EOF]

@@ -1,0 +1,286 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ61
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ62
+[CLASS] cformdatdet
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] OPPercepciones
+[START PROPERTIES]
+DataSession = 1
+Height = 322
+Width = 419
+DoCreate = .T.
+Caption = "Percepciones"
+acciondefault = NO TIENE
+Name = "OPPercepciones"
+Proxyloader1.Name = "Proxyloader1"
+cmdaceptar.Top = 288
+cmdaceptar.Left = 336
+cmdaceptar.Name = "cmdaceptar"
+cmdrevertir.Top = 288
+cmdrevertir.Left = 24
+cmdrevertir.Name = "cmdrevertir"
+cmdcancelar.Top = 288
+cmdcancelar.Left = 48
+cmdcancelar.Name = "cmdcancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcCodAcc, tcAlias
+
+If not DoDefault(tcCodAcc, tcAlias)
+	Return .F.
+EndIf
+
+With Thisform
+	.cntpercepciones.grdPercepciones.bind()
+	.cmdrevertir.Visible = .F.
+	.cmdcancelar.Visible = .F.
+EndWith
+ENDPROC
+PROCEDURE cmdaceptar.Click
+Thisform.Release
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ63
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDocAPagar
+[PARENT] OPPercepciones
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 396
+Height = 60
+pccaption = Documento a Pagar
+Name = "cntDocAPagar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ64
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipo
+[PARENT] OPPercepciones.cntDocAPagar
+[START PROPERTIES]
+Caption = "Tipo:"
+Left = 92
+Top = 9
+Name = "lblTipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ65
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumero
+[PARENT] OPPercepciones.cntDocAPagar
+[START PROPERTIES]
+Caption = "Número:"
+Left = 75
+Top = 35
+Name = "lblNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ66
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTipo
+[PARENT] OPPercepciones.cntDocAPagar
+[START PROPERTIES]
+Height = 17
+Left = 118
+Top = 8
+Width = 203
+Name = "txtTipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ67
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumero
+[PARENT] OPPercepciones.cntDocAPagar
+[START PROPERTIES]
+Left = 118
+Top = 34
+Name = "txtNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ6B
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntPercepciones
+[PARENT] OPPercepciones
+[START PROPERTIES]
+Top = 84
+Left = 12
+Width = 396
+Height = 199
+pccaption = Percepciones
+Name = "cntPercepciones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ6C
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdPercepciones
+[PARENT] OPPercepciones.cntPercepciones
+[START PROPERTIES]
+ColumnCount = 2
+Height = 179
+Left = 11
+Panel = 1
+RecordSource = "OpRetencion"
+Top = 10
+Width = 374
+Name = "grdPercepciones"
+Column1.ControlSource = "Concepto"
+Column1.Width = 248
+Column1.Name = "Column1"
+Column2.ControlSource = "MontoRetenido"
+Column2.Width = 112
+Column2.Name = "Column2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE bind
+Lparameters lcAlias
+
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "OpRetencion"
+	.ReadOnly			= .T.
+	.Enabled			= .T.
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1
+				lcCtrSrc = "Concepto"
+			Case lnCount = 2
+				lcCtrSrc = "MontoRetenido"
+		Endcase
+		If Not Empty( lcCtrSrc )
+			lcCtrSrc = .RecordSource + "." + lcCtrSrc
+			.Columns( lnCount ).ControlSource	= lcCtrSrc
+			.Columns( lnCount ).ReadOnly		= .T.
+			If lnCount =2 then
+				.Columns( lnCount ).InputMask	= "999999999999.99"
+			Endif
+		Endif
+	Next lnCount
+	.Refresh()
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ6D
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] OPPercepciones.cntPercepciones.grdPercepciones.Column1
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ6E
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] OPPercepciones.cntPercepciones.grdPercepciones.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ6F
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] OPPercepciones.cntPercepciones.grdPercepciones.Column2
+[START PROPERTIES]
+Caption = "Monto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0MJZ6G
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] OPPercepciones.cntPercepciones.grdPercepciones.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[EOF]

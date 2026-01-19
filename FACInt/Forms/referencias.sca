@@ -1,0 +1,493 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXC
+[CLASS] cformabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmreferencias
+[START PROPERTIES]
+DataSession = 1
+Height = 404
+Width = 393
+DoCreate = .T.
+AutoCenter = .T.
+BorderStyle = 2
+Caption = "Referencias"
+WindowType = 1
+expclave = Idb,IdMovP
+acciondefault = No Tiene
+requeryinicial = .F.
+defaultaccion = 
+alias = FacFacturas
+Name = "frmreferencias"
+grdSelec.ColumnCount = 2
+grdSelec.Column1.Alignment = 2
+grdSelec.Column1.Width = 100
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.Alignment = 2
+grdSelec.Column2.Width = 133
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Height = 255
+grdSelec.Left = 24
+grdSelec.Panel = 1
+grdSelec.TabIndex = 4
+grdSelec.Top = 108
+grdSelec.Width = 252
+grdSelec.ZOrderSet = 3
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 264
+Proxyloader1.Top = 12
+Proxyloader1.TabIndex = 5
+Proxyloader1.ZOrderSet = 4
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 264
+cmdCerrar.Left = 286
+cmdCerrar.Enabled = .F.
+cmdCerrar.TabIndex = 3
+cmdCerrar.Visible = .F.
+cmdCerrar.ZOrderSet = 1
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.TabIndex = 3
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Enabled = .F.
+cntBot.cmdNuevo.TabIndex = 2
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Enabled = .F.
+cntBot.cmdSeleccionar.TabIndex = 5
+cntBot.cmdSeleccionar.Visible = .F.
+cntBot.cmdSeleccionar.tieneacceso = .T.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Enabled = .F.
+cntBot.cmdEliminar.TabIndex = 4
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.TabIndex = 1
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 106
+cntBot.Left = 284
+cntBot.TabIndex = 2
+cntBot.ZOrderSet = 5
+cntBot.Name = "cntBot"
+proxyloader.Left = 264
+proxyloader.Top = 24
+proxyloader.TabIndex = 6
+proxyloader.ZOrderSet = 6
+proxyloader.autoinvocmetodo = 
+proxyloader.claseent = FacProv
+proxyloader.claseres = ResFacProvRefLista
+proxyloader.Name = "proxyloader"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters pnIdEmpresa, pnIdRegion, pnIdb, pnIdp, pnDivision
+
+If Not DoDefault() Then
+	Return .F.
+Endif
+
+thisform.idempresa 	= pnIdEmpresa
+thisform.idregion 	= pnIdRegion
+thisform.idb 		= pnIdb
+thisform.idp 		= pnIdp
+thisform.division 	= pnDivision
+
+ThisForm.cntFechas.CntFechaDesde.txtDate.esobligatorio = .T.
+ThisForm.cntFechas.CntFechaHasta.txtDate.esobligatorio = .T.
+
+
+ENDPROC
+PROCEDURE Unload
+If Used("FacturasRef")
+	USE in FacturasRef
+EndIf
+
+Dodefault()
+
+
+ENDPROC
+PROCEDURE buscar
+
+ThisForm.grdSelec.RecordSource = Space(0)
+
+ThisForm.pxyLista.Invocar( ThisForm.resLista, 'ListarxProvDivFhImp', Thisform.idempresa, Thisform.idregion, Thisform.idb, thisform.idp, thisform.division, ThisForm.cntFechas.CntFechaDesde.txtDate.Value, ThisForm.cntFechas.CntFechaHasta.txtDate.Value )
+If not Empty(ThisForm.pxyLista.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyLista.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+ThisForm.MousePointer = 0
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.Parent.Resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.Parent.Resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+* Comentado por un error con el tema de la clase
+*!*	If !DoDefault(lcAlias)
+*!*		Return .f.
+*!*	EndIf
+
+With This
+	If Not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = "Padl(CC,4,'0')+'-'+Padl(IdMovP,8,'0')"
+		.column2.ControlSource = lcAlias + ".FhImpContable"
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idp
+division
+idb
+idempresa
+idregion
+asocia
+*buscar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] frmreferencias
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 360
+Height = 72
+TabIndex = 1
+ZOrderSet = 0
+pccaption = Fecha Imp. Contable
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JR118BYG
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdBuscar
+[PARENT] frmreferencias.cntFechas
+[START PROPERTIES]
+Top = 36
+Left = 252
+Picture = ..\generalint\media\b_traer.jpg
+DownPicture = ..\generalint\media\b_traer_over.jpg
+DisabledPicture = ..\generalint\media\b_traer_off.jpg
+TabIndex = 3
+Name = "CmdBuscar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Not Thisform.completoobligatorios()
+	Return .F.
+EndIf
+
+If ThisForm.Buscar()
+	Thisform.grdSelec.bind("FacturasRef")
+	ThisForm.grdSelec.Refresh
+	If Reccount('FacturasRef') > 0
+		ThisForm.Cmdaceptar1.Enabled = .T.
+	Else
+		GoPresentador.Mensaje("No se han encontrado datos",Mb_OK+Mb_IconInformation,Informa)
+		ThisForm.Cmdaceptar1.Enabled = .F.
+	EndIf
+Else
+	ThisForm.Cmdaceptar1.Enabled = .F.
+	Thisform.grdSelec.bind(null)
+	ThisForm.grdSelec.Refresh
+	Return .F.
+EndIf
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFechaHasta
+[PARENT] frmreferencias.cntFechas
+[START PROPERTIES]
+Caption = "Fecha Hasta:"
+Left = 29
+Top = 45
+Visible = .T.
+TabIndex = 4
+ZOrderSet = 19
+Name = "LblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TT0MT4SD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFechaDesde
+[PARENT] frmreferencias.cntFechas
+[START PROPERTIES]
+Caption = "Fecha Desde:"
+Left = 28
+Top = 13
+Visible = .T.
+TabIndex = 5
+ZOrderSet = 19
+Name = "LblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CntFechaDesde
+[PARENT] frmreferencias.cntFechas
+[START PROPERTIES]
+Top = 12
+Left = 108
+TabIndex = 1
+Name = "CntFechaDesde"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TT12NVI8
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CntFechaHasta
+[PARENT] frmreferencias.cntFechas
+[START PROPERTIES]
+Top = 44
+Left = 108
+TabIndex = 2
+Name = "CntFechaHasta"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JLT
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntgrdcc
+[PARENT] frmreferencias
+[START PROPERTIES]
+Top = 96
+Left = 12
+Width = 360
+Height = 288
+TabIndex = 7
+ZOrderSet = 2
+pccaption = Fac. Proveedor
+Name = "cntgrdcc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0W5LHF
+[CLASS] cmdaceptar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdaceptar1
+[PARENT] frmreferencias
+[START PROPERTIES]
+Top = 300
+Left = 286
+Enabled = .F.
+Name = "Cmdaceptar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local llConf
+
+llConf = goPresentador.Mensaje("øConfirma que desea Asociar estos BP?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+
+If llConf = 6 then
+
+	Delete From NotaRef
+	
+	Select FacturasRef
+	Scan
+		Insert into NotaRef( ;
+					IdTipoComp, Idb, IdNota, IdTipoCompRef, IdbRef, IdMovRef ) ;
+			Values ( 0, 0, 0, TIPOCOMP_BOLETOPAGO, FacturasRef.Idb, FacturasRef.IdMovP )
+	EndScan
+
+EndIf
+
+If Used("FacturasRef")
+	USE in FacturasRef
+EndIf
+
+Thisform.Release()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0W5LHG
+[CLASS] cmdcancelar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdcancelar1
+[PARENT] frmreferencias
+[START PROPERTIES]
+Top = 336
+Left = 286
+Name = "Cmdcancelar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+If Used("FacturasRef")
+	USE in FacturasRef
+EndIf
+
+Thisform.Release()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmreferencias.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Boleto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmreferencias.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmreferencias.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Fecha Imp. Contable"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmreferencias.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h˛~îRÑ- ..\generalint\libs\strings.hÄßRÑ- ..\libs\_facturacion.hÅîRÑ-[END RESERVED1]
+[EOF]

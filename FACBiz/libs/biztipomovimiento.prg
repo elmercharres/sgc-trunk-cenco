@@ -1,0 +1,75 @@
+* Biztipomovimiento.Prg
+* Clases para manejo de una entidad:
+* tipomovimiento - Tipo de Documento
+
+#include "GeneralBiz\Libs\AppBiz.H"
+#include "GeneralSha\Libs\Comun.H"
+#include "GeneralBiz\Libs\BizEnt.H"
+
+**************************************************************************************
+define class Biztipomovimiento as CBizEntSimple
+**************************************************************************************
+
+	* Propiedades de uso interno
+	* DEBEN ESPECIFICARSE EN CADA SUBCLASE
+	NomEntidad = "tipomovimiento"
+	DataServer = "FAC"
+	tipomovimientop = "FACtipomovimiento_"
+	
+
+EndDefine
+
+**************************************************************************************
+define class tipomovimiento as CWrapper olepublic
+**************************************************************************************
+
+	*===================================================================
+	Function Listar(lcXmlErr,lcTerminal,lcReqFormats)
+	*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Return This.RetornarResultado( @lcXmlErr, ;
+			Iif(not This.IniciarInvocacion(lcTerminal,lcReqFormats), Null, ;
+				This.BizEnt.i_Listar();
+			))
+	EndFunc
+	*===================================================================
+	Function Leer(lcXmlErr,lcTerminal,lcReqFormats,lnId)
+	*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Return This.RetornarResultado( @lcXmlErr, ;
+			Iif(not This.IniciarInvocacion(lcTerminal,lcReqFormats), Null, ;
+				This.BizEnt.i_Leer(lnId);
+			))
+	EndFunc
+	*===================================================================
+	Function Nuevo(lcXmlErr,lcTerminal,lcReqFormats)
+	*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Return This.RetornarResultado( @lcXmlErr, ;
+			Iif(not This.IniciarInvocacion(lcTerminal,lcReqFormats), Null, ;
+				This.BizEnt.i_Nuevo();
+			))
+	EndFunc
+	*===================================================================
+	Function Insertar(lcXmlErr,lcTerminal,lcReqFormats,lcXml)
+	*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Return This.RetornarResultado( @lcXmlErr, ;
+			Iif(not This.IniciarInvocacion(lcTerminal,lcReqFormats), Null, ;
+				This.BizEnt.i_Insertar(lcXml);
+			))
+	EndFunc
+	*===================================================================
+	Function Eliminar(lcXmlErr,lcTerminal,lcReqFormats,lnId)
+	*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Return This.RetornarResultado( @lcXmlErr, ;
+			Iif(not This.IniciarInvocacion(lcTerminal,lcReqFormats), Null, ;
+				This.BizEnt.i_Eliminar(lnId);
+			))
+	EndFunc
+	*===================================================================
+	Function Modificar(lcXmlErr,lcTerminal,lcReqFormats,lcXml)
+	*- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+		Return This.RetornarResultado( @lcXmlErr, ;
+			Iif(not This.IniciarInvocacion(lcTerminal,lcReqFormats), Null, ;
+				This.BizEnt.i_Modificar(lcXml);
+			))
+	EndFunc
+ENDDEFINE
+

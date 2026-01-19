@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<Cabecera>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='nrosecuencia' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='proveedor' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrofactura' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhvencimiento' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='cc' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fecharecep' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idoc' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhajuste' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='scanning' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhdesde' rs:number='10' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhhasta' rs:number='11' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='imptprov' rs:number='12' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='imptemp' rs:number='13' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idempresa' rs:number='14' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idregion' rs:number='15' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='16' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovaj' rs:number='17' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='estado' rs:number='18' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idp' rs:number='19' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocompdet' rs:number='20' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idb' rs:number='21' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocomp' rs:number='22' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='0' rs:precision='11' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='usuario' rs:number='23' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='dtocaja' rs:number='24' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='division' rs:number='25' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='70' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipocomp' rs:number='26' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='30' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmoneda' rs:number='27' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descripmoneda' rs:number='28' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='fhgeneracion' rs:number='29' rs:writeunknown='true'>
+		<s:datatype dt:type='date' dt:maxLength='6' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row nrosecuencia='16-4001-00000001' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='124512' cc='4001 - Factu Local 1' fecharecep='1900-01-01' idoc='4095' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='1' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-02' />
+<z:row nrosecuencia='16-4001-00000012' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='1002' cc='4001 - Factu Local 1' fecharecep='1900-01-01' idoc='4229' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='12' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-11' />
+<z:row nrosecuencia='16-4001-00000018' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='8888' cc='4001 - Factu Local 1' fecharecep='2002-07-12' idoc='4229' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='18' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-4001-00000021' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='123456' cc='4001 - Factu Local 1' fecharecep='2002-06-26' idoc='4012' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='21' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-15' />
+<z:row nrosecuencia='16-4001-00000027' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='1003' cc='4001 - Factu Local 1' fecharecep='2002-07-19' idoc='4453' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='27' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-19' />
+<z:row nrosecuencia='16-4001-00000028' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='9983' cc='4001 - Factu Local 1' fecharecep='2002-07-19' idoc='4453' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='28' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-19' />
+<z:row nrosecuencia='16-4001-00000029' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='100564' cc='4001 - Factu Local 1' fecharecep='2002-07-19' idoc='4217' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='29' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-19' />
+<z:row nrosecuencia='16-4001-00000050' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='1' cc='4001 - Factu Local 1' fecharecep='2002-06-11' idoc='3936' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='50' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-26' />
+<z:row nrosecuencia='16-4001-00000051' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='456888' cc='4001 - Factu Local 1' fecharecep='2002-06-11' idoc='3936' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='51' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='45' idb='4001' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-26' />
+<z:row nrosecuencia='16-4001-00000053' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='11111111' cc='4001 - Factu Local 1' fecharecep='2000-07-10' idoc='-95057092' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='53' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-26' />
+<z:row nrosecuencia='16-4001-00000054' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='4002' cc='4001 - Factu Local 1' fecharecep='2002-06-11' idoc='3936' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='54' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='45' idb='4001' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-26' />
+<z:row nrosecuencia='16-4001-00000056' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='120' cc='4001 - Factu Local 1' fecharecep='2001-01-31' idoc='-95083636' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='56' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-26' />
+<z:row nrosecuencia='16-4001-00000059' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='154654' cc='4001 - Factu Local 1' fecharecep='2001-03-19' idoc='-95089939' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='59' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4001' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-26' />
+<z:row nrosecuencia='16-9999-00000008' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='456' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='8' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000009' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='789' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='9' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000012' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='369' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='12' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000013' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='1111' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='13' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000014' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='78977' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4012' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='14' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000016' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='453' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4013' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='16' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000017' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='451' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4013' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='17' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000018' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='125' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4013' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='18' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000019' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='711111111' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4013' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='19' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-03' />
+<z:row nrosecuencia='16-9999-00000022' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='78977' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4012' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='22' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-05' />
+<z:row nrosecuencia='16-9999-00000025' proveedor='4000 - Autoradio castagnari sociedad' nrofactura='759' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4005' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='25' idmovaj='0' estado='Pendiente de Confirmacion' idp='4924' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Autoradio castagnari sociedad' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-08' />
+<z:row nrosecuencia='16-9999-00000027' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='189' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='27' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-08' />
+<z:row nrosecuencia='16-9999-00000028' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='1111' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='28' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-08' />
+<z:row nrosecuencia='16-9999-00000029' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='778899' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4094' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='29' idmovaj='0' estado='Pendiente de Confirmacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-09' />
+<z:row nrosecuencia='16-9999-00000030' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='2115' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4094' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='30' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-09' />
+<z:row nrosecuencia='16-9999-00000032' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='2002' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4231' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='32' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-11' />
+<z:row nrosecuencia='16-9999-00000033' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='2001' cc='9999 - Factu local 2' fecharecep='1900-01-01' idoc='4231' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='33' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-9999-00000037' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='323456789012' cc='9999 - Factu local 2' fecharecep='2002-07-11' idoc='4217' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='37' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-9999-00000038' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='423456789012' cc='9999 - Factu local 2' fecharecep='2002-07-11' idoc='4217' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='38' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-9999-00000039' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='69636' cc='9999 - Factu local 2' fecharecep='2002-07-02' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='39' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-15' />
+<z:row nrosecuencia='16-9999-00000041' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='87415' cc='9999 - Factu local 2' fecharecep='2002-06-28' idoc='4012' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='41' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-16' />
+<z:row nrosecuencia='16-9999-00000042' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='911111111' cc='9999 - Factu local 2' fecharecep='2002-06-18' idoc='4013' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='42' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Juan Pablo Rodríguez' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='2' descripmoneda='Peso' fhgeneracion='2002-07-16' />
+<z:row nrosecuencia='16-9999-00000043' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='1112' cc='9999 - Factu local 2' fecharecep='2002-07-02' idoc='4093' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='43' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4002' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-18' />
+<z:row nrosecuencia='16-9999-00000045' proveedor='4000 - Autoradio castagnari sociedad' nrofactura='88774124' cc='9999 - Factu local 2' fecharecep='2002-06-17' idoc='4005' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='45' idmovaj='0' estado='Pendiente de Aceptacion' idp='4924' idtipocompdet='45' idb='4002' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Autoradio castagnari sociedad' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-24' />
+<z:row nrosecuencia='16-4040-00000001' proveedor='1008 - Cellier aguas y bebidas s.a.' nrofactura='313002478' cc='4040 - Frigorífico Factu' fecharecep='1900-01-01' idoc='4115' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='1' idmovaj='0' estado='Pendiente de Aceptacion' idp='858' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Cellier aguas y bebidas s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-04' />
+<z:row nrosecuencia='16-4040-00000002' proveedor='1008 - Cellier aguas y bebidas s.a.' nrofactura='1001' cc='4040 - Frigorífico Factu' fecharecep='1900-01-01' idoc='4110' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='2' idmovaj='0' estado='Pendiente de Aceptacion' idp='858' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Cellier aguas y bebidas s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-04' />
+<z:row nrosecuencia='16-4040-00000003' proveedor='1008 - Cellier aguas y bebidas s.a.' nrofactura='1003' cc='4040 - Frigorífico Factu' fecharecep='1900-01-01' idoc='4109' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='3' idmovaj='0' estado='Pendiente de Aceptacion' idp='858' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Cellier aguas y bebidas s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-04' />
+<z:row nrosecuencia='16-4040-00000004' proveedor='1008 - Cellier aguas y bebidas s.a.' nrofactura='1005' cc='4040 - Frigorífico Factu' fecharecep='1900-01-01' idoc='4109' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='4' idmovaj='0' estado='Pendiente de Aceptacion' idp='858' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Cellier aguas y bebidas s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-04' />
+<z:row nrosecuencia='16-4040-00000005' proveedor='1008 - Cellier aguas y bebidas s.a.' nrofactura='300' cc='4040 - Frigorífico Factu' fecharecep='1900-01-01' idoc='4109' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='5' idmovaj='0' estado='Pendiente de Aceptacion' idp='858' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Cellier aguas y bebidas s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-04' />
+<z:row nrosecuencia='16-4040-00000007' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='712345678902' cc='4040 - Frigorífico Factu' fecharecep='2002-07-11' idoc='4212' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='7' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4040' nrocomp='0' usuario='Britos Cynthia (Disco)' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-4040-00000009' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='20001' cc='4040 - Frigorífico Factu' fecharecep='2002-07-12' idoc='4239' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='9' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-4040-00000011' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='16546548' cc='4040 - Frigorífico Factu' fecharecep='2002-07-12' idoc='4239' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='11' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-12' />
+<z:row nrosecuencia='16-4040-00000012' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='45678922443' cc='4040 - Frigorífico Factu' fecharecep='2002-07-16' idoc='4374' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='12' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='45' idb='4040' nrocomp='0' usuario='Pablo Van Diest' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura B' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-16' />
+<z:row nrosecuencia='16-4040-00000013' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='15415' cc='4040 - Frigorífico Factu' fecharecep='2002-07-19' idoc='4450' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='13' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4040' nrocomp='0' usuario='VILLALBA,MIGUEL HERMES' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-19' />
+<z:row nrosecuencia='16-4040-00000015' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='712345678902' cc='4040 - Frigorífico Factu' fecharecep='2002-07-11' idoc='4212' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='15' idmovaj='0' estado='Pendiente de ajuste' idp='1071' idtipocompdet='44' idb='4040' nrocomp='0' usuario='Juan Pablo Rodríguez' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-23' />
+<z:row nrosecuencia='16-4040-00000023' proveedor='4001 - Ramon chozas formularios s.a.' nrofactura='212121' cc='4040 - Frigorífico Factu' fecharecep='2002-07-25' idoc='4645' scanning='' imptprov='0' imptemp='0' idempresa='21' idregion='1' idmovp='23' idmovaj='0' estado='Pendiente de Aceptacion' idp='1071' idtipocompdet='44' idb='4040' nrocomp='0' usuario='Priotti Leonardo' dtocaja='' division='1-Ramon chozas formularios s.a.' tipocomp='Factura A' idmoneda='1' descripmoneda='Peso' fhgeneracion='2002-07-29' />
+</rs:data>
+</xml>
+</Cabecera>
+</Tables>
+<Tables Format='DS.ADO'>
+<Importes>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idb' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idmovp' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impprov' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='impemp' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajprov' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='ajemp' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='number' rs:dbtype='currency' dt:maxLength='8' rs:precision='19' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totprov' rs:number='7' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='2' rs:precision='5' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='totemp' rs:number='8' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='2' rs:precision='5' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='dif' rs:number='9' rs:writeunknown='true'>
+		<s:datatype dt:type='number' dt:maxLength='19' rs:scale='2' rs:precision='15' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idb='4001' idmovp='1' impprov='155000.0000' impemp='1597.2000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-153402.80' />
+<z:row idb='4001' idmovp='12' impprov='1222.0000' impemp='715.9100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-506.09' />
+<z:row idb='4001' idmovp='18' impprov='1222.0000' impemp='609.3500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-612.65' />
+<z:row idb='4001' idmovp='21' impprov='121.0000' impemp='3587.8000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='3466.80' />
+<z:row idb='4001' idmovp='27' impprov='121.0000' impemp='88.2100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-32.79' />
+<z:row idb='4001' idmovp='28' impprov='121.0000' impemp='88.2100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-32.79' />
+<z:row idb='4001' idmovp='29' impprov='121.0000' impemp='306.1800' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='185.18' />
+<z:row idb='4001' idmovp='50' impprov='1500.0000' impemp='127.8400' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-1372.16' />
+<z:row idb='4001' idmovp='51' impprov='200.0000' impemp='84.2200' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-115.78' />
+<z:row idb='4001' idmovp='53' impprov='1224.0000' impemp='25939.4000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='24715.40' />
+<z:row idb='4001' idmovp='54' impprov='150.0000' impemp='42.1100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-107.89' />
+<z:row idb='4001' idmovp='56' impprov='121.0000' impemp='-5384.4300' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-5505.43' />
+<z:row idb='4001' idmovp='59' impprov='1210.0000' impemp='16064.3100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='14854.31' />
+<z:row idb='4002' idmovp='8' impprov='150.0000' impemp='1343.7100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1193.71' />
+<z:row idb='4002' idmovp='9' impprov='150.0000' impemp='1421.7500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1271.75' />
+<z:row idb='4002' idmovp='12' impprov='150.0000' impemp='529.3800' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='379.38' />
+<z:row idb='4002' idmovp='13' impprov='150.0000' impemp='732.0500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='582.05' />
+<z:row idb='4002' idmovp='14' impprov='150.0000' impemp='1680.3000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1530.30' />
+<z:row idb='4002' idmovp='16' impprov='150.0000' impemp='315.8900' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='165.89' />
+<z:row idb='4002' idmovp='17' impprov='150.0000' impemp='815.9800' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='665.98' />
+<z:row idb='4002' idmovp='18' impprov='150.0000' impemp='637.1900' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='487.19' />
+<z:row idb='4002' idmovp='19' impprov='150.0000' impemp='157.9600' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='7.96' />
+<z:row idb='4002' idmovp='22' impprov='200.0000' impemp='1680.3000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1480.30' />
+<z:row idb='4002' idmovp='25' impprov='85204.4000' impemp='85204.4000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='0.00' />
+<z:row idb='4002' idmovp='27' impprov='200.0000' impemp='1500.4000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1300.40' />
+<z:row idb='4002' idmovp='28' impprov='200.0000' impemp='732.0500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='532.05' />
+<z:row idb='4002' idmovp='29' impprov='200.0000' impemp='628.3500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='428.35' />
+<z:row idb='4002' idmovp='30' impprov='150.0000' impemp='870.6500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='720.65' />
+<z:row idb='4002' idmovp='32' impprov='1222.0000' impemp='88.2100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-1133.79' />
+<z:row idb='4002' idmovp='33' impprov='2420.0000' impemp='88.2100' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-2331.79' />
+<z:row idb='4002' idmovp='37' impprov='1420.0000' impemp='2451.1200' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1031.12' />
+<z:row idb='4002' idmovp='38' impprov='200.0000' impemp='3433.3400' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='3233.34' />
+<z:row idb='4002' idmovp='39' impprov='200.0000' impemp='2539.1900' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='2339.19' />
+<z:row idb='4002' idmovp='41' impprov='5700.0000' impemp='528.2400' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-5171.76' />
+<z:row idb='4002' idmovp='42' impprov='2600.0000' impemp='515.2500' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-2084.75' />
+<z:row idb='4002' idmovp='43' impprov='200.0000' impemp='143.3900' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-56.61' />
+<z:row idb='4040' idmovp='1' impprov='1210.0000' impemp='254.8000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-955.20' />
+<z:row idb='4040' idmovp='2' impprov='121.0000' impemp='2548.0000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='2427.00' />
+<z:row idb='4040' idmovp='3' impprov='1210.0000' impemp='5096.0000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='3886.00' />
+<z:row idb='4040' idmovp='4' impprov='121.0000' impemp='1019.2000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='898.20' />
+<z:row idb='4040' idmovp='5' impprov='1210.0000' impemp='509.6000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-700.40' />
+<z:row idb='4040' idmovp='7' impprov='1220.0000' impemp='5096.0000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='3876.00' />
+<z:row idb='4040' idmovp='9' impprov='1222.0000' impemp='107630.0000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='106408.00' />
+<z:row idb='4040' idmovp='11' impprov='1210.0000' impemp='305.7600' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='-904.24' />
+<z:row idb='4040' idmovp='12' impprov='1000.0000' impemp='1019200.0000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='1018200.00' />
+<z:row idb='4040' idmovp='13' impprov='1211.0000' impemp='19776.5600' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='18565.56' />
+<z:row idb='4040' idmovp='15' impprov='640.0000' impemp='5096.0000' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='4456.00' />
+<z:row idb='4040' idmovp='23' impprov='3650.0000' impemp='3921.1200' ajprov='0.0000' ajemp='0.0000' totprov='0.00' totemp='0.00' dif='271.12' />
+</rs:data>
+</xml>
+</Importes>
+</Tables>
+<Tables Format='DS.ADO'>
+<DescOC>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idoc' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='tipooc' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='50' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrooc' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idoc='3936' tipooc='OC  Abierta' nrooc='99000003' />
+<z:row idoc='4005' tipooc='OC Cerrada Entrega en Local (Con Cargo)' nrooc='210000007' />
+<z:row idoc='4012' tipooc='OC  Abierta' nrooc='215000001' />
+<z:row idoc='4013' tipooc='OC  Abierta' nrooc='99000018' />
+<z:row idoc='4093' tipooc='OC  Abierta' nrooc='215000009' />
+<z:row idoc='4094' tipooc='OC  Abierta' nrooc='215000010' />
+<z:row idoc='4095' tipooc='OC  Abierta' nrooc='215000011' />
+<z:row idoc='4109' tipooc='OC Cerrada de Hacienda en Pie' nrooc='99900042' />
+<z:row idoc='4110' tipooc='OC de Faena a Productores' nrooc='215000014' />
+<z:row idoc='4115' tipooc='OC de Faena a Productores' nrooc='99900044' />
+<z:row idoc='4212' tipooc='OC de Faena a Productores' nrooc='99900048' />
+<z:row idoc='4217' tipooc='OC  Abierta' nrooc='215000029' />
+<z:row idoc='4229' tipooc='OC  Abierta' nrooc='215000031' />
+<z:row idoc='4231' tipooc='OC  Abierta' nrooc='215000032' />
+<z:row idoc='4239' tipooc='OC Cerrada de Hacienda en Pie' nrooc='215000036' />
+<z:row idoc='4374' tipooc='OC de Faena a Productores' nrooc='215000037' />
+<z:row idoc='4450' tipooc='OC de Faena a Productores' nrooc='99900051' />
+<z:row idoc='4453' tipooc='OC  Abierta' nrooc='215000038' />
+<z:row idoc='4645' tipooc='OC Cerrada entrega en PD   (Con Cargo)' nrooc='215000041' />
+</rs:data>
+</xml>
+</DescOC>
+</Tables>
+</Root>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="Windows-1252" standalone="yes"?>
+<xsd:schema xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:xsd="http://www.w3.org/2001/XMLSchema" id="VFPData">
+  	<xsd:element name="VFPData" msdata:IsDataSet="true">
+		<xsd:complexType>
+			<xsd:choice maxOccurs="unbounded">
+				<xsd:element name="cabecera">
+					<xsd:complexType>
+						<xsd:attribute name="oncuota" type="xsd:string">
+							<xsd:simpleType>
+								<xsd:restriction base="xsd:string">
+									<xsd:maxLength value="13"/>
+								</xsd:restriction>
+							</xsd:simpleType>
+						</xsd:attribute>
+						<xsd:attribute name="fecha" type="xsd:dateTime"/>
+						<xsd:attribute name="tipo" type="xsd:string">
+							<xsd:simpleType>
+								<xsd:restriction base="xsd:string">
+									<xsd:maxLength value="1"/>
+								</xsd:restriction>
+							</xsd:simpleType>
+						</xsd:attribute>
+						<xsd:attribute name="centroemisor" type="xsd:int"/>
+						<xsd:attribute name="letracomp" type="xsd:string">
+							<xsd:simpleType>
+								<xsd:restriction base="xsd:string">
+									<Xsd:Maxlength Value="1"/>
+								</xsd:restriction>
+							</xsd:simpleType>
+						</xsd:attribute>
+						<xsd:attribute name="nrocomplegal" type="xsd:int"/>
+						<xsd:attribute name="idcontrol" type="xsd:int"/>
+						<xsd:attribute name="ts" type="xsd:dateTime"/>
+					</xsd:complexType>				
+				</xsd:element>
+			</xsd:choice>
+		</xsd:complexType>
+	</xsd:element>
+</xsd:schema>
+				
+
+
+
+

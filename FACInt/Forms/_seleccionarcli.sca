@@ -1,0 +1,1925 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmrepSeleccionarCli
+[START PROPERTIES]
+Top = 3
+Left = 6
+Height = 493
+Width = 689
+DoCreate = .T.
+BorderStyle = 2
+Caption = "Selección de Clientes"
+WindowType = 1
+sinseleccion = .T.
+acciondefault = no tiene
+Name = "frmrepSeleccionarCli"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 11
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Destroy
+If ThisForm.Sinseleccion
+	If Used('ResultaCli')
+		USE IN ResultaCli
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE Init
+If ! DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.LlenarCbo()
+	Return .F.
+EndIf
+
+*-- Si ya tenia una seleccion, la muestro
+If Used('ResultaCli')
+	Select ResultaCli
+	Go top
+	
+	With ThisForm.grdSeleccion
+		.RecordSource = 'ResultaCli'
+		.Column1.ControlSource = 'ResultaCli.NroCliente'
+		.Column2.ControlSource = 'ResultaCli.Apellido'
+		.Column3.ControlSource = 'ResultaCli.Nombre'
+		.Column4.ControlSource = 'ResultaCli.RazonSocial'
+		.Column5.ControlSource = 'ResultaCli.TipoDoc'
+		.Column6.ControlSource = 'ResultaCli.NroDocumento'
+		.Column7.ControlSource = 'ResultaCli.Estado'
+		.Column8.ControlSource = 'ResultaCli.CondicIva'
+		.Column9.ControlSource = 'ResultaCli.Servicio'
+		.Column10.ControlSource = 'ResultaCli.EstadoServ'
+	EndWith
+
+	ThisForm.cmdSeleccionar.Enabled = Reccount('ResultaCli') > 0
+	ThisForm.Cmdeliminar1.Enabled = Reccount('ResultaCli') > 0
+	ThisForm.CmdElimina_Todos.Enabled = Reccount('ResultaCli') > 0
+EndIf
+
+ENDPROC
+PROCEDURE limpiar
+With ThisForm.cntDatos
+	.cntPJxRZ.cboServicio.Enabled = .F.
+	.cntPJxRZ.cboEstadoServ.Enabled = .F.
+	.cntPJxRZ.cboEstadoServ.Enabled = .F.
+	.cntPJxRZ.cboCondicionIva.Enabled = .F.
+	.cntPJxRZ.cboEstadoCli.Enabled = .F.
+
+	.cntPFxNomApe.txtApellido.Enabled = .F.
+	.cntPFxNomApe.txtNombre.Enabled = .F.
+	.cntPFxNomApe.txtRazonSocial.Enabled = .F.
+	
+	.cntnrocliente.txtNroClienteD.Enabled = .F.
+	.cntnrocliente.txtNroClienteH.Enabled = .F.
+
+	.cntxDoc.txtNumeroDoc.Enabled = .F.
+	.cntxDoc.cboTipoDoc.Enabled = .F.
+
+	.optTipoPersona.Value = 0
+	.cntPJxRZ.cboEstadoServ.Value = '0'
+	.cntPJxRZ.cboCondicionIva.Value = -1
+	.cntPJxRZ.cboEstadoCli.Value = '0'
+
+	.cntPFxNomApe.txtApellido.Value = Space(0)
+	.cntPFxNomApe.txtNombre.Value = Space(0)
+	.cntPFxNomApe.txtRazonSocial.Value = Space(0)
+	
+	.cntnrocliente.txtNroClienteD.Value = 0
+	.cntnrocliente.txtNroClienteH.Value = 0
+
+	.cntxDoc.txtNumeroDoc.Value = Space(0)
+	.cntxDoc.cboTipoDoc.Value = -1
+EndWith
+
+*-- Blanqueo el cbo de Servicios
+ThisForm.cntDatos.cntPJxRZ.cboServicio.RowSource = Space(0)
+If Used('Servicios')
+	USE in Servicios
+EndIf
+
+ThisForm.cntDatos.optTipoPersona.Option1.Setfocus
+
+ENDPROC
+PROCEDURE llenarcbo
+*-- Lleno Cbo de Estados del Cliente
+**LEO**	Select * ;
+**LEO**		From EstadoCli ;
+**LEO**		Into Cursor EstadosClientes ReadWrite ;
+**LEO**		Order by ValDesc
+**LEO**		
+**LEO**	Insert into EstadosClientes(IdValor,ValDesc) Values(-1,'[Todos]')
+
+**LEO**	ThisForm.cntDatos.cntPJxRZ.cboEstadoCli.RowSource = 'EstadosClientes.ValDesc,IdValor'
+**LEO**		
+**LEO**	ThisForm.cntDatos.cntPJxRZ.cboEstadoCli.Value = -1
+
+*-- lleno el cbo de CondIva
+Select * ;
+	From Condiciones_Iva ;
+	Into Cursor CondicionIva ReadWrite ;
+	Order by CondIva
+	
+Insert into CondicionIva(IdValor,CondIva) Values(-1,'[Todos]')
+
+ThisForm.cntDatos.cntPJxRZ.cboCondicionIva.RowSource = 'CondicionIva.CondIva,IdValor'
+	
+ThisForm.cntDatos.cntPJxRZ.cboCondicionIva.Value = -1
+
+*-- Lleno el cbo de estados del Cliente
+With ThisForm.cntDatos.cntPJxRZ.cboEstadoCli
+	.AddItem('Activo',1,1)
+	.AddListItem ('1',1,2)
+	.AddItem('Inactivo',2,1)
+	.AddListItem ('2',2,2)
+	.AddItem('[Todos]',3,1)
+	.AddListItem ('0',3,2)
+	.Value = '0'
+EndWith
+
+*-- Lleno Cbo de Estados del Servicio
+With ThisForm.cntDatos.cntPJxRZ.cboEstadoServ
+	.AddItem('Activo',1,1)
+	.AddListItem ('1',1,2)
+	.AddItem('Inactivo',2,1)
+	.AddListItem ('2',2,2)
+	.AddItem('[Todos]',3,1)
+	.AddListItem ('0',3,2)
+	.Value = '0'
+EndWith
+
+ENDPROC
+PROCEDURE rangos_seleccion
+Lparameters lcAccion
+
+*-- Parametros de pantalla
+lnTipo = ThisForm.cntDatos.optTipoPersona.Value
+lcRazon = Alltrim(ThisForm.cntDatos.cntPFxNomApe.txtRazonSocial.Value)
+lnServicio = Iif(ThisForm.cntDatos.cntPJxRZ.cboServicio.Value = -1,0,ThisForm.cntDatos.cntPJxRZ.cboServicio.Value)
+lcEstadoSer = Val(ThisForm.cntDatos.cntPJxRZ.cboEstadoServ.Value)
+lnCondicion = Iif(ThisForm.cntDatos.cntPJxRZ.cboCondicionIva.Value = -1,0,ThisForm.cntDatos.cntPJxRZ.cboCondicionIva.Value)
+lcEstadoCli = Val(ThisForm.cntDatos.cntPJxRZ.cboEstadoCli.Value)
+lcApellido = Alltrim(ThisForm.cntDatos.cntPFxNomApe.txtApellido.Value)
+lcNombre = Alltrim(ThisForm.cntDatos.cntPFxNomApe.txtNombre.Value)
+lnClienteD = ThisForm.cntDatos.cntnrocliente.txtNroClienteD.Value
+lnClienteH = ThisForm.cntDatos.cntnrocliente.txtNroClienteH.Value
+lnTipoDoc = Iif(ThisForm.cntDatos.cntxDoc.cboTipoDoc.Value < 0,0,ThisForm.cntDatos.cntxDoc.cboTipoDoc.Value)
+lnNroDoc = Alltrim(ThisForm.cntDatos.cntxDoc.txtNumeroDoc.Value)
+
+*-- Invoco Servicio q me trae un Listado de Clientes segun filtros de la pantalla			
+ThisForm.ResListarxSeleccion.Reset
+ThisForm.pxyListarxSeleccion.Invocar(ThisForm.ResListarxSeleccion, "ListarxSeleccion",lnTipo,lcRazon,lnServicio,;
+										lcEstadoSer,lnCondicion,lcEstadoCli,lcApellido,lcNombre,lnClienteD,lnClienteH,;
+										lnTipoDoc,lnNroDoc)
+
+If !Empty(ThisForm.pxyListarxSeleccion.Err.Value)
+	Thisform.Err.SetFrom(ThisForm.pxyListarxSeleccion.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+*-- El resultado lo muestro en la grilla
+If Reccount('ClientesSelec') = 0
+	GoPresentador.Mensaje("No se han encontrado Clientes para los rangos seleccionados.",Mb_Ok+Mb_IconInformation+MB_def2,INFORMA)
+	Return .F.	
+Else
+	ThisForm.grdSeleccion.RecordSource = Space(0)
+	
+	*-- Muestro en la grilla los Clientes de la seleccion encontrados
+	If !Used('ResultaCli')
+		*-- si no hay seleccion previ muestro lo q me devilvio el servicio
+		Select * ;
+			from ClientesSelec ;
+			Into cursor ResultaCli ReadWrite ;
+			Order by Apellido,Nombre
+	EndIf
+	
+	If lcAccion == 'A'	
+		&& Agregar a la Seleccion
+		Select ClientesSelec
+		Scan
+			Select ResultaCli
+			Locate for ResultaCli.NroCliente = ClientesSelec.NroCliente And ResultaCli.Servicio = ClientesSelec.Servicio
+			*-- si no existe lo agrego
+			If !Found()
+				Insert into ResultaCli(NroCliente,TipoDoc,NroDocumento,Apellido,Nombre,Estado, ;
+						RazonSocial, NroDocumento, CondicIva, Servicio, EstadoServ) ;
+				Values(ClientesSelec.NroCliente,ClientesSelec.TipoDoc,ClientesSelec.NroDocumento, ;
+						ClientesSelec.Apellido,ClientesSelec.Nombre,ClientesSelec.Estado, ;
+						ClientesSelec.RazonSocial, ClientesSelec.NroDocumento, ;
+						ClientesSelec.CondicIva, ClientesSelec.Servicio, ClientesSelec.EstadoServ)
+			EndIf
+		EndScan
+	Else
+		&& Eliminar de la Seleccion
+		Select ClientesSelec
+		Scan
+			Select ResultaCli
+			Locate for ResultaCli.NroCliente = ClientesSelec.NroCliente
+			If Found()
+				Delete In ResultaCli
+			EndIf
+		EndScan
+	EndIf
+	
+	*-- Orden y Baudeo el resultado a la grilla
+	Select * ;
+		from ResultaCli ;
+		Into cursor ResultaCliAux
+	
+	USE in ResultaCli
+	
+	Select * ;
+		from ResultaCliAux ;
+		Into cursor ResultaCli ReadWrite;
+		Order by Apellido,Nombre
+	
+	USE in ResultaCliAux
+
+	Select ResultaCli
+	Go top
+	
+	With ThisForm.grdSeleccion
+		.RecordSource = 'ResultaCli'
+		.Column1.ControlSource = 'ResultaCli.NroCliente'
+		.Column2.ControlSource = 'ResultaCli.Apellido'
+		.Column3.ControlSource = 'ResultaCli.Nombre'
+		.Column4.ControlSource = 'ResultaCli.RazonSocial'
+		.Column5.ControlSource = 'ResultaCli.TipoDoc'
+		.Column6.ControlSource = 'ResultaCli.NroDocumento'
+		.Column7.ControlSource = 'ResultaCli.Estado'
+		.Column8.ControlSource = 'ResultaCli.CondicIva'
+		.Column9.ControlSource = 'ResultaCli.Servicio'
+		.Column10.ControlSource = 'ResultaCli.EstadoServ'
+	EndWith
+EndIf
+
+ThisForm.cmdSeleccionar.Enabled = Reccount('ResultaCli') > 0
+ThisForm.Cmdeliminar1.Enabled = Reccount('ResultaCli') > 0
+ThisForm.CmdElimina_Todos.Enabled = Reccount('ResultaCli') > 0
+
+ENDPROC
+PROCEDURE validacion
+If !Empty(ThisForm.cntDatos.optTipoPersona.Value)
+	If ThisForm.cntDatos.optTipoPersona.Value = 1	&& Fisica
+		If ThisForm.cntDatos.cntxDoc.cboTipoDoc.Value <> -1
+			If Empty(ThisForm.cntDatos.cntxDoc.txtNumeroDoc.Value)
+				ThisForm.cntDatos.Cmdagregar1.Enabled = .F.
+				ThisForm.cntDatos.Cmdeliminar1.Enabled = .F.
+				Return .F.
+			EndIf
+		EndIf
+	Else
+		If ThisForm.cntDatos.cntxDoc.cboTipoDoc.Value <> -2
+			If Empty(ThisForm.cntDatos.cntxDoc.txtNumeroDoc.Value)
+				ThisForm.cntDatos.Cmdagregar1.Enabled = .F.
+				ThisForm.cntDatos.Cmdeliminar1.Enabled = .F.
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+
+	If !Empty(ThisForm.cntDatos.cntnrocliente.txtNroClienteD.Value) And ;
+		Empty(ThisForm.cntDatos.cntnrocliente.txtNroClienteH.Value)
+
+		ThisForm.cntDatos.Cmdagregar1.Enabled = .F.
+		ThisForm.cntDatos.Cmdeliminar1.Enabled = .F.
+		Return .F.
+	EndIf
+
+	If !Empty(ThisForm.cntDatos.cntnrocliente.txtNroClienteH.Value) And ;
+		Empty(ThisForm.cntDatos.cntnrocliente.txtNroClienteD.Value)
+
+		ThisForm.cntDatos.Cmdagregar1.Enabled = .F.
+		ThisForm.cntDatos.Cmdeliminar1.Enabled = .F.
+		Return .F.
+	EndIf
+
+	ThisForm.cntDatos.Cmdagregar1.Enabled = .T.
+	ThisForm.cntDatos.Cmdeliminar1.Enabled = .T.
+	Return .T.
+Else
+	ThisForm.cntDatos.Cmdagregar1.Enabled = .F.
+	ThisForm.cntDatos.Cmdeliminar1.Enabled = .F.
+	Return .F.
+EndIf
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+lnoldvalue
+sinseleccion
+*validacion 
+*llenarcbo 
+*rangos_seleccion 
+*limpiar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Top = 12
+Left = 32
+Width = 624
+Height = 251
+TabIndex = 1
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntPJxRZ
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Top = 142
+Left = 115
+Width = 393
+Height = 74
+TabIndex = 5
+ZOrderSet = 0
+Name = "cntPJxRZ"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEstadoCli
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+Caption = "Estado Cliente:"
+Left = 11
+Top = 18
+TabIndex = 3
+Name = "lblEstadoCli"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblServicio
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+Caption = "Servicio:"
+Left = 43
+Top = 40
+TabIndex = 5
+Name = "lblServicio"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboServicio
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Enabled = .F.
+Left = 89
+TabIndex = 6
+Top = 39
+Width = 100
+esobligatorio = .F.
+Name = "cboServicio"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEstadoServ
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+Caption = "Estado Servicio:"
+Left = 202
+Top = 40
+TabIndex = 9
+Name = "lblEstadoServ"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstadoServ
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+BoundColumn = 2
+Enabled = .F.
+Left = 281
+TabIndex = 10
+Top = 39
+esobligatorio = .F.
+Name = "cboEstadoServ"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCondicionIva
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+Caption = "Condición IVA:"
+Left = 209
+Top = 18
+TabIndex = 7
+Name = "lblCondicionIva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLZ
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCondicionIva
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Enabled = .F.
+Left = 281
+TabIndex = 8
+Top = 17
+esobligatorio = .F.
+Name = "cboCondicionIva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LM0
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstadoCli
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPJxRZ
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+Enabled = .F.
+Height = 17
+Left = 89
+TabIndex = 4
+Top = 17
+Width = 100
+esobligatorio = .F.
+Name = "cboEstadoCli"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.estacancelando()
+
+	Thisform.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LM1
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntPFxNomApe
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Top = 93
+Left = 115
+Width = 393
+Height = 46
+TabIndex = 4
+ZOrderSet = 1
+Name = "cntPFxNomApe"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LM2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtApellido
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPFxNomApe
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 128
+TabIndex = 3
+Top = 25
+Width = 182
+ZOrderSet = 0
+esobligatorio = .F.
+Name = "txtApellido"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*--Si está cancelando no hace las validaciones.
+If Not ThisForm.estacancelando()
+	If !Empty(This.Value)
+		Local ln, lc, lcCadena, LnErrDigitos
+		*--Validamos que solo se ingresen Letras o blancos y no mas de tres digitos iguales.
+		*--y no menos de dos digitos.
+		lc = 0
+		ln = Len(Alltrim(This.Value))
+		lcCadena = ''
+		lnErrDigitos = 0
+		For i=1 to ln
+			lcCadena =lcCadena + Substr(Alltrim(This.Value),i,1)
+			If Len(lcCadena)=3
+				If Substr(lcCadena,1,1) = Substr(lcCadena,2,1)And Substr(lcCadena,1,1) = Substr(lcCadena,3,1)
+					lnErrDigitos =lnErrDigitos + 1
+					lcCadena = Substr(lcCadena,2,2)
+				Else
+					lcCadena = Substr(lcCadena,2,2)
+				EndIf
+			EndIf
+			If !(IsAlpha(Substr(This.Value,i,1)) Or IsBlank(Substr(This.Value,i,1)))
+				lc = lc + 1
+			EndIf
+		EndFor
+
+		If lc # 0
+			goPresentador.Mensaje("En el campo Apellido debe ingresar solo letras",MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.Value = ' '
+			Return .F.
+		EndIf
+		If lnErrDigitos # 0
+			goPresentador.Mensaje("No se pueden cargar mas de tres dígitos iguales en el Apellido",MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.Value = ' '
+			Return .F.	
+		EndIf
+	EndIf
+	
+	Thisform.Validacion()	
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LM8
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNombre
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPFxNomApe
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 128
+TabIndex = 2
+Top = 4
+Width = 182
+ZOrderSet = 1
+esobligatorio = .F.
+Name = "txtNombre"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+	
+*--Si está cancelando no hace las validaciones.
+If !ThisForm.estacancelando()
+	If !Empty(This.Value)
+		Local ln, lc, lcCadena, LnErrDigitos
+		*--Validamos que solo se ingresen Letras o blancos y no mas de tres digitos iguales.
+		lc = 0
+		ln = Len(This.Value)
+		lcCadena = ''
+		lnErrDigitos = 0
+		For i=1 to ln
+			lcCadena =lcCadena + Substr(Alltrim(This.Value),i,1)
+			If Len(lcCadena)=3
+				If Substr(lcCadena,1,1) = Substr(lcCadena,2,1)And Substr(lcCadena,1,1) = Substr(lcCadena,3,1)
+					lnErrDigitos =lnErrDigitos + 1
+					lcCadena = Substr(lcCadena,2,2)
+				Else
+					lcCadena = Substr(lcCadena,2,2)
+				EndIf
+			EndIf
+			If !(IsAlpha(Substr(This.Value,i,1)) Or IsBlank(Substr(This.Value,i,1)))
+				lc = lc + 1
+			EndIf
+		EndFor
+
+		If lc # 0
+			goPresentador.Mensaje("En el campo Nombres debe ingresar solo letras",MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.Value = ' '
+			Return .F.
+		EndIf
+		If lnErrDigitos # 0
+			goPresentador.Mensaje("No se pueden cargar mas de tres dígitos iguales en el Nombre",MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.Value = ' '
+			Return .F.	
+		EndIf
+	EndIf
+	
+	Thisform.Validacion()
+EndIf	    	
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LM9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblApellido
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPFxNomApe
+[START PROPERTIES]
+AutoSize = .T.
+Caption = "Apellido: "
+Height = 15
+Left = 82
+Top = 26
+TabIndex = 5
+ZOrderSet = 2
+Name = "lblApellido"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LMA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNombre
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPFxNomApe
+[START PROPERTIES]
+AutoSize = .T.
+Caption = "Nombre: "
+Left = 82
+Top = 5
+TabIndex = 4
+ZOrderSet = 3
+Name = "lblNombre"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R00LPY48
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRazonSocial
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPFxNomApe
+[START PROPERTIES]
+AutoSize = .T.
+Caption = "Razón Social: "
+Left = 52
+Top = 15
+Visible = .F.
+TabIndex = 1
+Name = "lblRazonSocial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R00LPY49
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRazonSocial
+[PARENT] frmrepSeleccionarCli.cntDatos.cntPFxNomApe
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 124
+TabIndex = 2
+Top = 14
+Visible = .F.
+Width = 216
+esobligatorio = .F.
+Name = "txtRazonSocial"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .f.
+EndIf
+
+*--Si está cancelando no hace las validaciones.	
+If !ThisForm.estacancelando()
+	If !Empty(This.Value)
+		Local ln, lc
+		*--Validamos que solo se ingresen Letras o blancos.
+		lc = 0
+		ln = Len(This.Value)
+		For i=1 to ln
+			If !(IsAlpha(Substr(This.Value,i,1)) Or IsBlank(Substr(This.Value,i,1)) Or Substr(This.Value,i,1) = '.'Or Substr(This.Value,i,1) = '-')
+				lc = lc + 1
+			EndIf
+		EndFor
+
+		If lc # 0
+			goPresentador.Mensaje("El campo Razón Social es inválido",MB_OK+MB_ICONINFORMATION,INFORMA)
+			This.Value = Space(0)
+			Return .F.
+		EndIf
+	EndIf
+	
+	ThisForm.Validacion()
+EndIf	    	
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QP0ZZNXS
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntnrocliente
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Top = 43
+Left = 319
+Width = 189
+Height = 47
+TabIndex = 3
+ZOrderSet = 2
+pccaption = Número de Cliente
+Name = "cntnrocliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LMB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroCliente
+[PARENT] frmrepSeleccionarCli.cntDatos.cntnrocliente
+[START PROPERTIES]
+AutoSize = .T.
+Caption = "Desde:"
+Left = 33
+Top = 7
+TabIndex = 1
+Name = "lblNroCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LMC
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroClienteD
+[PARENT] frmrepSeleccionarCli.cntDatos.cntnrocliente
+[START PROPERTIES]
+Alignment = 1
+Value = 0
+Enabled = .F.
+Format = "kz"
+Height = 17
+InputMask = "999999999"
+Left = 75
+TabIndex = 2
+Top = 6
+Width = 80
+esobligatorio = .F.
+Name = "txtNroClienteD"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*--Si está cancelando no hace las validaciones.
+If Not ThisForm.estacancelando()
+**LEO**		If !Empty(This.Value)
+**LEO**			This.value  = Chrtran(ThisForm.cntDatosABuscar.cntnrocliente.txtNroCliente.value ,' ','')
+**LEO**		EndIf
+	
+	Thisform.Validacion()	
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LMD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblClienteHasta
+[PARENT] frmrepSeleccionarCli.cntDatos.cntnrocliente
+[START PROPERTIES]
+AutoSize = .T.
+Caption = "Hasta:"
+Left = 35
+Top = 27
+TabIndex = 3
+Name = "lblClienteHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LME
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroClienteH
+[PARENT] frmrepSeleccionarCli.cntDatos.cntnrocliente
+[START PROPERTIES]
+Alignment = 1
+Value = 0
+Enabled = .F.
+Format = "kz"
+Height = 17
+InputMask = "999999999"
+Left = 75
+TabIndex = 4
+Top = 26
+Width = 80
+esobligatorio = .F.
+Name = "txtNroClienteH"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*--Si está cancelando no hace las validaciones.
+If Not ThisForm.estacancelando()
+**LEO**		If !Empty(This.Value)
+**LEO**			This.value  = Chrtran(ThisForm.cntDatosABuscar.cntnrocliente.txtNroCliente.value ,' ','')
+**LEO**		EndIf
+	
+	Thisform.Validacion()	
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LMF
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntxDoc
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Top = 43
+Left = 115
+Width = 189
+Height = 47
+TabIndex = 2
+ZOrderSet = 4
+Name = "cntxDoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LMG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoDoc
+[PARENT] frmrepSeleccionarCli.cntDatos.cntxDoc
+[START PROPERTIES]
+AutoSize = .T.
+Caption = "Tipo : "
+Height = 15
+Left = 39
+Top = 6
+TabIndex = 1
+Name = "lblTipoDoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNumeroDoc
+[PARENT] frmrepSeleccionarCli.cntDatos.cntxDoc
+[START PROPERTIES]
+AutoSize = .T.
+Caption = " Número : "
+Left = 19
+Top = 28
+TabIndex = 4
+Name = "lblNumeroDoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumeroDoc
+[PARENT] frmrepSeleccionarCli.cntDatos.cntxDoc
+[START PROPERTIES]
+Enabled = .F.
+Format = "!"
+Height = 17
+Left = 71
+MaxLength = 20
+TabIndex = 3
+Top = 27
+Width = 98
+esobligatorio = .F.
+Name = "txtNumeroDoc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+*--Si está cancelando no hace las validaciones.
+Local AuxNroDoc, Espacios, lcRespuesta, lcOldValue
+
+lcOldValue = This.Value
+
+This.Value = Alltrim(Strtran(This.Value,' ',''))
+AuxNroDoc = Strtran(This.Value,'-','')
+
+If Not ThisForm.estacancelando() and !Empty(AuxNroDoc)
+	*-- Si es un nro. doc. con solo nros. borra los ceros de
+	*-- adelante si corresponde
+	If Not 'N' $ TipoDeDocumento.IMask
+		If Not AuxNroDoc == Transform(Val(AuxNroDoc))
+			This.Value = Transform(Val(AuxNroDoc))
+			AuxNroDoc = This.Value
+		EndIf
+	EndIf
+
+	If !Empty(This.Value)
+	
+		lnLong = Len(Alltrim(AuxNroDoc))
+
+		* No se valida la longitud máxima porque está resuelto con el InputMask	
+		If lnLong >= TipodeDocumento.LongitudMin
+			If !Empty(TipodeDocumento.Algoritmo)
+				** LLama al algoritmo correspondiente
+				lcExp = alltrim(TipodeDocumento.Algoritmo)+'(This.Value,This.Parent.Parent.optTipoPersona.value)'
+				If !(&lcExp)
+					** A pesar de que el Número de Documento es inválido
+					** éste método devuelve .T. para que el Usuario
+					** pueda Salir sin guardar.
+			   		goPresentador.Mensaje('Número de Documento Inválido',MB_OK+MB_ICONINFORMATION,INFORMA)
+**LEO**				   		*--Para que me borre la grilla
+**LEO**				   		ThisForm.actualizarvistaform()
+					This.Value = ""
+			   		Return .F.
+				EndIf
+			EndIf
+			** Solamente trae los datos si el Número de Documento cumple con el rango de
+			** longitudes y el algoritmo del Tipo de Documento seleccionado en el cbo.
+				
+*			ThisForm.cmdTraer.Click()							
+		Else
+			goPresentador.Mensaje('Número de Documento Inválido',MB_OK+MB_ICONINFORMATION,INFORMA)
+	   		*--Para que me borre la grilla y me deshabilite los botones que no corresponden.
+*	   		ThisForm.actualizarvistaform()
+	   		This.Value = ""
+			Return .F.
+	  	EndIf	
+	Else	
+		goPresentador.Mensaje('Número de Documento Inválido',MB_OK+MB_ICONINFORMATION,INFORMA)
+   		*--Para que me borre la grilla y me deshabilite los botones que no corresponden.
+ *  		ThisForm.actualizarvistaform()
+   		This.Value = ""
+		Return .F.
+	EndIf	
+EndIf
+
+*-- Esto lo hago por si salió por estar vacío el auxiliar (AuxNroDoc), en ese caso, tratándose
+*   de CUIT o CUIL se había reemplazado el This.Value por '--'.
+This.Value = lcOldValue
+
+Thisform.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoDoc
+[PARENT] frmrepSeleccionarCli.cntDatos.cntxDoc
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+RowSourceType = 6
+RowSource = "TipodeDocumento.Descrip,IdTipoDoc"
+Enabled = .F.
+Height = 17
+Left = 71
+TabIndex = 2
+Top = 5
+Width = 98
+esobligatorio = .F.
+Name = "cboTipoDoc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.estacancelando()
+	If This.Value > 0	&& si no es todos
+		This.Parent.txtNumeroDoc.Enabled = .T.
+	Else
+		This.Parent.txtNumeroDoc.Enabled = .F.
+	EndIf
+	
+	If This.Parent.txtNumeroDoc.InputMask <> TipoDeDocumento.IMask
+		This.Parent.txtNumeroDoc.Value = ''
+		This.Parent.txtNumeroDoc.InputMask = TipoDeDocumento.IMask
+	EndIf
+	
+	This.Parent.txtNumeroDoc.Valid()
+	Thisform.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] cmdagregar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdagregar1
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Top = 220
+Left = 346
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_agregar.jpg
+DownPicture = ..\generalint\media\b_agregar_over.jpg
+DisabledPicture = ..\generalint\media\b_agregar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 2
+Name = "Cmdagregar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Agrego la seleccion del usuario al arbol
+ThisForm.Rangos_Seleccion('A')
+
+ThisForm.Limpiar()
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLX
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdeliminar1
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Top = 220
+Left = 434
+Height = 26
+Width = 74
+Picture = ..\generalint\media\b_eliminar.jpg
+DownPicture = ..\generalint\media\b_eliminar_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 3
+Name = "Cmdeliminar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Saco la seleccion del usuario del arbol
+ThisForm.Rangos_Seleccion('E')
+
+ThisForm.Limpiar()
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0MO3OY
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoPersona
+[PARENT] frmrepSeleccionarCli.cntDatos
+[START PROPERTIES]
+Value = 0
+Height = 25
+Left = 115
+Top = 7
+Width = 393
+TabIndex = 1
+ZOrderSet = 6
+Name = "optTipoPersona"
+Option1.Caption = "Persona Física"
+Option1.Value = 0
+Option1.Left = 65
+Option1.SpecialEffect = 1
+Option1.TabIndex = 1
+Option1.Top = 5
+Option1.AutoSize = .T.
+Option1.Name = "Option1"
+Option2.Caption = "Persona Jurídica"
+Option2.Left = 231
+Option2.SpecialEffect = 1
+Option2.TabIndex = 2
+Option2.Top = 5
+Option2.AutoSize = .T.
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf	
+
+If This.Value <> Thisform.lnOldValue
+	*-- Lleno el cbo de tipo de Doc
+	
+	If This.Value = 1 && Es una persona fisica
+		Select TipodeDocumento
+		Set Filter to TipoDeDocumento.IdTipoPersona = 1
+		Locate for IdTipoDoc = -1
+		This.Parent.cntxDoc.cboTipoDoc.Value= TipodeDocumento.IdTipoDoc
+		
+		*-- Habilito Nombre y Apellido
+		This.Parent.cntPFxNomApe.txtApellido.Visible = .T.
+		This.Parent.cntPFxNomApe.txtNombre.Visible = .T.
+		This.Parent.cntPFxNomApe.lblApellido.Visible = .T.
+		This.Parent.cntPFxNomApe.lblNombre.Visible = .T.
+		
+		This.Parent.cntPFxNomApe.lblRazonSocial.Visible = .F.
+		This.Parent.cntPFxNomApe.txtRazonSocial.Visible = .F.
+		This.Parent.cntPFxNomApe.txtRazonSocial.Value = Space(0)
+	Else
+		Select TipodeDocumento
+		Set Filter to TipoDeDocumento.IdTipoPersona = 2
+		Locate for IdTipoDoc = -2
+		This.Parent.cntxDoc.cboTipoDoc.Value = TipodeDocumento.IdTipoDoc
+		
+		
+		*-- Habilito Razon Social
+		This.Parent.cntPFxNomApe.txtApellido.Value = Space(0)
+		This.Parent.cntPFxNomApe.txtNombre.Value = Space(0)
+		This.Parent.cntPFxNomApe.txtApellido.Visible = .F.
+		This.Parent.cntPFxNomApe.txtNombre.Visible = .F.
+		This.Parent.cntPFxNomApe.lblApellido.Visible = .F.
+		This.Parent.cntPFxNomApe.lblNombre.Visible = .F.
+		
+		This.Parent.cntPFxNomApe.lblRazonSocial.Visible = .T.
+		This.Parent.cntPFxNomApe.txtRazonSocial.Visible = .T.
+	EndIf
+	
+	*This.Parent.cntxDoc.txtNumeroDoc.InputMask = TipoDeDocumento.IMask
+	
+	*-- Blanqueo el cbo de Servicios
+	ThisForm.cntDatos.cntPJxRZ.cboServicio.RowSource = Space(0)
+	If Used('Servicios')
+		USE in Servicios
+	EndIf
+
+	*-- Traigo los servicios
+	lcAccion = 'MNC_Servicio_Consulta'
+	lcPersona = Iif(This.Value = 1,'F','J')
+
+	Wait Window "Buscando Servicios..." NoWait
+	Thisform.MousePointer = 11
+
+	ThisForm.pxyServicio.Invocar(ThisForm.ResServicio,"ListarxAcc",lcPersona,lcAccion,'XML')
+
+	If !Empty(ThisForm.pxyServicio.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyServicio.Err)
+		Thisform.Errwarning()
+		Wait Clear
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+
+	*-- Lleno el cbo de Servicios
+	Select * ;
+		From ServicioxAcc ;
+		Into Cursor Servicios ReadWrite ;
+		Order by Descrip
+		
+	Insert into Servicios(IdServicio,Descrip) Values(-1,'[Todos]')
+
+	ThisForm.cntDatos.cntPJxRZ.cboServicio.RowSource = 'Servicios.Descrip,IdServicio'
+		
+	ThisForm.cntDatos.cntPJxRZ.cboServicio.Value = -1
+
+	With This.Parent
+		.cntPJxRZ.cboServicio.Enabled = .T.
+		.cntPJxRZ.cboEstadoServ.Enabled = .T.
+		.cntPJxRZ.cboEstadoServ.Enabled = .T.
+		.cntPJxRZ.cboCondicionIva.Enabled = .T.
+		.cntPJxRZ.cboEstadoCli.Enabled = .T.
+
+		.cntPFxNomApe.txtApellido.Enabled = .T.
+		.cntPFxNomApe.txtNombre.Enabled = .T.
+		.cntPFxNomApe.txtRazonSocial.Enabled = .T.
+		
+		.cntnrocliente.txtNroClienteD.Enabled = .T.
+		.cntnrocliente.txtNroClienteH.Enabled = .T.
+
+*		.cntxDoc.txtNumeroDoc.Enabled = .T.
+		.cntxDoc.cboTipoDoc.Enabled = .T.
+	EndWith
+
+	Wait Clear
+	Thisform.MousePointer = 0
+EndIf
+
+Thisform.Validacion()
+
+ENDPROC
+PROCEDURE When
+Thisform.lnOldValue = This.Value
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0MO3P8
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCerrar
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Top = 456
+Left = 582
+Picture = ..\generalint\media\b_salir.jpg
+DownPicture = ..\generalint\media\b_salir_over.jpg
+DisabledPicture = ..\generalint\media\b_salir_off.jpg
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 6
+ToolTipText = "Salir sin selección"
+Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Paso los datos seleccionado en el tree a un cursor limpio
+If Used('ResultaCli')
+	USE IN ResultaCli
+EndIf
+
+ThisForm.Release()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0MO3P9
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSeleccionar
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Top = 456
+Left = 499
+Picture = ..\generalint\media\b_seleccionar.jpg
+DownPicture = ..\generalint\media\b_seleccionar_over.jpg
+DisabledPicture = ..\generalint\media\b_seleccionar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 5
+ToolTipText = "Salir con selección"
+Name = "cmdSeleccionar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+ThisForm.Sinseleccion = .F.
+ThisForm.Release()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0MO3PA
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdeliminar1
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Top = 456
+Left = 304
+Picture = ..\generalint\media\b_eliminar.jpg
+DownPicture = ..\generalint\media\b_eliminar_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminar_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 3
+Name = "Cmdeliminar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+Delete In ResultaCli
+
+ThisForm.grdSeleccion.Refresh()
+
+ThisForm.cmdSeleccionar.Enabled = Reccount('ResultaCli') > 0
+ThisForm.Cmdeliminar1.Enabled = Reccount('ResultaCli') > 0
+ThisForm.CmdElimina_Todos.Enabled = Reccount('ResultaCli') > 0
+
+Thisform.Limpiar()
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0MO3PB
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdElimina_Todos
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Top = 456
+Left = 387
+Height = 26
+Width = 103
+Picture = ..\generalint\media\b_eliminartodos.jpg
+DownPicture = ..\generalint\media\b_eliminartodos_over.jpg
+DisabledPicture = ..\generalint\media\b_eliminartodos_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 4
+ToolTipText = "Eliminar Todos"
+Name = "CmdElimina_Todos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+ThisForm.grdSeleccion.RecordSource = Space(0)
+If Used('ResultaCli')
+	USE IN ResultaCli
+EndIf
+
+ThisForm.grdSeleccion.Refresh()
+
+ThisForm.cmdSeleccionar.Enabled = .F.
+ThisForm.Cmdeliminar1.Enabled = .F.
+ThisForm.CmdElimina_Todos.Enabled = .F.
+
+Thisform.Limpiar()
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QP0KYPOI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Caption = "pxyTipoDoc"
+Left = 168
+Top = 0
+TabIndex = 10
+ZOrderSet = 7
+claseres = ResRPTTipoDocLista
+claseent = TipoDeDocumento
+sistema = MNC
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0POXXE
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Caption = "pxyListarCondIva"
+Left = 336
+Top = 0
+TabIndex = 9
+ZOrderSet = 8
+claseres = ResRPTCondIvaCliLista
+claseent = GrupoDeCampo
+sistema = MNC
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO136LLW
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Caption = "pxyServicio"
+Left = 252
+Top = 0
+TabIndex = 8
+ZOrderSet = 8
+claseres = ResRPTServicioLista
+claseent = Servicio
+autoinvocmetodo = 
+sistema = MNC
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194R
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdSeleccion
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+ColumnCount = 10
+Height = 169
+Left = 32
+ReadOnly = .T.
+RecordSource = "Space(0)"
+ScrollBars = 3
+TabIndex = 2
+Top = 276
+Width = 624
+Name = "grdSeleccion"
+Column1.ControlSource = ""
+Column1.Width = 110
+Column1.Movable = .F.
+Column1.Resizable = .F.
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.ControlSource = ""
+Column2.Width = 180
+Column2.Movable = .F.
+Column2.Resizable = .F.
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.Width = 180
+Column3.Movable = .F.
+Column3.Resizable = .F.
+Column3.ReadOnly = .T.
+Column3.Name = "Column3"
+Column4.ControlSource = ""
+Column4.Width = 180
+Column4.Movable = .F.
+Column4.Resizable = .F.
+Column4.ReadOnly = .T.
+Column4.Name = "Column4"
+Column5.ControlSource = ""
+Column5.Width = 80
+Column5.Movable = .F.
+Column5.Resizable = .F.
+Column5.ReadOnly = .T.
+Column5.Name = "Column5"
+Column6.ControlSource = ""
+Column6.Width = 110
+Column6.Movable = .F.
+Column6.Resizable = .F.
+Column6.ReadOnly = .T.
+Column6.Name = "Column6"
+Column7.Width = 100
+Column7.ReadOnly = .T.
+Column7.Name = "Column7"
+Column8.Width = 120
+Column8.ReadOnly = .T.
+Column8.Name = "Column8"
+Column9.Width = 120
+Column9.ReadOnly = .T.
+Column9.Name = "Column9"
+Column10.Width = 100
+Column10.ReadOnly = .T.
+Column10.Name = "Column10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194S
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column1
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Nro de Cliente"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194T
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194U
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column2
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Apellido"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194V
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194W
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column3
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Nombre"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194X
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194Y
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column4
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Razon Social"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S194Z
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S1950
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column5
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Tipo Doc."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S1951
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S1952
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column6
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Nro. Documento"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QQ0S1953
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30KPH2A
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column7
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30KPH2B
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30NEVCB
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column8
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Cond. IVA"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30NEVCC
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30NEVCD
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column9
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Servicio"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30NEVCE
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30NEVCF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column10
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 2
+Caption = "Estado Serv."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R30NEVCG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmrepSeleccionarCli.grdSeleccion.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R00N3P9A
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmrepSeleccionarCli
+[START PROPERTIES]
+Caption = "pxyListarxSeleccion"
+Left = 60
+Top = 456
+autoinvocmetodo = 
+claseres = ResListarxSeleccionLista
+claseent = Cliente
+sistema = MNC
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Arial, 1, 9, 6, 15, 12, 32, 3, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hàÎFŠ8[END RESERVED1]
+[EOF]

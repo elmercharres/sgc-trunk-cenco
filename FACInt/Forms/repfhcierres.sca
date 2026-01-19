@@ -1,0 +1,408 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7P
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] repFhCierre
+[START PROPERTIES]
+Height = 200
+Width = 424
+DoCreate = .T.
+Caption = "Fechas de Cierre y Procesamiento"
+acciondefault = CIE_FHCONTABLE_CONSULTA
+accionpost = CIE_FHCONTABLE_CONSULTA
+Name = "repFhCierre"
+Proxyloader1.TabIndex = 8
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Top = 34
+botonerarpt.controlrpt.Left = 21
+botonerarpt.controlrpt.pathrpt = reports\repfhCierres.rpt
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.pxyConectados.Name = "pxyConectados"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 153
+botonerarpt.Left = 131
+botonerarpt.Width = 211
+botonerarpt.Height = 38
+botonerarpt.TabIndex = 5
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.TabIndex = 7
+Proxyloader2.claseent = FechaContable
+Proxyloader2.claseres = ResRPTListarADFLista
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 154
+cmdCerrar.Left = 341
+cmdCerrar.TabIndex = 6
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE validacion
+If !Empty(Thisform.cntFechas.cntHasta.txtDate.Value) And ;
+	ThisForm.lblTieneCC.Visible = .T.
+ 	
+	Thisform.botonerarpt.cmdoptions1.Enabled= .T.
+Else
+	Thisform.botonerarpt.cmdoptions1.Enabled= .F.
+EndIf
+
+ENDPROC
+PROCEDURE exportar
+*-- Armo el select del cursor a exportar
+
+Select B.Cc, B.Local, A.Rprov as RecProv, A.Rtrf as RecTransf, ;
+A.Devdec, A.Trf as Transferencia, A.Trfint as TransfInt, ;
+A.ajinv as AjusteInventario, A.CMV, A.Rxt,  A.Bp ; 
+From Admincomp A ;
+Inner join Locales B on A.Idb=B.Idb ;
+Order by B.CC ;
+into cursor Exportar
+
+ENDPROC
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+*-- Pongo por defecto la fh de ayer
+ThisForm.cntFechas.cntHasta.txtDate.Value = Date()-1
+ENDPROC
+PROCEDURE prepararparametros
+ldFecha = ThisForm.cntFechas.cntHasta.txtDate.Value
+
+Thisform.botonerarpt.controlrpt.agregarParametro("ldFecha",ldFecha)
+
+ENDPROC
+PROCEDURE limpiar
+If Used('ResultaCC')
+	USE in ResultaCC
+EndIf 
+
+Thisform.lblTieneCC.Visible= .F.
+
+ThisForm.cntFechas.cntHasta.txtDate.Value = Date()-1
+
+ThisForm.cmdCC.SetFocus
+
+Thisform.Validacion()
+ENDPROC
+PROCEDURE preparardatos
+Thisform.MousePointer = 11
+Wait Window "Armando Reporte " Nowait
+
+*-- Parametros del Sp
+ldFhCierre = ThisForm.cntFechas.cntHasta.txtDate.Value
+
+If Used('ResultaCC')
+	Select Distinc idb ;
+		From ResultaCC ;
+		Into Cursor LosCC
+	
+	loRes = Createobject('CRes')
+	loRes.Reset
+	loRes.addcursor('LosCC')
+	*-- siempre que paso un xml
+	loRes.reqformats = 'TS.ATT'
+	lxCC = lores.Save('LosCC')
+	lxTagCC	= 'LosCC'
+
+	loRes = Null
+Endif
+
+*-- Invoco Sp del Reporte
+Thisform.ResDatos.Reset
+Thisform.ResDatos.createfromstruct()
+Thisform.pxyDatos.invocar(Thisform.ResDatos,"RPTListarADF",lxCC,lxTagCC,ldFhCierre)
+
+If !Empty(Thisform.pxyDatos.err.Value)
+	Thisform.MousePointer = 0
+	Wait Clear
+	Thisform.Err.setfrom( Thisform.pxyDatos.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+Thisform.MousePointer = 0
+Wait Clear
+
+*-- Controlo q haya datos
+If Reccount('AdminComp') = 0
+	This.err.setnew(,sindatos)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+Select Idb, Estado from ResultaCC into cursor EstadoCC
+
+Thisform.ResDatos.Addcursor('EstadoCC')
+
+*--Devuelvo el Resource
+Return Thisform.ResDatos
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*validacion 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD0
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] repFhCierre
+[START PROPERTIES]
+Top = 71
+Left = 86
+Width = 252
+Height = 60
+TabIndex = 4
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD1
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntDesde
+[PARENT] repFhCierre.cntFechas
+[START PROPERTIES]
+Top = 50
+Left = 91
+Enabled = .F.
+Visible = .F.
+TabIndex = 1
+Name = "cntDesde"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value) And ;
+			!Empty(Thisform.cntfechas.cnthasta.txtdate.Value)
+		If This.Value > Thisform.cntfechas.cnthasta.txtdate.Value
+			gopresentador.mensaje("'Desde' no puede ser mayor que 'Hasta'.",mb_ok+mb_iconinformation,Informa)
+			This.Value = {//}
+			Return .F.
+		Endif
+	Endif
+	Thisform.validacion()
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] repFhCierre.cntFechas
+[START PROPERTIES]
+Caption = "Desde : "
+Enabled = .F.
+Left = 50
+Top = 52
+Visible = .F.
+TabIndex = 3
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD3
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntHasta
+[PARENT] repFhCierre.cntFechas
+[START PROPERTIES]
+Top = 21
+Left = 120
+TabIndex = 2
+Name = "cntHasta"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	Thisform.Validacion()
+EndIf 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RDA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] repFhCierre.cntFechas
+[START PROPERTIES]
+Caption = "Fecha ultimo cierre:"
+Left = 21
+Top = 23
+TabIndex = 4
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S00O9LDG
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCC
+[PARENT] repFhCierre
+[START PROPERTIES]
+AutoSize = .F.
+Top = 29
+Left = 174
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+TabIndex = 2
+esobligatorio = .T.
+Name = "cmdCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lnIdEmpresa = 0
+lnIdRegion = 0
+lcAccion = Alltrim(thisform.acciondefault)
+goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarCC with lnIdEmpresa,lnIdRegion,lcAccion", Thisform, .T.)
+ENDPROC
+PROCEDURE Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If Used('ResultaCC') and reccount('ResultaCC') > 0
+		Thisform.lblTieneCC.Visible= .T.				
+	Else
+		Thisform.lblTieneCC.Visible= .F.				
+	EndIf
+EndIf
+
+Thisform.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S00O9LDH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneCC
+[PARENT] repFhCierre
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene CC seleccionados"
+Left = 228
+Top = 35
+Visible = .F.
+TabIndex = 3
+ForeColor = 255,0,0
+Name = "lblTieneCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S00O9LDI
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] repFhCierre
+[START PROPERTIES]
+Caption = "Centros de Costo"
+Left = 86
+Top = 35
+TabIndex = 1
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.hñèîå*/ ..\generalint\libs\strings.hûêíå*/	 cierres.h¶ëëå*/[END RESERVED1]
+[EOF]

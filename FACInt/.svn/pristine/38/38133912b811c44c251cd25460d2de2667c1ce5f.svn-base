@@ -1,0 +1,3400 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6V4
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 0
+Top = 0
+Width = 0
+Height = 0
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6V5
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Top = 5
+Left = 8
+Height = 456
+Width = 659
+DoCreate = .T.
+BorderStyle = 3
+alias = AuxGrdDet
+acciondefault = No Tiene
+entidaddefault = DEV
+expclave = AuxGrdDet.NroDevolucion
+idgrupodep = 3
+Name = "frmDevDecomConsABMFILT"
+grdSelec.ColumnCount = 8
+grdSelec.Column1.ColumnOrder = 2
+grdSelec.Column1.Width = 62
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ColumnOrder = 3
+grdSelec.Column2.ControlSource = ""
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 4
+grdSelec.Column3.Width = 55
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Format = "Z"
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 5
+grdSelec.Column4.Width = 122
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 6
+grdSelec.Column5.Width = 122
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ColumnOrder = 7
+grdSelec.Column6.Width = 115
+grdSelec.Column6.ReadOnly = .T.
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.ColumnOrder = 8
+grdSelec.Column7.ReadOnly = .T.
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.ColumnOrder = 1
+grdSelec.Column8.Width = 108
+grdSelec.Column8.Visible = .T.
+grdSelec.Column8.Name = "Column8"
+grdSelec.Height = 241
+grdSelec.Left = 3
+grdSelec.Panel = 1
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 6
+grdSelec.Top = 173
+grdSelec.Width = 653
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 108
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 10
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 423
+cmdCerrar.Left = 581
+cmdCerrar.TabIndex = 9
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 6
+cntBot.cmdModif.Left = 254
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.TabIndex = 4
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 6
+cntBot.cmdNuevo.Left = 170
+cntBot.cmdNuevo.Enabled = .T.
+cntBot.cmdNuevo.TabIndex = 3
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdseleccionar.Top = 58
+cntBot.cmdseleccionar.Left = 213
+cntBot.cmdseleccionar.TabIndex = 7
+cntBot.cmdseleccionar.Name = "cmdseleccionar"
+cntBot.cmdeliminar.Top = 6
+cntBot.cmdeliminar.Left = 338
+cntBot.cmdeliminar.Picture = ..\media\b_anular.jpg
+cntBot.cmdeliminar.DownPicture = ..\media\b_anular_over.jpg
+cntBot.cmdeliminar.DisabledPicture = ..\media\b_anular_off.jpg
+cntBot.cmdeliminar.Enabled = .F.
+cntBot.cmdeliminar.TabIndex = 5
+cntBot.cmdeliminar.Name = "cmdeliminar"
+cntBot.cmdConsultar.Top = 6
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.TabIndex = 1
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 417
+cntBot.Left = 0
+cntBot.Width = 504
+cntBot.Height = 46
+cntBot.Enabled = .T.
+cntBot.TabIndex = 7
+cntBot.Name = "cntBot"
+proxyloader.Left = 288
+proxyloader.Top = 0
+proxyloader.TabIndex = 11
+proxyloader.claseres = ResDevDecomLista
+proxyloader.claseent = DevDecom
+proxyloader.autoinvocmetodo = 
+proxyloader.sistema = SGL
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 144
+cmdTraer.Left = 582
+cmdTraer.Enabled = .F.
+cmdTraer.TabIndex = 5
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion, lcDevDecom, tcEsManual,tcEsxAdmin
+
+
+*-- tcEsxAdmin: Indica si se está haciendo desde una Administración.
+*-- lcDevDecom: CONSDEVOL, CONSDECOM, CONSDECOM
+
+*		Valores de Thisform.ConsDev
+*	---------------------------------------
+*	 39 -> DECOMALOCAL
+*	 40 -> CONSDEVOL
+*	164 -> CONSDECOM
+*	---------------------------------------
+*lcEsManual -> Vale 'S' o 'N'
+
+DO case
+	Case lcDevDecom == 'DECOMALOCAL'
+		Thisform.ConsDev = 39
+	Case lcDevDecom == 'CONSDEVOL'
+		Thisform.ConsDev = 40
+	Case lcDevDecom == 'CONSDECOM'
+		Thisform.ConsDev = 164
+	Case lcDevDecom == 'FACTDEVOL'
+		Thisform.ConsDev = 40
+		Thisform.EsFacturacion = .T.
+	Case lcDevDecom == 'FACTDECOM'
+		Thisform.ConsDev = 164
+		Thisform.EsFacturacion = .T.
+EndCase
+
+Thisform.EsManual = tcEsManual
+Thisform.ConsDevDescrip = lcDevDecom
+
+Thisform.EsDevxAdmin = (tcEsxAdmin == 'S')
+
+*-- Propiedades para la Empresa Region
+*Thisform.cntFiltroCabecera.estadosdecc = 'A'
+Thisform.cntFiltroCabecera.estadosdeemp = 'A' &&solo las activas
+Thisform.cntFiltroCabecera.tiposdecc = "CDEFPRST" &&Solo locales y PD
+
+If Not DoDefault(tcAccion)	
+	Return .F.
+EndIf	
+
+*-- Seteo el Caption del Form y algunas propiedades, según el TipoCompDet.
+*-- Realizo todas las validaciones de Accesos.
+If not Thisform.Iniciarxaccesos()
+	goPresentador.Mensaje(Thisform.Err.Msg, MB_OK+MB_ICONINFORMATION, INFORMA)
+	Return .f.
+EndIf
+
+ldFechaActual = Goapp.GetSvrDate('D')
+
+Thisform.cntfiltroCabecera.cntfiltroFecha.cdatepickerFhDesde.txtDate.Value = ldFechaActual
+Thisform.cntfiltroCabecera.cntfiltroFecha.cdatepickerFhHasta.txtDate.Value = ldFechaActual
+ThisForm.idfhdesde = ldFechaActual
+ThisForm.idfhhasta = ldFechaActual
+
+Thisform.Caption = Thisform.Caption + Iif(Thisform.EsManual == 'S', ' Manuales', ' Por Sistema')
+
+*--Cargo Cbos de Empresa / Region / CC
+If not ThisForm.cntFiltroCabecera.invocarproxy()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcbomotivo()
+Thisform.IniciarCboEstado()
+
+*-- Si en los Combos de Empresa-Region hay un registro, Cargo y habilito el combo Motivo.
+If Thisform.cntFiltroCabecera.cboEmpresa.ListCount == 1
+	Thisform.cntFiltroCabecera.OldEmpresa = 0
+	Thisform.cntFiltroCabecera.cboEmpresa.Valid()
+EndIf
+
+*-- Si se completaron todos los datos de cabecera, habilito el botón Traer.
+Thisform.Habilitarbtntraer()
+
+* Leonardo Isaac - 09/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+
+thisform.botonerarpt.cmdGenerarRpd.Visible = .T.
+thisform.botonerarpt.cmdGenerarRpd.Enabled = .T.
+thisform.botonerarpt.cmdGenerarRpd.Left = 490
+thisform.botonerarpt.cmdGenerarRpd.Top = 143
+* --
+
+ENDPROC
+PROCEDURE armarxmlempreg
+*-- Arma un Xml de Empresa - Región a partir de:
+*-- Si tlCompleto = .F. --> selección de los combos
+*-- Si tlCompleto = .T. --> todas los registros del cursor EmpReg
+Lparameters tlCompleto
+
+Local lcCondicion, lcCondEstado
+
+lcCondEstado = Iif(Empty(This.estadosdeemp), 'AIP', This.estadosdeemp)
+
+*-- Arma la condicion Where según los valores de los combos y los
+*-- estados de las empresas que necesita usar
+If Not tlCompleto  && según selección
+ DO Case
+ Case ThisFOrm.cntFiltroCabecera.cboEmpresa.Value = 999 And ThisFOrm.cntFiltroCabecera.cboRegion.Value = 999
+  lcCondicion = ".T."
+ Case ThisFOrm.cntFiltroCabecera.cboEmpresa.Value = 999 And ThisFOrm.cntFiltroCabecera.cboRegion.Value # 999
+  lcCondicion = "IdRegion = ThisFOrm.cntFiltroCabecera.cboRegion.Value"
+ Case ThisFOrm.cntFiltroCabecera.cboEmpresa.Value # 999 And ThisFOrm.cntFiltroCabecera.cboRegion.Value = 999
+  lcCondicion = "IdEmpresa = ThisFOrm.cntFiltroCabecera.cboEmpresa.Value"
+ Otherwise
+  lcCondicion = "IdEmpresa = ThisFOrm.cntFiltroCabecera.cboEmpresa.Value And IdRegion = ThisFOrm.cntFiltroCabecera.cboRegion.Value"
+ EndCase
+Else  && Todas según estado
+ lcCondicion = ".T."
+EndIf
+
+*-- Selecciona los datos
+Select IdEmpresa, IdRegion From EmpReg Where Estado $ lcCondEstado And &lcCondicion Into Cursor Alcance
+
+*-- Agrega el cursor al Resource
+Thisform.resAcceso.AddCursor('Alcance')
+
+*-- Recupera los datos de Empresa - Región en formato XML
+lcReqFormats = Thisform.resAcceso.ReqFormats
+Thisform.resAcceso.ReqFormats = 'TS.ATT'
+lcXmlAlcance = Thisform.resAcceso.Save('Alcance')
+Thisform.resAcceso.ReqFormats = lcReqFormats
+
+Return lcXmlAlcance
+
+ENDPROC
+PROCEDURE bindgrddet
+If Used('DevDecomCons')
+	ThisForm.grdSelec.RecordSource = Space(0)
+	
+	Select DevDecomCons
+	Count to Aux
+	
+	If Aux # 0
+	
+* Leonardo Isaac - 08/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+*		Select *;
+*		From DevDecomCons;
+*		Into cursor AuxGrdDet READWRITE order by NroDevolucion
+		
+		Select DevDecomCons.*, Right("000" + Ltrim(Str(idTipoCompDet)), 3) + '-' + Right("000" + Ltrim(Str(CCBis.CC)), 4) + '-' + Right("00000000" + Ltrim(Str(idMov)), 8) as Secuencia;
+		From DevDecomCons inner join CCBis On (CCBis.Idb = DevDecomCons.idb);
+		into Cursor AuxGrdDet READWRITE order by NroDevolucion
+		
+		Select AuxGrdDet
+		
+		Scan
+			DO Case
+				Case Upper(Alltrim(Estado)) == 'A'
+					Replace EstadoDesc with 'Anulado'
+				Case Upper(Alltrim(Estado)) == 'P'				
+					Replace EstadoDesc with 'Pendiente'
+				Case Upper(Alltrim(Estado)) == 'E'
+					Replace EstadoDesc with 'Emitido'
+				Case Upper(Alltrim(Estado)) == 'G'
+					Replace EstadoDesc with 'Generado'
+				Case Upper(Alltrim(Estado)) == 'R'
+					Replace EstadoDesc with 'Reemplazado'
+				Case Upper(Alltrim(Estado)) == 'F'
+					Replace EstadoDesc with 'Facturado'
+			EndCase
+			
+			Replace FhGeneracion with Substr(AuxGrdDet.FhGeneracion,9,2)+'/'+Substr(AuxGrdDet.FhGeneracion,6,2)+'/'+Substr(AuxGrdDet.FhGeneracion,1,4)
+			Replace FhEmision    with Substr(AuxGrdDet.FhEmision,9,2)+'/'+Substr(AuxGrdDet.FhEmision,6,2)+'/'+Substr(AuxGrdDet.FhEmision,1,4)
+		EndScan
+		
+		Select AuxGrdDet
+		Go top
+		
+		ThisForm.grdSelec.RecordSource = 'AuxGrdDet'
+		ThisForm.grdSelec.column1.ControlSource = 'AuxGrdDet.FhGeneracion'
+		ThisForm.grdSelec.column2.ControlSource = 'AuxGrdDet.CompDet'
+		ThisForm.grdSelec.column3.ControlSource = 'AuxGrdDet.NroDevolucion'
+		ThisForm.grdSelec.column4.ControlSource = 'AuxGrdDet.RazonSocial'
+		ThisForm.grdSelec.column5.ControlSource = 'AuxGrdDet.Denominacion'
+		ThisForm.grdSelec.column6.ControlSource = 'AuxGrdDet.Motivo'
+*AVP*			If Thisform.Consdev = 40
+			ThisForm.grdSelec.column7.ControlSource = 'AuxGrdDet.EstadoDesc'
+*AVP*			EndIf	
+
+* Leonardo Isaac - 09/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+
+*   IF (Thisform.EsManual = 'N') AND (NOT Thisform.EsDevxAdmin)
+		ThisForm.grdSelec.column8.ControlSource = 'AuxGrdDet.Secuencia'
+*		ThisForm.grdSelec.column8.Width = 108
+*	ELSE
+*	    ThisForm.grdSelec.column8.Width = 0
+*   EndIf
+*--
+
+		ThisFOrm.HabilitarBotonera(.T.)
+	Else
+		If !Thisform.NoMostrarmsgnohaydatos &&Se utiliza en .T. desde las pantallas de ABM!!!!
+			goPresentador.Mensaje('No se han encontrado datos para esa consulta.', Mb_OK+Mb_IconInformation, INFORMA)
+		EndIf
+		ThisFOrm.HabilitarBotonera(.F.)
+		Return .F.		
+	EndIF		
+EndIf
+
+ENDPROC
+PROCEDURE cargocbomotivo
+lcXmlEmpReg = ThisForm.ArmarXmlEmpReg()
+
+If !Empty(lcXmlEmpReg)
+	*--Lleno el combo de Motivos
+	ThisForm.pxyMotivoCom.invocar(ThisForm.resMotivoCom, "ListarxTipo", lcXmlEmpReg, 'Alcance',	Thisform.ObtenerDescrip3xId(Thisform.ConsDev)) &&Devuelve cursor 'Motivos'
+	If !Empty(ThisForm.pxyMotivoCom.err.value)
+		ThisForm.ErrWarning(ThisForm.pxyMotivoCom.err.msg , ThisForm.pxyMotivoCom.err)
+		Return .F.
+	EndIf
+
+	Select Motivos
+
+	*-- Si es un Decomiso al Local, filtro sólo los motivos con signos negativos.
+	If Thisform.ConsDevDescrip  == 'DECOMALOCAL'
+		Set Filter To Motivos.SignoMotivo == -1
+	EndIf
+		
+	*-- Inserto la opción Todos, asigno propiedades y pongo el valor '<Todos>' en el Cbo.
+	Insert into motivos(Descrip,idMotivo, signomotivo) Values("<Todos>",-1, -1)
+	ThisForm.CNtFiltroCabecera.CBoMotivo.RowSource = 'Motivos.Descrip, IdMotivo'	
+	ThisFOrm.cntFiltroCabecera.cboMotivo.BoundColumn = 2
+	Thisform.cntFiltroCabecera.cboMotivo.Value = -1
+	Thisform.IdMotivo = -1
+	
+	*-- Si tengo un sólo registro, muestro el mensaje correspondiente.
+	If Reccount() == 1 && Sólo '<Todos>'
+		*-- Borro todos los registros del cursor 'Motivos'.
+		Zap
+		*-- Pongo en cero el valor del Cbo.
+		ThisForm.CntFiltroCabecera.CboMotivo.Value = 0
+		goPresentador.Mensaje('No se encontraron Motivos de Devolución/Decomiso.', MB_OK+Mb_IconInformation, INFORMA)
+		Return .F.
+	EndIf
+
+Else
+	goPresentador.Mensaje('El XML de Empresa/Región está vacío. No se pudo llenar el combo de "Motivos".', MB_OK+Mb_IconInformation, INFORMA)	
+	Return .F.
+EndIf	
+ENDPROC
+PROCEDURE cargodatoscabecera
+If Not Empty(ThisForm.cntFiltroCabecera.cboEmpresa.Value) and;
+	Not Empty(ThisForm.cntFiltroCabecera.cboRegion.Value) and;
+	Not Empty(ThisForm.cntFiltroCabecera.cboCC.Value)     and;
+	Not Empty(ThisForm.cntFiltroCabecera.cboMotivo.Value) and;
+	Not Empty(ThisForm.cntFiltroCabecera.cntFiltroFecha.CdatepickerFhDesde.txtDate.Value) and;
+	Not Empty(ThisForm.cntFiltroCabecera.cntFiltroFecha.cdatepickerFhHasta.txtDate.Value)
+
+	If (ThisFOrm.cntFiltroProveedor.ccheckbox1.Value = 1 and;
+		Not Empty(ThisFOrm.cntFiltroProveedor.txtCodProv.Value) and;
+		Not Empty(ThisFOrm.cntFiltroProveedor.cboDivision.Value)) or ;
+		ThisForm.cntFiltroProveedor.ccheckbox1.Value = 0
+			Return .T.
+	Else
+			Return .F.
+	EndIf
+Else
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+*-- DesHabilito los botones, para que por default esté sólo el botón Agregar habilitado
+Thisform.HAbilitarBotonera (.F.)
+
+If not DoDefault()
+	Return .F.
+EndIf
+
+
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Private pcParam1, pcParam2, pcParam3, pcParam4,pcParam5, poparam6, pcParam7
+
+*-- Se reposiciona en CCBis
+If Used('ccbis') And Thisform.Idb # CCBis.Idb
+	Select CCBis
+	Go top
+	Locate for Idb = Thisform.Idb
+EndIf
+
+pcParam1 = 'C'
+pcParam2 = AuxGrdDet.Idb
+pcParam3 = Thisform.Consdev  &&Id de la Devolución-Decomiso
+pcParam4 = Thisform.EsMAnual
+pcParam5 = AuxGrdDet.IdMov
+poParam6 = Thisform
+pcParam7 = CCBis.PD
+pcParam8 = Thisform.EsDevxadmin
+
+lcParams = " with pcParam1, pcParam2, pcParam3, pcParam4,pcParam5,poParam6,pcParam7,pcParam8"
+If Thisform.ConsDevDescrip  == 'DECOMALOCAL'
+	pcFormulario = 'forms\DecomisoALocal'
+Else
+	pcFormulario = 'forms\DevDecomABMDATHDR'
+EndIf
+
+goPresentador.EjecutarFormulario(" Do Form "+pcFormulario +lcParams, ThisForm,.F.)
+
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+
+*-- Se reposiciona en CCBis
+If Used('ccbis') And Thisform.Idb # CCBis.Idb
+	Select CCBis
+	Go top
+	Locate for Idb = Thisform.Idb
+EndIf
+
+*-- Valido el estado del CC
+If Used('ccbis') And ccbis.estado = 'I'
+	GoPresentador.Mensaje('El Centro de Costo está en Estado Inactivo. No se puede realizar la operación.',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+** Leo
+
+
+
+	ThisForm.pxyFechaContable.Invocar(ThisForm.ResFechaContable, "Leer", Thisform.Idb, 14)
+	If not Empty(ThisForm.pxyFechaContable.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyFechaContable.Err)
+		Thisform.MousePointer = 0
+		GoPresentador.Mensaje('No se pudo obtener la fecha de Cierre Contable.'+'('+ThisForm.pxyFechaContable.Err.msg+')', MB_OK + MB_ICONSTOP, INFORMA)
+		Wait clear
+		Thisform.Release()
+		Return .F.
+	EndIf
+
+	Wait clear
+
+	*-- Valida que no sea menor que la fecha de último cierre contable
+	If Not Eof('FechaContable')
+		
+		If Ctod(AuxGrdDet.FhGeneracion) <= FechaContable.Fecha
+        	   GoPresentador.Mensaje('No se puede modificar la operación porque la misma ha sido generada antes de la fecha de último cierre contable del CC ' + ;
+        	   Dtoc(FechaContable.Fecha) + '. El movimiento solo puede ser emitido o anulado.', MB_OK + MB_ICONSTOP, INFORMA)
+        	   Return .F.
+		EndIf
+	Else
+		  GoPresentador.Mensaje('Hubo problemas obteniendo la fecha de Cierre Contable.', MB_OK + MB_ICONSTOP, INFORMA)
+		  Return .F.
+	EndIf
+	
+** Leo	
+
+
+
+Private pcParam1, pcParam2, pcParam3, pcParam4,pcParam5 ,poParam6, pcParam7
+
+pcParam1 = 'M'
+pcParam2 = AuxGrdDet.Idb
+pcParam3 = Thisform.Consdev  &&Id de la Devolución-Decomiso
+pcParam4 = Thisform.EsMAnual
+pcParam5 = AuxGrdDet.IdMov
+poParam6 = Thisform
+pcParam7 = CCBis.PD
+pcParam8 = Thisform.EsDevxadmin
+
+lcParams = " with pcParam1, pcParam2, pcParam3, pcParam4,pcParam5,poParam6,pcParam7,pcParam8"
+If Thisform.ConsDevDescrip  == 'DECOMALOCAL'
+	pcFormulario = 'forms\DecomisoALocal'
+Else
+	pcFormulario = 'forms\DevDecomABMDATHDR'
+EndIf
+
+goPresentador.EjecutarFormulario(" Do Form "+pcFormulario +lcParams, ThisForm,.F.)
+
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Refresh
+*--
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+private pcParam1, pcParam2, pcParam3, pcParam4, pcParam5, poForm, pcParam7,pcParam8
+
+pcParam1 = 'A' &&Codigo-Acceso
+pcParam2 = Null &&IdB
+pcParam3 = Thisform.ConsDev &&Id Devolución-Decomiso
+pcParam4 = Thisform.EsMAnual
+pcParam5 = null
+poForm = Thisform
+pcParam7 = .F.
+pcParam8 = Thisform.EsDevxadmin
+
+lcParams = " with pcParam1, pcParam2, pcParam3, pcParam4,pcParam5, poForm, pcParam7,pcParam8"
+If Thisform.ConsDevDescrip  == 'DECOMALOCAL'
+	pcFormulario = 'forms\DecomisoALocal'
+Else
+	pcFormulario = 'forms\DevDecomABMDATHDR'
+EndIf
+
+goPresentador.EjecutarFormulario(" Do Form "+pcFormulario +lcParams , ThisForm,.F.)
+
+
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Refresh
+*--
+ENDPROC
+PROCEDURE cntBot.cmdeliminar.Click
+*-- Valido el estado del CC
+If Used('ccbis') And ccbis.estado = 'I'
+	GoPresentador.Mensaje('El Centro de Costo está en Estado Inactivo. No se puede realizar la operación.',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+Thisform.Err.Reset()
+Local lcMensaje
+
+DO case
+	Case Thisform.Consdev == 39
+		lcMensaje = 'del Decomiso en el CC seleccionado?'
+	Case Thisform.Consdev == 40
+		lcMensaje = 'de la Devolución seleccionada?'
+	Case Thisform.Consdev == 164
+		lcMensaje = 'del Decomiso imputable al Proveedor seleccionado?'
+EndCase
+
+If goPresentador.Mensaje('Confirma la Anulación '+ lcMensaje, MB_YESNO+Mb_IconQuestion, INFORMA) == 6
+	Thisform.MousePointer = 11
+	Wait Window "Anulando..." NoWait
+
+*--00341 - LOG - Reversion de movimientos de inventarios (Ajustes) - Pasquini M. - INICIO
+	If AuxGrdDet.Estado = 'G'
+		ThisForm.pxyLista.invocar('TS.ATT', "Anular", Thisform.cntfiltroCabecera.cboCC.Value, AuxGrdDet.IdMov, Thisform.ConSdev, AuxGrdDet.Ts)
+	Else
+		ThisForm.pxyLista.invocar('TS.ATT', "AnularEmitido", Thisform.cntfiltroCabecera.cboCC.Value, AuxGrdDet.IdMov, Thisform.ConSdev, AuxGrdDet.Ts)
+	EndIf 	
+*--00341 - LOG - Reversion de movimientos de inventarios (Ajustes) - Pasquini M. - FIN
+
+	If !Empty(ThisForm.pxyLista.err.value)
+		Wait clear
+		goPresentador.Mensaje(ThisForm.pxyLista.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+	Thisform.NoMostrarmsgnohaydatos = .T.	
+	Thisform.Requery()
+	Thisform.NoMostrarmsgnohaydatos = .F.	
+	Wait clear
+EndIf
+
+Thisform.MousePointer = 0
+
+
+
+ENDPROC
+PROCEDURE cntBot.cmdeliminar.Refresh
+*--
+ENDPROC
+PROCEDURE grdSelec.Column1.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column3.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column3.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column4.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column4.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column5.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column5.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column6.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column6.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column7.MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+PROCEDURE grdSelec.Column7.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE habilitaranular
+Local llhabil
+
+*--00341 - LOG - Reversion de movimientos de inventarios (Ajustes) - Pasquini M.
+*--Se agrega el caso de permisos para anulación de Emitidos
+llhabil = (AuxGrdDet.Estado = 'G') or (AuxGrdDet.Estado = 'E' and thisform.anularemitido= 'S')
+
+Thisform.cntbot.cmdEliminar.Enabled = llHabil
+ENDPROC
+PROCEDURE habilitarbotonera
+Lparameters lbHabilitado
+
+ThisForm.cntBot.cmdConsultar.Enabled   = lbHabilitado
+ThisForm.cntBot.cmdeliminar.Enabled    = lbHabilitado
+ThisForm.cntBot.cmdModif.Enabled       = lbHabilitado
+ThisForm.cntBot.cmdReemplazar.Enabled  = lbHabilitado
+ThisForm.cntBot.cmdseleccionar.Enabled = lbHabilitado
+ThisForm.cntBot.cmdEmitir.Enabled      = lbHabilitado
+Thisform.botonerarpt.cmdvistaPrevia.Enabled = lbHabilitado
+ENDPROC
+PROCEDURE habilitarbtnreg
+*
+ENDPROC
+PROCEDURE habilitarbtntraer
+thisform.cmdtraer.Enabled = Thisform.cargodatoscabecera()
+
+*-- FRZ - 8/8/02 Adrian P - Para que no haya problemas con los cambios de valor en los Cbos.
+If Used('DevDecomCons') and RecCount('DevDecomCons') > 0
+	Thisform.Habilitarbotonera(.F.)
+*AVP*		Local lnRet
+*AVP*		lnRet = goPresentador.Mensaje('Se limpiará el contenido de la Grilla.', MB_OK+Mb_IconInformation, INFORMA)
+	Zap in 'AuxGrdDet'
+	Zap in 'DevDecomCons'
+	
+
+*AVP*		If lnRet == 6 and Thisform.Cargodatoscabecera()
+*AVP*			*-- Simulo la ejecución del botón TRAER.
+*AVP*			If not Thisform.cmdTRAER.Click()
+*AVP*				Return .f.
+*AVP*			EndIf
+*AVP*		EndIf
+EndIf
+*-- FIN FRZ - 8/8/02 Adrian P - Para que no haya problemas con los cambios de valor en los Cbos.
+
+ENDPROC
+PROCEDURE habilitarcbomotivo
+If Empty(Thisform.cntFiltroCabecera.cboEmpresa.Value) or Empty(Thisform.cntFiltroCabecera.cboRegion.Value)
+	Thisform.cntfiltroCabecera.cbomotivo.Enabled = .F.
+	Thisform.cntfiltroCabecera.cbomotivo.Value   = 0
+Else
+	Thisform.cntfiltroCabecera.cbomotivo.Enabled = .T.
+EndIf
+
+ENDPROC
+PROCEDURE habilitarcmdemitir
+local llHabil
+
+llHabil = (AuxGrdDet.Estado == 'G') and (AuxGrdDet.Manual == 'N')
+
+Thisform.cntBot.cmdemitir.Enabled = llHabil
+
+ENDPROC
+PROCEDURE habilitarcmdmodificar
+Local llhabil
+
+llhabil = AuxGrdDet.Estado == 'G'
+
+Thisform.cntbot.cmdmodif.Enabled = llHabil
+
+ENDPROC
+PROCEDURE habilitarcmdreemplazar
+Local llhabil
+
+llhabil = (AuxGrdDet.Estado == 'E' and Thisform.EsManual == 'N')
+
+Thisform.CntBot.CmdReemplazar.Enabled = llHabil
+
+ENDPROC
+PROCEDURE habilitarcmdvistaprevia
+local llHabil
+
+llHabil = (AuxGrdDet.Estado == 'G') and (AuxGrdDet.Manual == 'N')
+
+Thisform.botonerarpt.cmdvistaPrevia.Enabled = llHabil
+
+ENDPROC
+PROCEDURE iniciarcboestado
+Local lnPosicion
+*-- Indica la posición del Item dentro del Combo.
+lnPosicion = 1
+
+Thisform.Cntestado.cboEstado.AddListItem('<Todos>',lnPosicion,1)
+Thisform.Cntestado.cboEstado.AddListItem('',lnPosicion,2)
+lnPosicion = lnPosicion + 1
+
+Thisform.Cntestado.cboEstado.AddListItem('Emitido',lnPosicion,1)
+Thisform.Cntestado.cboEstado.AddListItem('E',lnPosicion,2)
+lnPosicion = lnPosicion + 1
+Thisform.Cntestado.cboEstado.AddListItem('Facturado',lnPosicion,1)
+Thisform.Cntestado.cboEstado.AddListItem('F',lnPosicion,2)
+
+** Modificación - Adrián Di Ruggiero, Accenture
+** A partir del cambio que permite anular documentos ya emitidos,
+** permito que se pueda filtrar en todos los casos, no solo en
+** los casos "por sistema"
+**
+
+lnPosicion = lnPosicion + 1
+Thisform.Cntestado.cboEstado.AddListItem('Anulado',lnPosicion,1)
+Thisform.Cntestado.cboEstado.AddListItem('A',lnPosicion,2)
+
+*-- Si es Por Sistema muestro los otros estados posibles
+If Thisform.EsManual == 'N'
+	lnPosicion = lnPosicion + 1
+	Thisform.Cntestado.cboEstado.AddListItem('Generado',lnPosicion,1)
+	Thisform.Cntestado.cboEstado.AddListItem('G',lnPosicion,2)
+	lnPosicion = lnPosicion + 1
+	Thisform.Cntestado.cboEstado.AddListItem('Reemplazado',lnPosicion,1)
+	Thisform.Cntestado.cboEstado.AddListItem('R',lnPosicion,2)
+EndIf
+
+
+Thisform.Cntestado.cboEstado.ListIndex = 1
+ENDPROC
+PROCEDURE iniciarxaccesos
+*-- Seteo el Caption del Form y algunas propiedades, según el TipoCompDet.
+*-- Realizo todas las validaciones de Accesos.
+Local lcacceder, lcEntAcc
+
+*-- Seteo props. y pongo el CAPTION del formulario
+If Thisform.EsDevxadmin
+	DO case
+		Case Thisform.ConsDev == 39 &&DECOMISOS en el Local
+			ThisForm.Caption = 'Consulta de Decomisos en el CC (Admin)'
+			*--Accesos
+			Thisform.Entidaddefault = 'DECCCADMIN'
+			Thisform.acciondefault = 'SGL_DecCCAdmin_Consulta'
+			Thisform.accionpost = 'SGL_DecCCAdmin_Consulta'
+		case Thisform.ConsDev == 40 &&DEVOLUCIONES
+			Thisform.Entidaddefault = 'DEVADM'
+			Thisform.acciondefault = 'SGL_DevAdm_Consulta'
+			Thisform.accionpost = 'SGL_DevAdm_Consulta'
+			ThisForm.Caption = 'Consulta de Devoluciones (Admin)'
+		Case Thisform.ConsDev == 164 &&DECOMISOS al Proveedor
+			Thisform.Entidaddefault = 'DECADM'
+			Thisform.acciondefault = 'SGL_DecAdm_Consulta'
+			Thisform.accionpost = 'SGL_DecAdm_Consulta'
+			ThisForm.Caption = 'Consulta de Decomisos imputables al Proveedor (Admin)'
+	EndCase
+Else
+	DO Case
+		Case Thisform.ConsDev == 39 &&DECOMISOS en el Local
+			ThisForm.Caption = 'Consulta de Decomisos en el CC'
+			*--Accesos
+			Thisform.Entidaddefault = 'DECCC'
+			Thisform.acciondefault = 'SGL_DecCC_Consulta'
+			Thisform.accionpost = 'SGL_DecCC_Consulta'
+		Case Thisform.ConsDev == 40 &&DEVOLUCIONES
+			If Thisform.esfacturacion
+				ThisForm.Caption = 'Consulta de Devoluciones (Facturación)'
+				*--Accesos
+				Thisform.Entidaddefault = 'DEV'
+				Thisform.acciondefault  = 'FAC_Dev_Consulta'
+				Thisform.accionpost     = 'FAC_Dev_Consulta'
+			Else
+				ThisForm.Caption = 'Consulta de Devoluciones'
+				*--Accesos
+				Thisform.Entidaddefault = 'DEV'
+				Thisform.acciondefault = 'SGL_Dev_Consulta'
+				Thisform.accionpost = 'SGL_Dev_Consulta'
+			EndIf
+		Case Thisform.ConsDev == 164 &&DECOMISOS al Proveedor
+			*--Accesos
+			If Thisform.esfacturacion
+				ThisForm.Caption = 'Consulta de Decomisos (Facturación)'
+				Thisform.Entidaddefault = 'DEC'
+				Thisform.acciondefault  = 'FAC_Dec_Consulta'
+				Thisform.accionpost     = 'FAC_Dec_Consulta'
+			Else
+				ThisForm.Caption = 'Consulta de Decomisos imputables al Proveedor'
+				Thisform.Entidaddefault = 'DEC'
+				Thisform.acciondefault = 'SGL_Dec_Consulta'
+				Thisform.accionpost = 'SGL_Dec_Consulta'
+			EndIf
+	EndCase
+EndIf
+
+*-- VALIDO PERMISOS.
+*-- Establezco la primer parte de la desc. corta de los Permisos.
+lcEntAcc = Iif(Thisform.Esfacturacion,'FAC_','SGL_')+Thisform.Entidaddefault+'_'
+
+*-- Permiso al Form
+lcacceder = thisform.pxyacceso.invocar( ,'AccederOp' , thisform.acciondefault )
+If thisform.pxyacceso.err.value # 0
+	Thisform.err.SetNew(,"No se pudieron verificar permisos en Accesos."+Chr(13)+'('+thisform.pxyacceso.err.msg+')')
+	Return .f.
+Endif
+
+If lcacceder # 'S'
+	Thisform.err.SetNew(,"No tiene permiso a este punto.")
+	Return .f.
+EndIf
+
+*-- Permiso a Alta, Modificación y Emisión (Si no es Facturación)
+If !Thisform.EsFActuracion
+	lcacceder = thisform.pxyacceso.invocar( ,'AccederOp' , lcEntAcc + 'AME' + Iif(Thisform.esmanual='S','_M',''))
+	If thisform.pxyacceso.err.value # 0
+		Thisform.err.SetNew(,"No se pudieron verificar permisos en Accesos."+Chr(13)+'('+thisform.pxyacceso.err.msg+')')
+		Return .f.
+	Endif
+
+	If lcacceder # 'S'
+       * Leonardo Isaac - 11/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+	   * Thisform.cntBot.cmdemitir.Enabled = .F.
+	   *--
+		Thisform.cntBot.cmdNuevo.Enabled  = .F.
+		Thisform.cntBot.cmdModif.Enabled  = .F.
+	   * Leonardo Isaac - 11/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+	   * Thisform.cntBot.cmdemitir.tieneacceso = .F.
+	   *--
+		Thisform.cntBot.cmdNuevo.tieneacceso  = .F.
+		Thisform.cntBot.cmdModif.tieneacceso  = .F.
+	EndIf
+
+    * Leonardo Isaac - 11/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.	
+
+	lcacceder = thisform.pxyacceso.invocar( ,'AccederOp' , lcEntAcc + 'EMI' + Iif(Thisform.esmanual='S','_M',''))
+	If thisform.pxyacceso.err.value # 0
+		Thisform.err.SetNew(,"No se pudieron verificar permisos en Accesos."+Chr(13)+'('+thisform.pxyacceso.err.msg+')')
+		Return .f.
+	ENDIF
+	
+	
+	If lcacceder # 'S'
+	   Thisform.cntBot.cmdemitir.Enabled = .F.
+	   Thisform.cntBot.cmdemitir.tieneacceso = .F.
+	EndIf
+	*--
+	
+	*-- Permiso a Alta, Modificación y Emisión
+	lcacceder = thisform.pxyacceso.invocar( ,'AccederOp' , lcEntAcc + 'BR')
+	If thisform.pxyacceso.err.value # 0
+		Thisform.err.SetNew(,"No se pudieron verificar permisos en Accesos para el Alta, Modificación y Emisión."+Chr(13)+'('+thisform.pxyacceso.err.msg+')')
+		Return .f.
+	Endif
+
+	If lcacceder # 'S'
+		Thisform.cntBot.cmdReemplazar.tieneacceso = .F.
+		Thisform.cntBot.cmdEliminar.tieneacceso   = .F.
+		Thisform.cntBot.cmdReemplazar.Enabled = .F.
+		Thisform.cntBot.cmdEliminar.Enabled   = .F.
+	ENDIF
+	
+*--00341 - LOG - Reversion de movimientos de inventarios (Ajustes) - Pasquini M. - INICIO
+
+	*--Permiso de anulación para comprobantes en estado Emitido
+	thisform.anularemitido= thisform.pxyacceso.invocar( ,'AccederOp' , lcEntAcc + 'AE')	
+		
+*--00341 - LOG - Reversion de movimientos de inventarios (Ajustes) - Pasquini M. - FIN	
+EndIf
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lnIdb, lnIdMotivoComp,ldFhDesde, ldFhHasta, lnIdp, lnDivision, lnIdTipoCompDet, lnIdEmpresa,lcManual
+
+If Thisform.CargoDatosCabecera()
+	lnIdb           = ThisFOrm.idb
+	lnIdMotivoComp  = Iif(ThisForm.idmotivo # -1,ThisForm.idmotivo,null)
+	ldFhDesde       = ThisForm.idfhdesde
+	ldFhHasta       = ThisForm.idfhhasta
+	lnIdEmpresa     = Thisform.IdEmpresa
+	lnIdp           = Iif(Empty(ThisForm.idp), null, ThisForm.idp)
+	lnDivision      = Iif(Empty(ThisForm.idDivision), null, ThisForm.idDivision)
+	lnIdTipoCompDet = Thisform.ConsDev
+	lnEstado        = Thisform.cntestado.cboEstado.Value
+	lcManual	    = Thisform.EsManual
+
+	ThisForm.pxyLista.invocar(ThisForm.resLista, "ListarXMotFH", lnIdb, lnIdMotivoComp,ldFhDesde, ldFhHasta, lnIdEmpresa,lnIdp, lnDivision,lnIdTipoCompDet, lnEstado,lcManual)
+	If !Empty(ThisForm.pxyLista.err.value)
+		ThisForm.ErrWarning(ThisForm.pxyLista.err.msg , ThisForm.pxyLista.err)
+		Return .F.
+	EndIf &&Devuelve cursor "DevDecomCons"
+
+	ThisForm.BindGrdDet()
+	If Reccount() == 0
+		Thisform.HabilitarBotonera(.F.)
+	EndIf
+	Thisform.grdSelec.SetFocus()
+Else
+	goPresentador.Mensaje(FALTANDATOSOBLIG, Mb_OK+Mb_IconInformation, INFORMA)	
+	Return .F.
+EndIf	
+
+ENDPROC
+PROCEDURE obtenerdescrip3xid
+Lparameters lnIdTipoCompDet
+
+Local lnRetorno
+lnRetorno = ''
+
+DO case
+	Case lnIdTipoCompDet == 39
+		lnRetorno = 'DPN'
+	Case lnIdTipoCompDet == 40
+		lnRetorno = 'DPS'
+	Case lnIdTipoCompDet == 164
+		lnRetorno = 'DPR'
+EndCase
+
+Return lnRetorno
+
+ENDPROC
+PROCEDURE preparardatos
+*METODO DE REPORTES
+Local loRetorno
+If ThisForm.LugarImpresion = "VP" && Vista Previa
+	loRetorno = ThisForm.PrepararDatosVistaPrevia()
+Else
+	loRetorno = ThisForm.PrepararDatosEmitir()
+EndIf
+
+	
+Return loRetorno
+
+ENDPROC
+PROCEDURE preparardatosemitir
+ThisForm.MousePointer = 11
+Wait Window "Generando Reporte..." NoWait
+
+*Asigno el Reporte
+Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\repRemito.rpt'
+Thisform.botonerarpt.controlrpt.seleccionarhoja= .F.
+*-------------------------------------------------------------
+*         Invoco al Proxy del Reporte
+*-------------------------------------------------------------
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+Thisform.pxyDatos.Invocar(Thisform.ResDatos,"RPTListarRemito",Thisform.cntFiltroCabecera.cboCC.Value,Thisform.idmovreportes)
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDatos.Err)
+	Return Null
+EndIf
+loRetorno = Thisform.ResDatos
+
+*---------------------------------------------------------
+
+
+If Reccount('RemitoCab') = 0
+	*Si no trajo datos para el reporte
+	ThisForm.MousePointer = 0
+	Wait Clear
+	ThisForm.Err.SetNew(,SinDatos)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If not Empty(Thisform.nroremitoreem)
+	Replace nroreemplazado with Thisform.nroremitoreem In RemitoCab
+EndIf
+
+*----------------------------------------------------------------------------------------
+*-- Empresa - Datos Adicionales
+*----------------------------------------------------------------------------------------
+
+Thisform.cntFiltroCabecera.cboEmpresa.RowSource=''
+
+If Used('Empresa')
+	*--Si se uso lo guardo porque el servicio me lo va a sobreescribir
+	Select * from Empresa into cursor EmpresaBackup
+	USE in Empresa
+EndIf
+
+Thisform.ResLeerRptAd.Reset
+Thisform.ResLeerRptAd.CreateFromStruct()
+Thisform.pxyLeerRptAd.Invocar(Thisform.ResLeerRptAd ,"LeerRptAd", Thisform.idempresa, Thisform.cntFiltroCabecera.cboRegion.Value)
+If !Empty(Thisform.pxyLeerRptAd.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyLeerRptAd.Err)
+	Return Null
+EndIf
+
+If Used ('DatosEmpresa')
+	USE in DatosEmpresa
+EndIf
+
+Select * from Empresa into cursor DatosEmpresa Readwrite
+Select DatosEmpresa
+Replace Iva with 'Responsable Inscripto'
+
+If Used('EmpresaBackup')
+	*--Reconstruyo el cursor
+	Select * from EmpresaBackup into cursor Empresa
+	USE in EmpresaBackup
+EndIf
+
+
+Thisform.cntFiltroCabecera.cboEmpresa.RowSource='Empresa.Empresa, IdEmpresa'
+
+* Agrego el cursor con datos de Empresa al Res
+loRetorno.AddCursor('DatosEmpresa')
+
+*-------------------------------------------------------------------------------------------
+*---Datos Comerciales CC Origen
+If Used('CCOrigen')
+	USE in CCOrigen
+EndIf
+Create Cursor CCOrigen (IdMov I, Idb I, Nombre c(50), Domicilio c(150), Localidad c(100), Tel c(30))
+
+If Used('CC')
+	*--Si se uso lo guardo porque el servicio me lo va a sobreescribir
+	Select * from CC into cursor CCBackup
+	USE in CC
+EndIf
+
+Thisform.ResCCDatos.Reset
+Thisform.ResCCDatos.CreateFromStruct()
+Thisform.pxyCCDatos.Invocar(Thisform.ResCCDatos ,"LeerRptAd", Thisform.cntFiltroCabecera.cboCC.Value)
+If !Empty(Thisform.pxyCCDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCCDatos.Err)
+	Return Null
+EndIf
+
+lnIdMov			=	Thisform.idmovreportes
+Select CC
+lcNombre		=	Replicate('0',4-Len(Alltrim(Str(CC))))+Alltrim(Str(cc))+' - '+Alltrim(Descrip)
+lcDomicilio		=	Alltrim(Direccion)
+lcTel			= 	Alltrim(Telefono)
+lcLocalidad		= 	Alltrim(Localidad)
+
+If Used('CCBackup')
+	*--Reconstruyo el cursor
+	Select * from CCBackup into cursor CC
+	USE in CCBackup
+Endif
+
+Insert into CCOrigen (IdMov,Idb,Nombre,Domicilio,Localidad,Tel) Values (lnIdMov,Thisform.cntFiltroCabecera.cboCC.Value,lcNombre,lcDomicilio,lcLocalidad,lcTel)
+
+* Agrego el cursor con datos del CC Origen al Res
+loRetorno.AddCursor('CCOrigen')
+*-----------------------------------------------------------------------------------
+If Used('Destinatario')
+USE in Destinatario
+EndIf
+Create Cursor Destinatario (IdMov I, Idb I,Nombre c(50), Domicilio c(150), Localidad c(100), Tel c(30), Iva c(30), Cuit c(20))
+
+lnIdEmpresa=thisform.cntFiltroCabecera.cboEmpresa.Value
+lnIdRegion=thisform.cntFiltroCabecera.cboRegion.Value
+
+Select Distinct  Idp, Division ;
+	from RemitoCab 	Into cursor LosProv	
+*---Trae Datos Complementarios del proveedor en el cursor Prov
+Select LosProv
+Go top
+Scan 	
+	lnIdp = LosProv.IdP
+	lnDiv = LosProv.Division
+	Thisform.ResLeerRPTAdProv.Reset
+	Thisform.ResLeerRPTAdProv.CreateFromStruct()
+	Thisform.pxyLeerRPTAdProv.Invocar(Thisform.ResLeerRPTAdProv ,"LeerRptAd", lnIdp, lnDiv, lnIdEmpresa, lnIdRegion)
+
+	If !Empty(Thisform.pxyLeerRPTAdProv.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyLeerRPTAdProv.Err)
+		Return Null
+	Endif
+
+	If Reccount('Prov') <> 0
+		If !Used('ProvAux')
+			SELECT Distinct * ;
+				From Prov ;
+				group by Idp;
+				Into Cursor ProvAux ReadWrite
+		Else
+			Insert into ProvAux(Idp,RazonSocial,CodigoProv,idGrupoEconom,Division,Denominacion,;
+						NumeroIdent, Direccion, CategIva) Values(Prov.Idp,Prov.RazonSocial,Prov.CodigoProv,;
+						Prov.idGrupoEconom,Prov.Division,Prov.Denominacion,Prov.NumeroIdent,;
+						Prov.Direccion, Prov.CategIva)
+		Endif
+	Endif
+EndScan
+
+*Lo destruyo solo si se uso y tiene datos					
+If Used('Prov')
+	If Reccount('Prov') <> 0
+		USE in Prov
+	Endif
+Endif
+
+If Used('ProvAux')
+	Select * ;
+		From ProvAux ;
+		Into Cursor Prov ReadWrite
+	USE in ProvAux
+Endif
+
+*Lleno el cursor de destinatario con datos del proveedor	
+lnIdMov			=	Thisform.idmovreportes
+Select Prov
+If Reccount('Prov')=0
+	lcNombreProv		=	''
+Else
+	lcNombreProv		=	PADL(Alltrim(Str(CodigoProv)),6,"0") + ' - ' + Alltrim(RazonSocial)
+EndIf
+lcDomicilio		=	Alltrim(Direccion)
+lcTel			= 	''
+lcIva			=	Alltrim(CategIva)
+lcCuit			=	Alltrim(NumeroIdent)
+lcLocalidad		= 	Alltrim(Localidad)
+
+Insert into Destinatario (IdMov,Idb,Nombre,Domicilio,Localidad,Tel,Iva,Cuit) Values (lnIdMov,Thisform.cntFiltroCabecera.cboCC.Value,lcNombreProv,lcDomicilio,lcLocalidad,lcTel,lcIva,lcCuit)
+* Agrego el cursor con datos del Destinatario al Res
+loRetorno.AddCursor('Destinatario')
+
+**
+** Agrego un cursor para forzar la impresion de Original, Duplicado, etc. **
+**
+	If Used('OrdenAux')
+		USE in OrdenAux
+	EndIf
+
+	Create Cursor OrdenAux (NroOrden I, Descrip C(30))
+	Insert into OrdenAux (NroOrden, Descrip) values (1, 'Original')
+	*--Para las generada saco solo original
+	If !Empty(RemitoCab.NroRemito)
+		*--Emitida / Reemplazada
+		Insert into OrdenAux (NroOrden, Descrip) values (2, 'Duplicado')
+		Insert into OrdenAux (NroOrden, Descrip) values (3, 'Triplicado')
+	EndIf
+		
+	If Used('Orden')
+		USE in Orden
+	EndIf
+
+	** Fuerzo el Natural Join
+	Select 	RemitoCab.Idb, RemitoCab.IdMov, OrdenAux.* ;
+	From 	RemitoCab, OrdenAux ;
+	Into Cursor Orden
+	
+	loRetorno.AddCursor('Orden')
+
+
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+*--Devuelvo el Resource
+Return loRetorno
+
+ENDPROC
+PROCEDURE preparardatosvistaprevia
+ThisForm.MousePointer = 11
+Wait Window "Generando Reporte..." NoWait
+
+*Asigno el Reporte
+Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\repDevolucionDet.rpt'
+Thisform.botonerarpt.controlrpt.seleccionarhoja= .F.
+*-------------------------------------------------------------
+*         Invoco al Proxy del Reporte
+*-------------------------------------------------------------
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+Thisform.pxyDatos.Invocar(Thisform.ResDatos,"RPTListarRemito",Thisform.cntFiltroCabecera.cboCC.Value,Thisform.idmovreportes)
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDatos.Err)
+	Return Null
+EndIf
+loRetorno = Thisform.ResDatos
+
+*---------------------------------------------------------
+
+
+If Reccount('RemitoCab') = 0
+	*Si no trajo datos para el reporte
+	ThisForm.MousePointer = 0
+	Wait Clear
+	ThisForm.Err.SetNew(,SinDatos)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If not Empty(Thisform.nroremitoreem)
+	Replace nroreemplazado with Thisform.nroremitoreem In RemitoCab
+EndIf
+
+*----------------------------------------------------------------------------------------
+*-- Empresa - Datos Adicionales
+*----------------------------------------------------------------------------------------
+
+Thisform.cntFiltroCabecera.cboEmpresa.RowSource=''
+
+If Used('Empresa')
+	*--Si se uso lo guardo porque el servicio me lo va a sobreescribir
+	Select * from Empresa into cursor EmpresaBackup
+	USE in Empresa
+EndIf
+
+Thisform.ResLeerRptAd.Reset
+Thisform.ResLeerRptAd.CreateFromStruct()
+Thisform.pxyLeerRptAd.Invocar(Thisform.ResLeerRptAd ,"LeerRptAd", Thisform.idempresa, Thisform.cntFiltroCabecera.cboRegion.Value)
+If !Empty(Thisform.pxyLeerRptAd.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyLeerRptAd.Err)
+	Return Null
+EndIf
+
+If Used ('DatosEmpresa')
+	USE in DatosEmpresa
+EndIf
+
+Select * from Empresa into cursor DatosEmpresa Readwrite
+Select DatosEmpresa
+Replace Iva with 'Responsable Inscripto'
+
+If Used('EmpresaBackup')
+	*--Reconstruyo el cursor
+	Select * from EmpresaBackup into cursor Empresa
+	USE in EmpresaBackup
+EndIf
+
+
+Thisform.cntFiltroCabecera.cboEmpresa.RowSource='Empresa.Empresa, IdEmpresa'
+
+* Agrego el cursor con datos de Empresa al Res
+loRetorno.AddCursor('DatosEmpresa')
+
+*-------------------------------------------------------------------------------------------
+*---Datos Comerciales CC Origen
+If Used('CCOrigen')
+	USE in CCOrigen
+EndIf
+Create Cursor CCOrigen (IdMov I, Idb I, Nombre c(50), Domicilio c(150), Localidad c(100), Tel c(30))
+
+If Used('CC')
+	*--Si se uso lo guardo porque el servicio me lo va a sobreescribir
+	Select * from CC into cursor CCBackup
+	USE in CC
+EndIf
+
+Thisform.ResCCDatos.Reset
+Thisform.ResCCDatos.CreateFromStruct()
+Thisform.pxyCCDatos.Invocar(Thisform.ResCCDatos ,"LeerRptAd", Thisform.cntFiltroCabecera.cboCC.Value)
+If !Empty(Thisform.pxyCCDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCCDatos.Err)
+	Return Null
+EndIf
+
+lnIdMov			=	Thisform.idmovreportes
+Select CC
+lcNombre		=	Replicate('0',4-Len(Alltrim(Str(CC))))+Alltrim(Str(cc))+' - '+Alltrim(Descrip)
+lcDomicilio		=	Alltrim(Direccion)
+lcTel			= 	Alltrim(Telefono)
+lcLocalidad		= 	Alltrim(Localidad)
+
+If Used('CCBackup')
+	*--Reconstruyo el cursor
+	Select * from CCBackup into cursor CC
+	USE in CCBackup
+Endif
+
+Insert into CCOrigen (IdMov,Idb,Nombre,Domicilio,Localidad,Tel) Values (lnIdMov,Thisform.cntFiltroCabecera.cboCC.Value,lcNombre,lcDomicilio,lcLocalidad,lcTel)
+
+* Agrego el cursor con datos del CC Origen al Res
+loRetorno.AddCursor('CCOrigen')
+*-----------------------------------------------------------------------------------
+If Used('Destinatario')
+USE in Destinatario
+ENDIF
+
+* Leonardo Isaac - 11/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+*Create Cursor Destinatario (IdMov I, Idb I,Nombre c(50), Domicilio c(150), Localidad c(100), Tel c(30), Iva c(30), Cuit c(20))
+Create Cursor Destinatario (IdMov I, Idb I,Nombre c(50), Domicilio c(150), Localidad c(100), Tel c(30), Iva c(30), Cuit c(20), Division c(50))
+*--
+
+lnIdEmpresa=thisform.cntFiltroCabecera.cboEmpresa.Value
+lnIdRegion=thisform.cntFiltroCabecera.cboRegion.Value
+
+Select Distinct  Idp, Division ;
+	from RemitoCab 	Into cursor LosProv	
+*---Trae Datos Complementarios del proveedor en el cursor Prov
+Select LosProv
+Go top
+Scan 	
+	lnIdp = LosProv.IdP
+	lnDiv = LosProv.Division
+	Thisform.ResLeerRPTAdProv.Reset
+	Thisform.ResLeerRPTAdProv.CreateFromStruct()
+	Thisform.pxyLeerRPTAdProv.Invocar(Thisform.ResLeerRPTAdProv ,"LeerRptAd", lnIdp, lnDiv, lnIdEmpresa, lnIdRegion)
+
+	If !Empty(Thisform.pxyLeerRPTAdProv.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyLeerRPTAdProv.Err)
+		Return Null
+	Endif
+
+	If Reccount('Prov') <> 0
+		If !Used('ProvAux')
+			SELECT Distinct * ;
+				From Prov ;
+				group by Idp;
+				Into Cursor ProvAux ReadWrite
+		Else
+			Insert into ProvAux(Idp,RazonSocial,CodigoProv,idGrupoEconom,Division,Denominacion,;
+						NumeroIdent, Direccion, CategIva) Values(Prov.Idp,Prov.RazonSocial,Prov.CodigoProv,;
+						Prov.idGrupoEconom,Prov.Division,Prov.Denominacion,Prov.NumeroIdent,;
+						Prov.Direccion, Prov.CategIva)
+		Endif
+	Endif
+EndScan
+
+*Lo destruyo solo si se uso y tiene datos					
+If Used('Prov')
+	If Reccount('Prov') <> 0
+		USE in Prov
+	Endif
+Endif
+
+If Used('ProvAux')
+	Select * ;
+		From ProvAux ;
+		Into Cursor Prov ReadWrite
+	USE in ProvAux
+Endif
+
+*Lleno el cursor de destinatario con datos del proveedor	
+lnIdMov			=	Thisform.idmovreportes
+Select Prov
+If Reccount('Prov')=0
+	lcNombreProv		=	''
+Else
+	lcNombreProv		=	PADL(Alltrim(Str(CodigoProv)),6,"0") + ' - ' + Alltrim(RazonSocial)
+EndIf
+lcDomicilio		=	Alltrim(Direccion)
+lcTel			= 	''
+lcIva			=	Alltrim(CategIva)
+lcCuit			=	Alltrim(NumeroIdent)
+lcLocalidad		= 	Alltrim(Localidad)
+
+* Leonardo Isaac - 11/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+
+Thisform.clblDivision.Caption = ALLTRIM(Denominacion)
+lcDivision      = Thisform.clblDivision.Caption
+
+*--
+
+Insert into Destinatario (IdMov,Idb,Nombre,Domicilio,Localidad,Tel,Iva,Cuit,Division) Values (lnIdMov,Thisform.cntFiltroCabecera.cboCC.Value,lcNombreProv,lcDomicilio,lcLocalidad,lcTel,lcIva,lcCuit,lcDivision)
+* Agrego el cursor con datos del Destinatario al Res
+loRetorno.AddCursor('Destinatario')
+
+**
+** Agrego un cursor para forzar la impresion de Original, Duplicado, etc. **
+**
+	If Used('OrdenAux')
+		USE in OrdenAux
+	EndIf
+
+	Create Cursor OrdenAux (NroOrden I, Descrip C(30))
+	Insert into OrdenAux (NroOrden, Descrip) values (1, 'Original')
+	*--Para las generada saco solo original
+	If !Empty(RemitoCab.NroRemito)
+		*--Emitida / Reemplazada
+		Insert into OrdenAux (NroOrden, Descrip) values (2, 'Duplicado')
+		Insert into OrdenAux (NroOrden, Descrip) values (3, 'Triplicado')
+	EndIf
+		
+	If Used('Orden')
+		USE in Orden
+	EndIf
+
+	** Fuerzo el Natural Join
+	Select 	RemitoCab.Idb, RemitoCab.IdMov, OrdenAux.* ;
+	From 	RemitoCab, OrdenAux ;
+	Into Cursor Orden
+	
+	loRetorno.AddCursor('Orden')
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+*--Devuelvo el Resource
+*	SET STEP ON
+*	thisform.botonerarpt.controlrpt.generarrpd(loRetorno)
+
+Return loRetorno
+
+ENDPROC
+PROCEDURE prepararparametros
+If Empty(RemitoCab.NroRemito)
+*--generada
+	Thisform.botonerarpt.controlrpt.agregarparametro("TipoComprobante","X")
+Else
+*--Emitida / Reemplazada
+	Thisform.botonerarpt.controlrpt.agregarparametro("TipoComprobante","R")
+Endif
+Thisform.botonerarpt.controlrpt.agregarparametro("StockD",'')
+Thisform.botonerarpt.controlrpt.agregarparametro("StockO",'')
+
+* Leonardo Isaac - 17/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+
+* Usuario:
+Thisform.botonerarpt.controlrpt.agregarparametro("prmUsuario",Thisform.clblUsuario.Caption)
+
+* Estado:
+Thisform.botonerarpt.controlrpt.agregarparametro("prmEstado",Thisform.cntEstado.clblEstado.Caption)
+
+* Secuencia:
+Thisform.botonerarpt.controlrpt.agregarparametro("prmSecuencia",ThisForm.grdSelec.column8.Text1.Text)
+*--
+
+ENDPROC
+PROCEDURE requery
+Local lo
+
+*-- invoca al método que realiza la invocacion al proxy, que también bindea a la grilla AuxGrdDet
+ThisForm.InvocarProxy()
+
+If ThisForm.Err.Value # 0
+	ThisForm.ErrWarning("No se pudieron obtener los datos")
+	Return .F.
+EndIf
+
+
+* Leonardo Isaac - 09/06/2009 - Req. 00388 Agregado de Secuencia y Cambio de Vista Previa.
+
+IF Used("AuxGrdDet")
+
+*Obtiene el Apellido y el Nombre del usuario de NT.
+    ThisForm.pxyUsuario.Invocar( Thisform.ResUsuario, "LeerxUsuarioNT", Alltrim(AuxGrdDet.Usuario))
+
+    If ThisForm.pxyUsuario.Err.Value <> 0
+                If ThisForm.pxyUsuario.Err.Value = 2
+                            ** Como el usuario no está activo, solo mostraremos su ID
+                            Thisform.clblUsuario.Caption = Alltrim(AuxGrdDet.Usuario)
+                Else
+                            ThisForm.MousePointer = 0
+                            Wait Clear
+                            ThisForm.Err.SetFrom(ThisForm.pxyArticulos.Err)
+                            ThisForm.ErrWarning()
+                            Return .F.
+                Endif
+    Else
+                Thisform.clblUsuario.Caption = Alltrim(Usuario.apeynom)
+    EndIf
+
+    DO Case
+        Case Upper(Alltrim(AuxGrdDet.Estado)) == 'A'
+ 	 	   Thisform.cntEstado.clblEstado.Caption = 'Anulado'
+	    Case Upper(Alltrim(AuxGrdDet.Estado)) == 'P'				
+		   Thisform.cntEstado.clblEstado.Caption = 'Pendiente'
+		Case Upper(Alltrim(AuxGrdDet.Estado)) == 'E'
+		   Thisform.cntEstado.clblEstado.Caption = 'Emitido'
+		Case Upper(Alltrim(AuxGrdDet.Estado)) == 'G'
+		   Thisform.cntEstado.clblEstado.Caption = 'Generado'
+		Case Upper(Alltrim(AuxGrdDet.Estado)) == 'R'
+		   Thisform.cntEstado.clblEstado.Caption = 'Reemplazado'
+		Case Upper(Alltrim(AuxGrdDet.Estado)) == 'F'
+		   Thisform.cntEstado.clblEstado.Caption = 'Facturado'
+    ENDCASE
+
+ENDIF 			
+*--
+
+Return .T.
+
+ENDPROC
+PROCEDURE validarfechas
+If !Empty(ThisForm.cntFiltroCabecera.cntFiltroFecha.cdatepickerFhDesde.txtDate.Value) and;
+   !Empty(ThisForm.cntFiltroCabecera.cntFiltroFecha.cdatepickerFhHasta.txtDate.Value) and;
+   (ThisForm.cntFiltroCabecera.cntFiltroFecha.cdatepickerFhDesde.txtDate.Value) > (ThisForm.cntFiltroCabecera.cntFiltroFecha.cdatepickerFhHasta.txtDate.Value)
+	goPresentador.Mensaje(FECHAHASTADESDE, MB_OK+MB_ICONINFORMATION, INFORMA)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idempresa IdEmpresa Seleccionada
+idregion Guarda el IdRegion
+idb IDB Seleccionado
+idmotivo ID del Motivo de devolución / Decomiso
+idp Guarda el IdProveedor
+iddivision IdDivisión seleccionada
+idfhdesde (Date) Tiene el valor del textbox "Fecha Desde"
+idfhhasta (Date) Tiene el valor del textbox "Fecha Hasta"
+estadosdeemp Estados de las empresas. Utilizado en Thisform.ArmarXmlEmpReg()
+consdev Guarda si se llama de Devoluciones  (40) o de Decomisos Local(39) o de Deocm imp. al prov (164)
+esmanual ('S' / 'N') Indica si la DevDecom es manual o no
+lcaccederex
+consdevdescrip Guarda la descripción de la pantalla que llama a esta consulta.
+idmovreportes
+nomostrarmsgnohaydatos Utilizado en las pantallas ABM.. para que cuando se hace el requery, si no hay datos no muestre el cartel de "No se han encontrado datos".
+esproveedor
+esfacturacion Utilizado para Facturación
+esdevxadmin Indica si se viene de una admin. o no.
+nroremitoreem
+anularemitido
+lugarimpresion
+*validarfechas Validación de fechas
+*cargocbomotivo Carga el Combo con los motivos de Dev/Decom
+*bindgrddet 
+*armarxmlempreg 
+*habilitarbotonera 
+*habilitarbtnreg Habilita los botones que correspondan, de acuerdo a las características del registro.
+*obtenerdescrip3xid Obtiene el descrip3 según el Id de dev-decom que se le pasa.
+*habilitarcbomotivo Habilita o no el cbo Motivo
+*habilitarcmdemitir Indica las condiciones de habilitacion del Boton Emitir
+*habilitarcmdreemplazar Indica las condiciones del botón Reemplazar
+*habilitarcmdmodificar Indica condiciones de habilitacion del botón Modificar
+*cargodatoscabecera bool. Indica si se cargó o no los datos obligatorios de la cabecera.
+*iniciarcboestado Inicializa con los valores al Cbo Estado.. y pone en default a TODOS.
+*habilitaranular Habilita o no el botón Anular.
+*preparardatos 
+*prepararparametros 
+*habilitarcmdvistaprevia Condiciones para la habilitación del botón de Vista Previa.
+*iniciarxaccesos Inicia por accesos. Si sale mal, establece err. del form
+*habilitarbtntraer Habilita el botón traer o no, segun se cargaron los datos necesarios de cabecera
+*preparardatosvistaprevia 
+*preparardatosemitir 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VE
+[CLASS] _cproveedordiv
+[CLASSLOC] ..\libs\utilssgl.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltroProveedor
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Top = 94
+Left = 3
+Width = 420
+Height = 71
+TabIndex = 2
+ignorarpermisoscmdver = .T.
+Name = "cntFiltroProveedor"
+txtCodProv.Enabled = .F.
+txtCodProv.Height = 17
+txtCodProv.Left = 131
+txtCodProv.TabIndex = 4
+txtCodProv.Top = 14
+txtCodProv.Width = 68
+txtCodProv.Name = "txtCodProv"
+lblCodProv.Left = 90
+lblCodProv.Top = 15
+lblCodProv.TabIndex = 3
+lblCodProv.Name = "lblCodProv"
+lblDivision.Left = 237
+lblDivision.Top = 45
+lblDivision.TabIndex = 7
+lblDivision.Name = "lblDivision"
+cboDivision.Value = 0
+cboDivision.Left = 281
+cboDivision.TabIndex = 8
+cboDivision.Top = 44
+cboDivision.Name = "cboDivision"
+Proxyloader2.Left = 448
+Proxyloader2.Top = -1
+Proxyloader2.TabIndex = 12
+Proxyloader2.Name = "Proxyloader2"
+Cmdpuntos1.Top = 9
+Cmdpuntos1.Left = 207
+Cmdpuntos1.Enabled = .F.
+Cmdpuntos1.TabIndex = 5
+Cmdpuntos1.Name = "Cmdpuntos1"
+Proxyloader1.Left = 311
+Proxyloader1.Top = 17
+Proxyloader1.TabIndex = 11
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader3.Left = 263
+Proxyloader3.Top = 5
+Proxyloader3.TabIndex = 13
+Proxyloader3.Name = "Proxyloader3"
+lblCuit.Left = 2
+lblCuit.Top = 71
+lblCuit.TabIndex = 9
+lblCuit.Name = "lblCuit"
+txtCUIT.Left = 59
+txtCUIT.TabIndex = 10
+txtCUIT.Top = 71
+txtCUIT.Name = "txtCUIT"
+Proxyloader4.TabIndex = 14
+Proxyloader4.Name = "Proxyloader4"
+txtdescprov.Height = 17
+txtdescprov.Left = 13
+txtdescprov.TabIndex = 6
+txtdescprov.Top = 44
+txtdescprov.Width = 212
+txtdescprov.Name = "txtdescprov"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Cmdpuntos1.Click
+If not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+ThisFOrm.Idp = Iif(Used('Prov'),Prov.Idp, .null.) &&This.Value
+Thisform.IdDivision = Thisform.cntFiltroProveedor.cboDivision.Value  &&This.Value
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+PROCEDURE cboDivision.Valid
+If Not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+Else
+	ThisFOrm.IdDivision = This.Value
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+PROCEDURE txtCodProv.Valid
+If Not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+Else
+	ThisFOrm.Idp = Iif(Used('Prov'),Prov.Idp, .null.) &&This.Value
+	Thisform.IdDivision = Thisform.cntFiltroProveedor.cboDivision.Value
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0XR1A8
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] frmDevDecomConsABMFILT.cntFiltroProveedor
+[START PROPERTIES]
+Top = 14
+Left = 14
+Height = 15
+Width = 18
+Alignment = 0
+Caption = ""
+TabIndex = 1
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Empty(ThisFOrm.cntFiltroCabecera.cboEmpresa.Value)
+	goPresentador.Mensaje('Debe seleccionar una Empresa para poder aplicar este filtro.', Mb_OK+Mb_IconInformation, INFORMA)
+	ThisFOrm.cntFiltroCabecera.cboEmpresa.SetFocus()
+	This.Value = 0
+	Thisform.Habilitarbtntraer()
+	Return .F.
+Else
+	If Empty(ThisFOrm.cntFiltroCabecera.cboRegion.Value)
+		goPresentador.Mensaje('Debe seleccionar una Región para poder aplicar este filtro.', Mb_OK+Mb_IconInformation, INFORMA)
+		ThisFOrm.cntFiltroCabecera.cboRegion.SetFocus()
+		This.Value = 0
+		Thisform.Habilitarbtntraer()
+		Return .F.
+	Else		
+		If This.Value = 1
+			ThisForm.cntFiltroProveedor.txtCodProv.Enabled 		 = .T.
+			ThisForm.cntFiltroProveedor.txtCodProv.Esobligatorio = .T.	
+			ThisForm.cntFiltroProveedor.cmdpuntos1.Enabled 		 = .T.
+			If Not Empty(ThisForm.cntFiltroProveedor.txtCodProv.Value)	and;
+				Not Empty(ThisForm.cntFiltroProveedor.txtdescprov.Value)
+				ThisForm.cntFiltroProveedor.cboDivision.Enabled  = .T.
+			EndIf				
+		Else
+			ThisForm.cntFiltroProveedor.txtCodProv.Enabled 		 = .F.
+			ThisForm.cntFiltroProveedor.txtCodProv.Esobligatorio = .F.
+			ThisForm.cntFiltroProveedor.cmdpuntos1.Enabled 		 = .F.
+			ThisForm.cntFiltroProveedor.cboDivision.Enabled 	 = .F.
+			ThisForm.cntFiltroProveedor.cboDivision.Value        = 0
+			ThisForm.cntFiltroProveedor.txtCodProv.Value         = 0
+			ThisForm.cntFiltroProveedor.txtdescprov.Value        = ''
+			ThisForm.cntFiltroProveedor.Codproveedor             = 0
+			ThisFOrm.Iddivision = .F.
+			ThisFOrm.Idp        = .F.
+		EndIf	
+	EndIf
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0XR1A9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmDevDecomConsABMFILT.cntFiltroProveedor
+[START PROPERTIES]
+WordWrap = .T.
+Caption = "Filtrar por Proveedor"
+Height = 28
+Left = 34
+Top = 9
+Width = 52
+TabIndex = 2
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6V4
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\utilssgl.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltroCabecera
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Top = 6
+Left = 3
+Width = 653
+Height = 81
+TabIndex = 1
+usacc = .T.
+usatodas = .F.
+estadosdeemp = A
+Name = "cntFiltroCabecera"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 133
+cboEmpresa.TabIndex = 2
+cboEmpresa.Top = 8
+cboEmpresa.Width = 167
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Height = 17
+cboRegion.Left = 133
+cboRegion.TabIndex = 4
+cboRegion.Top = 30
+cboRegion.Width = 167
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 80
+lblEmpresa.Top = 9
+lblEmpresa.TabIndex = 1
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 88
+lblRegion.Top = 31
+lblRegion.TabIndex = 3
+lblRegion.Name = "lblRegion"
+cboCC.Height = 17
+cboCC.Left = 133
+cboCC.TabIndex = 6
+cboCC.Top = 52
+cboCC.Width = 167
+cboCC.esobligatorio = .T.
+cboCC.Name = "cboCC"
+lblCC.Caption = "Centro de Costo: "
+lblCC.Left = 42
+lblCC.Top = 53
+lblCC.TabIndex = 5
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboCC.Valid
+If Not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+If !Empty(this.Value)
+	ThisFOrm.Idb = This.Value
+
+	*-- Se reposiciona en CCBis
+	If Used('ccbis') And Thisform.Idb # CCBis.Idb
+		Select CCBis
+		Go top
+		Locate for Idb = Thisform.Idb
+	EndIf
+
+	Thisform.Habilitarbtntraer()
+EndIf
+
+ENDPROC
+PROCEDURE cboEmpresa.Valid
+If Not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+If !Empty(This.Value)
+	ThisFOrm.Idempresa = This.Value
+	ThisFOrm.IdRegion  = ThisFOrm.cntFiltroCabecera.cboRegion.Value	
+	ThisFOrm.IdB = Thisform.CntFiltroCabecera.cboCC.Value
+	If Thisform.cntFiltroCabecera.CboRegion.ListCount == 1
+		Thisform.cntFiltroCabecera.OldRegion  = 0
+		Thisform.cntFiltroCabecera.CboRegion.Valid()
+*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-
+*-- FRZ 30/7/2002 Adrian Poplavsky   Se agregó esto para que cuando se cambie de Empresa, luego
+*-- de haber seleccionado una empresa previa, se listen los motivos.--*
+	Else
+		If !Empty(Thisform.IdRegion)
+			If Not ThisForm.CargoCboMotivo()
+				Return .F.
+			EndIf
+		EndIf
+*-- FIN FRZ 30/7/2002 Adrian Poplavsky   Se agregó esto para que cuando se cambie de Empresa, luego
+*-- de haber seleccionado una empresa previa, se listen los motivos.--*
+*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-*-*-*-*-*-*-*-*-*--*-
+	EndIf
+	Thisform.Habilitarcbomotivo()
+	Thisform.Habilitarbtntraer()
+EndIf
+
+ENDPROC
+PROCEDURE cboRegion.Valid
+If Not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	ThisFOrm.IdRegion = This.Value
+	Thisform.IdB = Thisform.CntFiltroCabecera.cboCC.Value
+	If Not Empty(ThisFOrm.IdEmpresa)
+		ThisFOrm.IdEmpresa = Thisform.cntFiltroCabecera.cboEmpresa.Value
+
+		If Thisform.cntfiltroCabecera.cboCC.ListCount == 1
+			Thisform.CntFiltroCabecera.oldCc = 0
+			Thisform.cntfiltroCabecera.cboCC.valid()
+		EndIf
+
+		If Not ThisForm.CargoCboMotivo()
+			Return .F.
+		EndIf
+	EndIf					
+
+	Thisform.Habilitarcbomotivo()
+	Thisform.Habilitarbtntraer()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6V5
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMotivo
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Height = 17
+Left = 418
+TabIndex = 8
+Top = 8
+Width = 193
+esobligatorio = .T.
+Name = "cboMotivo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+Else
+	ThisFOrm.IdMotivo = This.Value
+	Thisform.Habilitarbtntraer()
+EndIf		
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera
+[START PROPERTIES]
+Caption = "Motivo:"
+Height = 15
+Left = 378
+Top = 9
+Width = 38
+TabIndex = 7
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0XR1A8
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltroFecha
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera
+[START PROPERTIES]
+Top = 27
+Left = 338
+Width = 234
+Height = 46
+BorderWidth = 0
+Enabled = .T.
+TabIndex = 9
+BorderColor = 212,208,200
+ZOrderSet = 12
+Name = "cntFiltroFecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0XR1A9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhDesde
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera.cntFiltroFecha
+[START PROPERTIES]
+Caption = "Fecha Desde: "
+Left = 10
+Top = 4
+TabIndex = 3
+Name = "lblFhDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6V4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhHasta
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera.cntFiltroFecha
+[START PROPERTIES]
+Caption = "Fecha Hasta: "
+Left = 12
+Top = 26
+TabIndex = 4
+Name = "lblFhHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6V5
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CdatepickerFhDesde
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera.cntFiltroFecha
+[START PROPERTIES]
+Top = 3
+Left = 80
+Width = 154
+Height = 17
+TabIndex = 1
+Name = "CdatepickerFhDesde"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+If !Thisform.validarfechas()
+	This.Parent.txtDate.Value = {}
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+If not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+Else
+	ThisFOrm.IdFhDesde = This.Value	
+EndIf
+
+If not Thisform.estacancelando()
+	If !Thisform.validarfechas()
+		This.Value = {}
+		Thisform.Habilitarbtntraer()
+		Return .F.
+	EndIf
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VE
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CdatepickerFhHasta
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera.cntFiltroFecha
+[START PROPERTIES]
+Top = 25
+Left = 80
+Width = 154
+Height = 17
+TabIndex = 2
+Name = "CdatepickerFhHasta"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+If !Thisform.validarfechas()
+	This.Parent.txtDate.Value = {}
+	Thisform.Habilitarbtntraer()
+	Return .F.
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+If not DoDefault()
+	Thisform.Habilitarbtntraer()
+	Return .F.
+Else
+	ThisFOrm.IdFhHasta = This.Value		
+EndIf
+
+If not Thisform.estacancelando()
+	If !Thisform.validarfechas()
+		This.Value = {}
+		Thisform.Habilitarbtntraer()
+		Return .F.
+	EndIf
+EndIf
+
+Thisform.Habilitarbtntraer()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0XR1A8
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmDevDecomConsABMFILT.cntFiltroCabecera
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 237
+Top = 55
+TabIndex = 10
+claseent = CC
+claseres = ResCCLista
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KU0W79ZR
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyMotivoCom"
+Height = 15
+Left = 492
+Top = 12
+Width = 87
+TabIndex = 13
+claseres = ResMotivosLista
+claseent = MotivoCom
+sistema = MNO
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90RD9YE
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntEstado
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Top = 94
+Left = 432
+Width = 224
+Height = 47
+TabIndex = 3
+Name = "CntEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90RD9YF
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblEstado
+[PARENT] frmDevDecomConsABMFILT.CntEstado
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 37
+Top = 17
+Name = "LblEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M90RD9YG
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboEstado
+[PARENT] frmDevDecomConsABMFILT.CntEstado
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 1
+Height = 17
+Left = 80
+Top = 16
+Width = 106
+Name = "CboEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2O70VVH02
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] ClblEstado
+[PARENT] frmDevDecomConsABMFILT.CntEstado
+[START PROPERTIES]
+Caption = ""
+Height = 15
+Left = 72
+Top = 26
+Visible = .F.
+Width = 2
+Name = "ClblEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY0Q035Z
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyDatos"
+Left = 48
+Top = 408
+TabIndex = 14
+ZOrderSet = 26
+claseres = ResRPTTransDevDecLista
+claseent = DevDecom
+autoinvocmetodo = 
+sistema = SGL
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY0QNAGP
+[CLASS] botonerarpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] container
+[OBJNAME] Botonerarpt
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Top = 143
+Left = 501
+Width = 79
+Height = 29
+BorderWidth = 0
+Visible = .T.
+TabIndex = 4
+Name = "Botonerarpt"
+cmdVistaPrevia.Top = 1
+cmdVistaPrevia.Left = 2
+cmdVistaPrevia.Enabled = .F.
+cmdVistaPrevia.TabIndex = 1
+cmdVistaPrevia.Name = "cmdVistaPrevia"
+cmdimprimir.Top = 36
+cmdimprimir.Left = 82
+cmdimprimir.Enabled = .F.
+cmdimprimir.TabIndex = 2
+cmdimprimir.Visible = .F.
+cmdimprimir.Name = "cmdimprimir"
+controlrpt.Top = 66
+controlrpt.Left = 4
+controlrpt.Enabled = .F.
+controlrpt.Visible = .F.
+controlrpt.TabIndex = 5
+controlrpt.Name = "controlrpt"
+cmdGenerarRpd.Top = 66
+cmdGenerarRpd.Left = 64
+cmdGenerarRpd.Enabled = .F.
+cmdGenerarRpd.TabIndex = 3
+cmdGenerarRpd.Visible = .F.
+cmdGenerarRpd.Name = "cmdGenerarRpd"
+cmdLimpiar.Enabled = .F.
+cmdLimpiar.TabIndex = 4
+cmdLimpiar.Visible = .F.
+cmdLimpiar.Name = "cmdLimpiar"
+cmdExportar.Enabled = .F.
+cmdExportar.TabIndex = 6
+cmdExportar.Visible = .F.
+cmdExportar.Name = "cmdExportar"
+Proxyloader3.Name = "Proxyloader3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdVistaPrevia.Click
+*-- Vista Previa de la Devolución.
+*-- Permite ser impresa, para poder verificar los valores ants de la emisión definitiva.
+Thisform.idmovreportes = AuxGrdDet.IdMov
+ThisForm.LugarImpresion = "VP" && Vista Previa
+If !DoDefault()
+	Return .F.
+Endif
+	
+ENDPROC
+PROCEDURE cmdimprimir.Click
+If !DoDefault()
+	Return .F.
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NZ0PJZS2
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader13
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyLeerRptAdProv"
+Left = 250
+Top = 409
+TabIndex = 18
+ZOrderSet = 26
+claseres = ResLeerRptAdProvLista
+claseent = Prov
+autoinvocmetodo = 
+sistema = MNP
+Name = "Proxyloader13"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O70TR9WL
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyCCImp"
+Left = 564
+Top = 55
+TabIndex = 15
+autoinvocmetodo = 
+claseent = CCImp
+claseres = 
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O70TR9WM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyComprobante"
+Height = 15
+Left = 539
+Top = 39
+Width = 100
+TabIndex = 12
+claseent = Comprobante
+sistema = MNO
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0Q6JH1
+[CLASS] ccmdbuscargrilla
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdBuscarGrilla
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Top = 424
+Left = 528
+TabIndex = 8
+nombregrilla = Thisform.GrdSelec
+Name = "cmdBuscarGrilla"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _16Y0PN37K
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader12
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyFechaContable"
+Left = 372
+Top = 408
+TabIndex = 10
+sistema = CIE
+claseent = FechaContable
+autoinvocmetodo = 
+Name = "Proxyloader12"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+
+loRes.SetTableDef(0, , , 'FechaCOntable', "Fecha D")
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2O612IA27
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyUsuario"
+Left = 84
+Top = 228
+TabIndex = 19
+claseent = Usuario
+sistema = ACC
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2O70NPVJQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] ClblUsuario
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = ""
+Height = 15
+Left = 60
+Top = 84
+Visible = .F.
+Width = 2
+Name = "ClblUsuario"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2O711G9FV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] ClblDivision
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = ""
+Left = 432
+Top = 144
+Visible = .F.
+Name = "ClblDivision"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NZ0PJZS1
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyLeerRptAd"
+Height = 15
+Left = 156
+Top = 409
+Width = 83
+TabIndex = 17
+ZOrderSet = 22
+autoinvocmetodo = 
+sistema = MNL
+claseent = Empresa
+claseres = ResLeerRptAdLista
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NZ0PJZS3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader17
+[PARENT] frmDevDecomConsABMFILT
+[START PROPERTIES]
+Caption = "pxyCCDatos"
+Height = 15
+Left = 108
+Top = 396
+Width = 70
+TabIndex = 16
+ZOrderSet = 22
+autoinvocmetodo = 
+sistema = MNL
+claseent = CC
+claseres = ResCCDatosRptLista
+Name = "Proxyloader17"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VT
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column1
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Fecha"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VU
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+ControlSource = ""
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column2
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VW
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VX
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column3
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Número"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VY
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6VZ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column4
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Proveedor"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W0
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W1
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column5
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "División"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W2
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W3
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column6
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Motivo"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column7
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 8
+Alignment = 2
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0WS6W6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+ControlSource = "AuxGrdDet.Estado"
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+IF Thisform.cntBot.cmdModif.Enabled
+	Thisform.cntBot.cmdModif.Click ()
+ENDIF
+
+ENDPROC
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2O60PGT3A
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column8
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Secuencia"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE MouseMove
+LPARAMETERS nButton, nShift, nXCoord, nYCoord
+
+If Not DoDefault(nButton, nShift, nXCoord, nYCoord)
+	Return .f.
+EndIf
+
+If Type('This.Parent') = 'O'
+	This.Parent.MouseMove(nButton, nShift, nXCoord, nYCoord)
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2O60PGT3B
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmDevDecomConsABMFILT.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+ControlSource = ""
+Margin = 0
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+If not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.Habilitarcmdemitir()
+Thisform.HabilitarCmdReemplazar()
+Thisform.HabilitarcmdModificar()
+Thisform.Habilitaranular()
+Thisform.HabilitarcmdVistaPrevia()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0ZCPD2
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdReemplazar
+[PARENT] frmDevDecomConsABMFILT.cntBot
+[START PROPERTIES]
+Top = 6
+Left = 422
+Picture = ..\media\b_reemplazar.jpg
+DownPicture = ..\media\b_reemplazar_over.jpg
+DisabledPicture = ..\media\b_reemplazar_off_p.jpg
+Enabled = .F.
+TabIndex = 6
+Name = "cmdReemplazar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Valido el estado del CC
+If Used('ccbis') And ccbis.estado = 'I'
+	GoPresentador.Mensaje('El Centro de Costo está en Estado Inactivo. No se puede realizar la operación.',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+
+Thisform.Err.Reset()
+
+Local lcMensaje, lcNroTransferenciaOri
+
+DO case
+	Case Thisform.Consdev == 39
+		lcMensaje = 'del Decomiso en el CC seleccionado?'
+	Case Thisform.Consdev == 40
+		lcMensaje = 'de la Devolución seleccionada?'
+	Case Thisform.Consdev == 164
+		lcMensaje = 'del Decomiso imputable al Proveedor seleccionado?'
+EndCase
+
+
+If goPresentador.Mensaje('Confirma el Reemplazo ' + lcMensaje, MB_YESNO+Mb_IconQuestion, INFORMA) == 6
+	Thisform.MousePointer = 11
+	Wait Window "Reemplazando..." NoWait
+	Thisform.idmovreportes = AuxGrdDet.IdMov &&Guardo el idmov para el reporte
+
+	*-- Invoco para obtener el Prefijo.
+	Thisform.Esproveedor = Iif(Thisform.consdev = 39, 'N', 'S')
+	lcPrefijo = ThisForm.pxyComprobante.invocar('TS.ATT', "ObtenerPrefijoIMP", GoAPP.IdPais, Thisform.IdB, Thisform.Esproveedor, Thisform.EsManual)
+	If !Empty(ThisForm.pxyComprobante.err.value)
+		Wait clear
+		goPresentador.Mensaje(ThisForm.pxyComprobante.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+
+	lcPrefijo = Val(lcPrefijo)
+	
+	lcNroTransferenciaOri = Padl(Int(lcPrefijo),4,'0')+'-'+Padl(Auxgrddet.NroDevolucion,8,'0')
+
+	*-- Sólo se hace un Reemplazar cuando es por Sist., así que siempre es 'A'UTOMATICA
+	lcAutomManual = 'A'
+	*-- Invocación del Servicio de ValidarVigencia, que devuelve el CAI y la
+	*-- fecha de vencimiento. De esta forma obtengo la emisión con la última
+	*-- fecha de vigencia y el último N° cai.
+	*-- Si no hay vigente, el SP setea un error.
+	lcNumCaiFh = ThisForm.pxyCCImp.invocar('TS.ATT', "ValidarVigencia", Thisform.IdB, Thisform.Consdev,lcAutomManual, Ctod(AuxGrdDet.FhEmision))
+	If !Empty(ThisForm.pxyCCImp.err.value)
+		Wait clear
+		goPresentador.Mensaje(ThisForm.pxyCCImp.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+
+	*-- Descompongo en N° CAI y Fecha Hasta CAI.
+	lcNumCai = Val(Substr(lcNumCaiFh, 1, At('*',lcNumCaiFh)-1))
+	lcFhHastaCAI = Ctod(Substr(lcNumCaiFh, At('*',lcNumCaiFh)+1))
+
+	lcNroDevDecom = ThisForm.pxyLista.invocar(, "Reemplazar", Thisform.Idb, AuxGrdDet.IdMov, AuxGrdDet.NroDevolucion, AuxGrdDet.IdTipoCompDet,Ctod(AuxGrdDet.FhEmision),lcPrefijo,lcNumCai,lcFhHastaCai,AuxGrdDet.Ts)
+	
+	If !Empty(ThisForm.pxyLista.err.value)
+		Wait clear
+		goPresentador.Mensaje(ThisForm.pxyLista.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+
+	Wait clear
+
+	*-- Muestro el mensaje adecuado.
+	DO case
+		Case Thisform.Consdev == 39
+			lcMensaje = 'Se ha reemplazado con éxito el Decomiso en el CC N° '+ Alltrim(Str(AuxGrdDet.NroDevolucion))+ ' y se ha emitido '
+			lcMensaje = lcMensaje + 'el Decomiso en el CC N° '+ Alltrim(lcNroDevDecom)
+		Case Thisform.Consdev == 40
+			lcMensaje = 'Se ha reemplazado con éxito la Devolución N° '+ Alltrim(Str(AuxGrdDet.NroDevolucion))+ ' y se ha emitido '
+			lcMensaje = lcMensaje + 'la Devolución N° '+ Alltrim(lcNroDevDecom)
+		Case Thisform.Consdev == 164
+			lcMensaje = 'Se ha reemplazado con éxito el Decomiso imputable al Proveedor N° '+ Alltrim(Str(AuxGrdDet.NroDevolucion))+ ' y se ha emitido '
+			lcMensaje = lcMensaje + 'el Decomiso imputable al Proveedor N° '+ Alltrim(lcNroDevDecom)
+	EndCase
+
+	goPresentador.Mensaje(lcMensaje, MB_OK+Mb_IconInformation, INFORMA)
+	
+	Thisform.NoMostrarmsgnohaydatos = .T.
+	Thisform.Requery()
+	Thisform.NoMostrarmsgnohaydatos = .F.
+	Thisform.MousePointer = 0
+	*---------Reportes
+	If Thisform.esmanual='N'
+		ThisForm.nroremitoreem = lcNroTransferenciaOri
+		ThisForm.LugarImpresion = "E" && Emisión
+		Thisform.botonerarpt.cmdimprimir.Click
+		ThisForm.ResetToDefault('nroremitoreem')
+	EndIf
+	*---------Reportes
+EndIf
+Thisform.MousePointer = 0
+
+ENDPROC
+PROCEDURE Refresh
+*--
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KS0ZCPD3
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdEmitir
+[PARENT] frmDevDecomConsABMFILT.cntBot
+[START PROPERTIES]
+Top = 6
+Left = 87
+Picture = ..\media\b_emitir.jpg
+DownPicture = ..\media\b_emitir_over.jpg
+DisabledPicture = ..\media\b_emitir_off.jpg
+Enabled = .F.
+TabIndex = 2
+Name = "cmdEmitir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-- Se reposiciona en CCBis
+If Used('ccbis') And Thisform.Idb # CCBis.Idb
+	Select CCBis
+	Go top
+	Locate for Idb = Thisform.Idb
+EndIf
+
+*-- Valido el estado del CC
+If Used('ccbis') And ccbis.estado = 'I'
+	GoPresentador.Mensaje('El Centro de Costo está en Estado Inactivo. No se puede realizar la operación.',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+Thisform.Err.Reset()
+Local lcMensaje,lcMensajeWarning
+Local ldFechaHoy
+
+ldFechaHoy = GoApp.GetSvrDate('D')
+
+DO case
+	Case Thisform.Consdev == 39
+		lcMensaje = 'del Decomiso en el CC seleccionado?'
+	Case Thisform.Consdev == 40
+		lcMensaje = 'de la Devolución seleccionada?'
+	Case Thisform.Consdev == 164
+		lcMensaje = 'del Decomiso imputable al Proveedor seleccionado?'
+EndCase
+
+*-- Preparo el mensaje para mostrar, indicando que la Devolución se va a emitir,
+*-- y que las cantidades no se podrán cambiar más una vez emitida.
+lcMensajeWarning = 'La Emisión se hará en forma <<definitiva>>, y no podrá cambiar '+;
+				   'las cantidades de Kilos/Bultos/Unidades para los Artículos Seleccionados '+;
+				   'en esta Devolución una vez que la emita. Recuerde verificar mediante el '+;
+				   'botón "Vista Previa" que las cantidades que figuran en el comprobante '+;
+				   'sean iguales a las cantidades efectivamente devueltas.'
+				
+goPresentador.Mensaje(lcMensajeWarning, MB_OK+Mb_IconExclamation, INFORMA)
+
+If goPresentador.Mensaje('Confirma la Emisión ' + lcMensaje, MB_YESNO+Mb_IconQuestion, INFORMA) == 6
+	Thisform.MousePointer = 11
+	Wait Window "Emitiendo..." NoWait
+	Thisform.idmovreportes = AuxGrdDet.IdMov &&Guardo el idmov para el reporte
+	*-- Invoco para obtener el Prefijo.
+	Thisform.Esproveedor = Iif(Thisform.consdev = 39, 'N', 'S')
+	lcPrefijo = ThisForm.pxyComprobante.invocar('TS.ATT', "ObtenerPrefijoIMP", GoAPP.IdPais, Thisform.IdB, Thisform.Esproveedor, Thisform.EsManual)
+	If !Empty(ThisForm.pxyComprobante.err.value)
+		wait clear
+		goPresentador.Mensaje(ThisForm.pxyComprobante.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+
+	lcPrefijo = Val(lcPrefijo)
+
+	*-- Sólo se hace un Reemplazar cuando es por Sist., así que siempre es 'A'UTOMATICA
+	lcAutomManual = 'A'
+	*-- Invocación del Servicio de ValidarVigencia, que devuelve el CAI y la
+	*-- fecha de vencimiento. De esta forma obtengo la emisión con la última
+	*-- fecha de vigencia y el último N° cai.
+	*-- Si no hay vigente, el SP setea un error.
+	lcNumCaiFh = ThisForm.pxyCCImp.invocar('TS.ATT', "ValidarVigencia", Thisform.IdB, Thisform.Consdev,lcAutomManual,ldFechaHoy)
+	If !Empty(ThisForm.pxyCCImp.err.value)
+		wait clear
+		goPresentador.Mensaje(ThisForm.pxyCCImp.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+
+	*-- Descompongo en N° CAI y Fecha Hasta CAI.
+	lcNumCai = Val(Substr(lcNumCaiFh, 1, At('*',lcNumCaiFh)-1))
+	lcFhHastaCAI = Ctod(Substr(lcNumCaiFh, At('*',lcNumCaiFh)+1))
+
+	ThisForm.pxyLista.invocar('TS.ATT', "Emitir", Thisform.IdB, AuxGrdDet.IdMov, Thisform.Consdev, CCBIS.PD, lcPrefijo,lcNumCai, lcFhHastaCai, GoAPP.IdPais,Thisform.IdEmpresa,Thisform.IdRegion, CCBis.CC,AuxGrdDet.Ts)
+	
+	If !Empty(ThisForm.pxyLista.err.value)
+		wait clear
+		goPresentador.Mensaje(ThisForm.pxyLista.err.msg, MB_OK+Mb_IconInformation, INFORMA)
+		Thisform.MousePointer = 0
+		Return .F.
+	EndIf
+	wait clear
+	Thisform.MousePointer = 0
+	Thisform.NoMostrarmsgnohaydatos = .T.
+	Thisform.Requery()
+	Thisform.NoMostrarmsgnohaydatos = .F.
+	*---------Reportes
+	If Thisform.esmanual='N'
+		ThisForm.LugarImpresion = "E" && Emisión
+		Thisform.botonerarpt.cmdimprimir.Click
+	EndIf
+	*---------Reportes
+EndIf
+
+Thisform.MousePointer = 0
+
+ENDPROC
+PROCEDURE Refresh
+*--
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Arial, 1, 9, 6, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hf°Ác%3[END RESERVED1]
+[EOF]

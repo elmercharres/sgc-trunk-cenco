@@ -1,0 +1,6055 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmNdNcABM
+[START PROPERTIES]
+Height = 500
+Width = 650
+DoCreate = .T.
+Caption = "Nota de Débito / Nota de Crédito (Empresa/Proveedor)"
+WindowState = 0
+fechaserver = {}
+iva = 
+ultimoimporte = 0
+idtipocompasoc = 0
+idnroasoc = 0
+acciondefault = NO TIENE
+entidaddefault = Nota
+Name = "frmNdNcABM"
+cmdAceptar.Top = 448
+cmdAceptar.Left = 246
+cmdAceptar.TabIndex = 5
+cmdAceptar.ZOrderSet = 2
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 448
+cmdCancelar.Left = 339
+cmdCancelar.Enabled = .F.
+cmdCancelar.TabIndex = 6
+cmdCancelar.ZOrderSet = 3
+cmdCancelar.Name = "cmdCancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdagregar.Top = 0
+pgfSolapa.Page1.cmdagregar.Left = 611
+pgfSolapa.Page1.cmdagregar.Visible = .F.
+pgfSolapa.Page1.cmdagregar.ZOrderSet = 1
+pgfSolapa.Page1.cmdagregar.Name = "cmdagregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 2
+pgfSolapa.Page1.grddetalle.Column1.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column1.Width = 137
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column1.Visible = .F.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.ControlSource = ""
+pgfSolapa.Page1.grddetalle.Column2.Width = 95
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column2.Visible = .F.
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Height = 23
+pgfSolapa.Page1.grddetalle.Left = 611
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.RecordSource = ""
+pgfSolapa.Page1.grddetalle.Top = 72
+pgfSolapa.Page1.grddetalle.Visible = .F.
+pgfSolapa.Page1.grddetalle.Width = 60
+pgfSolapa.Page1.grddetalle.ZOrderSet = 4
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdmodificar.Top = 24
+pgfSolapa.Page1.cmdmodificar.Left = 611
+pgfSolapa.Page1.cmdmodificar.Visible = .F.
+pgfSolapa.Page1.cmdmodificar.ZOrderSet = 2
+pgfSolapa.Page1.cmdmodificar.Name = "cmdmodificar"
+pgfSolapa.Page1.cmdeliminar.Top = 48
+pgfSolapa.Page1.cmdeliminar.Left = 611
+pgfSolapa.Page1.cmdeliminar.Visible = .F.
+pgfSolapa.Page1.cmdeliminar.ZOrderSet = 3
+pgfSolapa.Page1.cmdeliminar.Name = "cmdeliminar"
+pgfSolapa.Page1.FontSize = 4
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 290
+pgfSolapa.Left = 11
+pgfSolapa.Width = 636
+pgfSolapa.Height = 172
+pgfSolapa.TabIndex = 3
+pgfSolapa.ZOrderSet = 0
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 9
+Proxyloader1.ZOrderSet = 24
+Proxyloader1.claseent = NdNcEmp
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Activate
+If Not DoDefault()
+	Return .F.	
+EndIf
+
+If Thisform.mensajeerror=.T.
+	goPresentador.Mensaje( "No se encuentra cargado el motivo "		;
+		+ Alltrim( Str( Thisform.idmotivo ) ) + " para el comprobante "	;
+		+ Alltrim(Thisform.descripcompdet), MB_ICONINFORMATION, Informa )
+EndIf
+
+Thisform.mensajeerror=.F.
+Thisform.idmotivo = 0
+Thisform.descripcompdet = ""
+
+ENDPROC
+PROCEDURE Init
+Lparameters  lcCodAcc, lcTipoDoc, lnidTipoComp, lnIdB, lnIdMov
+
+Thisform.TipoDoc 	= lcTipoDoc
+Thisform.IdTipoComp = lnidTipoComp
+Thisform.IdB		= lnIdB
+Thisform.IdMov		= lnIdMov
+Thisform.CodAcc		= lcCodAcc
+
+Do Case
+Case This.TipoDoc == "E"					&& Empresa
+	With Thisform
+		.Caption = "Nota de Débito / Crédito - Empresa"
+		.HabilitarCampos("Init")
+		.ProxyLoader1.ClaseEnt = "NdNcEmp"
+		.cntNdNc.cboEmision.EsObligatorio = .F.
+		.cntNdNc.txtnrocompasoc.EsObligatorio = .F.
+		.cntNdNc.cntFecvToCAI.cmdpickdate.EsObligatorio = .F.
+	Endwith
+Case This.TipoDoc == "P"					&& Proveedor
+	With Thisform
+		.Caption = "Nota de Débito / Crédito - Proveedor"
+		.HabilitarCampos("Init")
+		.ProxyLoader1.ClaseEnt = "NdNcProv"
+	Endwith
+Otherwise
+	goPresentador.Mensaje("Parámetro Tipo de Doc. inválido",Mb_IconExclamation,Informa)
+	Return .F.
+Endcase
+
+If Not DoDefault(lcCodAcc, lnIdB)
+	Return .F.
+Endif
+
+*!*	Cargar la fecha del servidor para reutilizar.
+Thisform.FechaServer = goAPP.GetSvrDate( "D" )
+
+If lcCodAcc = "C" Or lcCodAcc = "M"
+	With This.cntNdNc.ccboEmpresaRegion1
+		.idEmpresa = Evaluate(Thisform.Alias + ".idEmpresa")
+		.idRegion = Evaluate(Thisform.Alias + ".idRegion")
+	Endwith
+Endif
+
+* Invocaciones
+With Thisform
+	.SetearComboEmision()
+	.cntNdNc.ccboEmpresaRegion1.invocarproxy("R")
+	.cargarcombotipocomp()
+	.SetearComboAutoriza()
+	If Not .invocarmotivoscomerciales()
+		Return .F.
+	Endif
+	usuario = .InvocarUsuarioLogeado()
+	If Type("Usuario") = "C"
+		.cntNdNc.lblvalrespusua.Caption = usuario
+	Endif
+Endwith
+
+* Fin de Invocaciones
+If lcCodAcc = "A"
+
+	With Thisform.cntNdNc
+		.lblcomp.Visible= .F.
+		.lblnumero.Visible= .F.
+		.lblValFechaGen.Caption		= Dtoc( Thisform.FechaServer )
+		.cntFecVig.txtdate.Value	= Thisform.FechaServer
+
+	Endwith
+
+	With Thisform.cntNdNc.cntproveedor1
+		.idEmpresa = This.cntNdNc.ccboEmpresaRegion1.idEmpresa
+		.idRegion = This.cntNdNc.ccboEmpresaRegion1.idRegion
+	Endwith
+
+*--Seba
+	If Isnull(This.cntNdNc.ccboEmpresaRegion1.idEmpresa) Or ;
+			Isnull(This.cntNdNc.ccboEmpresaRegion1.idRegion)
+
+		Thisform.cntNdNc.cntFecImpCon.txtdate.Value = {}
+	Endif
+	
+Endif
+
+If lcCodAcc = "C" Or lcCodAcc = "M"
+	Thisform.BindCampos()
+Endif
+
+If lcCodAcc = "C"
+	Thisform.EstadoGrillas()
+	* Se habilita el botón para ver la apertura del costo según Tipo de Iva
+	Thisform.pgfSolapa.page1.ctnTotalConcepto.cmdpuntos1.Enabled = .T.
+	
+Endif
+
+Thisform.cmdSectorSeccion.Enabled = ( Used( "NotaTotalSS" ) And Reccount( "NotaTotalSS" ) > 0 )
+
+
+*!* 17/06/2003
+*!* Sólo habilita el botón "Agregar Sector/Sección para las Nota Manuales
+If lcCodAcc = "C" And  lcTipoDoc = 'E'
+	Thisform.cmdSectorSeccion.Enabled = (Evaluate(Thisform.Alias + ".TipoNota") = TIPOCOMPDET_NOTAS_PF_NDM)
+
+*--15/09/2004
+*--Si es de devolucion no lo dejo anular
+	If Evaluate(Thisform.Alias + ".TipoNota") = 173
+		Thisform.cmdanular.Enabled = .F.
+	Else
+
+*--04/08/2004 Si ya fue anulada no se muestra visible
+		If !Empty(Evaluate(Thisform.Alias + ".FhAnulacion"))
+			Thisform.cmdanular.Enabled = .F.
+		Endif
+	Endif
+
+	If !Empty(Thisform.cntNdNc.txtnrocompasoc.Value)
+		Thisform.cntNdNc.LblNroCompAsoc.Visible		= .T.
+		Thisform.cntNdNc.txtnrocompasoc.Visible  	= .T.
+	Endif
+
+Endif
+
+If lcCodAcc = "C"
+*!* Si hay datos de rentabilidad se habilita el boton
+	If Used('NotaRenta') And Reccount('NotaRenta')>0
+		Thisform.cntNdNc.cmdrentabilidad.Visible = .T.
+		Thisform.cntNdNc.cmdrentabilidad.Enabled = .T.
+	Else
+		Thisform.cntNdNc.cmdrentabilidad.Visible = .F.
+		Thisform.cntNdNc.lblobligrenta.Visible 	 = .F.
+	ENDIF
+*!* Si es ON muestro el número
+	If Evaluate(Thisform.Alias + ".TipoNota") = 174
+		thisform.cntNdNc.lblDatoON.Visible = .T.
+		thisform.cntNdNc.lblnroON.Visible = .T.
+*--		Trae el nro de ON
+		Thisform.pxyONDatos.invocar(Thisform.resONDatos, 'Leer', NotaDoc.IdMovDoc)
+		If !Empty(Thisform.pxyONDatos.err.Value)
+			Thisform.err.setfrom( Thisform.pxyONDatos.err)
+			Thisform.errwarning()
+			Return .F.
+		Endif		
+		
+		SELECT OnCabe
+		thisform.cntNdNc.lblDatoON.Caption = STR(OnCabe.Nro)
+	endif	
+EndIf
+
+*This.habilitasectorseccion = .F.
+
+
+
+
+
+
+
+
+ENDPROC
+PROCEDURE aceptarmotivos
+Select CurAjusteMotivos
+Zap
+
+Select MotivoCom
+Go Top
+
+Scan
+	If MotivoCom.Sel = 1
+		Insert Into CurAjusteMotivos (IdMotivoCom);
+			VALUES (MotivoCom.IdMotivoCom)
+	Endif
+Endscan
+
+ENDPROC
+PROCEDURE bindcampos
+Local lcNumeroComp, lnTipoComp, nTipoCompDet, nIdEmpresa, nIdRegion, lnIdp, lnDivision
+Local lcTipoMotivo, lnIdMotivo, lnCtaContable, lcDescripCtaContable, lcDescripTipoCompDet
+Local lnCount
+
+lnCtaContable = ""
+lcDescripCtaContable = ""
+lnTipoComp = Thisform.idtipocomp
+lcDescripTipoCompDet = ""
+lnCount = 0
+
+*********************************************************
+*	INVOCACIONES 										*
+*********************************************************
+*!*	Invoca Proxy Motivos
+
+nTipoCompDet	= Evaluate(Thisform.Alias + ".IdTipoCompDet")
+nIdEmpresa		= Evaluate(Thisform.Alias + ".IdEmpresa")
+nIdRegion		= Evaluate(Thisform.Alias + ".IdRegion")
+lnIdMotivo		= Evaluate(Thisform.Alias + ".IdMotivo")
+lnNroCai		= Evaluate(Thisform.Alias + ".NroCai")
+
+*!*	Invoca Proxy CC
+Select (Thisform.Alias)
+Replace Idb With This.Idb
+
+If Not Thisform.InvocarProxyCC('LeerxIdb',This.Idb)
+	Return .F.
+Endif
+
+*!*	Invoca Proveedor
+lnIdp = Evaluate(Thisform.Alias + ".Idp")
+lnDivision = Evaluate(Thisform.Alias + ".Division")
+This.cntNdNc.Cntproveedor1.InvocarProxy(lnIdp, lnDivision)
+
+*********************************************************
+*	CARGA DE DATOS 										*
+*********************************************************
+*!*	Carga Datos CC
+This.seteardatoscc()
+
+*!*	Carga datos del Motivo contable según el tipo de motivo
+lcTipoMotivo = Evaluate(Thisform.Alias + ".TipoMotivo")
+*!*	This.cntNdNc.cboMotivo.RowSourceType = 2 && Alias
+*!*	This.cntNdNc.cboMotivo.BoundColumn = 2
+lcdtoAsociado = Evaluate(Thisform.Alias + ".DtoAsociado")
+
+With This.cntNdNc.cboMotivo
+	.RowSourceType = 2 && Alias
+	.BoundColumn = 2
+	Do Case
+		Case lcTipoMotivo = TIPOMOTIVO_MANUAL	&& "M"
+			If Not Thisform.invocarproxymotivo(nIdEmpresa, nIdRegion, nTipoCompDet)
+				Return .F.
+			Endif
+			.RowSource = ""
+			Locate for IdMotivo = lnIdMotivo
+			If Found()
+				.RowSource = "Motivos.Motivo,IdMotivo"
+				lnCtaContable = Alltrim(Str(Motivos.CuentaObjeto))
+				lcDescripCtaContable = ' - ' + Alltrim(Motivos.Descrip)
+			EndIf
+
+		Case lcTipoMotivo = TIPOMOTIVO_AUTOM_DOC	&& "D"
+* Traer el motivo de COM.DOCMotivo.Leer
+			If Not Thisform.invocarproxyDOCMotivo(,lnIdMotivo)
+				Return .F.
+			Endif
+			.RowSource = "Motivo.Descrip, IdMotivo"
+* Trae la cta. contable asoc. de Descuento.Leer
+			If Not Thisform.invocarproxyDOCDescuento(,lcdtoAsociado)
+				Return .F.
+			Endif
+			lnCtaContable = Alltrim(Descuento.CuentaObjeto)
+			lcDescripCtaContable = ' - ' + Alltrim(Descuento.DescripCuenta)
+
+		Case lcTipoMotivo = TIPOMOTIVO_AUTOM_ON	&& "N"
+* Trae el motivo de COM.ONMotivo.Leer
+			If Not Thisform.invocarproxyOnMotivo(,lnIdMotivo)
+				Return .F.
+			Endif
+			.RowSource = "OnMotivo.Descrip, IdMotivo"
+			lnCtaContable = Alltrim(OnMotivo.CuentaObjeto)
+			lcDescripCtaContable = ' - ' + Alltrim(OnMotivo.DescripCuenta)
+		Otherwise
+			.RowSource = ""
+	Endcase
+***** VOLVER
+	Locate For IdMotivo = lnIdMotivo
+	If Not Found()
+*!*		Pablo / 22-07-2002
+*!*		En las Notas de la Empresa mostrar un cartel indicando que no
+*!*		se encuentra el motivo correctamente cargado, pero sin sacarlo
+*!*		de la pantalla
+
+*		Select * From TipoCompDet	;
+*		Where &lcWhere			;
+*		Into Cursor TipoCompDetCbo Readwrite
+
+		If This.TipoDoc == "E"
+			Select tipocompdet
+			Locate for IdTipocompDet = nTipoCompDet
+			If Found()
+				lcDescripTipoCompDet = tipocompdet.Descrip
+			EndIf
+			
+			If lnIdMotivo <> 0
+				Thisform.MensajeError=.T.
+			Else
+				.RowSource = ""
+				.RowSourceType = 1 && Value
+				.BoundColumn = 1
+				lnIdMotivo = "Ninguno"
+			EndIf
+			Thisform.IdMotivo = lnIdMotivo
+			Thisform.DescripCompDet = lcDescripTipoCompDet
+		Endif
+	Endif
+	.Value = lnIdMotivo
+	.Refresh
+Endwith
+
+*!*	Numero de Comprobante
+lcNumeroComp = Padl(Evaluate(Thisform.Alias + ".IdTipoComp"),2,'0') + '-' + Padl(CC.CC,4,'0') + '-' + Padl(Evaluate(Thisform.Alias + ".idnota"),8,'0')
+
+*!*	Carga los demás datos de la pantalla
+With This.cntNdNc
+	.txtNroComp.Value					= Padl(Evaluate(Thisform.Alias + ".Prefijo"),4,'0')
+	.txtNroCom2.Value					= Padl(Evaluate(Thisform.Alias + ".NroNota"),8,'0')
+	.cboTipoComp.Value					= nTipoCompDet
+	.lblNumero.Caption					= Alltrim(lcNumeroComp)
+	.lblCtaCble.Caption					= lnCtaContable
+	.lblDescripCtaCble.Caption			= lcDescripCtaContable
+	.lblValFechaGen.Caption				= Dtoc(Evaluate(Thisform.Alias + ".FHGeneracion"))
+	.cntfecComp.txtDate.ControlSource	= Thisform.Alias + ".FhComprobante"
+	.cntFecVig.txtDate.ControlSource	= Thisform.Alias + ".FhVigencia"
+	.cntFecImpCon.txtDate.ControlSource	= Thisform.Alias + ".FhImpContable"
+	.cntfecComp.txtDate.ControlSource	= Thisform.Alias + ".FhComprobante"
+	.cntFecVtoCAI.txtDate.ControlSource	= Thisform.Alias + ".FhVtoCai"
+	.txtObs.ControlSource				= Thisform.Alias + ".Descrip"
+	.cboEmision.Value					= Evaluate(Thisform.Alias + ".Emision")
+	.CboNroCai.RowsourceType			= 1 && Value
+	.CboNroCai.Value					= Alltrim(Str(lnNroCai,18))
+	.cboMoneda.ControlSource			= Thisform.Alias + ".IdMonedaComp"
+Endwith
+Thisform.InvocarProxyUsuarioResponsable()
+
+*If Thisform.TipoDoc == "P"
+*	Thisform.cntNdNc.txtNroComp.Value = Padl( FacNdNcProv.Prefijo, 4, "0" )
+*	Thisform.cntNdNc.txtNroCom2.Value = Padl( FacNdNcProv.NroNota, 8, "0" )
+*Endif
+
+*!*	Verifica si imputa varios CC
+If Thisform.TipoDoc == "E"
+	Select IdbImpContable from NotaTotalSS Group by IdbImpContable Into Cursor cur_aux
+	Select cur_aux
+	Thisform.cntndNc.chkImpCC.Value = Iif(Reccount() > 1,1,0)
+	USE in cur_aux
+EndIf
+
+
+IF Evaluate(Thisform.Alias + ".NroNota") = 0
+	ThisForm.habilitarcampos("Bind")
+ENDIF
+	
+Thisform.MostrarConceptos()
+
+*!*	Grilla Motivos
+Select NotaMotivo
+Go Top
+Scan
+	Select MotivoCom
+	Locate For idMotivoCom = NotaMotivo.idMotivoCom
+	If Found()
+		Replace sel With 1
+	Else
+		Insert Into MotivoCom(		;
+			sel						,;
+			idMotivoCom				,;
+			Descrip	)				;
+			Values(					;
+			1						,;
+			NotaMotivo.idMotivoCom	,;
+			NotaMotivo.Descrip )
+	Endif
+Endscan
+
+*!*	Ordenar primero los motivos seleccionados.
+Select MotivoCom
+Index On Alltrim( Str( sel ) ) Tag Orden
+Set Order To Tag Orden Desc
+Goto Top
+
+*!*	Mostrar el botón de Documentos asociados.
+Thisform.TraerDocAsociado()
+*Thisform.cmdSectorSeccion.Enabled = ( Reccount( "NotaTotalSS" ) > 0 )
+
+Return .T.
+
+ENDPROC
+PROCEDURE blanquearfechacai
+*!*	Blanquea la fecha de Cai
+Thisform.cntNdNc.cntFecVtoCAI.txtDate.Value={}
+Thisform.cntNdNc.cboNroCai.Value = ""
+ENDPROC
+PROCEDURE blanquearnotaref
+If Used("NotaRef")
+	Delete From NotaRef
+EndIf
+
+
+ENDPROC
+PROCEDURE buscardocasociado
+*-------------------------------------------------------------------
+* Buscar el documento asociado en la CtaCte.
+*-------------------------------------------------------------------
+Lparameters pcValue
+Local lnIdTipoCompExt, lcNroCompExt, llOk
+
+If Used( "DocPendientesCtaCte" )
+	Use In "DocPendientesCtaCte"
+Endif
+*!*	Deshabilitar el boton de Docs. asociados
+* Thisform.cntNdNc.cmdDocAsociados.Enabled = .F.
+Thisform.idNroAsoc = 0
+
+lnIdTipoCompExt	= Thisform.cntNdNc.cboTipoCompAsoc.Value
+lcNroCompExt	= Alltrim( Thisform.cntNdNc.txtNroCompAsoc.Value )
+
+*!*	Verifica que el documento asociado no esté cancelado
+If Not Empty( pcValue )
+	If Thisform.InvocarProxyCtaCte( lnIdTipoCompExt, lcNroCompExt )
+*!*		Verificar que el doc. a asociar sea del mismo CC.
+		If CtaCte.IdBCompInt <> CC.IdB
+			goPresentador.Mensaje( "El Documento a asociar no corresponde "	;
+				+ "al mismo CC de la cabecera de este documento", MB_ok + MB_IconExclamation, Informa )
+			Return .F.
+		Endif
+
+		If Not Empty( FhCancel )
+*!*			Para Empresa, informa y deja continuar
+			If Thisform.TipoDoc == "E"
+				goPresentador.Mensaje( COMPCANCEL, MB_ok + MB_IconExclamation, Informa )
+			Else
+				If Not Empty( CtaCte.FhCancel )
+					goPresentador.Mensaje(COMPPAGO, MB_ok + MB_IconExclamation, Informa )
+					* Return .F.
+				Endif
+			Endif
+		Endif
+
+*!*		Guardar el numero del Doc. Asociado
+		Thisform.idNroAsoc = CtaCte.IdNro
+	Else
+		Thisform.cntNdNc.txtNroCompAsoc.Value = ""
+		Return .F.
+	Endif
+Endif
+
+*-------------------------------------------------------------------
+* Pablo / 30-07-2002
+* Llamar al servicio desde aca para habilitar o deshabilitar el boton
+* de Docs. Asociados.
+*-------------------------------------------------------------------
+*!*	Invocar el servicio que trae los documentos pendientes en la CtaCte.
+*!*	*!*	If TipocompDetAsoc.IdTipoComp = TIPOCOMPNOTAS_PF
+*!*	*!*		llOk = Thisform.InvocarProxyDocPendientes(			;
+*!*	*!*			TipoCompDetAsoc.IdTipoComp						,;
+*!*	*!*			CC.IdB											,;
+*!*	*!*			Thisform.cntNdNc.ccboEmpresaRegion1.idEmpresa	,;
+*!*	*!*			Thisform.cntNdNc.ccboEmpresaRegion1.idRegion	,;
+*!*	*!*			Thisform.cntNdNc.cntproveedor1.IdProveedor		,;
+*!*	*!*			Thisform.cntNdNc.cntproveedor1.IdDivision )
+*!*	*!*	Else
+*!*	*!*		llOk = Thisform.InvocarProxyDocPendientes( TIPOCOMPNOTAS_PF )
+*!*	*!*	Endif
+
+* If Thisform.cntNdNc.cmdDocAsociados.Visible
+*!*	Habilitar el boton de Docs. asociados si todo esta OK y tiene proformas asociadas
+* 	Thisform.cntNdNc.cmdDocAsociados.Enabled = Not Empty( lcNroCompExt ) And llOk And Reccount( "DocPendientesCtaCte" ) > 0
+* EndIf
+
+*!*	Cambiar el flag que determina si se buscan las PF Pendientes
+*!*	*!*	Thisform.idTipoCompAsoc = -1
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE calculariva
+*-------------------------------------------------------------------
+* Calcular el I.V.A. sobre el "Costo de Fact. sin impuestos" con
+* el valor default establecido en la tabla ...
+*-------------------------------------------------------------------
+
+Local lcAlias, lnRecno, lnIVA, lnCosto
+lcAlias = Alias()
+lnRecno = Recno( lcAlias )
+lnIVA	= 0
+
+*!*	If TotalConcepto.Importe = Thisform.UltimoImporte
+*!*		Return .T.
+*!*	Else
+	Thisform.UltimoImporte = TotalConcepto.Importe
+*!*	Endif
+
+*-------------------------------------------------------------------
+*!*	Busca el valor iva por default
+*-------------------------------------------------------------------
+If Empty( thisform.IVA )
+	With thisform
+		.IVA = .pxyObtenerIVA.invocar( , "ObtenerIVA")
+		If Not Empty( .pxyObtenerIVA.Err.Value )
+			.Err.SetFrom( .pxyObtenerIVA.err )
+			.ErrWarning()
+			Return .F.
+		Endif
+	EndWith
+EndIf
+
+lnIVA = Val(Thisform.IVA)
+
+*!*	Para facilitar la cuenta del I.V.A.
+*lnIVA = 1 + Thisform.IVA
+
+* Modificado 6/6/2003
+If Used('tmp_sector_seccion')
+	Select "tmp_sector_seccion"
+	Calculate sum(tmp_sector_seccion.importe) for not Deleted() to lnCosto
+	Select "TotalConcepto"
+Else
+	Select "TotalConcepto"
+	lnCosto = TotalConcepto.Importe
+EndIf
+
+Locate For Upper( TotalConcepto.NomCampo ) = Upper( "IvaImp" )
+If Found()
+	Replace TotalConcepto.Importe With Round( lnCosto * lnIVA / 100, REDONDEO_TOTAL )
+Endif
+
+If Not Empty( lcAlias )
+	Select ( lcAlias )
+	If Not Empty( lnRecno ) And lnRecno < Reccount( lcAlias )
+		Goto lnRecno
+	Endif
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE cargarcombocompasoc
+*!*	Desrealcionar el Combo del cursor
+Thisform.cntNdNc.cboTipoCompAsoc.RowSource = ""
+
+lcWhere = "inlist( idTipoComp, 0, "					;
+	+ Alltrim(Str(TIPOCOMP_BOLETOPAGO))		+ ", "	;
+	+ Alltrim(Str(TIPOCOMPNOTAS_CREMP))		+ ", "	;
+	+ Alltrim(Str(TIPOCOMPNOTAS_CRPROV))	+ ", "	;
+	+ Alltrim(Str(TIPOCOMPNOTAS_DBPROV))	+ ", "	;
+	+ Alltrim(Str(TIPOCOMPNOTAS_DBEMP))		+ ""
+
+*!*	Agregar el Tipo de comprobante DEVOLUCION/DECOMISO solo para consulta
+lcWhere = lcWhere + Iif( Thisform.CodAcc == "C", ", " + Alltrim(Str(TIPOCOMP_DEVDECOM)), "" )
+*!*	Cerrar la instruccion INLIST()
+lcWhere = lcWhere + " )"
+
+*!*	Crear el cursor con el resultado
+Select * From TipoCompDet	;
+	Where &lcWhere			;
+	Into Cursor TipoCompDetAsoc Readwrite
+
+*!*	Agregar el primer registro "NINGUNO"
+Insert Into TipoCompDetAsoc (Descrip) Values ('Ninguno')
+
+Select TipoCompDetAsoc
+Index On categoria+Descrip Tag catdes
+
+*!*	Reemplaza el campo descrip según el caso
+Replace Descrip With Alltrim(Descrip) + ' - Empresa' For idTipoComp = TIPOCOMPNOTAS_CREMP Or idTipoComp = TIPOCOMPNOTAS_DBEMP All
+Replace Descrip With Alltrim(Descrip) + ' - Proveedor' For idTipoComp = TIPOCOMPNOTAS_CRPROV Or idTipoComp = TIPOCOMPNOTAS_DBPROV All
+
+Go Top
+*!*	Combo tipo de comprobante asociado
+With Thisform.cntNdNc.cboTipoCompAsoc
+	.BoundColumn	= 2
+	.RowSource		= "TipoCompDetAsoc.Descrip,IdTipoCompDet"
+	.ControlSource	= "TipoCompDetAsoc.IdTipoCompDet"
+	.RowSourceType	= 2 && Alias
+	.ListIndex		= 1
+	.ColumnWidths	= "50,0"
+Endwith
+
+ENDPROC
+PROCEDURE cargarcombomotivo
+Lparameters tlRestaurarMotivos
+Local lnTipoCompDet, lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa = Thisform.cntNdNc.ccboEmpresaRegion1.idEmpresa
+lnIdRegion  = Thisform.cntNdNc.ccboEmpresaRegion1.idRegion
+
+If Isnull(lnIdRegion) Or lnIdRegion = 0 Or Isnull(lnIdEmpresa)
+	Return .T.
+Endif
+
+lnTipoCompDet = Thisform.cntNdNc.cbotipocomp.Value
+
+If Not Empty(lnTipoCompDet)
+	Thisform.cntNdNc.cbomotivo.RowSource = ""
+
+*!*	*!*	Guardar los motivos de la Empresa/Region actual
+*!*		If Used( "Motivos" ) And tlRestaurarMotivos
+*!*			Select * From Motivos Into Cursor "tmp_motivos_bkp" Readwrite
+*!*		Endif
+	Thisform.invocarproxymotivo(lnIdEmpresa, lnIdRegion, lnTipoCompDet)
+
+	If Reccount("Motivos") = 0 And Not Isnull(Thisform.cntNdNc.cbotipocomp.Value)
+*!*		Si la Empresa/Region anteriormente seleccionada tenia motivos, restaurarlos
+*!*			If Used( "tmp_motivos_bkp" ) And tlRestaurarMotivos
+*!*				Select * From tmp_motivos_bkp Into Cursor Motivos Readwrite
+*!*				With Thisform.cntNdNc.cbomotivo
+*!*					.RowSource	= "Motivos.Motivo, IdMotivo"
+*!*					.ListIndex	= Iif( Reccount( "Motivos" ) = 1, 1, 0 )
+*!*				Endwith
+*!*			Endif
+
+		If Not Isnull(Thisform.cntNdNc.ccboEmpresaRegion1.cboempresa.Value)
+			If Thisform.CodAcc = "A"
+				gopresentador.mensaje("No se encuentran Motivos para la Empresa, Región y Tipo de Comprobante elegido",Mb_IconExclamation,Informa)
+				Return .F.
+			Endif
+		Endif
+	Endif
+
+	If Used("Motivos")
+		
+		*!* 	
+		*!*	Agregar el primer registro "NINGUNO"
+		Insert Into Motivos (Motivo) Values ('Ninguno')
+		*!* 	
+		
+		Thisform.Filtrarmotivos()
+		
+		Select Motivos
+		Index On IdMotivo Tag Ppal
+	
+		Goto Top
+		With Thisform.cntNdNc.cbomotivo
+			.RowSourceType	= 2 && Alias
+			.BoundColumn	= 2
+			.RowSource		= "Motivos.Motivo, IdMotivo"
+*			.ControlSource	= "Motivos.IdMotivo"
+			.ListIndex		= 1
+*			.ListIndex		= Iif( Reccount( "Motivos" )=1, 1, 0 )
+*			.Value			= ""
+		EndWith
+
+		*!*
+		ThisForm.cntNdNc.lblCtaCble.Caption = ''
+		ThisForm.cntNdNc.lblDescripCtaCble.Caption = ''
+		ThisForm.cntNdNc.cboMotivo.esobligatorio = .F.
+*!*			If Used('TotalConcepto') 				
+*!*				Update TotalConcepto set SoloLectura = .T. where IdConcepto = 10
+*!*				Update TotalConcepto set Importe = 0 where IdConcepto = 10
+*!*				Update TotalConcepto set SoloLectura = .T. where IdConcepto = 30
+*!*				Update TotalConcepto set Importe = 0 where IdConcepto = 30
+*!*			EndIf
+		*!*
+
+ 		If Used('Motivos')
+			Thisform.cmdSectorSeccion.Enabled = !Empty( Motivos.IdMotivo )
+			*this.habilitasectorseccion = !Empty( Motivos.IdMotivo )
+	
+		Else
+			Thisform.cmdSectorSeccion.Enabled = .F.
+		EndIf
+ 		
+	Endif
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE cargarcombotipocomp
+*!*	Combo Tipo Comprobante
+
+Thisform.pxyTipoCompDetForm.Invocar(Thisform.resTipoCompDetForm, 'ListarDocCtaCte')
+If Not Empty( Thisform.pxyTipoCompDetForm.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyTipoCompDetForm.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Reccount('TipoCompDet') = 0
+	goPresentador.Mensaje( SINDATOS, MB_Ok + MB_IconExclamation, Informa )
+	Return .F.
+Endif
+
+Thisform.mostrartipocomp()
+
+Thisform.CargarComboCompAsoc()
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+
+
+If Thisform.EsAlta
+	If Not Thisform.CompletoObligatorios()
+		Return .F.
+	ENDIF
+
+	If NOT Inlist(TipoCompDetCbo.IdTipoCompDet, TIPOCOMPDETNOTACR_C_PROV, TIPOCOMPDETNOTADB_C_PROV) Then
+		If EMPTY(thisform.cntNdNc.cntFecVtoCAI.txtDate.Value) AND Thisform.Tipodoc = "P"
+				goPresentador.Mensaje( "Debe completar la fecha del Cai", Mb_IconExclamation, Informa )
+				Return .F.
+		ENDIf
+	EndIF
+	If EMPTY(thisform.cntNdNc.cntFecComp.txtDate.Value) AND Thisform.Tipodoc = "P"
+			goPresentador.Mensaje( "Debe completar la fecha del Comprobante", Mb_IconExclamation, Informa )
+			Return .F.
+	ENDIf
+
+*-- Valido CAI
+	If !Thisform.validar_cai_fhcomp()
+		Return .F.
+	Endif
+
+*!*	Asegurarse de vaciar los cursores para que no de Duplicate Key
+	Thisform.VaciarCursores()
+
+*!*	Si no coinciden los totales, la clase muestra un mensaje de error.
+	If Not Thisform.pgfSolapa.page1.ctnTotalConcepto.ValidarTotal()
+		Return .F.
+	Endif
+	If Not Thisform.pgfSolapa.page1.ctnTotalConcepto.ValidarTotalInformado()
+		Return .F.
+	Endif
+	Thisform.pgfSolapa.page1.ctnTotalConcepto.CompletarCursores()
+Endif
+
+If Thisform.CodAcc = "A" Or Thisform.CodAcc = "M"
+*!*	Validar que se haya seleccionado algun motivo
+	If Not Thisform.ControlarMotivos()
+		Return .F.
+	Endif
+
+*-- Valido que si marco el chk de imputa ss, haya seleccionado ss
+	If Thisform.cntNdNc.chkImpCC.Value=1
+		If !Used("TMP_Sector_Seccion")
+			goPresentador.Mensaje( "Debe seleccionar Sector / Sección", Mb_IconExclamation, Informa )
+			Return .F.
+		Else
+			If Reccount("TMP_Sector_Seccion" ) < 1
+				goPresentador.Mensaje( "Debe seleccionar Sector / Sección", Mb_IconExclamation, Informa )
+				Return .F.
+			Endif
+		Endif
+	Endif
+
+*!*
+	If !Empty(Thisform.cntNdNc.cboMotivo.Value) Then
+*!*	Validar si los totales coinciden.
+		If Not Thisform.ValidarTotales()
+			Return .F.
+		Endif
+	Endif
+*!*
+
+	If Not Thisform.validarmotivocfact()
+		Return .F.
+	Endif
+
+*!* Validar carga de datos de Rentabilidad
+	If Thisform.cntNdNc.cmdrentabilidad.Enabled
+		If Not Used('Rentabilidad')
+			goPresentador.Mensaje( "Debe ingresar datos de Rentabilidad", Mb_IconExclamation, Informa )
+			Thisform.cntNdNc.cmdrentabilidad.SetFocus()
+			Return .F.
+		Endif
+	Endif
+
+*!*	Grabar los importes ingresados en la ventana de Sector/Seccion al cursor "NotaTotalSS"
+	If Not Thisform.GrabarTotalSS()
+		Return .F.
+	Endif
+
+*!*	Cargar los datos en los cursores
+	If Not Thisform.LlenarCursores()
+		Return .F.
+	Endif
+Endif
+
+With Thisform
+	If .Aceptar()
+		.cntNdNc.chkImpCC.Value = 0
+		.LimpiarDatos(.T.)
+		.InvocarNuevo()
+		.SetearGrillas()
+		.cmdCancelar.Enabled = .F.
+		.Habilitarcampos ("Init")
+*		If 	.TipoDoc == "P"
+*			.cntNdNc.ccboEmpresaRegion1.cboEmpresa.Enabled = .F.
+*  ERB  Prueba 03-02-04
+*			.cntNdNc.cboTipoComp.Enabled = .T.
+*		Endif
+
+
+		If !Isnull(.cntNdNc.ccboEmpresaRegion1.idempresa);
+				and  !Isnull(.cntNdNc.ccboEmpresaRegion1.idRegion)
+
+			.cntNdNc.cntProveedor1.txtprov.Enabled	= .T.
+			.cntNdNc.cntProveedor1.cmdbuscarprov.Enabled	= .T.
+		Endif
+
+
+		Return .T.
+	Else
+		Return .F.
+	Endif
+Endwith
+
+
+ENDPROC
+PROCEDURE cmdAceptar.enabled_assign
+LPARAMETERS vNewVal
+
+If vNewVal
+* Si quieren habilitar el boton, verificar que tenga permisos para eso
+	This.Enabled = thisform.PermiteGrabar
+Else
+	This.Enabled = vNewVal
+EndIf
+
+
+ENDPROC
+PROCEDURE cmdCancelar.Click
+With Thisform
+	If .Cancelar()
+		.cntNdNc.chkImpCC.Value = 0
+		.HabilitarCampos ("Init")
+		.LimpiarDatos( .T., .T. )
+*		If 	.TipoDoc == "P"
+*			.cntNdNc.ccboEmpresaRegion1.cboEmpresa.Enabled = .F.
+*			.cntNdNc.cbotipocomp.Enabled = .T.
+*		Endif
+		.InvocarNuevo()
+		.SetearGrillas()
+		.cmdCancelar.Enabled = .F.
+		
+		*--Ver
+		.cmdAnular.Enabled = .F.
+		*--Ver
+		Return .T.
+	
+	Else
+	
+		Return .F.
+	
+	Endif
+Endwith
+
+
+ENDPROC
+PROCEDURE controlarmotivos
+Local llContinua
+
+llContinua = .F.
+
+Select MotivoCom
+Scan
+	If Sel = 1
+		llContinua = .T.
+	Endif
+Endscan
+
+If Not llContinua
+	goPresentador.Mensaje("Debe seleccionar al menos un motivo comercial", MB_OK + Mb_IconExclamation, Informa )
+	llContinua = .F.
+Endif
+
+Return llContinua
+
+ENDPROC
+PROCEDURE crearcursordocpendientes
+*-------------------------------------------------------------------
+* Crear el cursor DocPendientesCtaCte utilizado en el formulario
+* de seleccion llamado NdPF.
+*-------------------------------------------------------------------
+Lparameters tcAlias
+If Used( "DocPendientesCtaCte" )
+	Use In "DocPendientesCtaCte"
+Endif
+Select * From (tcAlias) Into Cursor DocPendientesCtaCte Readwrite
+=CursorSetProp( "Buffering", 5, "DocPendientesCtaCte" )
+Select "DocPendientesCtaCte"
+Goto Top
+
+ENDPROC
+PROCEDURE crearcursoressectorseccion
+*-------------------------------------------------------------------
+* Crear los cursores Sectores y Secciones utilizados en el formulario
+* de ingreso de Sectores/Secciones.
+*-------------------------------------------------------------------
+
+*-------------------------------------------------------------------
+* Crear los cursores a utilizar en el form ABMSectorSeccion
+*-------------------------------------------------------------------
+*!*	Cursor asociado a la grilla
+Create Cursor TMP_Sector_Seccion(	;
+	SS C(2)				,;
+	Sector C(1)			,;
+	Seccion C(1)		,;
+	Desc_Sector C(50)	,;
+	Desc_Seccion C(50)	,;
+	IdbCC I				,;
+	DescripCC C(50)		,;
+	Importe Y 			,;
+	ImpInt Y 			,;
+	IVAExento Y)
+=CursorSetProp( "Buffering", 5, "TMP_Sector_Seccion" )
+
+If Not Thisform.InvocarProxySectorSeccion(1)
+	Return .F.
+Endif
+*!*	Cursor asociado al combo de sectores
+Select Sector			,;
+	Descrip				;
+	from EstructuraSS	;
+	order by  Sector ;
+	into Cursor "Sectores"
+	
+
+If Not Thisform.InvocarProxySectorSeccion(2)
+	Return .F.
+Endif
+*!*	Cursor asociado al combo de secciones
+Select Sector				,;
+	Seccion					,;
+	Sector + Seccion As SS	,;
+	Descrip					;
+	from EstructuraSS		;
+	order by sector, seccion ;
+	into Cursor "Secciones"
+
+If Thisform.CodAcc = "C"
+	Select NotATotalSS
+	Scan
+		Scatter Memo Memvar
+		lcSS = Alltrim( Str( SS ) )
+
+		Select ST.Descrip As Desc_Sector	,;
+			SC.Descrip As Desc_Seccion		,;
+			SC.Sector, SC.Seccion, SC.SS	;
+		From Secciones SC					;
+		inner Join Sectores ST				;
+			on ST.Sector = SC.Sector		;
+		Where SC.SS = lcSS					;
+			into Cursor Aux_Secciones
+
+		If Used( "Aux_Secciones" ) And Reccount( "Aux_Secciones" ) > 0
+			m.Sector 		= Aux_Secciones.Sector
+			m.Seccion		= Aux_Secciones.Seccion
+			m.Desc_Sector	= Aux_Secciones.Desc_Sector
+			m.Desc_Seccion	= Aux_Secciones.Desc_Seccion
+			m.SS			= lcSS
+			Use In "Aux_Secciones"
+		Endif
+		m.IdbCC	= NotATotalSS.IdbImpContable
+		Insert Into TMP_Sector_Seccion From Memvar
+	Endscan
+Endif
+ENDPROC
+PROCEDURE estadogrillas
+*-------------------------------------------------------------------
+* En el caso que sea una consulta, habilitar las grillas para que
+* se pueda desplazar por las mismas, pero ponerlas en ReadOnly
+*-------------------------------------------------------------------
+With Thisform.pgfSolapa
+	.SetAll( "Enabled", .F. )
+	.Enabled = .T.
+	With .page1
+		.Enabled = .T.
+
+		.ctnMotComerciales.Enabled = .T.
+		With .ctnMotComerciales.grdMotComerciales
+			.Enabled	= .T.
+			.ReadOnly	= .T.
+		Endwith
+
+		.ctnTotalConcepto.Enabled = .T.
+		With .ctnTotalConcepto.cGrid1
+			.Enabled	= .T.
+			.ReadOnly	= .T.
+			.Column2.Text1.Style = 1
+		Endwith
+	Endwith
+Endwith
+
+ENDPROC
+PROCEDURE existecaicc
+Parameters lnIdb, lnIdTipoCompDet
+
+Note: pendiente servicio
+*!*	Thisform.pxycc.Invocar( thisform.REScc, "ExisteCai", lnIdb, lnIdTipoCompDet)
+*!*	If !Empty(Thisform.pxycc.Err.Value)
+*!*		Thisform.Err.SetFrom( Thisform.pxycc.Err)
+*!*		Thisform.ErrWarning("Fallo de invocación", Thisform.pxycc.Err)
+*!*		Return .F.
+*!*	EndIf
+
+*!*	If Reccount("CC") = 0
+*!*		goPresentador.Mensaje(CCNOPER,Mb_IconExclamation,INFORMA)
+*!*		Return .F.
+*!*	EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE filtrarmotivos
+*!*	Si marcó "Imputa a varios CC/Sector/Sección" muestra los motivos que no tienen CC asociado
+Local lnIdMotivo
+lnIdMotivo = 0
+
+If Used("Motivos")
+	Select Motivos
+	Thisform.cntndNc.cbomotivo.RowSource = ""
+	If Motivos.Idb = 0
+		lnIdMotivo = Motivos.IdMotivo		&& Guarda el registro actual
+	Else
+*		Thisform.cntndNc.cbomotivo.ListIndex = 1
+	EndIf
+	
+	
+	*-- Si el chk de imputa cc esta marcado, muestro solo los motivos sin subcuentas
+	If Thisform.cntNdNc.chkImpCC.Value = 1
+		Set Filter To Empty(Idb) And Alltrim(Motivo) <> 'Ninguno' and IdSubCuenta=0
+	Else
+		Set Filter To
+	EndIf
+
+	Thisform.cntndNc.cbomotivo.RowSource = "Motivos.Motivo, IdMotivo"
+	Thisform.cntndNc.cbomotivo.Value = lnIdMotivo
+	If lnIdMotivo = 0
+		Thisform.cntNdNc.cbomotivo.InteractiveChange()
+	EndIf
+	Thisform.cntndNc.cbomotivo.Refresh
+	Thisform.SeteaMotivoOblig()
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE grabartotalss
+*-------------------------------------------------------------------
+* Grabar los Sectores/Secciones seleccionadas en la ventana
+* de ingreso de Sector/Seccion llamada "ABMSectorSeccion"
+*-------------------------------------------------------------------
+Local lnSS, lnIdTipoComp, lnIdB, lnIdbImpContable
+Local lnImpInt, lnIVAExento, lnTotalSS, lnSubTotal, lnTotal
+
+lnIdbImpContable = 0
+If Used( "TMP_Sector_Seccion" ) And Reccount( "TMP_Sector_Seccion" ) > 0
+	lnIdTipoComp= Evaluate( Thisform.Alias + ".IdTipoCompDet" )
+	lnIdB		= CC.IdB
+*!*		Select "NotATotalSS"
+*!*		Delete All
+*!*		=Tableupdate( .T. )
+
+
+*!* 08/09/2008 Modificado por Leo. Se agrega campo Total a la tabla de SS.
+	IF USED("TotalConcepto")
+	
+		lnSubTotal = 0
+		lnTotal = 0
+		SELECT Importe FROM TotalConcepto WHERE FijoVar = "F" AND IdConcepto = 50 AND Tipo = "T" INTO CURSOR AuxTotalSS
+		SELECT Importe FROM TotalConcepto WHERE FijoVar = "F" AND IdConcepto = 10 AND Tipo = "C" INTO CURSOR AuxCFactSImpTotalSS
+		SELECT Importe FROM TotalConcepto WHERE FijoVar = "F" AND IdConcepto = 30 AND Tipo = "I" INTO CURSOR AuxImpIntTotalSS
+
+		lnSubTotal = AuxCFactSImpTotalSS.Importe + AuxImpIntTotalSS.Importe
+		lnTotal = AuxTotalSS.Importe
+	ENDIF
+
+	Select "TMP_Sector_Seccion"
+	Scan For Not Deleted()
+*!*		El campo SS representa la union de Sector / Seccion
+		lnSS = Int( Val( SS ) )
+		lnImporte = Importe
+		
+		IF lnSubTotal > 0 AND NOT ISNULL(lnSubTotal)
+			lnTotalSS = ROUND(((Importe + ImpInt) * IIF(ISNULL(lnTotal),0,lnTotal)) / lnSubTotal,2)
+		ELSE
+			lnTotalSS = 0
+		ENDIF
+		
+
+*!*			Insert Into NotATotalSS(	;
+*!*				IdTipoComp				,;
+*!*				IdB						,;
+*!*				Importe					,;
+*!*				SS	)					;
+*!*				values(					;
+*!*				lnIdTipoComp			,;
+*!*				lnIdB					,;
+*!*				lnImporte				,;
+*!*				lnSS	)
+
+		lnIdbImpContable = IdbCC
+		
+		lnImpInt 		= ImpInt
+		lnIVAExento  	= IVAExento
+		
+		Insert Into NotATotalSS(	;
+			IdTipoComp				,;
+			IdB						,;
+			IdbImpContable			,;
+			Importe					,;
+			SS						,;
+			ImpInt 					,;
+			IVAExento 				,;
+			Total	)				;
+			values(					;
+			lnIdTipoComp			,;
+			lnIdB					,;
+			lnIdbImpContable		,;
+			lnImporte				,;
+			lnSS					,;
+			lnImpInt 				,;
+			lnIVAExento 			,;
+			lnTotalSS	)			
+	Endscan
+Endif
+
+*!* 08/09/2008 Modificado por Leo. Se agrega campo Total a la tabla de SS.
+IF USED("AuxTotalSS")
+	USE IN AuxTotalSS
+ENDIF
+IF USED("AuxCFactSImpTotalSS")
+	USE IN AuxCFactSImpTotalSS
+EndIf
+IF USED("AuxImpIntTotalSS")
+	USE IN AuxImpIntTotalSS
+EndIf
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE habilitarcampos
+*-------------------------------------------------------------------
+* Habilita o Deshabilita los campos de acuerdo al primer parametro.
+* En el caso que se acabe de grabar una ND/NC se re-inicializa el
+* formulario con el segundo parametro en TRUE, para que ponga Foco
+*-------------------------------------------------------------------
+Parameters tcCampo
+
+With Thisform.cntNdNc
+	Do Case
+
+	Case tcCampo = "Empresa"
+		.cntProveedor1.txtProv.Enabled 				= .T.
+		.cntProveedor1.cmdBuscarProv.Enabled		= .T.
+
+	Case tcCampo = "Division"
+		Thisform.mostrartipocomp()
+		If Thisform.codacc = 'A'
+			If Thisform.Tipodoc = "P"
+				.cboTipoComp.Enabled				= .T.
+			Else
+				If Thisform.idtipocomp <> 0
+					.cboTipoComp.Enabled			= .F.
+					.cntFecVig.txtDate.Enabled		= .T.
+					.cntFecVig.cmdPickdate.Enabled	= .T.
+				Else
+					.cboTipoComp.Enabled			= .T.
+				Endif
+			Endif
+		Endif
+
+	Case tcCampo = "TipoComp"
+		If Thisform.Tipodoc = "P"
+			.txtNroComp.Value = ""
+			.txtNroCom2.Value = ""
+			.txtNroComp.Enabled						= .T.
+			.txtNroCom2.Enabled						= .T.
+			.txtNroComp.EsObligatorio 				= .T.
+			.cntFecVig.txtDate.Enabled				= .T.
+			.cntFecVig.cmdPickdate.Enabled			= .T.						
+			.cntFecComp.txtDate.Enabled				= .T.
+			.cntFecComp.cmdPickdate.Enabled			= .T.
+			.cboMoneda.Enabled						= .T.
+			.cboMoneda.ListIndex					= 1
+			Thisform.Obtener_Cotizacion( .cboMoneda.Value )
+			.txtObs.Enabled								= .T.
+			.cboTipoCompAsoc.Enabled					= .T.
+			.chkImpCC.Value 							= 0
+			.chkImpCC.Enabled							= .T.
+			.cntFecComp.txtDate.Enabled				= .T.
+			.cntFecComp.cmdPickdate.Enabled			= .T.
+			.txtcc.Enabled 							= .T.
+			.cmdBuscaCC.Enabled 					= .T.
+			**.cboEmision.Enabled					= ( .cboEmision.ListCount > 1 )
+			**	.cntFecVtoCAI.txtDate.Enabled			= .T.
+			**	.cntFecVtoCAI.cmdPickdate.Enabled	= .T.
+			If Inlist(TipoCompDetCbo.IdTipoCompDet, TIPOCOMPDETNOTACR_C_PROV, TIPOCOMPDETNOTADB_C_PROV) Then
+				.cboEmision.Enabled					= .F.
+				.cntFecVtoCAI.txtDate.Enabled		= .F.
+				.cntFecVtoCAI.cmdPickdate.Enabled	= .F.
+				.cntFecVtoCAI.lbloblig1.Visible 	= .F.
+			Else
+				.cboEmision.Enabled					= ( .cboEmision.ListCount > 1 )
+				.cntFecVtoCAI.txtDate.Enabled		= .T.
+				.cntFecVtoCAI.cmdPickdate.Enabled	= .T.
+				.cntFecVtoCAI.lbloblig1.Visible 		= .T.
+			Endif
+		Else
+			.cntFecVig.txtDate.Enabled				= .T.
+			.cntFecVig.cmdPickdate.Enabled			= .T.
+		Endif
+
+*!*		Case tcCampo = "NroComp"
+*!*			If  Not Empty( .txtNroCom2.Value AND .txtNroComp.Value)
+*!*				.cntFecVig.txtDate.Enabled				= .T.
+*!*				.cntFecVig.cmdPickdate.Enabled			= .T.
+*!*			Endif
+
+*!*		Case tcCampo = "FecVig"
+*!*			If Thisform.Tipodoc = "P"
+*!*				.cntFecComp.txtDate.Enabled				= .T.
+*!*				.cntFecComp.cmdPickdate.Enabled			= .T.
+*!*				If Inlist(TipoCompDetCbo.IdTipoCompDet, TIPOCOMPDETNOTACR_C_PROV, TIPOCOMPDETNOTADB_C_PROV) Then
+*!*					.cboEmision.Enabled					= .F.
+*!*					.cntFecVtoCAI.txtDate.Enabled		= .F.
+*!*					.cntFecVtoCAI.cmdPickdate.Enabled	= .F.
+*!*				Else
+*!*					.cboEmision.Enabled					= ( .cboEmision.ListCount > 1 )
+*!*					.cntFecVtoCAI.txtDate.Enabled		= .T.
+*!*					.cntFecVtoCAI.cmdPickdate.Enabled	= .T.
+*!*				Endif
+*!*			Else
+*!*				.txtcc.Enabled 							= .T.
+*!*				.cmdBuscaCC.Enabled 					= .T.
+*!*			Endif
+
+*!*		Case tcCampo = "FecComp"
+*!*			If	(Not .cntFecVtoCAI.txtDate.Enabled Or Not Empty( .cntFecVtoCAI.txtDate.Value )) And ;
+*!*					Not Empty( .cntFecComp.txtDate.Value )
+*!*				.txtcc.Enabled 							= .T.
+*!*				.cmdBuscaCC.Enabled						= .T.
+*!*			Endif
+
+	Case tcCampo = "CC"
+*		Habilitar moneda y setear por default en Pesos
+		.cboMoneda.Enabled							= .T.
+		.cboMoneda.ListIndex						= 1
+		Thisform.Obtener_Cotizacion( .cboMoneda.Value )
+
+		.txtObs.Enabled								= .T.
+		.cboTipoCompAsoc.Enabled					= .T.
+		.cboMotivo.Enabled							= Used("Motivos")
+		.chkImpCC.Value 							= 0
+		.chkImpCC.Enabled							= .T.
+		With Thisform
+			With .pgfSolapa.page1
+				With .ctnTotalConcepto
+					.cGrid1.Enabled					= .T.
+					.cmdAgregar1.Enabled			= .T.
+				Endwith
+				With .ctnMotComerciales
+					.grdmotcomerciales.Enabled		= .T.
+					.chkMarcar.Enabled				= .T.
+				Endwith
+			Endwith
+			.cmdAceptar.Enabled						= .T.
+			.cmdCancelar.Enabled					= .T.
+
+			.cmdSectorSeccion.Enabled				= Used( "Motivos" ) And Empty( Motivos.idSubCuenta ) And Not Empty( Thisform.cntNdNc.cboMotivo.Value )
+*			this.habilitasectorseccion				= Used( "Motivos" ) And Empty( Motivos.idSubCuenta ) And Not Empty( Thisform.cntNdNc.cboMotivo.Value )
+			
+			.cmdAnular.Enabled						= .T.
+
+			.cntNdNc.cboAutoriza.Enabled	= .T.
+		Endwith
+
+	Case tcCampo = "DocAsociados"
+		.LblNroCompAsoc.Visible 					= .T.
+		.txtNroCompAsoc.Visible 					= .T.
+		.txtNroCompAsoc.EsObligatorio 				= .T.
+		.txtNroCompAsoc.Enabled 					= .T.
+		.cmdReferencia.Visible 						= .F.
+		.lblAutoriza.Visible 						= .F.
+		.cboAutoriza.Visible						= .F.
+
+	Case tcCampo = "Referencia"
+		.LblNroCompAsoc.Visible 					= .F.
+		.txtNroCompAsoc.Visible 					= .F.
+		.txtNroCompAsoc.EsObligatorio 				= .F.
+		If Thisform.Tipodoc == "E"
+			Thisform.SetearComboAutoriza()
+			.lblAutoriza.Visible 					= .T.
+			.cboAutoriza.Visible					= .T.
+			If TipoCompDetCbo.idtipocomp = TIPOCOMPNOTAS_DBEMP
+				.cmdReferencia.Visible 				= .T.
+				.cmdReferencia.Enabled 				= .T.
+			Endif
+		Endif
+
+	Case tcCampo = "Bind"
+		Thisform.cmdAnular.Visible 					= .F.
+
+	Case tcCampo = "Init"
+
+		.cmdReferencia.Visible						= .F.
+
+		If Thisform.Tipodoc == "E"
+			.lblFecComp.Visible						= .F.
+			.cntFecComp.Visible						= .F.
+			.chkImpCC.Visible						= .T.
+			.LblNroCompAsoc.Visible 				= .F.
+			.txtNroCompAsoc.Visible					= .F.
+
+			If Thisform.codacc == "A"
+				.cboAutoriza.Visible  					= .T.
+				.lblAutoriza.Visible 					= .T.
+				.cboAutoriza.Enabled  					= .F.
+			Else
+				.lblAutoriza.Visible 					= .F.
+				.cboAutoriza.Visible  					= .F.
+			Endif
+		Endif
+
+		If Thisform.Tipodoc == "P"
+			.lblFecComp.Visible						= .T.
+			.cntFecComp.Visible						= .T.
+			.chkImpCC.Visible						= .F.
+			.LblNroCompAsoc.Visible 				= .T.
+			.txtNroCompAsoc.Visible					= .T.
+			.lblAutoriza.Visible 					= .F.
+			.cboAutoriza.Visible					= .F.
+		Endif
+
+		If Thisform.codacc == "A"
+			.lblcomp.Visible						= .F.
+			.lblnumero.Visible						= .F.
+		Else
+			.lblcomp.Visible						= .T.
+			.lblnumero.Visible						= .T.
+		Endif
+
+		.cboTipoComp.Enabled						= .F.
+		.cntProveedor1.txtProv.Enabled				= .F.
+		.cntProveedor1.cmdBuscarProv.Enabled		= .F.
+		.cntProveedor1.cboDivision.Enabled          = .F.
+		.cntFecComp.txtDate.Enabled					= .F.
+		.cntFecComp.cmdPickdate.Enabled				= .F.
+		.cntFecVig.txtDate.Enabled					= .F.
+		.cntFecVig.cmdPickdate.Enabled				= .F.
+		.cntFecVtoCAI.txtDate.Enabled				= .F.
+		.cntFecVtoCAI.cmdPickdate.Enabled			= .F.
+		.cboTipoCompAsoc.Enabled					= .F.
+		.cboMotivo.Enabled							= .F.
+		.cboEmision.Enabled							= .F.
+		.cboMoneda.Enabled							= .F.
+		.txtcc.Enabled								= .F.
+		.txtNroComp.Enabled							= .F.
+		.txtNroCom2.Enabled							= .F.
+		.txtObs.Enabled								= .F.
+		.chkImpCC.Enabled							= .F.
+		.cmdBuscaCC.Enabled							= .F.
+
+*--Seteo el color orginal Seba 20/08/2004
+		.cntFecImpCon.txtDate.DisabledForeColor = Rgb(0,0,0)
+		.lblFechaImputacion.Caption = ""
+
+		With Thisform
+			With .pgfSolapa.page1
+				With .ctnTotalConcepto
+					.cGrid1.Enabled					= .F.
+					.cmdAgregar1.Enabled			= .F.
+				Endwith
+				With .ctnMotComerciales
+					.grdmotcomerciales.Enabled		= .F.
+					.chkMarcar.Enabled				= .F.
+				Endwith
+			Endwith
+			.cmdAceptar.Enabled						= .F.
+			.cmdCancelar.Enabled					= .F.
+			.cmdSectorSeccion.Enabled				= .F.
+
+
+
+			If .codacc = "C" And .Tipodoc = "E"
+				.cmdAnular.Visible 					= .T.
+			Else
+				.cmdAnular.Visible 					= .F.
+			Endif
+
+
+
+		Endwith
+	
+	CASE tcCampo = "Bloq" && se agrega para el caso que se ingrese un proveedor apocrifo.
+		.lblFecComp.Visible						= .T.
+		.cntFecComp.Visible						= .T.
+		.chkImpCC.Visible						= .F.
+		.LblNroCompAsoc.Visible 				= .T.
+		.txtNroCompAsoc.Visible					= .T.
+		.lblAutoriza.Visible 					= .F.
+		.cboAutoriza.Visible					= .F.
+		.lblcomp.Visible						= .F.
+		.lblnumero.Visible						= .F.
+		.cboTipoComp.Enabled					= .F.
+		.cntProveedor1.txtProv.Enabled			= .T.
+		.cntProveedor1.cmdBuscarProv.Enabled	= .F.
+		.cntProveedor1.cboDivision.Enabled      = .F.
+		.cntFecComp.txtDate.Enabled				= .F.
+		.cntFecComp.cmdPickdate.Enabled			= .F.
+		.cntFecVig.txtDate.Enabled				= .F.
+		.cntFecVig.cmdPickdate.Enabled			= .F.
+		.cntFecVtoCAI.txtDate.Enabled			= .F.
+		.cntFecVtoCAI.cmdPickdate.Enabled		= .F.
+		.cboTipoCompAsoc.Enabled				= .F.
+		.cboMotivo.Enabled						= .F.
+		.cboEmision.Enabled						= .F.
+		.cboMoneda.Enabled						= .F.
+		.txtcc.Enabled							= .F.
+		.txtNroComp.Enabled						= .F.
+		.txtNroCom2.Enabled						= .F.
+		.txtObs.Enabled							= .F.
+		.chkImpCC.Enabled						= .F.
+		.cmdBuscaCC.Enabled						= .F.
+
+		.cntFecImpCon.txtDate.DisabledForeColor = Rgb(0,0,0)
+		.lblFechaImputacion.Caption = ""
+
+		With Thisform
+			With .pgfSolapa.page1
+				With .ctnTotalConcepto
+					.cGrid1.Enabled				= .F.
+					.cmdAgregar1.Enabled		= .F.
+				Endwith
+				With .ctnMotComerciales
+					.grdmotcomerciales.Enabled	= .F.
+					.chkMarcar.Enabled			= .F.
+				Endwith
+			Endwith
+			.cmdAceptar.Enabled					= .F.
+			.cmdCancelar.Enabled				= .F.
+			.cmdSectorSeccion.Enabled			= .F.
+		Endwith
+	
+		With This.cntNdNc
+	
+		.cntProveedor1.BlanquearProveedor()
+	*!*	Blanquear los valores de los objetos.
+		.cboTipoComp.ListIndex					= 0
+		.txtNroComp.Value						= ""
+		.txtNroCom2.Value						= ""
+		.cntFecComp.txtdate.Value				= Ctod("")
+		.lblValFechaGen.Caption					= Dtoc( Thisform.FechaServer )
+		.cntFecVig.txtdate.Value				= Thisform.FechaServer
+		.cntFecVtoCAI.txtdate.Value				= Ctod("")
+		.cboNroCai.Value						= 0
+		.cboEmision.DisplayValue				= "Manual"
+		.cboTipoCompAsoc.DisplayValue			= "Ninguno"
+		.txtNroCompAsoc.Value					= ""
+		.cboMotivo.DisplayValue					= ""
+		.lblCtaCble.Caption						= ""
+		.lblDescripCtaCble.Caption				= ""
+		.txtObs.Value							= ""
+		.cboMoneda.ListIndex					= 0
+		.cmdRentabilidad.Visible				= .F.
+		.lblobligrenta.Visible 					= .F.
+		.txtcc.Value 							= 0
+		.cboautoriza.ListIndex 					= 0
+		.cboAutoriza.Enabled					= .F.
+		.txtNroCompAsoc.value 					= 0
+		.txtNroCompAsoc.Enabled 				= .f.
+	ENDWITH
+
+	Otherwise
+
+	Endcase
+Endwith
+
+
+
+ENDPROC
+PROCEDURE invocarleer
+* Realiza invocacion para reg. existente
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "LeerCompleto", ThisForm.idb, Thisform.idmov, ThisForm.idTipoComp)
+
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+Else
+	ThisForm.AliasDet = ThisForm.resEntidad.GetAlias(1)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+
+ENDPROC
+PROCEDURE invocarmotivoscomerciales
+Thisform.pgfSolapa.page1.ctnMotComerciales.GrdMotComerciales.RecordSourceType = 1
+Thisform.pgfSolapa.page1.ctnMotComerciales.GrdMotComerciales.RecordSource =""
+
+Thisform.pxyMotivosCom.Invocar( Thisform.resMotivosCom, 'Listar' )
+
+If !Empty(Thisform.pxyMotivosCom.Err.Value)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Thisform.SetearGrillaMotivos()
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycai
+Parameters lnIdp, lnIdTipoCompDetSGL
+
+Thisform.pxyCai.invocar(Thisform.rescai,"ListarImpCAIxIdbxTipoCompDet", lnidp, lnIDTipocompdetSGL)
+If Not Empty(Thisform.pxycai.err.Value)
+	Thisform.err.setfrom( Thisform.pxycai.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters lcMetodo, lnIdb
+Thisform.REScc.reset()
+
+Thisform.pxycc.Invocar( thisform.REScc, lcMetodo, lnIdb)
+If !Empty(Thisform.pxycc.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxycc.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If Reccount("CC") = 0
+	goPresentador.Mensaje(CCNOPER,Mb_IconExclamation,INFORMA)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyctacte
+Parameters tnIdB, tnIdMov
+
+Local lnIdProveedor, lnIdDivision
+
+With Thisform.cntNdNc.cntProveedor1
+	lnIdProveedor	= .idProveedor
+	lnIdDivision	= .idDivision
+Endwith
+
+Thisform.pxyCtaCte.invocar( Thisform.resCtaCte, "LeerXCompExt"	,;
+	lnIdProveedor, lnIdDivision, tnIdB, tnIdMov )
+If Not Empty( Thisform.pxyCtaCte.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyCtaCte.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Reccount( "CtaCte" ) = 0
+	goPresentador.Mensaje( COMPNOEXIST, MB_ok + MB_IconExclamation, Informa )
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyctactedocasoc
+*-------------------------------------------------------------------
+* Invocar al LEER de CtaCte para traer los datos del proveedor del
+* documento asociado.
+*-------------------------------------------------------------------
+Parameters tnIdTipoCompDoc, tnIdBDoc, tnIdMovDoc
+
+Thisform.pxyCtaCte.invocar( Thisform.resCtaCte, "LeerXComp", tnIdTipoCompDoc, tnIdBDoc, tnIdMovDoc )
+If Not Empty( Thisform.pxyCtaCte.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyCtaCte.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+*!*	If Reccount( "CtaCte" ) = 0
+*!*		goPresentador.Mensaje( "Error al obtener los datos de la Cta.Cte. del documento asociado.", MB_Ok + MB_IconExclamation, Informa )
+*!*		Return .F.
+*!*	Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxydocdescuento
+Parameters tcMetodo, tnDtoAsociado
+
+If Empty(tcMetodo)
+	tcMetodo = "Leer"
+EndIF
+
+Thisform.pxyDOCDescuento.invocar(Thisform.resDOCDescuento, tcMetodo, tnDtoAsociado)
+If Not Empty(Thisform.pxyDOCDescuento.Err.Value)
+	Thisform.Err.setfrom( Thisform.pxyDOCDescuento.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxydocmotivo
+Parameters tcMetodo, tnIdMotivo
+
+If Empty(tcMetodo)
+	tcMetodo = "Leer"
+EndIF
+
+Thisform.pxyDOCMotivo.invocar(Thisform.resDOCMotivo, tcMetodo, tnIdMotivo)
+If Not Empty(Thisform.pxyDOCMotivo.Err.Value)
+	Thisform.Err.setfrom( Thisform.pxyDOCMotivo.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxydocpendientes
+*-------------------------------------------------------------------
+* Invocar el servicio que trae los documentos pendientes en la CtaCte.
+*-------------------------------------------------------------------
+Parameters lnIdTipoComp, lnCC, lnEmpresa, lnRegion, lnIdP, lnDivision
+
+*!*	Llamar al servicio solamente si se ha cambiado el TipoCompDet del Documento asociado
+*If lnIdTipoComp <> Thisform.idTipoCompAsoc
+
+If Thisform.cntNdNc.cboTipoCompAsoc.Value <> Thisform.idTipoCompAsoc
+	With Thisform
+*!*		Si es una NC Proveedor, Traer las proformas. asociadas al Doc. que se quiere asociar.
+		If TipocompDetAsoc.IdTipoComp = TIPOCOMPNOTAS_PF
+			.pxyNdNcProv.Invocar( .resNdNcProv, 'ListarxPendientes', lnIdTipoComp, lnCC, lnEmpresa, lnRegion, lnIdP, lnDivision )
+		Else
+			.pxyNdNcProv.Invocar( .resNdNcProv, 'ListarxPendientesAsoc', lnIdTipoComp, Thisform.idNroAsoc )
+		Endif
+		If Not Empty( .pxyNdNcProv.Err.Value)
+			.Err.SetFrom( .pxyNdNcProv.Err, .pxyNdNcProv.Err.Value )
+			.ErrWarning()
+			Return .F.
+		Endif
+	Endwith
+
+*!*	Crear el cursor auxiliar con buffering para asociar a la grilla.
+	Thisform.CrearCursorDocPendientes( "NdPfPend" )
+
+	Thisform.idTipoCompAsoc = lnIdTipoComp
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxymotivo
+Parameters lnEmpresa, lnRegion, lnIdTipoCompDet
+
+Thisform.pxyMotivo.invocar(Thisform.resMotivo,"ListarxTipoA", lnEmpresa, lnRegion, lnIdTipoCompDet)
+If Not Empty(Thisform.pxyMotivo.Err.Value)
+	Thisform.Err.setfrom( Thisform.pxyMotivo.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarproxyonmotivo
+Parameters tcMetodo, tnIdMotivo
+
+If Empty(tcMetodo)
+	tcMetodo = "Leer"
+EndIF
+
+Thisform.pxyOnMotivo.invocar(Thisform.resOnMotivo, tcMetodo, tnIdMotivo)
+If Not Empty(Thisform.pxyOnMotivo.Err.Value)
+	Thisform.Err.setfrom( Thisform.pxyOnMotivo.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyrelcativa
+Lparameters tnIdValor
+
+Thisform.pxyRelCatIVA.invocar( Thisform.resRelCatIVA, "DarLetra" ,4, tnIdValor )
+If Not Empty( Thisform.pxyRelCatIVA.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyRelCatIVA.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+ENDPROC
+PROCEDURE invocarproxysectorseccion
+*-------------------------------------------------------------------
+* Invocar al servicio de MNA que trae los Sectores y/o Secciones
+*-------------------------------------------------------------------
+Parameters tnCodigo
+*!*	El servicio interpreta que:
+*!*	1 = Sectores
+*!*	2 = Secciones
+
+With Thisform
+	.pxySectorSeccion.invocar( .resSectorSeccion, "Listar", tnCodigo )
+	If Not Empty( .pxySectorSeccion.Err.Value )
+		.Err.SetFrom( .pxySectorSeccion.Err )
+		.ErrWarning()
+		Return .F.
+	Endif
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyusuarioresponsable
+Local lcUsuario
+lcUsuario = Eval( Thisform.Alias + ".Responsable" )
+
+Thisform.pxyUsuario.Invocar( Thisform.ResUsuario, "LeerXUsuarioNT", lcUsuario )
+If Not Empty( Thisform.pxyUsuario.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyUsuario.Err )
+	Thisform.errwarning()
+	Return .F.
+Endif
+Thisform.cntNdNc.lblValrespUsua.Caption	= Usuario.ApeyNom
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarusuariologeado
+*-------------------------------------------------------------------
+* Invocar al servicio que devuelve el apellido y nombre del usuario
+*-------------------------------------------------------------------
+Local lcApeyNom
+lcApeyNom = Thisform.pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(Thisform.pxyAcceso.Err.Value)
+	Thisform.Err.SetFrom(Thisform.pxyAcceso.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+Return lcApeyNom
+
+
+ENDPROC
+PROCEDURE limpiardatos
+Lparameters tlLimpiarCursores, tlPonerFoco
+
+If Used("TipoCompDetAsoc")
+	Select TipoCompDetAsoc
+	Recall All For Descrip = 'Ninguno'
+	Go Top
+Endif
+
+If Used("NotaRef")
+	Delete From NotaRef
+Endif
+
+With This.cntNdNc
+*!*	Blanquear los datos de Empresa/Region
+	.ccboEmpresaRegion1.BlanquearRegion()
+*	If Reccount( "Empresas" ) > 1
+*		.ccboEmpresaRegion1.BlanquearEmpresa()
+*		.ccboEmpresaRegion1.Reinicializar()
+*	Else
+*		.ccboEmpresaRegion1.EmpPostAlCambiar()
+*	Endif
+	.ccboEmpresaRegion1.InvocarProxy( "R" )
+
+*!*	Blanquear los datos de Proveedor/Division
+	.cntProveedor1.BlanquearProveedor()
+	.cntProveedor1.DeshabilitarControles()
+
+*!*	Blanquear los valores de los objetos.
+	.cboTipoComp.ListIndex					= 0
+	.txtNroComp.Value						= ""
+	.txtNroCom2.Value						= ""
+	.cntFecComp.txtdate.Value				= Ctod("")
+	.lblValFechaGen.Caption					= Dtoc( Thisform.FechaServer )
+	.cntFecVig.txtdate.Value				= Thisform.FechaServer
+	.cntFecVtoCAI.txtdate.Value				= Ctod("")
+	.cboNroCai.Value						= 0
+*	.cboEmision.Value						= ""
+	.cboTipoCompAsoc.DisplayValue			= "Ninguno"
+	.txtNroCompAsoc.Value					= ""
+	.cboMotivo.Value						= 0
+	.lblCtaCble.Caption						= ""
+	.lblDescripCtaCble.Caption				= ""
+	.txtObs.Value							= ""
+	.cboMoneda.ListIndex					= 0
+*--Seba
+	*--.cntFecImpCon.txtdate.Value 			={}
+
+	.cmdRentabilidad.Visible				= .F.
+	.lblobligrenta.Visible 					= .F.
+	
+	.cboautoriza.ListIndex 	= 0
+	.cboAutoriza.Enabled	= .F.
+
+Endwith
+
+
+
+Thisform.LimpiarDatosCC()
+Thisform.MarcarDesmarcar(0)
+Thisform.pgfSolapa.page1.ctnTotalConcepto.LimpiarCursores()
+
+*** Limpio cursores originales
+If tlLimpiarCursores
+	If Used( "TMP_Sector_Seccion" )
+		Use In "TMP_Sector_Seccion"
+	Endif
+
+*!*	Limpiar el objeto de Sector/Seccion y sus cursores
+	Thisform.resSectorSeccion.Reset()
+	If Used( "Sectores" )
+		Use In "Sectores"
+	Endif
+	If Used( "Secciones" )
+		Use In "Secciones"
+	Endif
+	If Used( "DocPendientesCtaCte" )
+		Use In "DocPendientesCtaCte"
+	Endif
+
+*!*	Limpiar el objeto de la entidad principal y sus cursores
+	This.ResEntidad.Reset()
+	If Used(Thisform.Alias)
+		Use In (Thisform.Alias)
+	Endif
+	If Used(Thisform.AliasDet)
+		Use In (Thisform.AliasDet)
+	Endif
+
+*-------------------------------------------------------------------
+*!*	Cerrar todos los cursores
+*-------------------------------------------------------------------
+*!*	Limpiar varios res'es
+	Thisform.resCtaCte.Reset()
+	Thisform.resMotivo.Reset()
+	Thisform.resTipoCompDetForm.Reset()
+	Thisform.resCC.Reset()
+	Thisform.resMotivosCom.Reset()
+	Thisform.resCOTMoneda.Reset()
+	Thisform.resSectorSeccion.Reset()
+
+*!*	Limpiar el objeto de la entidad CAI y sus cursores
+	Thisform.resCAI.Reset()
+	If Used("ProvDivImpCai")
+		Use In ProvDivImpCai
+	Endif
+
+*!*	Limpiar el objeto de la entidad de Proveedores y sus cursores
+	Thisform.resProvDivImp.Reset()
+	If Used("ProvDivImp")
+		Use In ProvDivImp
+	Endif
+
+*!*	Limpiar el objeto de la entidad y sus cursores
+	Thisform.resRelCatIva.Reset()
+	If Used("RelCatIva")
+		Use In RelCatIva
+	Endif
+
+*!*	Limpiar el objeto de la entidad y sus cursores
+	Thisform.resProvDivImp.Reset()
+	If Used("DivxProv")
+		Use In DivxProv
+	Endif
+
+*!*	Limpiar el objeto de la entidad ListarXEmpReg y su cursor
+	Thisform.resListarXEmpReg.Reset()
+	If Used("Auxdivxprov_reg")
+		Use In Auxdivxprov_reg
+	Endif
+
+	Thisform.pgfSolapa.page1.ctnTotalConcepto.LimpiarCursores()
+
+	If Used("Rentabilidad")
+		Use In Rentabilidad
+	Endif
+
+	If Used("TempNotasRegiones")
+		Use IN TempNotasRegiones
+	Endif
+
+Endif
+
+If tlPonerFoco
+*!*	Colocar el foco segun corresponda
+	Do Case
+	Case Thisform.TipoDoc == "PF"	&& Pro-Forma
+		If Thisform.cntNdNc.txtCC.Enabled
+			Thisform.cntNdNc.txtCC.SetFocus()
+		Else
+			Thisform.cntNdNc.ccboEmpresaRegion1.SetFocus()
+		Endif
+	Case Thisform.TipoDoc == "D"	&& Empresa
+		If Thisform.cntNdNc.txtCC.Enabled
+			Thisform.cntNdNc.txtCC.SetFocus()
+		Else
+			Thisform.cntNdNc.ccboEmpresaRegion1.SetFocus()
+		Endif
+	Case Thisform.TipoDoc == "P"	&& Proveedor
+		Thisform.cntNdNc.cboTipoComp.SetFocus()
+	Endcase
+Endif
+
+ENDPROC
+PROCEDURE limpiardatoscc
+Thisform.cntndnc.txtcc.Value = 0
+Thisform.cntndnc.lbldesccc.Caption = ""
+
+ENDPROC
+PROCEDURE llenarcursores
+Local llContinua, lcAlias, lnIdB, lnIdTipoCompDoc, lnIdTipoComp, lIdbDoc, lIdMovDoc, lcTs
+
+llContinua = .T.
+
+lcAlias = Alias()
+********************
+* Nota C/Nota D
+********************
+
+Select (Thisform.Alias)
+
+*!*	Para Proveedor asignar valor a NroNota, sino en el biz le asigna nronota = idnota
+If Thisform.TipoDoc == "P"
+*!*		Replace Prefijo With Val(Substr(Thisform.cntNdNc.txtnrocomp.Value,1,4))
+*!*		Replace NroNota With Val(Substr(Thisform.cntNdNc.txtnrocomp.Value,5,12))
+	Replace Prefijo	With Val( Thisform.cntNdNc.txtNroComp.Value )
+	Replace NroNota With Val( Thisform.cntNdNc.txtNroCom2.Value )
+Endif
+
+Replace TipoMotivo 		With "M"
+Replace idTipoComp		With TipoCompDetCbo.idTipoComp
+Replace idTipoCompDet	With TipoCompDetCbo.idTipoCompDet
+*!*	IdNota se incrementa en contadores
+Replace IdB With CC.IdB
+
+If This.TipoDoc == "E" And Thisform.cntNdNc.cboAutoriza.Visible
+	Replace Estado			With Thisform.cntNdNc.cboAutoriza.Value
+Endif
+
+Replace FhComprobante	With Thisform.cntNdNc.cntFecComp.txtDate.Value		,;
+	IdEmpresa		With Thisform.cntNdNc.ccboEmpresaRegion1.IdEmpresa		,;
+	IdRegion		With Thisform.cntNdNc.ccboEmpresaRegion1.IdRegion		,;
+	IdP				With Thisform.cntNdNc.cntProveedor1.IdProveedor			,;
+	Division		With Thisform.cntNdNc.cntProveedor1.IdDivision
+
+If Type("Thisform.cntNdNc.cboMotivo.Value") = "C"
+	Replace idmotivo With Int(Val(Thisform.cntNdNc.cbomotivo.Value))
+Else
+	Replace idmotivo With Thisform.cntNdNc.cbomotivo.Value
+Endif
+
+
+*--FhImpContable	WITH Null,;
+
+Replace idCuenta		With Motivos.idCuenta							,;
+	IdSubCuenta		With Motivos.IdSubCuenta							,;
+	IdbImpContable	With Iif(Empty(Motivos.IdB),Null,Motivos.IdB)		,;
+	FhVigencia		With Thisform.cntNdNc.cntfecvig.txtDate.Value		,;
+	FhImpContable   With Thisform.cntNdNc.cntFecImpCon.txtDate.Value ,;
+	FhComprobante	With Thisform.cntNdNc.cntFecComp.txtDate.Value		,;
+	FhVtoCAI		With Iif(This.TipoDoc == 'P', Thisform.cntNdNc.cntfecvtocai.txtDate.Value, Null)	,;
+	NroCAI			With Iif(This.TipoDoc == 'P', Val(Thisform.cntNdNc.cbonroCai.Value), Null)		,;
+	IdMonedaComp	With Thisform.cntNdNc.cboMoneda.Value
+
+If This.TipoDoc == "E"
+	Replace Emision With ESTADO_PF_ASOCIADA
+Else
+	Replace Emision With Thisform.cntNdNc.cboEmision.Value
+	If Empty(Thisform.cntNdNc.cboEmision.Value)
+		Replace Emision With Null
+	Endif
+Endif
+
+Replace Descrip With Thisform.cntNdNc.txtobs.Value
+lnIdB = Evaluate(Thisform.Alias + ".Idb")
+
+*!*	SubEntidad Motivo
+lnIdTipoComp = TipoCompDetCbo.idTipoComp
+
+Select MotivoCom
+Go Top
+Scan
+	Select NotaMotivo
+	Locate For IdMotivoCom = MotivoCom.IdMotivoCom
+	If Found()
+		If MotivoCom.Sel=0
+			Delete
+		Endif
+	Else
+		If MotivoCom.Sel=1
+			If Thisform.esalta
+				Insert Into NotaMotivo(IdB,IdMotivoCom, idTipoComp );
+					Values(lnIdB,MotivoCom.IdMotivoCom, lnIdTipoComp )
+			Else
+				Insert Into NotaMotivo( IdB, IdNota, IdMotivoCom, idTipoComp );
+					Values( lnIdB, Thisform.idMov, MotivoCom.IdMotivoCom, lnIdTipoComp )
+			Endif
+		Endif
+	Endif
+Endscan
+
+*!*	Subentidad Documentos asociados
+*!*	Para documentos asociados tipo pro-forma recorre los docs asoc. seleccionados
+lnIdTipoCompDoc = Thisform.cntNdNc.cboTipoCompAsoc.Value
+
+If TipocompDetAsoc.idTipoComp = TIPOCOMPNOTAS_PF
+	Select "DocPendientesCtaCte"
+	Scan For Sel = 1
+		If TipoCompDetCbo.idTipoComp <> TIPOCOMPNOTAS_CRPROV
+			Insert Into NotaDoc(					;
+				IdB									,;
+				IdNota								,;
+				idTipoComp							,;
+				IdTipoCompDoc						,;
+				IdbDoc								,;
+				IdMovDoc							,;
+				TS	 )								;
+				Values(								;
+				lnIdB								,;
+				0									,;
+				lnIdTipoComp						,;
+				DocPendientesCtaCte.idTipoCompInt	,;
+				DocPendientesCtaCte.IdbCompInt		,;
+				DocPendientesCtaCte.IdMovInt 		,;
+				DocPendientesCtaCte.TS 	)
+		Endif
+	Endscan
+Else
+	If Not Empty(Thisform.cntNdNc.txtNroCompAsoc.Value)
+		Local lnIdbDoc, lnIdMovDoc
+		lnIdTipoCompDoc	= CtaCte.idTipoCompInt
+		lnIdbDoc		= CtaCte.IdbCompInt
+		lnIdMovDoc		= CtaCte.IdMovInt
+** Si el Doc no está pago (FhCancel = Vacio) cargo el TS porque en la CTACTE hay que reemplazar
+** Sino (FhCancel informada) el Doc está pago y en la CTACTE no se asocia
+
+		If Empty(CtaCte.FhCancel) Or Isnull(CtaCte.FhCancel)
+			lcTs = CtaCte.TS
+		Else
+			lcTs = ""
+		Endif
+
+		If Reccount( "NotaDoc" ) = 0
+			Insert Into NotaDoc(	;
+				IdB					,;
+				IdNota				,;
+				idTipoComp			,;
+				IdTipoCompDoc		,;
+				IdbDoc				,;
+				IdMovDoc			,;
+				TS )				;
+				Values(				;
+				lnIdB				,;
+				0					,;
+				lnIdTipoComp		,;
+				lnIdTipoCompDoc		,;
+				lnIdbDoc			,;
+				lnIdMovDoc			,;
+				lcTs )
+		Else
+			Update NotaDoc Set 						;
+				IdTipoCompDoc	= lnIdTipoCompDoc	,;
+				IdbDoc			= lnIdbDoc			,;
+				IdMovDoc		= lnIdMovDoc		,;
+				TS				= lcTs
+		Endif
+	Endif
+Endif
+
+*!*	Si es una NC de Proveedor, grabar los docs. asociados en el cursor "NotaPFAsoc".
+If TipoCompDetCbo.idTipoComp = TIPOCOMPNOTAS_CRPROV
+	If Not Used( "NotaPFAsoc" )
+*!*		Crear el cursor de las Notas PF Asociadas
+		Create Cursor NotaPFAsoc( idTipoComp I, IdB I, IdNota I, TS C(24), TSPF C(24) )
+		=CursorSetProp( "Buffering", 5, "NotaPFAsoc" )
+	Else
+*!*		Blanquearlo para pasarle los datos.
+		Select "NotaPFAsoc"
+		Delete All
+		=Tableupdate( .T. )
+	Endif
+
+	If Used( "DocPendientesCtaCte" ) And Reccount( "DocPendientesCtaCte" ) > 0
+*!*		Pasar los datos al cursor de las PF asociadas.
+		Select "DocPendientesCtaCte"
+		Scan For Sel = 1
+			Insert Into NotaPFAsoc(					;
+				idTipoComp							,;
+				IdB									,;
+				IdNota								,;
+				TS									,;
+				TSPF )								;
+				Values(								;
+				DocPendientesCtaCte.idTipoCompInt	,;
+				DocPendientesCtaCte.IdbCompInt		,;
+				DocPendientesCtaCte.IdMovInt 		,;
+				DocPendientesCtaCte.TS				,;
+				DocPendientesCtaCte.TSPF 	)
+		Endscan
+	Endif
+Endif
+
+*!* Guardar datos de Rentabilidad
+If Motivos.Rentabilidad == 'S' And Used('Rentabilidad') And Reccount ('Rentabilidad') > 0
+*!*		Pasar los datos al cursor de la Rentabilidad de Notas
+	Select "Rentabilidad"
+	Insert Into NotaRenta(			 ;
+		idTipoComp					,;
+		IdB							,;
+		IdNota						,;
+		AplicaPeriodo				,;
+		SecSecc						,;
+		GranFlia					,;
+		Flia						,;
+		SubFlia						);
+		Values(						 ;
+		lnIdB						,;
+		0							,;
+		lnIdTipoComp				,;
+		Rentabilidad.AplicaPeriodo	,;
+		Rentabilidad.SecSecc		,;
+		Rentabilidad.GranFlia		,;
+		Rentabilidad.Flia			,;
+		Rentabilidad.SubFlia		)
+
+
+	If Used('TempNotasRegiones') And Reccount ('TempNotasRegiones') > 0
+	*!*		Pasar los datos al cursor de la Rentabilidad de Notas+Regiones
+		Select "TempNotasRegiones"
+		SCAN
+			Insert Into NotaRegiones (		 ;
+				idTipoComp					,;
+				IdB							,;
+				IdNota						,;
+				IdRegion					);
+				Values(						 ;
+				lnIdB						,;
+				0							,;
+				lnIdTipoComp				,;
+				TempNotasRegiones.IdRegion	)
+		endscan	
+	Endif
+
+
+Endif
+
+Select (lcAlias)
+Return llContinua
+
+ENDPROC
+PROCEDURE marcardesmarcar
+Lparameters tlValue
+
+With Thisform.pgfsolapa.page1.ctnMotComerciales
+	.chkMarcar.Value = tlValue
+	.chkMarcar.Click
+Endwith
+Goto Top In "MotivoCom"
+
+ENDPROC
+PROCEDURE mostrarconceptos
+*-------------------------------------------------------------------
+* Iniciar la clase de Conceptos Fijos.
+*-------------------------------------------------------------------
+
+If Used( "FacNotaFijo" ) And Used( "FacNotaVar" ) And Used( "CC" )
+	If thisform.codacc = 'A' then
+		ThisForm.pgfSolapa.Page1.ctnTotalConcepto.borrarconceptoimpintimp = .F.
+	ENDIF
+**	Thisform.pgfSolapa.page1.ctnTotalConcepto.iniciar( Thisform.CodAcc, "FacNotaFijo", "FacNotaVar", cc.cc, .F., "NotaTotalIVA", "N")
+
+Thisform.pgfSolapa.page1.ctnTotalConcepto.accion = Thisform.CodAcc
+Thisform.pgfSolapa.page1.ctnTotalConcepto.AliasFijo 		= "FacNotaFijo"
+Thisform.pgfSolapa.page1.ctnTotalConcepto.AliasVariable 	= "FacNotaVar"
+Thisform.pgfSolapa.page1.ctnTotalConcepto.TodosConceptos = .F.
+Thisform.pgfSolapa.page1.ctnTotalConcepto.aliasiva 		= "NotaTotalIVA"
+Thisform.pgfSolapa.page1.ctnTotalConcepto.tipoform		= "N"
+
+
+IF NOT USED("TotalConcepto")
+	
+		Thisform.pgfSolapa.page1.ctnTotalConcepto.cgrid1.bind(null)
+
+			If Used("TotalConcepto")
+				USE In TotalConcepto
+			EndIf
+
+		If not Thisform.pgfSolapa.page1.ctnTotalConcepto.InvocarproxyConceptoFijo(cc.cc)
+			Return .F.
+		EndIf
+
+		If not Thisform.pgfSolapa.page1.ctnTotalConcepto.Invocarproxyimpuestos()
+			Return .F.
+		EndIf
+
+		If Thisform.pgfSolapa.page1.ctnTotalConcepto.Accion = "A"
+			Thisform.pgfSolapa.page1.ctnTotalConcepto.Crearcursorpantalla()
+		Else
+			Thisform.pgfSolapa.page1.ctnTotalConcepto.GenerarCursorPantalla()
+		Endif
+
+		Thisform.pgfSolapa.page1.ctnTotalConcepto.cgrid1.bind("TotalConcepto")
+
+		Thisform.pgfSolapa.page1.ctnTotalConcepto.cmdagregar1.Enabled = .T.
+
+		If Used('FacPF')
+			Thisform.pgfSolapa.page1.ctnTotalConcepto.Cgrid1.ReadOnly = .T.
+		EndIf
+
+		If Thisform.pgfSolapa.page1.ctnTotalConcepto.tipoform = "F" and Thisform.pgfSolapa.page1.ctnTotalConcepto.accion= "A"
+			Thisform.pgfSolapa.page1.ctnTotalConcepto.traertotaliva()
+		EndIf
+
+		If Thisform.pgfSolapa.page1.ctnTotalConcepto.accion = "C"
+			Thisform.pgfSolapa.page1.ctnTotalConcepto.cmdpuntos1.Visible = .T.
+			Thisform.pgfSolapa.page1.ctnTotalConcepto.cmdpuntos1.Enabled = .T.
+		EndIf
+
+
+
+		
+	ENDIF
+ENDIF
+*!*				SELECT sum(importe) as Total FROM Totalconcepto INTO CURSOR Totalizado
+*!*				
+*!*				IF Totalizado.Total = 0
+*!*				
+*!*				Endif
+*!*			IF USED("Totalizado")
+*!*				USE IN Totalizado
+*!*			ENDIF
+	
+
+
+
+
+
+	
+
+ENDPROC
+PROCEDURE mostrartipocomp
+Local lnCanTotal
+
+lnCanTotal = 0
+
+*!*	Desrealcionar el Combo del cursor
+Thisform.cntNdNc.cboTipoComp.RowSource = ""
+
+Do Case
+	Case This.TipoDoc == "E"
+		IF ThisForm.idtipocomp <> 0
+			lcWhere = "idTipoComp = " + Alltrim(Str(ThisForm.idTipoComp))
+		else	
+			lcWhere = "inlist( idTipoComp, "					;
+				+ Alltrim(Str(TIPOCOMPNOTAS_CREMP))	+ ", "	;
+				+ Alltrim(Str(TIPOCOMPNOTAS_DBEMP))	+ " )"
+		endif		
+	Case This.TipoDoc == "P"
+		lcWhere = "inlist( idTipoComp, "					;
+			+ Alltrim(Str(TIPOCOMPNOTAS_CRPROV))	+ ", "	;
+			+ Alltrim(Str(TIPOCOMPNOTAS_DBPROV))	+ " )"
+EndCase
+
+IF USED('RelCatIVA')
+	lcWhere = lcWhere + " And Letra = '"+ relcativa.letra + "'"
+endif
+*!*	Crear el cursor con el resultado
+Select * From TipoCompDet	;
+	Where &lcWhere			;
+	Into Cursor TipoCompDetCbo Readwrite
+
+*-- Elimino los Tipos de comprobantes que son NC cuando se entra por Proveedor y NC/ND Cuando es Empresa
+*   27/09/06 -Gabriel González-
+* -- Se Vuelve a permitir las consultas de ND Empresa (idtipocomp=8) -Claudia Antoniow 14-11-2006
+DO CASE
+	Case This.TipoDoc == "P"					&& Proveedor
+		Delete All FOR InList(TipoCompDetCbo.IdTipoComp,38,7)
+		
+	Case This.TipoDoc == "E"					&& Empresa
+		Delete All FOR InList(TipoCompDetCbo.IdTipoComp,37,38,39,7)
+		
+ENDCASE
+lnCanTotal = lnCanTotal - _TALLY
+
+
+IF RECCOUNT("TipoCompDetCbo") > 1
+	*!*	Agregar el primer registro "NINGUNO"
+	Insert Into TipoCompDetCbo (Descrip) Values ('')
+	
+	Select TipoCompDetCbo
+	Index On Categoria+Descrip Tag catdes
+	Go Top
+
+endif
+
+*!*	Combo tipo de comprobante asociado
+With Thisform.cntNdNc.cboTipoComp
+	.BoundColumn	= 2
+	.RowSource		= "TipoCompDetCbo.Descrip,IdTipoCompDet"
+	.ControlSource	= "TipoCompDetCbo.IdTipoCompDet"
+	.RowSourceType	= 2 && Alias
+	.ListIndex		= 1
+	.ColumnWidths	= "50,0"
+	
+Endwith
+ENDPROC
+PROCEDURE obtener_cotizacion
+*-------------------------------------------------------------------
+* Obtiene la cotización de una moneda de MNA
+* Cursor: COTTCValoracion
+* Campos: IdMoneda, ValorConv
+*-------------------------------------------------------------------
+
+Lparameters tnIdMoneda
+Local lcAlias, lnCotizacion, lcMsg
+
+lnCotizacion = 0
+lcAlias = Alias()
+lcMsg = ""
+
+If CotMonedas.MonedaBase == "N"
+	Select ValorConv				;
+		from COTTCValoracion		;
+		where IdMoneda = tnIdMoneda	;
+		into Cursor "ImporteCotizacion"
+
+*!*	Verificar que el servicio haya traido alguna moneda.
+	If Reccount( "ImporteCotizacion" ) = 0
+		lcMsg = "No pudo obtenerse la cotización de la moneda."
+	Else
+		lnCotizacion = ImporteCotizacion.ValorConv
+*!*		Verificar que la cotizacion no este en blanco.
+		If lnCotizacion = 0
+			Select lcAlias
+			lcMsg = "No pudo obtenerse la cotización de la moneda, esta vacia."
+		Endif
+	EndIf
+Else
+	lnCotizacion = 1
+EndIf
+
+*!*	Mostrar el error si corresponde.
+If Not Empty( lcMsg )
+	goPresentador.Mensaje( lcMsg, MB_Ok + MB_IconExclamation, Informa )
+	If Used( "ImporteCotizacion" )
+		Use In "ImporteCotizacion"
+	Endif
+Else
+*!*	Actualizar la cotizacion de la moneda en la tabla.
+	Select (Thisform.Alias)
+	Replace ValorConv With lnCotizacion In (Thisform.Alias)
+Endif
+
+If Not Empty( lcAlias )
+	Select (lcAlias)
+Endif
+Return lnCotizacion
+
+ENDPROC
+PROCEDURE seteamotivooblig
+*!*	Si Imputa Varios CC el ingreso de un Motivo debe ser obligatorio
+With Thisform.CntNdNc
+	If Empty(.cbomotivo.DisplayValue)
+		.cbomotivo.EsObligatorio = .T.
+		.lblCtaCble.Caption = ''
+		.lblDescripCtaCble.Caption = ''
+	Else
+		.cbomotivo.EsObligatorio = .F.
+	EndIf
+EndWith
+
+*!*	If Empty(Thisform.cntNdNc.cbomotivo.DisplayValue)
+*!*		Thisform.cntNdNc.cbomotivo.EsObligatorio = .T.
+*!*		ThisForm.cntNdNc.lblCtaCble.Caption = ''
+*!*		ThisForm.cntNdNc.lblDescripCtaCble.Caption = ''
+*!*	Else
+*!*		Thisform.cntNdNc.cbomotivo.EsObligatorio = .F.
+*!*	EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE setearcomboautoriza
+
+With Thisform.cntndnc.cboAutoriza
+	.RowSourceType	= 1
+	.ColumnCount	= 2
+	.BoundColumn	= 2
+	.ColumnWidths	= "70,0"
+	.ColumnLines	= .F.
+	if TipoCompDetCbo.idTipoComp = TIPOCOMPNOTAS_DBEMP
+		.RowSource	= "Compras,P"
+		.ListIndex	= 1
+	else
+		.RowSource	= "Compras,P,Facturación,L,Impuestos,K"
+		.ListIndex	= 0
+	Endif
+Endwith
+ENDPROC
+PROCEDURE setearcomboemision
+With Thisform.cntndnc.cboEmision
+	.RowSourceType	= 1
+	.ColumnCount	= 2
+	.BoundColumn	= 2
+	.ColumnWidths	= "70,0"
+	.ColumnLines	= .F.
+	.RowSource		= "Manual,M,Automática,A"
+	.ListIndex		= Iif( Thisform.codAcc == "A", 1, 0 )
+Endwith
+
+ENDPROC
+PROCEDURE seteardatoscc
+If Used("CC") And Reccount("CC") = 1
+	Thisform.cntndnc.txtcc.Value = cc.cc
+	Thisform.cntndnc.lbldesccc.Caption =Alltrim(cc.Descrip)
+*	Thisform.Refresh
+	thisform.idb  	= CC.Idb
+	thisform.cc 	= CC.CC
+Endif
+
+
+ENDPROC
+PROCEDURE seteargrillamotivos
+With Thisform.pgfSolapa.page1.ctnMotComerciales.GrdMotComerciales
+	.RecordSourceType = 1
+	.RecordSource = "MotivoCom"
+	.Column1.ControlSource = "MotivoCom.Sel"
+	.Column2.ControlSource = "MotivoCom.Descrip"
+Endwith
+
+ENDPROC
+PROCEDURE seteargrillas
+*****************************
+* Prepara grilla Conceptos  *
+*****************************
+
+*!*	With ThisForm.pgfSolapa.Page1.grddetalle
+*!*		.RecordSourceType = 1
+*!*		.RecordSource = Thisform.Aliasdet
+*!*		.column1.ControlSource  = Thisform.Aliasdet + ".Descrip"
+*!*		.column2.ControlSource  = Thisform.Aliasdet + ".Importe"
+*!*	EndWith
+
+ENDPROC
+PROCEDURE traerdatoscai
+Local ntipocompdet, nidprov
+
+* No traer CAI si no es Prov
+If This.tipodoc <> "P"
+	Return .T.
+Endif
+
+* No traer CAI si no esta cargado el Tipo de Comp
+If Thisform.cntndnc.cbotipocomp.Value = 0
+	Return .T.
+Endif
+
+* No traer CAI si no esta cargado el Prov
+If !Used("Prov")
+	Return .T.
+Endif
+
+ntipocompdet = Thisform.cntndnc.cbotipocomp.Value
+nidprov = prov.idp
+
+If ntipocompdet <> 0 And nidprov <> 0
+	If Not Thisform.invocarproxycai(nidprov, ntipocompdet)
+		Return .F.
+	Endif
+Endif
+Return .T.
+
+ENDPROC
+PROCEDURE traerdatoscaiemp
+IF TipoCompDetCbo.idTipoComp = 0
+	RETURN .t.
+endif
+*Thisform.pxycc.Invocar( thisform.REScc, lcMetodo, lnIdb)
+Thisform.pxycc.invocar (Thisform.resCC, "LeerAdminReg", Thisform.cntNdNc.ccboEmpresaRegion1.IdEmpresa, Thisform.cntNdNc.ccboEmpresaRegion1.IdRegion)
+If !Empty(Thisform.pxycc.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxycc.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If Reccount("CC") = 0
+	goPresentador.Mensaje(CCNOPER,Mb_IconExclamation,INFORMA)
+	Return .F.
+EndIf
+
+Thisform.pxyccimp.invocar (ThisForm.resCCImp, "LeerCAIVigente", CC.idb, TipoCompDetCbo.idTipoComp, TipoCompDetCbo.idTipoCompDet, Thisform.FechaServer)
+If !Empty(Thisform.pxyccimp.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxycc.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If Reccount("CCImpCAI") = 0
+	goPresentador.Mensaje(CCNOPER,Mb_IconExclamation,INFORMA)
+	Return .F.
+EndIf
+
+With ThisForm.cntNdNc
+	.cntFecVtoCAI.txtDate.Value			= CCImpCAI.Fhhasta
+	.cboEmision.Value					= CCImpCAI.TipoCAI
+	.CboNroCai.RowsourceType			= 1 && Value
+	.cboNroCai.Value					= Alltrim(Str(CCImpCAI.CAI,18))
+EndWith
+
+RETURN .T.
+ENDPROC
+PROCEDURE traerdocasociado
+*-------------------------------------------------------------------
+* Traer los datos de la CtaCte del Documento asociado.
+*-------------------------------------------------------------------
+Local llOk
+llOk = .F.
+
+If Used( "NotaDoc" )
+	If Reccount("NotaDoc") > 0
+		If Not Empty( NotaDoc.IdTipoCompDoc + NotaDoc.IdBDoc + NotaDoc.IdMovDoc )
+			With Thisform
+				If .InvocarProxyCtaCteDocAsoc( NotaDoc.IdTipoCompDoc, NotaDoc.IdBDoc, NotaDoc.IdMovDoc )
+					llOk = .T.
+					With .cntNdNc
+						.cbotipoCompAsoc.Value	= CtaCte.idTipoCompExt
+						.txtNroCompAsoc.Value	= CtaCte.NroCompExt
+					Endwith
+				Endif
+			Endwith
+		Else
+			If Used("TipoCompDetAsoc")
+				Thisform.cntNdNc.cbotipoCompAsoc.Value = 0
+			EndIf
+		EndIf
+	EndIf
+Endif
+
+Return llOk
+
+ENDPROC
+PROCEDURE traerfechacontable
+Parameters  lnIdTipoComp
+Local lnIdEmpresa, lnIdRegion
+
+lnidEmpresa = Thisform.cntndnc.ccboempresaregion1.idempresa
+lnidRegion  = Thisform.cntndnc.ccboempresaregion1.idregion
+
+If Used('FechaContable')
+	Use In FechaContable
+EndIf
+
+IF Used('CCAdm')
+	Use In CCAdm
+Endif
+
+
+*--Obtengo el CC que administra
+Thisform.ResCCAdm.Reset()
+
+Thisform.PxyCCAdm.Invocar(Thisform.ResCCAdm,"LeerAdminReg",lnIdEmpresa, lnIdRegion)
+If !Empty(Thisform.PxyCCAdm.err.Value)
+	Thisform.err.setfrom( Thisform.PxyCCAdm.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.PxyCCAdm.err)
+	Return .F.
+Endif
+
+
+Thisform.ResFechaContable.Reset()
+
+Thisform.pxyFechaContable.invocar( Thisform.ResFechaContable, "Leer",CCadm.Idb, lnIdTipoComp)
+If !Empty(Thisform.pxyFechaContable.err.Value)
+	Thisform.err.setfrom( Thisform.pxyFechaContable.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyFechaContable.err)
+	Return .F.
+Endif
+
+If Not Used("FechaContable")
+	gopresentador.mensaje("No se pudo obtener la fecha contable",mb_ok+mb_iconinformation,Informa )
+	Thisform.cntNdNc.cntFecImpCon.txtDate.Value={}
+	Return .F.
+EndIf
+
+If Reccount() = 0
+
+	gopresentador.mensaje("No se pudo obtener la fecha contable",mb_ok+mb_iconinformation,Informa )
+	Thisform.cntNdNc.cntFecImpCon.txtDate.Value={}
+	Thisform.cntNdNc.lblFechaImputacion.Caption =''
+	
+	*--	Blanquear los datos de Empresa/Region
+	This.cntNdNc.ccboEmpresaRegion1.BlanquearRegion()
+	Return .F.
+
+EndIf
+
+
+Thisform.cntNdNc.cntFecImpCon.txtDate.Value = ;
+Ttod(FechaContable.Fecha) + Iif( Dow(FechaContable.Fecha, 1) = 7, 2, 1)
+
+*--Si es consulta y no tiene Nro Nota
+*--Muestro Rojo
+*--
+
+If Thisform.codacc = 'A' Or ;
+	(Evaluate(Thisform.Alias + ".NroNota") = 0 And Thisform.codacc = 'C');
+
+	If This.tipodoc ='E'
+		Thisform.cntNdNc.lblFechaImputacion.Caption ="Sujeto a la Fecha de Aprobación de la Nota"
+	Endif
+Endif
+
+
+&&	If thisform.codacc = 'A' Or (Evaluate(Thisform.Alias + ".NroNota") = 0 And Thisform.codacc = 'C')
+&&		Thisform.cntNdNc.lblFechaImputacion.Caption ="Sujeto a la Fecha de Aprobación de la Nota"
+&&	Else
+&&		IF Evaluate(Thisform.Alias + ".NroNota") = 0 And Thisform.codacc = 'C'
+&&			Thisform.cntNdNc.lblFechaImputacion.Caption ="Sujeto a la Fecha de Aprobación de la Nota"
+&&			*--Thisform.cntNdNc.cntFecImpCon.txtDate.DisabledForeColor = Rgb(255,0,0)
+&&			*--Thisform.cntNdNc.cntFecImpCon.txtDate.DisabledBackColor = 16777215
+&&		EndIf
+&&	EndIf
+
+
+Return .T.
+ENDPROC
+PROCEDURE update
+Local lcXml,lcNumero, lcMensaje
+
+*!*	Si ingresó documentos asociados pro-forma para nc/nd proveedor agrega el cursor de
+*!*	doc. pendientes
+*!*	If Thisform.TipoDoc == "P" And Thisform.IngresoDoc = .T.
+*!*		lcXml = Thisform.resEntidad.Save(This.Alias,"*")
+*!*	Else
+*!*		lcXml = Thisform.resEntidad.Save(This.Alias,"*")
+*!*	Endif
+
+If Used( "NotaPFAsoc" ) And Reccount( "NotaPFAsoc" ) > 0
+	Thisform.resEntidad.AddCursor( "NotaPFAsoc" )
+EndIf
+
+lcXml = Thisform.resEntidad.Save(This.Alias,"*")
+
+lcNumero = Thisform.pxyEntidad.invocar( , Iif(Thisform.esalta, "Insertar", "Modificar"), lcXml, goApp.IdPais )
+If Not Empty(Thisform.pxyEntidad.Err.Value)
+	If Thisform.pxyEntidad.Err.Value >= 100
+		goPresentador.Mensaje( Thisform.pxyEntidad.Err.Msg + " - (Ref:"	;
+			+ Alltrim( Str( Thisform.pxyEntidad.Err.value ) ) + ")" )
+	Else
+		Thisform.Err.SetFrom( Thisform.pxyEntidad.Err )
+	Endif
+	Return .F.
+Endif
+
+*!*	Arma el mensaje para mostrar en pantalla
+*!*	Do Case
+*!*		Case Thisform.TipoDoc == "PF"
+*!*			lcMensaje = "Nro. de Nota de Débito Pro-forma : "
+
+*!*		Case Thisform.TipoDoc == "E"
+*!*			lcMensaje = "Nro. de Nota de " + Iif(TipoCompDet.idtipocomp=TipoCompNotas_cremp,"crédito","débito") + " de la Empresa : "
+
+*!*		Case Thisform.TipoDoc == "P"
+*!*			lcMensaje = "Nro. de Nota del Proveedor : "
+*!*	Endcase
+*!*	Select ( Thisform.Alias )
+*!*	lcMensaje = lcMensaje 				;
+*!*		+  Alltrim( Str( idtipocomp ) )	;
+*!*		+ '-' + Padl( cc.cc, 4, '0' )	;
+*!*		+ '-' + Padl( lcNumero, 8, '0' )
+*!*	goPresentador.Mensaje( lcMensaje, mb_ok + mb_IconInformation, Informa )
+
+lcMensaje = "Se generó la Nota de "
+Do Case
+	Case Val(substr(lcNumero,1,2)) = TIPOCOMPNOTAS_PF
+		lcMensaje =  lcMensaje + "Débito Pro-forma "
+	Case Val(substr(lcNumero,1,2)) = TIPOCOMPNOTAS_DBEMP
+		lcMensaje =  lcMensaje + "Débito de la Empresa "
+	Case Val(substr(lcNumero,1,2)) = TIPOCOMPNOTAS_CREMP
+		lcMensaje =  lcMensaje + "Crédito de la Empresa "
+	Case Val(substr(lcNumero,1,2)) = TIPOCOMPNOTAS_DBPROV
+		lcMensaje =  lcMensaje + "Débito del Proveedor "
+	Case Val(substr(lcNumero,1,2)) = TIPOCOMPNOTAS_CRPROV
+		lcMensaje =  lcMensaje + "Crédito del Proveedor "
+Endcase
+Select ( Thisform.Alias )
+lcMensaje = lcMensaje + Chr(13)
+lcMensaje = lcMensaje + "Nro. de Secuencia: "
+lcMensaje = lcMensaje +  Alltrim( substr(lcNumero,1,2) ) ;
+	+ '-' + Padl( cc.cc, 4, '0' ) ;
+	+ '-' + substr(lcNumero,7,8 ) + Chr(13)
+IF 	substr(lcNumero,15, 4) = 'Pend'
+	lcMensaje = lcMensaje + "Está Pendiente de Autorización " + CHR(13) + "por parte del Sector "+thisform.cntNdNc.cboAutoriza.DisplayValue
+else
+lcMensaje = lcMensaje + "Nro. Legal: " ;
+	+ substr(lcNumero,15, 4) ;
+	+ '-' + substr(lcNumero,19,8 )
+endif	
+
+goPresentador.Mensaje( lcMensaje, mb_ok + mb_IconInformation, Informa )
+LcXml = Null
+Return .T.
+
+
+ENDPROC
+PROCEDURE vaciarcursores
+*-------------------------------------------------------------------
+* Vaciar los cursores antes de llenarlos
+*-------------------------------------------------------------------
+Select "NotaMotivo"
+If Reccount() > 0
+	Delete All In "NotaMotivo"
+	=Tableupdate( 0, .T., "NotaMotivo" )
+Endif
+
+Select "NotaDoc"
+If Reccount() > 0
+	Delete All In "NotaDoc"
+	=Tableupdate( 0, .T., "NotaDoc" )
+Endif
+
+Select "NotATotalSS"
+If Reccount() > 0
+	Delete All In "NotATotalSS"
+	=Tableupdate( 0, .T., "NotATotalSS" )
+Endif
+
+Select "FacNotaFijo"
+If Reccount() > 0
+	Delete All In "FacNotaFijo"
+	=Tableupdate( 0, .T., "FacNotaFijo" )
+Endif
+
+Select "FacNotaVar"
+If Reccount() > 0
+	Delete All In "FacNotaVar"
+	=Tableupdate( 0, .T., "FacNotaVar" )
+Endif
+
+
+ENDPROC
+PROCEDURE validar_cai_fhcomp
+*-- Validacion cai
+If !Empty(This.cntNdNc.cntFecComp.txtDate.Value) ;
+	and !Empty(This.cntNdNc.cntFecVtoCAI.txtDate.value) ;
+	and This.cntNdNc.cntFecVtoCAI.txtDate.value<This.cntNdNc.cntFecComp.txtDate.Value
+	
+	gopresentador.mensaje('La fecha de vencimiento del CAI no puede ser menor que la fecha del documento proveedor.',mb_ok+mb_iconInformation,Informa)
+	
+	Return .F.
+Endif
+ENDPROC
+PROCEDURE validaraccesoreg
+Lparameters lnIdRegion
+Local lcAcceder
+
+
+Do Case This.TipoDoc
+	
+   Case This.TipoDoc == "E"
+		lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOpReg' ,"Fac_Nota_AltaEmp" , lnIdRegion)
+		Thisform.PermiteGrabar = Iif(lcAcceder ="S", .T., .F.)
+
+   Case This.TipoDoc == "P"
+		lcAcceder = Thisform.pxyacceso.invocar( ,'AccederOpReg' ,"Fac_Nota_AltaProv" , lnIdRegion)
+		Thisform.PermiteGrabar = Iif(lcAcceder ="S", .T., .F.)
+Endcase
+ENDPROC
+PROCEDURE validarmotivocfact
+Local lnImporteCFact, lnImporteImpInt
+
+Select TotalConcepto
+Locate for IdConcepto = 10
+If Found()
+	lnImporteCFact = Importe
+EndIf
+
+* where IdConcepto = 10 > 0 then
+If Empty( Motivos.IdMotivo ) and lnImporteCFact > 0
+	gopresentador.mensaje('El Costo Fact. sin Impuestos debe ser 0 si no hay Motivo Contable seleccionado',mb_ok+mb_iconinformation,Informa)
+	Return .F.
+EndIf
+
+Select TotalConcepto
+Locate for IdConcepto = 30
+If Found()
+	lnImporteImpInt = Importe
+EndIf
+
+* where IdConcepto = 30 > 0 then
+If Empty( Motivos.IdMotivo ) and lnImporteImpInt > 0
+	gopresentador.mensaje('Los Imp. Internos deben ser 0 si no hay Motivo Contable seleccionado',mb_ok+mb_iconinformation,Informa)
+	Return .F.
+EndIf
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE validarnrocomp
+Lparameters lnChekeo
+
+Local lnComp, lnPrefijo, lnNroNota, lnIdTipoCompDet
+
+*!*	Valida si el comprobante ya existe
+lnIdTipoCompDet	= Thisform.cntndnc.cboTipoComp.Value
+lnPrefijo		= Val( Thisform.cntndnc.txtNroComp.Value )
+lnNroNota		= Val( Thisform.cntndnc.txtNroCom2.Value )
+lnIdp			= Thisform.cntNdNc.Cntproveedor1.Idproveedor
+
+If !Empty(lnIdTipoCompDet) and !Empty(lnNroNota) and !IsNull(lnIdp)
+
+	If (lnChekeo = 1 and ;
+	 (lnIdTipoCompDet <> Thisform.vc_tipocompdet or ;
+	  lnPrefijo <> thisform.vc_pref or lnNroNota <> thisform.vc_nronota or ;
+	  lnIdp <> thisform.vc_idp )) or lnchekeo = 2
+
+		lnComp = Val( Thisform.pxyEntidad.Invocar( , "ExisteComp", lnIdTipoCompDet, lnPrefijo, lnNroNota, lnIdp) )
+		
+		Thisform.vc_tipocompdet = lnIdTipoCompDet
+	  	thisform.vc_pref = lnPrefijo
+	  	thisform.vc_nronota = lnNroNota
+		thisform.vc_idp = lnIdp
+		
+		If Not Empty( lnComp )
+			goPresentador.Mensaje( COMPEXIST, Mb_IconExclamation, Informa )
+			Return .F.
+		Endif
+	
+		Thisform.HabilitarCampos("NroComp")
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE validartotales
+*-------------------------------------------------------------------
+* Validar los totales ingresados contra los conceptos.
+*-------------------------------------------------------------------
+Local lcMSG, lnImporteTotal, lnRegTotal, lnTotIVAExento
+Local lnImpIntTotal
+lcMSG = ""
+
+*!*	Calcular la sumatoria de los importes de Sector/Seccion
+If Used('TMP_Sector_Seccion')
+	Select "TMP_Sector_Seccion"
+* 	Sum (Importe + IVAExento) For Not Deleted() To lnImporteTotal
+ 	Sum (Importe) For Not Deleted() To lnImporteTotal
+	Sum ImpInt For Not Deleted() To lnImpIntTotal
+	Count for Not Deleted() To lnRegTotal
+EndIf
+
+
+*-- Modificacion 6/6/2003
+*-- EL IVA exento no puede ser negativo ni mayor al IVA
+If Used('TMP_Sector_Seccion') and lnRegTotal > 0
+	Select TMP_Sector_Seccion
+	Sum (IVAExento) For Not Deleted() To lnTotIVAExento
+	Select TotalConcepto
+	Locate for IdConcepto = 20
+	If Found()
+		If (lnTotIVAExento < 0) or ((lnTotIVAExento > TotalConcepto.Importe) and (TotalConcepto.Importe>0))
+			goPresentador.Mensaje( "El importe del IVA exento no puede ser negativo ni mayor al IVA.", MB_ok + MB_IconExclamation, Informa )
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+*!*	Si la subcuenta esta en blanco, es obligatorio que el usuario ingrese el SS.
+If Thisform.cmdSectorSeccion.Enabled		;
+		And Empty( Motivos.idSubCuenta )	;
+		And ( Not Used( "TMP_Sector_Seccion" ) Or lnRegTotal = 0 )
+	goPresentador.Mensaje( "Debe ingresar el Sector/Sección", MB_ok + MB_IconExclamation, Informa )
+	Return .F.
+Endif
+
+
+*!*	Select "TMP_Sector_Seccion"
+*!*	Goto Top
+
+*-------------------------------------------------------------------
+* Pablo / 12-09-2002
+*-------------------------------------------------------------------
+* Permitir ingresar "opcionalmente" un Sector/Seccion aún para un motivo
+* que tiene una subcuenta
+* Si la subcuenta esta vacia la carga de almenos un Sector/Seccion es
+* obligatoria.
+*-------------------------------------------------------------------
+
+If Used('TMP_Sector_Seccion')
+	Select "TotalConcepto"
+	Goto Top
+	Locate For Upper( NomCampo ) = Upper( "CFactsimpImp" )
+	*!*	Si ingreso algún Sector/Seeccion, verificar que sea coherente
+	If Thisform.cmdSectorSeccion.Enabled And ( lnRegTotal > 0 )
+		If Not Found()
+			lcMSG = "Error de consistencia de datos, no se encuentra 'CFactsimpImp'."
+		Else
+			If TotalConcepto.Importe <> lnImporteTotal
+				lcMSG = "La suma total de todos los Importes de Sector/Sección "	;
+					+ "debe ser igual al concepto Costo Fact. sin Impuestos, que es de: "		;
+					+ Alltrim( Str( TotalConcepto.Importe, 12, 2 ) ) + "."
+			Endif
+		Endif
+	Endif
+	Goto Top
+
+	*!*
+	If Empty( lcMSG )
+		Locate For Upper( NomCampo ) = Upper( "ImpIntImp" )
+		*!*	Si ingreso algún Sector/Seeccion, verificar que sea coherente
+		If Thisform.cmdSectorSeccion.Enabled And ( lnRegTotal > 0 )
+			If Not Found()
+				lcMSG = "Error de consistencia de datos, no se encuentra 'ImpIntImp'."
+			Else
+				If TotalConcepto.Importe <> lnImpIntTotal
+					lcMSG = "La suma total de todos los Impuestos Internos de Sector/Sección " ;
+						+ "debe ser igual al concepto Impuestos Internos, que es de: " ;
+						+ Alltrim( Str( TotalConcepto.Importe, 12, 2 ) ) + "."
+				Endif
+			Endif
+		Endif
+		Goto Top
+	EndIf
+
+	*!*
+
+EndIf
+
+If Empty( lcMSG ) And Used( "DocPendientesCtaCte" ) And Not Empty( Reccount( "DocPendientesCtaCte" ) )
+*!*	Calcular la sumatoria de los importes de los docs. pendientes.
+	lnImporteTotal = 0
+	Select "DocPendientesCtaCte"
+	Sum MontoNeto For Sel = 1 To lnImporteTotal
+	Goto Top
+
+	Select "TotalConcepto"
+	Locate For Upper( NomCampo ) = Upper( "CFactsimpImp" )
+	If Not Found()
+		lcMSG = "Error de consistencia de datos, no se encuentra 'CFactsimpImp'."
+	Else
+		If Empty( TotalConcepto.Importe )
+*!*			En el caso que se ingresen primero los Sectores/Secciones antes que
+*!*			los importes de los conceptos fijos, guardar el total de los SS en
+*!*			el concepto fijo 'CFactsimpImp' (Concepto de Facturacion sin Impuesto).
+			Replace TotalConcepto.Importe With Thisform.CntNDProf.TxtTotal.Value
+		Else
+			*-- Solo debe aparecer en la carga de notas de crédito ya que cancela pro-formas
+			If TotalConcepto.Importe <> lnImporteTotal  && and thisform.cntNdNc.cmdDocAsociados.Visible = .T.	
+				lcMSG = "La suma total de los documentos pendientes debe "	;
+					+ "ser igual al concepto sin facturación, que es de: "	;
+					+ Alltrim( Str( TotalConcepto.Importe, 12, 2 ) ) + "."
+			Endif
+		Endif
+	Endif
+	Goto Top
+Endif
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_ok + MB_IconExclamation, Informa )
+Endif
+
+Return Empty( lcMSG )
+
+
+ENDPROC
+PROCEDURE validocai
+Local lcEmision, ldFecVto, lcAlias
+
+lcEmision	= Thisform.cntNdNc.cboEmision.Value
+ldFecVto	= Thisform.cntNdNc.cntFecVtoCAI.txtDate.Value
+Thisform.cntNdNc.cboNroCai.RowSource = ""
+
+If Empty(ldFecVto)
+	Return .T.
+Endif
+
+lcAlias=Alias()
+If Used("ProvDivImpCAI")
+	Select NumeroCAI ;
+		From ProvDivImpCai ;
+		Where FhVto = ldFecVto And TipoCAI = lcEmision ;
+		Into Cursor NumerosCAI
+	With Thisform.cntNdNc
+		.cboNroCai.RowSource = 'NumerosCAI.NumeroCAI'
+		.cboNroCai.Enabled = ( Reccount('NumerosCAI') > 1 )
+		If Reccount('NumerosCAI') > 0
+			Select NumerosCAI
+			Go Top
+			.cboNroCai.Value				= Alltrim(Str(NumeroCAI,18))
+*			.cboEmision.Enabled				= .T.
+			.cntFecVtoCAI.txtDate.Enabled	= .T.
+		Else
+			goPresentador.Mensaje( FECHACAIINV, Mb_IconInformation, Informa )
+			.cboNroCAI.Value			= 0
+			.cntFecVtoCAI.txtDate.Value	= Ctod("")
+			Return .F.
+		Endif
+	Endwith
+Endif
+If Used(lcAlias)
+	Select (lcAlias)
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+tipodoc
+idb
+idmov
+idtipocomp
+resaux
+ingresodoc
+fechaserver
+iva
+ultimoimporte
+idtipocompasoc
+idnroasoc
+mensajeerror
+idmotivo
+descripcompdet
+cc
+vc_tipocompdet
+vc_pref
+vc_nronota
+vc_idp
+permitegrabar
+habilitasectorseccion
+*invocarusuariologeado 
+*cargarcombotipocomp 
+*invocarproxycc 
+*seteardatoscc 
+*llenarcursores 
+*limpiardatos 
+*seteargrillas 
+*habilitarcampos 
+*mostrarpf 
+*mostraremp 
+*mostrarprov 
+*limpiardatoscc 
+*habilitarcc_prov 
+*invocarproxycai 
+*traerdatoscai 
+*invocarproxymotivo 
+*cargarcombomotivo 
+*invocarmotivoscomerciales 
+*seteargrillamotivos 
+*aceptarmotivos 
+*controlarmotivos 
+*bindcampos 
+*validocai 
+*habilitarempenprov 
+*habilitadocasociados 
+*invocarproxyctacte 
+*invocarproxyrelcativa 
+*marcardesmarcar 
+*obtener_cotizacion 
+*grabartotalss 
+*crearcursoressectorseccion 
+*invocarproxysectorseccion 
+*mostrarconceptos 
+*estadogrillas 
+*calculariva 
+*buscardocasociado 
+*invocarproxyusuarioresponsable 
+*invocarproxyctactedocasoc 
+*validartotales 
+*traerdocasociado 
+*vaciarcursores 
+*invocarproxydocpendientes 
+*crearcursordocpendientes 
+*existecaicc 
+*invocarproxyonmotivo 
+*invocarproxydocmotivo 
+*invocarproxydocdescuento 
+*cargarcombocompasoc 
+*validarnrocomp 
+*setearcomboemision 
+*blanquearfechacai 
+*validarmotivocfact 
+*filtrarmotivos 
+*seteamotivooblig 
+*mostrarreferencia 
+*blanquearnotaref 
+*validar_cai_fhcomp 
+*habilitarprov 
+*control_flujo 
+*traerdatoscaiemp 
+*mostrartipocomp 
+*setearcomboautoriza 
+*traerfechacontable 
+*validaraccesoreg 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Top = 447
+Left = 572
+TabIndex = 8
+ZOrderSet = 1
+Name = "Cmdsalir1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.LimpiarDatos(.T.)
+DoDefault()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNdNc
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Top = 3
+Left = 0
+Width = 646
+Height = 283
+TabIndex = 2
+ZOrderSet = 5
+pccaption = Datos de la Cabecera
+Name = "cntNdNc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroCompAsoc
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Alignment = 3
+Value = 
+Enabled = .F.
+Format = "Z"
+Height = 17
+InputMask = "999999999999"
+Left = 504
+TabIndex = 17
+Top = 213
+Width = 121
+ZOrderSet = 0
+esobligatorio = .F.
+Name = "txtNroCompAsoc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Return Thisform.BuscarDocAsociado(this.Value)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMoneda
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Moneda:"
+Height = 15
+Left = 460
+Top = 192
+Width = 44
+TabIndex = 1
+ZOrderSet = 1
+Name = "lblMoneda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblCtaAsoc
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Cta. Ctable. Asoc.:"
+Left = 28
+Top = 216
+TabIndex = 22
+ZOrderSet = 2
+Name = "LblCtaAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] cntproveedor
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cntproveedor1
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 41
+Left = 59
+Width = 574
+Height = 80
+BorderWidth = 0
+TabIndex = 2
+ZOrderSet = 3
+mostrardivision = .T.
+Name = "Cntproveedor1"
+Clbl3.Left = 8
+Clbl3.Top = 6
+Clbl3.TabIndex = 1
+Clbl3.ZOrderSet = 0
+Clbl3.Name = "Clbl3"
+lblDivision.Left = 402
+lblDivision.Top = 7
+lblDivision.TabIndex = 4
+lblDivision.ZOrderSet = 11
+lblDivision.Name = "lblDivision"
+txtProv.Value = 0
+txtProv.Format = "ZR"
+txtProv.InputMask = "999999"
+txtProv.TabIndex = 2
+txtProv.ZOrderSet = 1
+txtProv.esobligatorio = .T.
+txtProv.Name = "txtProv"
+CmdBuscarProv.TabIndex = 3
+CmdBuscarProv.ZOrderSet = 2
+CmdBuscarProv.Name = "CmdBuscarProv"
+cboDivision.Height = 17
+cboDivision.Left = 445
+cboDivision.TabIndex = 5
+cboDivision.Top = 6
+cboDivision.Width = 121
+cboDivision.ZOrderSet = 3
+cboDivision.esobligatorio = .T.
+cboDivision.Name = "cboDivision"
+Proxyloader2.TabIndex = 6
+Proxyloader2.ZOrderSet = 4
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader1.TabIndex = 7
+Proxyloader1.ZOrderSet = 5
+Proxyloader1.Name = "Proxyloader1"
+Ccuit1.lblCuit.Name = "lblCuit"
+Ccuit1.txtCuit.Name = "txtCuit"
+Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+Ccuit1.Top = 53
+Ccuit1.Left = 292
+Ccuit1.TabIndex = 8
+Ccuit1.ZOrderSet = 6
+Ccuit1.Name = "Ccuit1"
+LblDescProv.Height = 15
+LblDescProv.Left = 186
+LblDescProv.Top = 7
+LblDescProv.Width = 199
+LblDescProv.TabIndex = 9
+LblDescProv.ZOrderSet = 7
+LblDescProv.Name = "LblDescProv"
+Proxyloader3.TabIndex = 10
+Proxyloader3.ZOrderSet = 8
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader4.TabIndex = 11
+Proxyloader4.ZOrderSet = 9
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader5.TabIndex = 12
+Proxyloader5.ZOrderSet = 10
+Proxyloader5.Name = "Proxyloader5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE CmdBuscarProv.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtProv.Valid
+ENDPROC
+PROCEDURE cboDivision.Valid
+Thisform.HabilitarCampos("Division")
+ENDPROC
+PROCEDURE divpostalcambiar
+thisform.blanquearnotaref()
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE proveedorcambiar
+* Cargo nuevamente Empresa y Región para el caso en que:
+* se borre TXTPROV, se ejecuta BlanquearProveedor y se vuelva a cargar
+this.idempresa = This.Parent.Ccboempresaregion1.idempresa
+this.idregion  = This.Parent.Ccboempresaregion1.idregion
+
+If Not DoDefault()
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE provpostalcambiar
+thisform.blanquearnotaref()
+
+IF This.cboDivision.listindex <>0
+	Thisform.HabilitarCampos("Division")
+endif
+If Not DoDefault()
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE reubicarobjetos
+With This
+	.lblDivision.Visible	= .MostrarDivision
+	.cboDivision.Visible	= .MostrarDivision
+* No mostrar el Cuit
+	.ccuit1.Visible = .F.
+Endwith
+
+ENDPROC
+PROCEDURE txtProv.Valid
+Local lnidp, lncategoria, lcFiltro, lcFiltroAnt
+LOCAL lcBloq,lnIdMotivoBloq
+If Not DoDefault()
+	Return .F.
+Endif
+
+lnIdMotivoBloq= 1
+If Not Empty(This.Value)
+
+*-- Valido que no exista el nro de nota
+	If Thisform.tipodoc = "E"
+		lnidp = prov.idp
+
+
+*!*		Trae la categoría de IVA del proveedor
+		Thisform.pxyprovdivimp.invocar(Thisform.resprovdivimp, 'Leer',lnidp)
+		If !Empty(Thisform.pxyprovdivimp.err.Value)
+			Thisform.err.setfrom( Thisform.pxyprovdivimp.err)
+			Thisform.errwarning()
+			Return .F.
+		Endif
+
+		lncategoria = provdivimp.idcategiva
+
+*!*		Obtiene la letra del comprobante
+		If Not Thisform.invocarproxyrelcativa(lncategoria)
+			Return .F.
+		Endif
+
+		Thisform.mostrartipocomp()
+	Endif
+	
+	
+	*Para el ingreso de notas del proveedor se valida el estado del mismo.
+	IF Thisform.tipodoc = "P" AND Thisform.CodAcc = "A"
+		lnidp = Thisform.cntNdNc.cntProveedor1.idproveedor
+			lcBloq=Thisform.pxyprovsbloqueados.invocar(, 'Validar',lnidp,lnIdMotivoBloq)
+			If !Empty(Thisform.pxyprovsbloqueados.err.Value)
+				Thisform.err.setfrom( Thisform.pxyprovsbloqueados.err)
+				Thisform.errwarning()
+				Return .F.
+			Endif
+		
+		IF lcBloq = 'S' &&El proveedor se encuentra bloqueado
+			gopresentador.mensaje( "El proveedor que desea utilizar se encuentra bloqueado por ser apócrifo." + CHR(13) + CHR(10) +;
+			"Para desbloquearlo o consultar sobre su situacion, comunicarse con el área de impuestos.", mb_ok + mb_iconexclamation, informa )
+			Thisform.cntNdNc.cntProveedor1.txtProv.ResetToDefault('value')
+			Thisform.cntNdNc.cntProveedor1.lblDescProv.Caption = ''
+			thisform.cntNdNc.cntproveedor1.cboDivision.Enabled = .f.
+			thisform.HabilitarCampos("Bloq")
+			RETURN .F.
+		
+		ENDIF
+	ENDIF 	
+	
+	If Used('Motivos')
+		If Empty(Motivos.IdMotivo) Then
+			Thisform.cmdSectorSeccion.Enabled = .F.
+			If Used("TMP_Sector_Seccion")
+				Use In TMP_Sector_Seccion
+			Endif
+		Endif
+	Endif
+Endif
+
+
+
+ENDPROC
+PROCEDURE txtProv.valuechange
+If Thisform.tipodoc = "P"
+	Thisform.blanquearfechacai()
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Ccboempresaregion1
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 19
+Left = 12
+Width = 622
+Height = 24
+BorderWidth = 0
+TabIndex = 1
+ZOrderSet = 4
+Name = "Ccboempresaregion1"
+LblRegion.Left = 452
+LblRegion.Top = 5
+LblRegion.TabIndex = 1
+LblRegion.ZOrderSet = 4
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 64
+LblEmpresa.Top = 5
+LblEmpresa.TabIndex = 3
+LblEmpresa.ZOrderSet = 0
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 110
+cboEmpresa.TabIndex = 2
+cboEmpresa.Top = 4
+cboEmpresa.Width = 118
+cboEmpresa.ZOrderSet = 1
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.TabIndex = 5
+Proxyloader8.ZOrderSet = 2
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 492
+cboRegion.TabIndex = 4
+cboRegion.Top = 4
+cboRegion.Width = 121
+cboRegion.ZOrderSet = 3
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE LostFocus
+this.regprealcambiar()
+ENDPROC
+PROCEDURE cboRegion.Valid
+If Empty(This.Value) or (this.value = this.Parent.idregionant)
+	Return .t.
+EndIf
+
+This.Parent.idregion = this.Value
+this.Parent.regioncambiar()
+
+
+ENDPROC
+PROCEDURE emppostalcambiar
+If Not Isnull(This.IdEmpresa) And Not Isnull(This.IdRegion)
+	Thisform.HabilitarCampos("Empresa")
+
+	
+	
+	*--Seba
+	If !thisform.traerfechacontable(TIPOCOMP_BOLETOPAGO)
+		Return .F.
+	Endif
+	Thisform.cntNdNc.cntFecComp.txtDate.Value ={}
+	
+Else
+	Thisform.HabilitarCampos("Init")
+Endif
+Thisform.blanquearfechacai()
+
+*--Seba
+*--Thisform.cmdCancelar.Enabled = .T.
+Thisform.cmdCancelar.Enabled = Thisform.codacc #'C'
+
+
+Thisform.cntNdNc.cbomotivo.RowSource = ""
+
+thisform.blanquearnotaref()
+
+ENDPROC
+PROCEDURE empprealcambiar
+If Not Isnull(This.IdEmpresa) And Not Isnull(This.IdRegion)
+	If Not Thisform.CargarComboMotivo(.T.)
+		Return .F.
+	Endif
+Endif
+Return .T.
+
+ENDPROC
+PROCEDURE regpostalcambiar
+*--Seba
+If Not Isnull(This.IdEmpresa) And Not Isnull(This.IdRegion)
+	If !thisform.traerfechacontable(TIPOCOMP_BOLETOPAGO)
+		Return .F.
+	Endif
+	Thisform.cntNdNc.cntFecComp.txtDate.Value ={}
+		
+Endif
+
+Thisform.blanquearfechacai()
+Thisform.blanquearnotaref()
+
+If Not Isnull(This.idEmpresa) And Not Empty(This.IdEmpresa)
+	If !Thisform.validaraccesoreg(this.idregion)
+ 		Return .F.
+ 	Endif
+ENDIF
+
+****Comentado por Diego Gaya
+*!*	IF ThisForm.Codacc <> "C"
+*!*		Thisform.cmdaceptar.Enabled = .T.
+*!*	ENDIF
+
+
+
+ENDPROC
+PROCEDURE regprealcambiar
+With Thisform
+	.HabilitarCampos("Empresa")
+	
+*!*	Cargo Proveedor
+	.cntNdNc.cntproveedor1.idempresa = This.idempresa
+	.cntNdNc.cntproveedor1.idregion = This.idregion
+
+	.limpiardatoscc
+	.cntNdNc.cntproveedor1.blanquearproveedor
+
+	If Not .CargarComboMotivo( Not IsNull( This.IdRegionAnt ) )
+		Return .F.
+	Endif
+	&&			*--Seba 30/07/2004
+
+
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecImpCon
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 118
+Left = 122
+TabIndex = 8
+ZOrderSet = 5
+mvorientacion = 2
+Name = "cntFecImpCon"
+txtDate.Enabled = .F.
+txtDate.DisabledForeColor = 0,0,0
+txtDate.esobligatorio = .F.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Enabled = .F.
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecVig
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 95
+Left = 122
+TabIndex = 6
+ZOrderSet = 6
+Name = "cntFecVig"
+txtDate.esobligatorio = .T.
+txtDate.tieneacceso = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+Endif
+
+If This.Value = Ctod(Space(8))
+	Return .T.
+Endif
+
+If This.Value < thisform.FechaServer
+	goPresentador.Mensaje(FHMAYOIGUAL,Mb_IconExclamation,Informa)
+	Return .F.
+Endif
+
+ThisForm.HabilitarCampos("FecVig")
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE11LXQ5
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdrentabilidad
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 186
+Left = 370
+Height = 26
+Width = 78
+Picture = ..\media\b_rentabilidad.jpg
+DownPicture = ..\media\b_rentabilidad_over.jpg
+DisabledPicture = ..\media\b_rentabilidad_off.jpg
+Enabled = .F.
+TabIndex = 14
+ToolTipText = "Asociar Rentabilidad"
+Visible = .F.
+ZOrderSet = 7
+pnkeycode = 19
+Name = "cmdrentabilidad"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Private lcCodAcc, lnIdEmpresaActiva, lnIdRegionActiva
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Not Used( "TMP_Sector_Seccion" )
+	If Not Thisform.CrearCursoresSectorSeccion()
+		Return .F.
+	Endif
+Endif
+
+lcCodAcc = Thisform.CodAcc
+lnIdEmpresaActiva = thisform.cntNdNc.Ccboempresaregion1.cboEmpresa.Value
+lnIdRegionActiva = thisform.cntNdNc.Ccboempresaregion1.cboRegion.Value
+
+goPresentador.EjecutarFormulario( [Do Form Forms\NotasRentabilidad With lcCodAcc, lnIdEmpresaActiva, lnIdRegionActiva], Thisform, .T. )
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdReferencia
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 235
+Left = 371
+Height = 26
+Width = 78
+Picture = ..\media\b_referencia.jpg
+DownPicture = ..\media\b_referencia_over.jpg
+DisabledPicture = ..\media\b_referencia_off.jpg
+Enabled = .F.
+TabIndex = 17
+ToolTipText = "Asociar Referencia"
+Visible = .F.
+ZOrderSet = 7
+Name = "cmdReferencia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Private pnIdEmpresa, pnIdRegion, pnIdb, pnIdp, pnDivison
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+pnIdEmpresa 	= This.Parent.Ccboempresaregion1.cboEmpresa.Value
+pnIdRegion 		= This.Parent.Ccboempresaregion1.cboRegion.Value
+pnIdb 			= Thisform.idb
+pnIdp 			= This.Parent.Cntproveedor1.idproveedor
+pnDivison 		= This.Parent.Cntproveedor1.iddivision
+
+goPresentador.EjecutarFormulario( [Do Form Forms\referencias With pnIdEmpresa, pnIdRegion, pnIdb, pnIdp, pnDivison], Thisform, .T. )
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecComp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 95
+Left = 504
+TabIndex = 7
+ZOrderSet = 8
+Name = "cntFecComp"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !thisform.validar_cai_fhcomp()
+	Return .F.
+Endif
+
+If !Empty(this.Value)
+	If This.value > Thisform.cntNdNc.cntFecImpCon.txtDate.Value
+		This.Value ={}
+		goPresentador.Mensaje( "La fecha del Comprobante no puede ser mayor a la fecha de imputación.", MB_Ok + MB_IconExclamation, Informa )
+	   	Return .F.	
+	Endif
+Endif
+ThisForm.HabilitarCampos("FecComp")
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE121B5J
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFecVtoCAI
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Fecha Vto. CAI:"
+Left = 236
+Top = 145
+TabIndex = 19
+ZOrderSet = 9
+Name = "LblFecVtoCAI"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1DC0Z12J6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFecComp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Fecha de Comp.:"
+Left = 421
+Top = 96
+TabIndex = 20
+ZOrderSet = 10
+Name = "LblFecComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFecImpCon
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Fecha Imp. Con.:"
+Left = 37
+Top = 120
+TabIndex = 27
+ZOrderSet = 11
+Name = "LblFecImpCon"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroCAI
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Nro. de CAI:"
+Left = 441
+Top = 143
+TabIndex = 24
+ZOrderSet = 12
+Name = "LblNroCAI"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P20P9VK3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblValFechaGen
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "99/99/9999"
+Left = 538
+Top = 120
+TabIndex = 28
+ZOrderSet = 13
+Name = "lblValFechaGen"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblObs
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Observaciones:"
+Left = 46
+Top = 264
+TabIndex = 39
+ZOrderSet = 14
+Name = "LblObs"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMotivo
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Value = 
+Height = 17
+Left = 122
+TabIndex = 13
+Top = 191
+Width = 238
+ZOrderSet = 15
+esobligatorio = .T.
+Name = "cboMotivo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+With Thisform.cntNdNc
+	.lblCtaCble.Caption			= Iif(Motivos.CuentaObjeto = 0, '', Alltrim(Str(Motivos.CuentaObjeto)))
+	.lbldescripCtaCble.Caption	= Alltrim(Motivos.Descrip) + '  ' + Iif(Motivos.IdSubCuenta <> 0, 'SubCta. Ctable.: ' + Alltrim(Motivos.SubCuenta), '')
+EndWith
+
+***Bosky***	Thisform.cmdSectorSeccion.Enabled = Empty( Motivos.idSubCuenta )
+If Not Used( "TMP_Sector_Seccion" ) and thisform.cntNdNc.chkImpCC.Value=1
+	If Not Thisform.CrearCursoresSectorSeccion()
+		Return .F.
+	EndIf
+Endif
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Used("Motivos")
+	This.esobligatorio = !Empty( Motivos.IdMotivo )
+	Thisform.SeteaMotivoOblig()
+	Update TotalConcepto Set SoloLectura = Empty( Motivos.IdMotivo ) Where IdConcepto = 10
+	Update TotalConcepto Set SoloLectura = Empty( Motivos.IdMotivo ) Where IdConcepto = 30
+	If Empty( Motivos.IdMotivo ) Then
+		Update TotalConcepto Set Importe = 0 Where IdConcepto = 10
+		Update TotalConcepto Set Importe = 0 Where IdConcepto = 30
+		Thisform.pgfSolapa.Page1.ctnTotalConcepto.cgrid1.column2.text1.LostFocus()
+		If Used("TMP_Sector_Seccion")
+			Use In TMP_Sector_Seccion
+		Endif
+	Endif
+Endif
+
+If Used('Motivos')
+	Thisform.cmdSectorSeccion.Enabled = !Empty( Motivos.IdMotivo )
+	This.Parent.cmdrentabilidad.Visible = Iif(Motivos.Rentabilidad == 'S',.T.,.F.)
+	This.Parent.lblobligrenta.Visible   = Iif(Motivos.Rentabilidad == 'S',.T.,.F.)
+	This.Parent.cmdrentabilidad.Enabled = Iif(Motivos.Rentabilidad == 'S',.T.,.F.)
+	thisform.cmdAceptar.Enabled						= .T.
+
+Else
+	Thisform.cmdSectorSeccion.Enabled   = .F.
+	This.Parent.cmdrentabilidad.Visible = .F.
+	This.Parent.lblobligrenta.Visible   = .F.
+Endif
+
+*!* Limpio datos de rentabilidad si existen
+If Used ("Rentabilidad")
+	Use In Rentabilidad
+Endif
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblMotivo
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Motivo Contable:"
+Left = 39
+Top = 192
+TabIndex = 38
+ZOrderSet = 16
+Name = "LblMotivo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRespUsua
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Responsable:"
+Left = 432
+Top = 240
+TabIndex = 29
+ZOrderSet = 17
+Name = "lblRespUsua"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFecVig
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Fecha de Vig.:"
+Left = 52
+Top = 97
+TabIndex = 21
+ZOrderSet = 18
+Name = "LblFecVig"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblValRespUsua
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "                           "
+Height = 15
+Left = 505
+Top = 240
+Width = 83
+TabIndex = 30
+ZOrderSet = 19
+Name = "LblValRespUsua"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaGen
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Fecha Generación:"
+Left = 440
+Top = 120
+TabIndex = 23
+ZOrderSet = 20
+Name = "lblFechaGen"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDescCC
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "                                 "
+Height = 15
+Left = 245
+Top = 168
+Width = 101
+TabIndex = 37
+ZOrderSet = 21
+Name = "lblDescCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ132GXX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "CC:"
+Left = 103
+Top = 168
+TabIndex = 40
+ZOrderSet = 22
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtObs
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Alignment = 0
+Format = "Z"
+Height = 17
+InputMask = ""
+Left = 122
+MaxLength = 254
+TabIndex = 19
+Top = 263
+Width = 503
+ZOrderSet = 23
+esobligatorio = .F.
+Name = "txtObs"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NM0LFLTH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCC
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "Z"
+Height = 17
+InputMask = "9999"
+Left = 122
+TabIndex = 10
+Top = 167
+Width = 60
+ZOrderSet = 24
+esobligatorio = .T.
+Name = "txtCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lnidempresa , lnidregion
+If This.Value <> 0
+
+	If Thisform.InvocarProxyCC('LeerxCCTipo',This.Value)
+		lnidempresa = Thisform.cntndnc.ccboempresaregion1.idempresa
+		lnidregion  = Thisform.cntndnc.ccboempresaregion1.idregion
+
+		If (cc.idempresa <> lnidempresa) Or (cc.idregion <> lnidregion)
+			goPresentador.Mensaje(ccnoper,mb_ok+Mb_IconExclamation,Informa)
+			This.Value = 0
+			Thisform.cntndnc.lbldesccc.Caption =""
+			Thisform.cntNdNc.cntFecImpCon.txtDate.Value={}
+			Return .F.
+		Endif
+
+				
+		If !Empty(thisform.cc)
+			If this.Value <> thisform.cc
+				thisform.blanquearnotaref()
+			EndIf
+		EndIf
+			
+		Thisform.SetearDatosCC()
+		If Used( "TMP_Sector_Seccion" )
+			Delete All In TMP_Sector_Seccion
+		EndIf
+	
+&&			*--Seba 30/07/2004
+&&			If !thisform.traerfechacontable(TIPOCOMP_BOLETOPAGO)
+&&				Return .F.
+&&			Endif
+		*--
+	
+	
+		If Not Thisform.CargarComboMotivo()
+			Return .F.
+		EndIf
+
+		This.Parent.cboMotivo.esobligatorio = .F.
+
+		Thisform.MostrarConceptos()
+
+		if Used("TotalConcepto") then
+			Update TotalConcepto set SoloLectura = .T. where IdConcepto = 10
+			Update TotalConcepto set SoloLectura = .T. where IdConcepto = 30
+		EndIf
+
+		Thisform.HabilitarCampos ("CC")
+		
+		*!* Depende del TipoComp
+		If Thisform.tipodoc == "E"
+			Thisform.HabilitarCampos("Referencia")
+		Endif
+		
+		RETURN .T.
+	Else
+		This.Value = 0
+		Return .F.
+	Endif
+Else
+	Thisform.cntndnc.lbldesccc.Caption =""
+Endif
+
+
+
+
+ENDPROC
+PROCEDURE When
+*!*	Habilita el ingreso solo si ingresó la región
+If IsNull(thisform.cntNdNc.ccboempresaregion1.idregion)
+	Return .f.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE11LXQC
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdBuscaCC
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 162
+Left = 194
+Height = 26
+Width = 45
+TabIndex = 11
+ZOrderSet = 25
+Name = "cmdBuscaCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnCC
+
+If Not DoDefault()
+	Return .F.
+EndIf
+Private pcParam1,pcParam2
+
+pcParam1 = ThisForm.cntNdNc.ccboempresaregion1.idempresa
+pcParam2 = ThisForm.cntNdNc.ccboempresaregion1.idregion
+
+lnCC = goPresentador.EjecutarFormulario("Do Form Forms\_seleccionccxempreg With pcParam1,pcParam2", ThisForm, .T.)
+
+If Not Empty(Nvl(lnCC,0))
+	ThisForm.cntNdNc.txtCC.Value = lnCC
+	ThisForm.cntNdNc.txtCC.Valid()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroCompAsoc
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Nro. Comp. Asoc.:"
+Height = 15
+Left = 408
+Top = 213
+Width = 91
+TabIndex = 33
+ZOrderSet = 26
+Name = "LblNroCompAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaImputacion
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+FontSize = 7
+Caption = ""
+Left = 225
+Top = 121
+TabIndex = 28
+ForeColor = 255,0,0
+ZOrderSet = 13
+Name = "lblFechaImputacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCtaCble
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 123
+Top = 216
+Width = 31
+TabIndex = 16
+ZOrderSet = 28
+Name = "lblCtaCble"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TS0N21GB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDescripCtaCble
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 159
+Top = 216
+Width = 271
+TabIndex = 16
+ZOrderSet = 29
+Name = "lblDescripCtaCble"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmision
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Emisión:"
+Left = 82
+Top = 144
+TabIndex = 32
+ZOrderSet = 30
+Name = "lblEmision"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE11LXQF
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboEmision
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "70,0"
+ColumnLines = .F.
+Left = 122
+TabIndex = 8
+Top = 143
+ZOrderSet = 31
+cimagen = .F.
+Name = "CboEmision"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.validoCai()
+
+*!*	If !Thisform.validoCai()
+*!*		This.Value  = ""
+*!*	EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblTipoCompAsoc
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Tipo Comp. Asoc.:"
+Left = 33
+Top = 240
+TabIndex = 34
+ZOrderSet = 32
+Name = "LblTipoCompAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoCompAsoc
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Value = 0
+Height = 17
+Left = 122
+TabIndex = 16
+Top = 239
+Width = 238
+ZOrderSet = 33
+esobligatorio = .F.
+Name = "cboTipoCompAsoc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+*-- Si es ninguno borro Documentos asociados
+If This.Value=0
+	This.Parent.txtNroCompAsoc.Value= ''
+	If Used("DocPendientesCtaCte")
+		USE in DocPendientesCtaCte
+	EndIf
+Endif
+
+*--Seba 23/08/2004
+
+IF This.Value <> 0
+	Thisform.cntNdNc.lblFechaImputacion.Caption =""
+	Thisform.HabilitarCampos("DocAsociados")
+ELSE
+	Thisform.HabilitarCampos("Referencia")
+	If thisform.tipodoc ='E'
+		Thisform.cntNdNc.lblFechaImputacion.Caption ="Sujeto a la Fecha de Aprobación de la Nota"
+	Endif
+endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroComp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Alignment = 3
+Value = 
+Format = "Z"
+Height = 17
+InputMask = "9999"
+Left = 504
+TabIndex = 4
+Top = 71
+Width = 36
+ZOrderSet = 34
+esobligatorio = .T.
+Name = "txtNroComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If not DoDefault()
+	Return .F.
+Endif
+Return Thisform.ValidarNroComp(1)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE121B5I
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroCom2
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Alignment = 3
+Value = 
+Format = "Z"
+Height = 17
+InputMask = "99999999"
+Left = 552
+TabIndex = 5
+Top = 71
+Width = 67
+ZOrderSet = 35
+esobligatorio = .T.
+Name = "txtNroCom2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Return Thisform.ValidarNroComp(1)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroComp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Nro. Comprobante:"
+Left = 408
+Top = 71
+TabIndex = 35
+ZOrderSet = 36
+Name = "LblNroComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoComp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Value = 0
+Height = 17
+Left = 122
+TabIndex = 3
+Top = 71
+Width = 238
+ZOrderSet = 38
+esobligatorio = .T.
+Name = "cboTipoComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.blanquearfechacai()
+
+
+Thisform.vc_tipocompdet = 0
+Thisform.vc_pref	 	= 0
+Thisform.vc_nronota 	= 0
+Thisform.vc_idp 		= 0
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+* Comprobante Asociado es obligatorio en caso de ser N.C.
+Local nTipoCompDet
+nTipoCompDet = Thisform.cntNdNc.cbotipocomp.Value
+Thisform.CargarComboCompAsoc()
+If Thisform.TipoDoc == "P"
+*	If  nTipoCompDet = TIPOCOMPDETNOTACR_A_PROV Or ;
+*		nTipoCompDet = TIPOCOMPDETNOTACR_B_PROV Or ;
+*		nTipoCompDet = TIPOCOMPDETNOTACR_C_PROV OR ;
+*		nTipoCompDet = TIPOCOMPDETNOTACR_M_PROV OR ;
+*		nTipoCompDet = TIPOCOMPDETNOTACR_U_PROV
+*		Thisform.cntNdNc.cbotipocompasoc.esobligatorio = .T.
+*		Thisform.cntNdNc.txtnrocompasoc.esobligatorio = .T.
+*	Else
+	Thisform.cntNdNc.cbotipocompasoc.esobligatorio = .F.
+	Thisform.cntNdNc.txtnrocompasoc.esobligatorio = .F.
+*	Endif
+Endif
+
+If Not Thisform.CargarComboMotivo()
+	This.ListIndex = 0
+	Return .F.
+Endif
+
+If Thisform.TipoDoc == "P"
+	Thisform.TraerDatosCAI()
+Endif
+
+If Thisform.TipoDoc == "E"
+	Thisform.TraerDatosCAIEmp()
+Endif
+If Used ("Rentabilidad")
+	ZAP In Rentabilidad
+	Thisform.cntNdNc.cmdrentabilidad.Visible = .F.
+Endif
+
+Thisform.habilitarcampos("TipoComp")
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE11LXQG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroON
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Nro. ON:"
+Height = 15
+Left = 454
+Top = 240
+Visible = .F.
+Width = 45
+TabIndex = 33
+ZOrderSet = 26
+Name = "lblNroON"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZYGVV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblTipoComp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Tipo de Comp.:"
+Left = 48
+Top = 72
+TabIndex = 36
+ZOrderSet = 40
+Name = "LblTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblnumero
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+AutoSize = .F.
+FontBold = .T.
+Caption = ""
+Height = 15
+Left = 505
+Top = 4
+Visible = .T.
+Width = 118
+TabIndex = 36
+ZOrderSet = 41
+Name = "lblnumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZYGVW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDatoON
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "                      "
+Height = 15
+Left = 480
+Top = 237
+Visible = .F.
+Width = 68
+TabIndex = 33
+ZOrderSet = 26
+Name = "lblDatoON"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecVtoCAI
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 143
+Left = 316
+Width = 111
+Height = 18
+TabIndex = 9
+ZOrderSet = 43
+Name = "cntFecVtoCAI"
+txtDate.Name = "txtDate"
+Lbloblig1.Height = 21
+Lbloblig1.Left = 103
+Lbloblig1.Top = -1
+Lbloblig1.Visible = .F.
+Lbloblig1.Width = 7
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Not Empty(This.value)
+	If Not Thisform.ValidoCAI()
+		This.Value = Ctod( "" )
+		Return .F.
+	EndIf
+	
+	If !thisform.validar_cai_fhcomp()
+		Return .F.
+	Endif
+EndIf
+
+IF thisform.cntNdNc.cntFecVtoCAI.txtDate.Value = CTOD("")
+	thisform.cntNdNc.cboNroCai.Value = 0
+ENDIF
+
+ThisForm.HabilitarCampos("FecComp")
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblcomp
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Número de Secuencia:"
+Left = 394
+Top = 4
+Visible = .T.
+TabIndex = 36
+ZOrderSet = 44
+Name = "lblcomp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1MK0PZXVL
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMoneda
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSourceType = 2
+RowSource = "CotMonedas.Descrip,IdMoneda"
+Value = 1
+Height = 17
+ColumnLines = .F.
+Left = 504
+TabIndex = 15
+Top = 191
+Width = 121
+ZOrderSet = 45
+esobligatorio = .T.
+Name = "cboMoneda"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+*!*	Si no puede obtener la cotizacion de la moneda, no cambiar...
+Local lnListIndex
+lnListIndex = This.ListIndex
+If Thisform.Obtener_Cotizacion( This.Value ) = 0
+	This.ListIndex = lnListIndex
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R90LM6XB
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboNroCai
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+BoundColumn = 1
+RowSourceType = 2
+Enabled = .F.
+Height = 17
+Left = 504
+TabIndex = 12
+Top = 143
+Width = 121
+ZOrderSet = 46
+esobligatorio = .T.
+Name = "cboNroCai"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SN0OQWGX
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkImpCC
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Top = 167
+Left = 438
+Alignment = 0
+Caption = "Imputa a varios CC/Sector/Sección"
+TabIndex = 12
+ZOrderSet = 47
+Name = "chkImpCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lnCount, llConf, lnValor
+
+lnCount = 0
+llConf = 0
+***Bosky***	lnValor = 0
+
+If this.Value=0	
+	If Used( "TMP_Sector_Seccion" )
+		Select TMP_Sector_Seccion
+		Count to lnCount
+		If lnCount > 0
+***Bosky***				If This.Value = 1
+***Bosky***					llConf = goPresentador.Mensaje("Se van a perder todos los datos cargados por Sector / Sección. ¿Desea Continuar?.", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+***Bosky***					lnValor = 0
+***Bosky***				Else
+			llConf = goPresentador.Mensaje("Se van a perder todos los datos cargados por CC / Sector / Sección. ¿Desea Continuar?.", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+***Bosky***				lnValor = 1
+***Bosky***				EndIf
+			If llConf = 6 then			&& Si presionó "Si"
+				USE In TMP_Sector_Seccion
+				
+				This.Value = 0
+	*!*				Select TMP_Sector_Seccion
+	*!*				Delete All
+			Else
+				This.Value = 1
+				Return .F.
+			EndIf
+		EndIf
+
+	EndIf
+EndIf
+
+If Used('Motivos')
+	Thisform.cmdSectorSeccion.Enabled = !Empty( Motivos.IdMotivo )
+Else
+	Thisform.cmdSectorSeccion.Enabled = .F.
+EndIf
+
+If Not Thisform.FiltrarMotivos()
+	Return .F.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NI10HDKO
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboAutoriza
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Height = 17
+Left = 504
+TabIndex = 18
+Top = 240
+Width = 121
+esobligatorio = .T.
+Name = "cboAutoriza"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblAutoriza
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Caption = "Autoriza:"
+Left = 458
+Top = 239
+Name = "lblAutoriza"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPD
+[CLASS] lbloblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] lblobligrenta
+[PARENT] frmNdNcABM.cntNdNc
+[START PROPERTIES]
+Left = 449
+Top = 189
+Visible = .F.
+Name = "lblobligrenta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1AO0WPONR
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyFechaContable"
+Height = 15
+Left = 240
+Top = 480
+Width = 106
+TabIndex = 3
+ZOrderSet = 6
+claseent = FechaContable
+autoinvocmetodo = 
+sistema = CIE
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12L0Z6UDW
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAnular
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Top = 448
+Left = 431
+Height = 26
+Picture = ..\media\b_anular_a.jpg
+DownPicture = ..\media\b_anular_over_a.jpg
+DisabledPicture = ..\media\b_anular_off_a.jpg
+Enabled = .T.
+TabIndex = 7
+ToolTipText = "Anular"
+ZOrderSet = 6
+pnkeycode = 20
+accion = AnularEmp
+Name = "cmdAnular"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.err.reset()
+Local lcDescrip
+
+If 	VAL(Thisform.cntNdNc.txtNroCom2.value) = 0
+	goPresentador.Mensaje( "No se puede anular una nota no autorizado o no impresa.", MB_Ok + MB_IconExclamation, Informa )
+	Return .f.
+Endif
+
+
+lcDescrip = Alltrim(Thisform.cntNdNc.cboTipoComp.DisplayValue)+" Nro. "+Thisform.cntNdNc.txtNroComp.value + '-' + Thisform.cntNdNc.txtNroCom2.value
+
+If Vartype( goPresentador ) <> "O"
+	Do Form Forms\MotivoAnula With lcDescrip, ThisForm.idtipocomp To lcDescrip
+Else
+	Private pcDescrip, pcAlias
+	pcAlias  = Thisform.Alias
+	pcDescrip = lcDescrip
+	pcIdTipoComp = ThisForm.idtipocomp
+	lcDescrip = goPresentador.EjecutarFormulario	;
+		([ Do Form Forms\MotivoAnula With pcDescrip, pcIdTipoComp], Thisform, .T. )
+Endif
+
+If Empty(lcDescrip) OR lcDescrip = "%%"
+	RETURN .F.
+endif	
+
+lcEstado = LEFT(lcDescrip,1)
+lcDescrip = SUBSTR(lcDescrip,2)
+If Empty(lcDescrip)
+	goPresentador.Mensaje( "No se puede anular sin ingresar el motivo correspondiente.", MB_Ok + MB_IconExclamation, Informa )
+	RETURN .f.
+Endif
+
+* llConf = goPresentador.Mensaje("¿Confirma que desea Anular la "+Alltrim(Thisform.cntNdNc.cboTipoComp.DisplayValue)+Chr(13)+"Nro. de Secuencia: "+Alltrim(Thisform.cntNdNc.lblnumero.Caption)+Chr(13)+"Nro. Legal: "+Alltrim(Thisform.cntNdNc.lblNroLegal.Caption)+" ?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+* If llConf = 6 then
+Wait Window "Anulando Nota..." Nowait
+Thisform.MousePointer = 99
+
+lcXml=ThisForm.pxyAnulacion.Invocar( ,"InsertarDebitoAnulacion", ThisForm.idTipoComp, ThisForm.idb, Thisform.idmov, goApp.idPais, lcDescrip, lcEstado)
+
+If not Empty(ThisForm.pxyAnulacion.Err.Value)
+	Thisform.MousePointer = 0
+	Wait Clear
+	ThisForm.Err.SetFrom( ThisForm.pxyAnulacion.Err)
+	Thisform.errwarning()
+	Return .F.
+Else
+	 With CreateObject("CRES")
+	
+	 	.ReqFormats='TS.ATT'
+	 	
+	 	.DefaultTableType='C'
+	 	.SetTableDef(0,,,"Anulacion","IdTipoComp I, IdTipoCompDet I, Idb I, IdMov I, Prefijo I, NroNota I")
+	 	.Load(lcXml)
+	 EndWith
+	 	
+EndIf
+
+
+Thisform.MousePointer = 0
+Wait Clear
+DO CASE
+	CASE lcEstado = 'P'
+		lcAutoriza = "Compras"
+	CASE lcEstado = 'L'
+		lcAutoriza = "Facturación"
+	CASE lcEstado = 'K'
+		lcAutoriza = "Impuestos"
+endcase
+If Used('Anulacion')
+	Select TipoCompDetCbo
+	LOCATE FOR Anulacion.idTipoCompDet = TipoCompDetCbo.idTipoCompDet
+	Select Anulacion
+	lcMensaje = "Se Anuló la "+Alltrim(Thisform.cntNdNc.cboTipoComp.DisplayValue)
+	lcMensaje = lcMensaje +  Chr(13)
+	lcMensaje = lcMensaje +  "Nro. de Secuencia: "
+	lcMensaje = lcMensaje +  Alltrim(Thisform.cntNdNc.lblnumero.Caption) + Chr(13)
+	lcMensaje = lcMensaje +  "Nro. Legal: "
+	lcMensaje = lcMensaje +  Alltrim(Padl(Thisform.cntNdNc.txtNroComp.value,4,'0') + '-' + Padl(Thisform.cntNdNc.txtNroCom2.value,8,'0'))+ Chr(13)+ Chr(13)
+	lcMensaje = lcMensaje +  "generándose la "+Alltrim(TipoCompDetCbo.Descrip)
+	lcMensaje = lcMensaje +  Chr(13)
+	lcMensaje = lcMensaje +  "Nro. de Secuencia: "
+	lcMensaje = lcMensaje +  PADL(Anulacion.idtipocomp,2,"0")+"-"+PADL(ThisForm.cntNdNc.txtCC.value,4,"0")+"-"+ PADL(Anulacion.idmov,8,"0") + Chr(13)
+	IF 	Anulacion.NroNota = 0
+		lcMensaje = lcMensaje + "Está Pendiente de Autorización " + CHR(13) + "por parte del Sector "+lcAutoriza
+	else
+		lcMensaje = lcMensaje +  "Nro. Legal: "
+		lcMensaje = lcMensaje +  PADL(Anulacion.prefijo,4,"0")+"-"+ PADL(Anulacion.nronota,8,"0") + Chr(13)
+	endif	
+
+
+
+	goPresentador.Mensaje( lcMensaje, mb_ok + mb_IconInformation, Informa )
+	
+	ThisForm.pxyGrabarAnulacion.Invocar(,"GrabarAnulacion", ThisForm.idTipoComp, ThisForm.cntNdNc.txtCC.value, Thisform.cntNdNc.txtNroCom2.value, Anulacion.idtipocomp, ThisForm.cntNdNc.txtCC.value,Anulacion.idmov)	
+
+Else
+	goPresentador.Mensaje("Error interno al anular la nota.", mb_ok + mb_IconExclamation, Informa )
+	Return .F.
+EndIf
+
+	
+
+
+
+ThisForm.CmdSalir1.click
+
+RETURN .t.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] ccmdabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSectorSeccion
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Top = 447
+Left = 12
+Height = 26
+Width = 152
+Picture = ..\media\b_agregarsectorseccion_t.jpg
+DownPicture = ..\media\b_agregarsectorseccion_over_t.jpg
+DisabledPicture = ..\media\b_agregarsectorseccion_off_t.jpg
+Enabled = .F.
+TabIndex = 4
+ToolTipText = "Agregar Sector/Seccion"
+ZOrderSet = 6
+pnkeycode = 20
+Name = "cmdSectorSeccion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*-------------------------------------------------------------------
+* Llamar al formulario que tiene los Sectores/Secciones del comprobante
+*-------------------------------------------------------------------
+Local llActualizarGrillaTC
+If Not Used( "TMP_Sector_Seccion" )
+	If Not Thisform.CrearCursoresSectorSeccion()
+		Return .F.
+	Endif
+Endif
+llActualizarGrillaTC = Empty( TotalConcepto.Importe )
+Private lcCodAcc
+lcCodAcc = Thisform.CodAcc
+llInputaVariosCC = Thisform.cntNdNc.chkImpCC.Value
+lnIdEmpresa	= Thisform.cntNdNc.ccboEmpresaRegion1.IdEmpresa
+lnIdRegion	= Thisform.cntNdNc.ccboEmpresaRegion1.IdRegion
+
+goPresentador.EjecutarFormulario	;
+	( [Do Form Forms\ABMSectorSeccion with lcCodAcc, llInputaVariosCC, lnIdEmpresa, lnIdRegion], Thisform, .T. )
+
+If llActualizarGrillaTC
+*!*	Forzar el foco en la grilla ya que el codigo esta en el LOSTFOCUS del textbox
+	Thisform.pgfSolapa.page1.ctnTotalConcepto.cgrid1.SetFocus
+	Thisform.pgfSolapa.page1.ctnTotalConcepto.cgrid1.Click
+
+*!*	Poner el foco en otro objeto
+	Thisform.cmdAceptar.SetFocus
+
+*!*	Refrescar las grilla para ver los cambios
+	Thisform.pgfSolapa.page1.ctnTotalConcepto.cgrid1.Refresh
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12N0MCFCQ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyAnulacion"
+Left = 4
+Top = 235
+TabIndex = 18
+ZOrderSet = 8
+claseent = NdNcEmp
+sistema = FAC
+autoinvocmetodo = 
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PN0RLGY0
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyDOCDescuento"
+Left = -12
+Top = 120
+TabIndex = 17
+ZOrderSet = 7
+claseent = Descuento
+sistema = COM
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyDOCMotivo"
+Left = 0
+Top = 108
+TabIndex = 18
+ZOrderSet = 8
+claseent = Motivo
+sistema = COM
+autoinvocmetodo = 
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyONMotivo"
+Left = 0
+Top = 180
+TabIndex = 20
+ZOrderSet = 9
+claseent = OnMotivo
+sistema = COM
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0JREFM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxySectorSeccion
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxySectorSeccion"
+Left = -12
+Top = 60
+TabIndex = 25
+ZOrderSet = 10
+sistema = MNA
+claseent = Estructura
+claseres = ResEstructuraSSLista
+autoinvocmetodo = 
+Name = "_pxySectorSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCOTMoneda
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyCOTMoneda"
+Left = 0
+Top = 60
+TabIndex = 26
+ZOrderSet = 11
+sistema = COT
+claseent = COTMoneda
+claseres = ResCOTMonedaLista
+Name = "_pxyCOTMoneda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0XGC4P
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyMonedas
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyMonedas"
+Left = 12
+Top = 60
+TabIndex = 24
+ZOrderSet = 12
+claseent = Valoracion
+claseres = ResCOTTCValoracionLista
+sistema = BOF
+autoinvocmetodo = ListarVigente
+Name = "_pxyMonedas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OI0Q6KZN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyProvDivImp
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyProvDivImp"
+Left = 0
+Top = 24
+TabIndex = 21
+ZOrderSet = 13
+sistema = MNP
+autoinvocmetodo = 
+claseent = ProvDivImp
+claseres = ResProvDivImpLista
+Name = "_pxyProvDivImp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyRelCatIVA
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyRelCatIVA"
+Left = 0
+Top = 12
+TabIndex = 22
+ZOrderSet = 14
+sistema = MNL
+autoinvocmetodo = 
+claseent = RelCatIVA
+claseres = ResRelCatIVALista
+Name = "_pxyRelCatIVA"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0LYEMO
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCtaCte
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyCtaCte"
+Left = 0
+Top = 36
+TabIndex = 15
+ZOrderSet = 15
+claseent = ctacte
+autoinvocmetodo = 
+Name = "_pxyCtaCte"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyMotivo
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyMotivo"
+Left = 0
+Top = 48
+TabIndex = 19
+ZOrderSet = 16
+claseent = MotivoCom
+sistema = MNO
+autoinvocmetodo = 
+claseres = ResMotivoNDNCLista
+Name = "_pxyMotivo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NT1653WA
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyMotivosCom
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyMotivosCom"
+Left = 0
+Top = 96
+TabIndex = 23
+ZOrderSet = 17
+claseres = ResMotivoComLista
+autoinvocmetodo = 
+claseent = MotivosCom
+Name = "_pxyMotivosCom"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _15X0JWQMU
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyCCImp"
+Height = 15
+Left = 0
+Top = 216
+Width = 60
+TabIndex = 10
+ZOrderSet = 20
+claseent = CCImp
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCai
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyCai"
+Left = 0
+Top = 84
+TabIndex = 14
+ZOrderSet = 18
+claseent = provdivimp
+sistema = MNP
+autoinvocmetodo = 
+claseres = ResCaiLista
+Name = "_pxyCai"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PJ0KFBMF
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyObtenerIva"
+Left = 0
+Top = 168
+TabIndex = 1
+ZOrderSet = 19
+claseres = ResParametrosImpLista
+claseent = ParametrosImp
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCC
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 0
+Top = 72
+TabIndex = 10
+ZOrderSet = 20
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "_pxyCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0WX4TS
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyTipoCompDetForm
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyTipoCompDetForm"
+Left = 0
+Top = 60
+TabIndex = 12
+ZOrderSet = 21
+claseent = TipoCompDet
+sistema = MNO
+autoinvocmetodo = 
+claseres = ResTipoCompDetLista
+Name = "_pxyTipoCompDetForm"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P20P9VK3
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyUsuario
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyUsuario"
+Height = 15
+Left = 0
+Top = 144
+Width = 66
+TabIndex = 13
+ZOrderSet = 22
+claseent = Usuario
+sistema = ACC
+autoinvocmetodo = 
+Name = "_pxyUsuario"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyNdNcProv
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyNdNcProv"
+Left = 0
+Top = 156
+TabIndex = 11
+ZOrderSet = 23
+claseres = ResNdNcProvLista
+claseent = NdNcProv
+autoinvocmetodo = 
+Name = "_pxyNdNcProv"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyCCAdm"
+Left = 411
+Top = 487
+TabIndex = 10
+ZOrderSet = 20
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader9"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setuptables2
+Lparameters loRes  && Resource a modificar
+loRes.settabledef(0, , ,"CcAdm","Idb I,CC I")
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1G10YNWD1
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader10
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyGrabarAnulacion"
+Left = 0
+Top = 252
+TabIndex = 18
+ZOrderSet = 8
+claseent = NdNcEmp
+sistema = FAC
+autoinvocmetodo = 
+Name = "Proxyloader10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1MK10TJ36
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyONDatos"
+Left = 508
+Top = 481
+TabIndex = 10
+ZOrderSet = 20
+claseent = ONCabe
+sistema = COM
+autoinvocmetodo = 
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2Q112E3VI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader12
+[PARENT] frmNdNcABM
+[START PROPERTIES]
+Caption = "pxyProvsBloqueados"
+Left = 108
+Top = 480
+autoinvocmetodo = 
+sistema = MNP
+claseent = ProvsBloqueados
+Name = "Proxyloader12"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0MKEZF
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpBorder
+[PARENT] frmNdNcABM.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 14
+Left = 323
+Height = 137
+Width = 303
+ZOrderSet = 0
+pccaption = Valorización
+Name = "shpBorder"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU2P
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] ctnMotComerciales
+[PARENT] frmNdNcABM.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 14
+Left = 5
+Width = 303
+Height = 137
+TabIndex = 9
+ZOrderSet = 5
+pccaption = Motivos Comerciales
+Name = "ctnMotComerciales"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU2Q
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdMotComerciales
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales
+[START PROPERTIES]
+ColumnCount = 2
+Height = 83
+Left = 5
+Panel = 1
+TabIndex = 1
+Top = 9
+Width = 294
+Name = "grdMotComerciales"
+Column1.Width = 18
+Column1.Sparse = .F.
+Column1.Name = "Column1"
+Column2.Width = 254
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU2R
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales.grdMotComerciales.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU2S
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Chkbox
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales.grdMotComerciales.Column1
+[START PROPERTIES]
+Top = 202
+Left = 69
+Alignment = 0
+Caption = ""
+Name = "Chkbox"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU2T
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales.grdMotComerciales.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Motivos Comerciales"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU2U
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales.grdMotComerciales.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Style = 1
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig_MC
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales
+[START PROPERTIES]
+Left = 7
+Top = 90
+TabIndex = 3
+ZOrderSet = 50
+Name = "Lbl_grilla_oblig_MC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0PLNTA
+[CLASS] checkmarcar
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarcar
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnMotComerciales
+[START PROPERTIES]
+Top = 110
+Left = 14
+Alignment = 0
+alias = ("MotivoCom")
+campo = ("SEL")
+Name = "chkMarcar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0NGU30
+[CLASS] cgrdtotalconcepto
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnTotalConcepto
+[PARENT] frmNdNcABM.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 19
+Left = 324
+Width = 303
+Height = 129
+BorderColor = 192,192,192
+ZOrderSet = 6
+borrarconceptoimpintimp = .T.
+calcular_total = .T.
+Name = "ctnTotalConcepto"
+Cgrid1.Column1.Header1.Name = "Header1"
+Cgrid1.Column1.Text1.Enabled = .F.
+Cgrid1.Column1.Text1.Name = "Text1"
+Cgrid1.Column1.Enabled = .F.
+Cgrid1.Column1.Width = 191
+Cgrid1.Column1.Name = "Column1"
+Cgrid1.Column2.Header1.Name = "Header1"
+Cgrid1.Column2.Text1.Enabled = .F.
+Cgrid1.Column2.Text1.Name = "Text1"
+Cgrid1.Column2.Enabled = .F.
+Cgrid1.Column2.DynamicCurrentControl = "Iif(TotalConcepto.SoloLectura,'Text2','Text1')"
+Cgrid1.Column2.Name = "Column2"
+Cgrid1.Enabled = .F.
+Cgrid1.Height = 83
+Cgrid1.Left = 5
+Cgrid1.Panel = 1
+Cgrid1.Top = 4
+Cgrid1.Width = 293
+Cgrid1.Name = "Cgrid1"
+Cmdagregar1.Top = 102
+Cmdagregar1.Left = 78
+Cmdagregar1.Name = "Cmdagregar1"
+Cmdeliminar1.Top = 102
+Cmdeliminar1.Left = 150
+Cmdeliminar1.Name = "Cmdeliminar1"
+Cmdpuntos1.Top = 93
+Cmdpuntos1.Left = 246
+Cmdpuntos1.Name = "Cmdpuntos1"
+Proxyloader8.Left = 168
+Proxyloader8.Top = 24
+Proxyloader8.Name = "Proxyloader8"
+Proxyloader1.Left = 156
+Proxyloader1.Top = 36
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Cgrid1.Column2.Text1.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Thisform.EsAlta
+	If Upper( NomCampo ) = Upper( "CFactsimpImp" )
+		Thisform.CalcularIva()
+	Endif
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NE0ZQFPC
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig_C
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnTotalConcepto
+[START PROPERTIES]
+Height = 15
+Left = 7
+Top = 85
+Width = 205
+TabIndex = 3
+ZOrderSet = 50
+Name = "Lbl_grilla_oblig_C"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RN0RQJ1A
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text2
+[PARENT] frmNdNcABM.pgfSolapa.Page1.ctnTotalConcepto.Cgrid1.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Height = 23
+Left = 53
+Top = 58
+Width = 100
+Style = 1
+Name = "Text2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0NNUQT
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Conceptos"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0NNUQU
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0NNUQV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Importe"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0NNUQW
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmNdNcABM.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hf	Ø[Y: ..\generalint\libs\strings.hn
+\Y: ..\libs\_facturacion.hvØ[Y: ..\libs\fac_shared.h~Ø[Y:[END RESERVED1]
+[EOF]

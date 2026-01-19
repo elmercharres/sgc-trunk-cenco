@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="windows-1252"?>
+<Root>
+<DocInfo>
+	<Version>1.0</Version> 
+</DocInfo>
+<BuildModes>
+    <BuildMode Id='Int'> 
+        <Title>Build interno del proyecto</Title>
+        <VfpServerDefa>VisualFoxPro.Application.7</VfpServerDefa>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>Y</AllowCheckOut>
+    </BuildMode> 
+
+    <BuildMode Id='Int9'> 
+        <Title>Build interno (VFP9) del proyecto</Title>
+        <VfpServerDefa>VisualFoxPro.Application.9</VfpServerDefa>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>Y</AllowCheckOut>
+    </BuildMode> 
+
+    <BuildMode Id='PubDes'> 
+        <Title>Build público (Server D095SRTEC110)</Title>
+        <VfpServerDefa>VisualFoxPro.Application.7</VfpServerDefa>
+        <DestPath>\\D095SRTEC110\SGC_UltBuild\[Mod]</DestPath>
+        <UnregisterDll>Y</UnregisterDll>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>N</AllowCheckOut>
+        <UpdateBuild>Minor</UpdateBuild>
+        <GenDllDocum>\\Disco\disco\AplicaciDesarrollo\SGC30\[Mod].htm</GenDllDocum>
+    </BuildMode> 
+
+    <BuildMode Id='PubDes9'> 
+        <Title>Build público VFP9 (Server D095SRTEC110)</Title>
+        <VfpServerDefa>VisualFoxPro.Application.9</VfpServerDefa>
+        <DestPath>\\D095SRTEC110\SGC_UltBuild\[Mod]</DestPath>
+        <UnregisterDll>Y</UnregisterDll>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>N</AllowCheckOut>
+        <UpdateBuild>Minor</UpdateBuild>
+        <GenDllDocum>\\Disco\disco\AplicaciDesarrollo\SGC30\[Mod].htm</GenDllDocum>
+    </BuildMode> 
+
+    <BuildMode Id='PubLocal'> 
+        <Title>Build local público</Title>
+        <VfpServerDefa>VisualFoxPro.Application.7</VfpServerDefa>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>N</AllowCheckOut>
+        <UpdateBuild>Minor</UpdateBuild>
+        <LabelScc>Ver [Version]</LabelScc>
+    </BuildMode> 
+
+    <BuildMode Id='TEST'> 
+        <Title>TEST FRAMEWORK</Title>
+        <VfpServerDefa>VisualFoxPro.Application.7</VfpServerDefa>
+        <DestPath>\\d095srlab56\SGC_UltBuild\[Mod]</DestPath>
+        <UnregisterDll>Y</UnregisterDll>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>N</AllowCheckOut>
+        <UpdateBuild>Minor</UpdateBuild>
+    </BuildMode> 
+
+    <BuildMode Id='PubQA'> 
+        <Title>ENTREGA A IDE (INTEGRACION DE EQUIPOS)</Title>
+        <VfpServerDefa>VisualFoxPro.Application.7</VfpServerDefa>
+        <DestPath>\\D095VSIDE02\SGC_UltBuild\[Mod]</DestPath>
+        <UnregisterDll>Y</UnregisterDll>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>N</AllowCheckOut>
+        <UpdateBuild>Major</UpdateBuild>
+        <LabelScc>Ver [Version], [Build]</LabelScc>
+    </BuildMode> 
+
+    <BuildMode Id='PubQA9'> 
+        <Title>ENTREGA A IDE VFP9 (INTEGRACION DE EQUIPOS)</Title>
+        <VfpServerDefa>VisualFoxPro.Application.9</VfpServerDefa>
+        <DestPath>\\D095VSIDE02\SGC_UltBuild\[Mod]</DestPath>
+        <UnregisterDll>Y</UnregisterDll>
+        <RecompileAll>Y</RecompileAll>
+        <AllowCheckOut>N</AllowCheckOut>
+        <UpdateBuild>Major</UpdateBuild>
+        <LabelScc>Ver [Version], [Build]</LabelScc>
+    </BuildMode> 
+
+   <BuildMode Id="FREEZER">
+        <Title>Build para FREEZER</Title>
+        <VfpServerDefa>VisualFoxPro.Application.7</VfpServerDefa> 
+        <DestPath>\\d095srfrz01\SGC_UltBuild\[Mod]</DestPath> 
+        <UnregisterDll>Y</UnregisterDll> 
+        <RecompileAll>Y</RecompileAll> 
+        <AllowCheckOut>N</AllowCheckOut> 
+        <UpdateBuild>Major</UpdateBuild> 
+        <LabelScc>Ver [Version], [Build]</LabelScc>
+  </BuildMode>
+</BuildModes>
+</Root>
+

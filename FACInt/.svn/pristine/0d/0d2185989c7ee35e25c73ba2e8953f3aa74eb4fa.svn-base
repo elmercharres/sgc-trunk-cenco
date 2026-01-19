@@ -1,0 +1,772 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXC
+[CLASS] cformabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmconsccabm
+[START PROPERTIES]
+Height = 428
+Width = 459
+DoCreate = .T.
+AutoCenter = .T.
+BorderStyle = 2
+Caption = "Consulta de Centros de Costos"
+WindowType = 1
+expclave = cc
+acciondefault = No Tiene
+requeryinicial = .F.
+defaultaccion = 
+alias = CC
+Name = "frmconsccabm"
+grdSelec.ColumnCount = 2
+grdSelec.Column1.ControlSource = "CC"
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = "Descrip"
+grdSelec.Column2.Width = 253
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Height = 255
+grdSelec.Left = 13
+grdSelec.Panel = 1
+grdSelec.TabIndex = 2
+grdSelec.Top = 122
+grdSelec.Width = 350
+grdSelec.ZOrderSet = 3
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 382
+Proxyloader1.Top = 359
+Proxyloader1.TabIndex = 5
+Proxyloader1.ZOrderSet = 4
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 395
+cmdCerrar.Left = 370
+cmdCerrar.TabIndex = 4
+cmdCerrar.ZOrderSet = 0
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.TabIndex = 3
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Enabled = .F.
+cntBot.cmdNuevo.TabIndex = 2
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Enabled = .F.
+cntBot.cmdSeleccionar.TabIndex = 5
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Enabled = .F.
+cntBot.cmdEliminar.TabIndex = 4
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.TabIndex = 1
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 121
+cntBot.Left = 367
+cntBot.TabIndex = 3
+cntBot.ZOrderSet = 5
+cntBot.Name = "cntBot"
+proxyloader.Left = 385
+proxyloader.Top = 317
+proxyloader.TabIndex = 6
+proxyloader.ZOrderSet = 6
+proxyloader.autoinvocmetodo = 
+proxyloader.claseent = CC
+proxyloader.claseres = ResCCListadoLista
+proxyloader.sistema = MNL
+proxyloader.Name = "proxyloader"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+*-- Los parametros no son obligatorios
+*-- Si los parametros traen valores, entonces se le va a asignar a los cbos y estos se desabilitan
+Lparameters lnIdEmpresa, lnIdRegion, llSoloActivos
+
+Thisform.soloactivos = llSoloActivos
+
+*-- Como es una pantalla de seleccion...
+If Not DoDefault('S') Then
+	Return .F.
+Endif
+
+If Used('TiposCC')
+	Select TiposCC
+	Insert Into TiposCC Values ('Todos','#')
+	ThisForm.cntOpciones.cntTipoCC.cboTipoCC.Value = '#'
+Else
+	goPresentador.Mensaje('No hay bocas habilitadas',MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+Thisform.idempresa = lnIdEmpresa
+Thisform.idregion  = lnIdRegion
+
+*-- Invoca los proxys para listar las Empresas y Regiones que el Usuario tiene permisos
+*ThisForm.invocarproxyauxiliares()
+
+*-- Cargar el Cbo de Empresa.
+*!*	ThisForm.cntOpciones.cboEmpresa.RowSource = "Empresas.Descrip,IdEmpresa"
+
+*!*	*-- Si trae como parámetro la empresa y region, entonces se grisa los combos con
+*!*	*-- sus respectivos valores
+*!*	If Not Empty(lnIdEmpresa) And Not Empty(lnIdRegion)
+*!*		ThisForm.cntOpciones.cboEmpresa.Enabled = .F.
+*!*		ThisForm.cntOpciones.cboEmpresa.Value = lnIdEmpresa
+*!*		ThisForm.oldidempresa = 0
+*!*		ThisForm.cntOpciones.cboEmpresa.Valid()
+*!*		
+*!*		ThisForm.cntOpciones.cboRegion.Enabled = .F.
+*!*		ThisForm.cntOpciones.cboRegion.Value = lnIdRegion
+*!*	EndIf
+
+ThisForm.cntOpciones.optTipoFiltro.Valid()
+*!*	Si llSoloActivos = .T. Muestra solamente los centros de costos activos
+If Thisform.soloactivos
+	Thisform.cntOpciones.chkInactivos.Value		= 0
+	Thisform.cntOpciones.chkInactivos.Visible	= .F.
+EndIf
+ENDPROC
+PROCEDURE buscar
+Local lcTipoCC, lnAux
+
+If !ThisForm.Validarcontroles(ThisForm.CntOpciones)
+	goPresentador.mensaje(FALTANDATOS,MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+ThisForm.GrdSelec.RecordSource = Space(0)
+
+lcTipoCC = Iif(ThisForm.cntOpciones.cntTipoCC.cboTipoCC.Value = '#','',ThisForm.cntOpciones.cntTipoCC.cboTipoCC.Value)
+If ThisForm.cntOpciones.txtClave.Visible
+	lcParam1 = ThisForm.cntOpciones.txtClave.Value
+Else
+	lcParam1 = ''
+EndIf
+
+
+With ThisForm.cntOpciones.optTipoFiltro
+	DO Case
+		Case (.Value = 1) And (.option1.Enabled)
+			lcSP = 'ListarxCC'
+		Case (.Value = 2) And (.option2.Enabled)
+			lcParam1 = Alltrim(lcParam1)
+			lcSP = 'ListarxDesc'
+		Otherwise
+			lcSP = 'ListarxTipo'	
+	EndCase
+EndWith
+
+ThisForm.MousePointer = 11
+If !Empty(lcParam1)
+	ThisForm.pxyLista.Invocar( ThisForm.resLista, lcSP, goApp.IdPais, goApp.NomApp, ThisForm.Accionform, lcTipoCC, lcParam1)
+Else
+	ThisForm.pxyLista.Invocar( ThisForm.resLista, lcSP, goApp.IdPais, goApp.NomApp, ThisForm.Accionform, lcTipoCC)
+EndIf
+
+If not Empty(ThisForm.pxyLista.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyLista.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+
+ThisForm.pxyListaEmpReg.Invocar( ThisForm.resListaEmpReg, 'ListarxEmpReg', ThisForm.idEmpresa , ThisForm.idregion )
+If not Empty(ThisForm.pxyListaEmpReg.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyListaEmpReg.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+*-- Se elimina los CC que no pertenecen a la Empresa Region Seleccionada
+Select CC
+Set Filter To
+Go top
+
+Scan
+	
+	
+
+	Select CCxEmpReg
+	Locate For CCxEmpReg.Idb = CC.Idb    And ;
+			   CC.idEmpresa = ThisForm.idEmpresa And;
+			   CC.IdRegion = ThisForm.idregion
+	If Not Found()
+		Delete In CC
+	EndIf
+	Select CC
+EndScan
+
+*-- Se ordena por CC
+Select CC
+Index On CC Tag indxcc Ascending
+Count To lnAux
+Go Top
+
+ThisForm.MousePointer = 0
+
+Return Empty(ThisForm.Err.Value)
+ENDPROC
+PROCEDURE cargarcomboregion
+*!*	*-- Se carga el Cbo de Region segun la Empresa Seleccionada
+*!*	Local lnRecno
+*!*	If Used("CursorAuxReg")
+*!*		Use In CursorAuxReg
+*!*	Endif
+*!*	Select Descrip, IdRegion,IdEmpresa;
+*!*		From Regiones;
+*!*		Where (IdEmpresa = ThisForm.cntOpciones.cboEmpresa.Value);
+*!*		Into Cursor CursorAuxReg
+
+*!*	Thisform.cntOpciones.cboRegion.RowSource = "CursorAuxReg.Descrip,IdRegion"
+*!*	Thisform.cntOpciones.cboRegion.Value = 0
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.Parent.Resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.Parent.Resizecolumnas()
+ENDPROC
+PROCEDURE invocarproxyauxiliares
+ThisForm.pxyEmpresa.Invocar( ThisForm.resEmpresa, "ListarxPaisAplicacion", goApp.IdPais, goApp.NomApp)
+If Not Empty(ThisForm.pxyEmpresa.Err.Value) Then
+	ThisForm.Err.SetFrom( ThisForm.pxyEmpresa.Err)
+	ThisForm.ErrWarning()
+	ThisForm.MousePointer = 0
+	Return .F.
+Endif
+ThisForm.pxyRegion.Invocar( ThisForm.resRegion, "ListarxPaisAplicacion", goApp.IdPais, goApp.NomApp)
+If Not Empty(ThisForm.pxyRegion.Err.Value) Then
+	ThisForm.Err.SetFrom( ThisForm.pxyRegion.Err)
+	ThisForm.ErrWarning()
+	ThisForm.MousePointer = 0
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE setearfiltros
+*-- Setea los filtros de activo e inactivo
+ThisForm.grdSelec.RecordSource = Space(0)
+
+If Used("CC")
+	Select CC
+	DO Case
+		Case (ThisForm.cntOpciones.chkActivos.Value = 1) And (ThisForm.cntOpciones.chkInactivos.Value = 1)
+			Set Filter To
+		Case (ThisForm.cntOpciones.chkActivos.Value = 1) And (ThisForm.cntOpciones.chkInactivos.Value = 0)
+			Set Filter To Estado = 'A'
+		Case (ThisForm.cntOpciones.chkActivos.Value = 0) And (ThisForm.cntOpciones.chkInactivos.Value = 1)
+			Set Filter To Estado = 'I'
+	EndCase
+
+	Count to cntAux
+	If Empty(cntAux)
+		GoPresentador.Mensaje(SINDATOS,MB_OK+MB_ICONINFORMATION,INFORMA)
+		ThisForm.cntBot.cmdseleccionar.Enabled = .F.
+		Return .F.
+	EndIf
+	Go Top
+
+	With ThisForm.grdSelec
+		.RecordSource = 'CC'
+		.Column1.ControlSource = 'CC'
+		.Column2.ControlSource = 'Descrip'
+	EndWith
+
+EndIf
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idold
+oldvalue
+oldidempresa
+idempresa
+idregion
+soloactivos
+*buscar 
+*setearfiltros 
+*cargarcomboregion 
+*invocarproxyauxiliares 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JLT
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntgrdcc
+[PARENT] frmconsccabm
+[START PROPERTIES]
+Top = 115
+Left = 6
+Width = 444
+Height = 274
+TabIndex = 7
+ZOrderSet = 1
+Name = "cntgrdcc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntOpciones
+[PARENT] frmconsccabm
+[START PROPERTIES]
+Top = 7
+Left = 7
+Width = 443
+Height = 104
+TabIndex = 1
+ZOrderSet = 2
+Name = "cntOpciones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXC
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntTipoCC
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+Top = 32
+Left = 122
+Width = 311
+Height = 33
+TabIndex = 8
+ZOrderSet = 0
+Name = "cntTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JLT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoCC
+[PARENT] frmconsccabm.cntOpciones.cntTipoCC
+[START PROPERTIES]
+Caption = "Tipo de Centro de Costo:"
+Left = 8
+Top = 8
+TabIndex = 2
+Name = "lblTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoCC
+[PARENT] frmconsccabm.cntOpciones.cntTipoCC
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "TiposCC.Descrip,IdTipo"
+Height = 17
+Left = 132
+TabIndex = 1
+Top = 7
+Width = 162
+Name = "cboTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JLT
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoFiltro
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+ButtonCount = 2
+BackStyle = 0
+BorderStyle = 1
+Left = 10
+Top = 30
+Width = 103
+TabIndex = 5
+ZOrderSet = 2
+Name = "optTipoFiltro"
+Option1.Caption = "Código"
+Option1.Enabled = .T.
+Option1.Height = 15
+Option1.Left = 5
+Option1.SpecialEffect = 1
+Option1.TabIndex = 1
+Option1.Top = 6
+Option1.Name = "Option1"
+Option2.Caption = "Descripción"
+Option2.Enabled = .T.
+Option2.Height = 15
+Option2.Left = 5
+Option2.SpecialEffect = 1
+Option2.TabIndex = 2
+Option2.Top = 28
+Option2.Width = 74
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.chkActivos.Enabled = This.Value = 2
+This.Parent.chkInactivos.Enabled = This.Value = 2
+
+DO Case
+	Case This.Value = 1
+		This.Parent.TxtClave.Value = Space(0)
+		This.Parent.TxtClave.InputMask = '9999'
+		This.Parent.TxtClave.Enabled = This.Option1.Enabled
+		This.Parent.cntTipoCC.cboTipoCC.Enabled = .F.
+		This.Parent.cntTipoCC.cboTipoCC.Value = '#'
+		This.Parent.chkActivos.Value = 1
+		This.Parent.chkInactivos.Value = 1
+	Case This.Value = 2
+		This.Parent.TxtClave.Value = Space(0)
+		This.Parent.TxtClave.InputMask = Space(0)
+		This.Parent.TxtClave.MaxLength = 30
+		This.Parent.TxtClave.Enabled = This.Option2.Enabled
+		This.Parent.cntTipoCC.cboTipoCC.Enabled = .T.
+		This.Parent.cntTipoCC.cboTipoCC.Value = '#'
+	Otherwise
+		This.Parent.TxtClave.Enabled = .F.
+		This.Parent.TxtClave.Value = Space(0)
+		This.Parent.cntTipoCC.cboTipoCC.Enabled = .T.
+		This.Parent.chkActivos.Value = 1
+		This.Parent.chkInactivos.Value = 1
+EndCase
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtClave
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 122
+MaxLength = 30
+TabIndex = 7
+Top = 8
+Width = 170
+ZOrderSet = 3
+esobligatorio = .T.
+Name = "txtClave"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXB
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkActivos
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+Top = 79
+Left = 137
+Caption = "Activos"
+Value = 1
+TabIndex = 9
+Name = "chkActivos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local cntAux
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Empty(This.Parent.chkInactivos.Value) And Empty(This.Value)
+	This.Value = ThisForm.OldValue
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE When
+If !DoDefault()
+	Return .F.
+EndIf
+ThisForm.OldValue = This.Value
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0VEAXC
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkInactivos
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+Top = 79
+Left = 209
+Caption = "Inactivos"
+Value = 1
+TabIndex = 10
+Name = "chkInactivos"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local cntAux
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Empty(This.Parent.chkActivos.Value) And Empty(This.Value)
+	This.Value = ThisForm.OldValue
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE When
+If !DoDefault()
+	Return .F.
+EndIf
+ThisForm.OldValue = This.Value
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HX0NP612
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkHabFiltros
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+Top = 8
+Left = 10
+Caption = "Habilitar Filtros"
+Value = 1
+TabIndex = 6
+Name = "chkHabFiltros"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+With ThisForm.cntOpciones.optTipoFiltro
+	.Option1.Enabled = !Empty(This.Value)
+	.Option2.Enabled = !Empty(This.Value)
+	.Valid()
+EndWith
+
+If Empty(This.Value)
+	ThisForm.cntOpciones.cntTipoCC.cboTipoCC.Enabled = .T.
+	ThisForm.cntOpciones.chkActivos.Enabled	= .T.
+	ThisForm.cntOpciones.chkInactivos.Enabled = ( !Thisform.soloactivos )
+EndIf
+
+If Thisform.soloactivos			&& Muestra solo los CC activos
+	ThisForm.cntOpciones.chkInactivos.Value	= 0
+Else
+	ThisForm.cntOpciones.chkInactivos.Value	= 1
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JR118BYG
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdBuscar
+[PARENT] frmconsccabm.cntOpciones
+[START PROPERTIES]
+Top = 73
+Left = 359
+Picture = ..\generalint\media\b_traer.jpg
+DownPicture = ..\generalint\media\b_traer_over.jpg
+DisabledPicture = ..\generalint\media\b_traer_off.jpg
+TabIndex = 11
+Name = "CmdBuscar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Buscar()
+
+ThisForm.SetearFiltros()
+
+If Not Empty(ThisForm.grdSelec.RecordSource)
+	ThisForm.cntBot.cmdSeleccionar.Enabled = Not Empty(Reccount(ThisForm.grdSelec.RecordSource))
+Else
+	ThisForm.cntBot.cmdSeleccionar.Enabled = .F.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JR1304LC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmconsccabm
+[START PROPERTIES]
+Caption = "pxyListaEmpReg"
+Left = 264
+Top = 400
+claseres = ResCCEmpRegLista
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0XMNB5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmconsccabm
+[START PROPERTIES]
+Caption = "pxyTipoCCLista"
+Left = 338
+Top = 51
+TabIndex = 8
+ZOrderSet = 8
+claseent = TipoCC
+claseres = ResTipoCCLista
+sistema = MNL
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmconsccabm.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Código"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmconsccabm.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If ThisForm.cntBot.cmdSeleccionar.Enabled
+	ThisForm.cntBot.cmdSeleccionar.click
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmconsccabm.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0HU0W0JM7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmconsccabm.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If ThisForm.cntBot.cmdSeleccionar.Enabled
+	ThisForm.cntBot.cmdSeleccionar.click
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.ha9Kñ,[END RESERVED1]
+[EOF]

@@ -1,0 +1,727 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGW
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmInterface
+[START PROPERTIES]
+DataSession = 2
+Top = -1
+Left = 0
+Height = 455
+Width = 650
+DoCreate = .T.
+Caption = "Retransmisión JDE"
+acciondefault = CIE_ReTrans_Generar
+accionpost = CIE_ReTrans_Generar
+Name = "frmInterface"
+Proxyloader1.Height = 15
+Proxyloader1.Left = 307
+Proxyloader1.Top = 40
+Proxyloader1.Width = 63
+Proxyloader1.TabIndex = 4
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Local lcValor ,lcValorRetorno 
+
+if not dodefault()
+	return .f.
+EndIf
+
+Thisform.cntfiltro.cdatepicker1.txtdate.value = goapp.getsvrdate('D') - 1
+Thisform.cntfiltro.cdatepicker2.txtdate.value = goapp.getsvrdate('D') - 1
+
+* Modificado por cambio Empresa-Region (06/11/2002)
+thisform.cntfiltro.cEmpresaRegion.InvocarProxy()
+If !Empty(Thisform.Err.Value )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Thisform.pxyModulo.invocar( Thisform.resModulo, 'Listar' )
+If !Empty(Thisform.pxyModulo.err.Value)
+	Thisform.err.setfrom( Thisform.pxyModulo.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+If Used ('Modulo')
+	Insert Into Modulo Values(0,"Todos")
+	Go Bott
+	Thisform.cntfiltro.cboModulo.DisplayValue = "Todos"
+	Thisform.cntfiltro.cboModulo.Value = 0
+EndIf
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltro
+[PARENT] frmInterface
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 540
+Height = 96
+TabIndex = 1
+ZOrderSet = 0
+Name = "cntFiltro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] Cdatepicker1
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+Top = 44
+Left = 396
+Width = 132
+Height = 18
+TabIndex = 2
+Name = "Cdatepicker1"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+PROCEDURE txtDate.InteractiveChange
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+ThisForm.cpageframe1.page1.cgrid.Refresh()
+thisform.cpageframe1.page1.cmdcerrar.Enabled=.F.
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+ThisForm.cpageframe1.page1.cgrid.Refresh()
+thisform.cpageframe1.page1.cmdcerrar.Enabled=.F.
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Parent.txtDate.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Parent.txtDate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+Caption = "Fecha de Cierre desde : "
+Left = 275
+Top = 46
+TabIndex = 3
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P30ZLDCP
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] Cdatepicker2
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+Top = 70
+Left = 396
+Width = 118
+Height = 18
+TabIndex = 2
+Name = "Cdatepicker2"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.InteractiveChange
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+ThisForm.cpageframe1.page1.cgrid.Refresh()
+thisform.cpageframe1.page1.cmdcerrar.Enabled=.F.
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Value = GoApp.GetSvrDate('D') - 1
+EndIf
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Used("UltimoCierre")
+	Select UltimoCierre
+	Delete All
+endif
+
+ThisForm.cpageframe1.page1.cgrid.Refresh()
+thisform.cpageframe1.page1.cmdcerrar.Enabled=.F.
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Parent.txtDate.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Parent.txtDate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+Caption = "hasta : "
+Left = 356
+Top = 72
+TabIndex = 3
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P30ZLDCZ
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboModulo
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Modulo.Descrip , IdModulo"
+Value = 999
+FirstElement = 1
+Height = 17
+Left = 396
+Top = 11
+Width = 108
+Name = "CboModulo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P30ZLDD9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+Caption = "Módulo: "
+Left = 352
+Top = 14
+TabIndex = 3
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0T00MIVUR
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] cEmpresaRegion
+[PARENT] frmInterface.cntFiltro
+[START PROPERTIES]
+Top = -1
+Left = 13
+Width = 204
+Height = 85
+BorderWidth = 0
+usatodas = .F.
+Name = "cEmpresaRegion"
+cboEmpresa.Left = 61
+cboEmpresa.Top = 13
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 61
+cboRegion.Top = 48
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 12
+lblEmpresa.Top = 14
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 20
+lblRegion.Top = 49
+lblRegion.Name = "lblRegion"
+cboCC.Left = 72
+cboCC.Top = 96
+cboCC.Name = "cboCC"
+lblCC.Left = 7
+lblCC.Top = 97
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] cpageframe
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] pageframe
+[OBJNAME] Cpageframe1
+[PARENT] frmInterface
+[START PROPERTIES]
+ErasePage = .T.
+Top = 120
+Left = 12
+Width = 624
+Height = 324
+TabIndex = 3
+ZOrderSet = 3
+Name = "Cpageframe1"
+Page1.Caption = ""
+Page1.Name = "Page1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGW
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] Cgrid
+[PARENT] frmInterface.Cpageframe1.Page1
+[START PROPERTIES]
+ColumnCount = 3
+AllowRowSizing = .T.
+Height = 264
+Left = 11
+Panel = 1
+ReadOnly = .T.
+RecordSource = "ModuloRegion"
+TabIndex = 1
+Top = 19
+Width = 516
+permitedobleclick = .T.
+permiteordenar = .T.
+Name = "Cgrid"
+Column1.ControlSource = ""
+Column1.Width = 279
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.ControlSource = ""
+Column2.Width = 111
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.Width = 105
+Column3.ReadOnly = .T.
+Column3.Name = "Column3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE recordsource_assign
+LPARAMETERS vNewVal
+
+If Not DoDefault(vNewVal)
+	Return .F.
+Endif
+
+*To do: Modify this routine for the Assign method
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmInterface.Cpageframe1.Page1.Cgrid.Column1
+[START PROPERTIES]
+Caption = "Módulo"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.Ordenar(this.Parent)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N50MF99W
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmInterface.Cpageframe1.Page1.Cgrid.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If This.Parent.Parent.Parent.Cmdcerrar.Enabled = .T. 
+   This.Parent.Parent.Parent.Cmdcerrar.Click()
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N50MF99X
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmInterface.Cpageframe1.Page1.Cgrid.Column2
+[START PROPERTIES]
+Caption = "Fecha Desde"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.Ordenar(this.Parent)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N50MF99Y
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmInterface.Cpageframe1.Page1.Cgrid.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If This.Parent.Parent.Parent.Cmdcerrar.Enabled = .T. 
+   This.Parent.Parent.Parent.Cmdcerrar.Click()
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P30ZLDEN
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmInterface.Cpageframe1.Page1.Cgrid.Column3
+[START PROPERTIES]
+Caption = "Fecha Cierre"
+Name = "Header1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+This.Parent.Parent.Ordenar(this.Parent)
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P30ZLDEO
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmInterface.Cpageframe1.Page1.Cgrid.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir
+[PARENT] frmInterface.Cpageframe1.Page1
+[START PROPERTIES]
+Top = 255
+Left = 539
+TabIndex = 3
+Name = "Cmdsalir"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] cmdcerrar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdcerrar
+[PARENT] frmInterface.Cpageframe1.Page1
+[START PROPERTIES]
+Top = 20
+Left = 539
+Picture = ..\generalint\media\b_seleccionar.jpg
+DownPicture = ..\generalint\media\b_seleccionar_over.jpg
+DisabledPicture = ..\generalint\media\b_seleccionar_off.jpg
+Enabled = .F.
+TabIndex = 2
+Name = "Cmdcerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lcMsg, lcConfirmar, lcResultado, ldFecDesde, ldFecHasta
+
+	ldFecDesde  = ModuloRegion.FechaAnt
+	ldFecHasta  = ModuloRegion.Fecha
+	
+	lcConfirmar = "Se enviarán Asientos Consolidados a JDE del período del " + Alltrim(Dtoc(ldFecDesde)) + ;
+					" al " + Alltrim(Dtoc(ldFecHasta))+ " ."
+	If goPresentador.Mensaje(lcConfirmar ,MB_YesNo+MB_IconQuestion,Informa) # 6
+		Return .F.
+	Endif
+    
+	If Type('ldfecdesde') = 'D'
+		ldFecDesde  = ldFecDesde - 1
+	Else
+		ldFecDesde  = Ttod(ldFecDesde) - 1
+	endif
+    
+	* Modificado por cambio Empresa-Region (06/11/2002)
+	***Msje BizTalk
+    Thisform.pxyCierreModulo.Invocar( , 'MensajeBizTalk', ModuloRegion.IdModulo,;
+    ThisForm.cntFiltro.cempresaRegion.cboEmpresa.Value,;
+    ThisForm.cntFiltro.cempresaRegion.cboRegion.Value, ldFecDesde, ldFecHasta )
+	
+	If !Empty(Thisform.pxyCierreModulo.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxyCierreModulo.Err)
+		Thisform.ErrWarning()
+		Return .F.
+	Else
+		goPresentador.Mensaje("El proceso finalizó con éxito" ,MB_IconInformation,Informa)
+	Endif
+
+*	ThisForm.cmdTraer.Click 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N50Y4QQK
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdTraer
+[PARENT] frmInterface
+[START PROPERTIES]
+Top = 12
+Left = 564
+Picture = ..\generalint\media\b_traer.jpg
+DownPicture = ..\generalint\media\b_traer_over.jpg
+DisabledPicture = ..\generalint\media\b_traer_off.jpg
+TabIndex = 2
+Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Empty (Thisform.cntFiltro.cempresaRegion.cboempresa.Value)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation+MB_OK,INFORMA)
+	Return .F.
+EndIf
+
+If Empty (Thisform.cntFiltro.cempresaRegion.cboRegion.Value)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation+MB_OK,INFORMA)
+	Return .F.
+EndIf
+
+If Empty(Thisform.cntFiltro.cdatepicker1.txtdate.Value)
+   gopresentador.Mensaje('La fecha Desde no puede estar vacía',MB_OK+MB_ICONINFORMATION,Informa)
+   Thisform.cntFiltro.cdatepicker1.txtdate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+
+If Empty(Thisform.cntFiltro.cdatepicker2.txtdate.Value)
+   gopresentador.Mensaje('La fecha Hasta no puede estar vacía',MB_OK+MB_ICONINFORMATION,Informa)
+   Thisform.cntFiltro.cdatepicker2.txtdate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+
+If Thisform.cntFiltro.cdatepicker1.txtdate.Value > Thisform.cntFiltro.cdatepicker2.txtdate.Value
+   gopresentador.Mensaje('La fecha Desde no puede ser mayor a la fecha Hasta',MB_OK+MB_ICONINFORMATION,Informa)
+   Return .F.
+Endif
+
+Local lnModulo
+*lnModulo = 0 si selecciona "TODOS"
+lnModulo = Thisform.cntFiltro.cbomodulo.Value
+
+* Modificado por cambio Empresa-Region (06/11/2002)
+Thisform.pxyModuloRegion.invocar( Thisform.resModuloRegion, 'Listar', ;
+   ThisForm.cntFiltro.cEmpresaRegion.cboEmpresa.Value, ;
+   ThisForm.cntFiltro.cEmpresaRegion.cboRegion.Value, lnModulo, ; 
+   ThisForm.cntFiltro.cdatepicker1.txtdate.Value, Thisform.cntFiltro.cdatepicker2.txtdate.Value)
+
+If !Empty(Thisform.pxyModuloRegion.err.Value)
+   Thisform.err.setfrom( Thisform.pxyModuloRegion.err)
+   Thisform.errwarning()
+   Return .F.
+Endif
+
+If Reccount('ModuloRegion') = 0
+   gopresentador.Mensaje('No se encontrarón datos ',MB_OK+MB_ICONINFORMATION,Informa)
+   Thisform.cpageframe1.page1.cmdcerrar.Enabled = .F.
+   Return .F.
+Else
+
+   Thisform.cpageframe1.page1.cgrid.RecordSource = "ModuloRegion"
+   Thisform.cpageframe1.page1.cgrid.column1.ControlSource = "Descrip"
+   Thisform.cpageframe1.page1.cgrid.column2.ControlSource = "FechaAnt"
+   Thisform.cpageframe1.page1.cgrid.column3.ControlSource = "Fecha"
+   Thisform.cpageframe1.page1.cgrid.AfterRowColChange()
+   Thisform.cpageframe1.page1.cgrid.Refresh
+
+   Thisform.cpageframe1.page1.cmdcerrar.Enabled = .T.
+
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0N413OBGV
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmInterface
+[START PROPERTIES]
+Caption = "pxyModuloRegion"
+Left = 228
+Top = 72
+TabIndex = 6
+claseent = moduloRegion
+autoinvocmetodo = 
+claseres = ResModuloRegionLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P30ZLDEX
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmInterface
+[START PROPERTIES]
+Caption = "pxyModulo"
+Left = 240
+Top = 40
+TabIndex = 6
+claseent = Modulo
+autoinvocmetodo = 
+claseres = ResModuloLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P70W9R82
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmInterface
+[START PROPERTIES]
+Caption = "pxyCierreModulo"
+Left = 228
+Top = 84
+TabIndex = 6
+claseent = cierremodulo
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.h¦¬À|U- ..\generalint\libs\strings.h®­Ð|U-	 cierres.h¶®À|U-[END RESERVED1]
+[EOF]

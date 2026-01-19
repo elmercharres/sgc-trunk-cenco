@@ -1,0 +1,373 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M915HSVT
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M915HSW3
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmcoeficientesfdat
+[START PROPERTIES]
+DataSession = 2
+Height = 450
+Width = 653
+DoCreate = .T.
+BorderStyle = 2
+Caption = "Datos de Cierre de Comprobantes"
+acciondefault = NO TIENE
+accionpost = NO TIENE
+Name = "frmcoeficientesfdat"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 321
+cmdAceptar.Left = 249
+cmdAceptar.TabIndex = 3
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 321
+cmdCancelar.Left = 329
+cmdCancelar.TabIndex = 4
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.Left = 256
+Proxyloader1.Top = 364
+Proxyloader1.TabIndex = 6
+Proxyloader1.claseent = FechaContable
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 148
+pgfSolapa.Left = 176
+pgfSolapa.Width = 300
+pgfSolapa.Height = 156
+pgfSolapa.Tabs = .F.
+pgfSolapa.TabIndex = 2
+pgfSolapa.pccaption = Comprobante
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE invocarleer
+* Realiza invocacion para reg. nuevo
+* Puede reemplazarse en las subclases
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "Leer", ThisForm.idb, ThisForm.idtipocomp) 
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+EndIf
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave, lnIdEmpresa, lnIdRegion, llpermFAC, llpermSGL
+
+If lcCodAcc # 'A'
+	ThisForm.idb = Val(Left(luClave,10))
+	ThisForm.idtipocomp = Val(Right(luClave,10))
+EndIf
+
+*DO case
+*	Case lcCodAcc = 'A'
+*		ThisForm.acciondefault = 'CIE_FHCONTABLE_ALTA'
+*		ThisForm.accionpost = 'CIE_FHCONTABLE_ALTA'
+*	Case lcCodAcc = 'M'
+*		ThisForm.acciondefault = 'CIE_FHCONTABLE_MODIFICACION'
+*		ThisForm.accionpost = 'CIE_FHCONTABLE_MODIFICACION'
+*	Case lcCodAcc = 'C'
+		ThisForm.acciondefault = 'CIE_FHCONTABLE_CONSULTA'
+		ThisForm.accionpost = 'CIE_FHCONTABLE_CONSULTA'
+*EndCase
+
+If not DoDefault(lcCodAcc, luClave)
+	Return .F.
+EndIf
+
+
+If ThisForm.codacc # 'A'
+	thisform._cempreg1.defaultemp = lnIdEmpresa
+	thisform._cempreg1.defaultreg = lnIdRegion
+	thisform._cempreg1.defaultcc  = ThisForm.idb
+EndIf
+
+thisform._cempreg1.cboCC.ControlSource ="FechaContable.idb"
+
+ThisForm.pgfSolapa.page1.cboComprobante.RowSource = 'TipoComp.DescripComp,IdTipoComp'
+
+If llpermFAC and not llpermSGL
+	Delete for idmodulo = 4 in tipocomp
+EndIf
+If not llpermFAC and llpermSGL
+	Delete for idmodulo = 2 in tipocomp
+endif
+
+THisForm.pgfSolapa.page1.cboComprobante.ControlSource = 'FechaContable.idtipocomp'
+ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.ControlSource = 'FechaContable.fecha'
+ThisForm._cempreg1.cboCC.ControlSource ="FechaContable.idb"
+
+
+if THISFORM.CODacc = "A"
+	thisform._cempreg1.ESTAdosdecc = "A"
+	thisform._cempreg1.ESTadosdeemp= "A" 
+	thisform._cempreg1.muestradefault =.F.
+	TableUpdate(0)
+	ThisForm.FechaAnt = {}
+Else
+	ThisForm.FechaAnt = FechaContable.Fecha
+EndIf 
+
+If not ThisForm._cempreg1.invocarproxy()
+	Return .F.
+EndIf
+
+If THISFORM.CODacc $ "MC"
+	thisform._cempreg1.cboEmpresa.Enabled = .F. 
+	thisform._cempreg1.cboRegion.Enabled = .F. 
+	thisform._cempreg1.cboCC.Enabled = .F. 
+	ThisForm.pgfSolapa.page1.cboComprobante.Enabled = .F.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idb
+idtipocomp
+fechaant
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M915HSVT
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] frmcoeficientesfdat
+[START PROPERTIES]
+Top = 49
+Left = 176
+Width = 300
+Height = 87
+TabIndex = 1
+usacc = .T.
+usatodas = .F.
+defaultemp = 0
+muestradefault = .T.
+defaultcc = 0
+defaultreg = 0
+pccaption = Selección de Centro de Costo
+Name = "_cempreg1"
+cboEmpresa.Enabled = .T.
+cboEmpresa.Height = 17
+cboEmpresa.Left = 60
+cboEmpresa.Top = 10
+cboEmpresa.Width = 218
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Enabled = .T.
+cboRegion.Height = 17
+cboRegion.Left = 60
+cboRegion.Top = 34
+cboRegion.Width = 218
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 12
+lblEmpresa.Top = 11
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 20
+lblRegion.Top = 35
+lblRegion.Name = "lblRegion"
+cboCC.Height = 17
+cboCC.Left = 60
+cboCC.Top = 58
+cboCC.Width = 218
+cboCC.esobligatorio = .T.
+cboCC.Name = "cboCC"
+lblCC.Caption = "CC:"
+lblCC.Left = 37
+lblCC.Top = 59
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MC0YO33Z
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmcoeficientesfdat._cempreg1
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 396
+Top = 12
+TabIndex = 12
+ZOrderSet = 7
+claseent = CC
+claseres = ResCCLista
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M915HSVT
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmcoeficientesfdat
+[START PROPERTIES]
+Caption = "pxyTipoComp"
+Left = 100
+Top = 332
+TabIndex = 6
+claseent = TipoComp
+claseres = ResTipoCompLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M916OG82
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmcoeficientesfdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Comprobante :"
+Left = 17
+Top = 45
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M916OG83
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LBLMPB
+[PARENT] frmcoeficientesfdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fecha Cierre :"
+Left = 20
+Top = 73
+Name = "LBLMPB"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0QMC1P
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] txtFhCierre
+[PARENT] frmcoeficientesfdat.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 73
+Left = 97
+Name = "txtFhCierre"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE valid
+Lparameters tdFecha
+
+If not DoDefault(tdFecha)
+	Return .F.
+EndIf
+
+If not ThisFOrm.estacancelando()
+	If ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.Value < ThisForm.fechaant
+		GoPresentador.Mensaje('La Fecha de Cierre no puede ser Inferior a la Fecha de Cierre Anterior.',MB_OK+MB_ICONINFORMATION,INFORMA)
+		ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.Value = ThisForm.fechaant
+		Return .F.
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE txtDate.Valid
+If not DoDefault()
+	Return .F.
+EndIf
+
+If not ThisFOrm.estacancelando()
+	If ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.Value >= GoApp.GetSvrDate('D')
+		GoPresentador.Mensaje('La Fecha de Cierre debe ser Anterior a la Fecha Actual.',MB_OK+MB_ICONINFORMATION,INFORMA)
+		ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.Value = ThisForm.fechaant
+		Return .F.
+	EndIf
+	If ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.Value < ThisForm.fechaant
+		GoPresentador.Mensaje('La Fecha de Cierre no puede ser Inferior a la Fecha de Cierre Anterior.',MB_OK+MB_ICONINFORMATION,INFORMA)
+		ThisForm.pgfSolapa.page1.txtFhCierre.txtDate.Value = ThisForm.fechaant
+		Return .F.
+	EndIf
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NQ0QMC1Q
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboComprobante
+[PARENT] frmcoeficientesfdat.pgfSolapa.Page1
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Height = 17
+Left = 97
+Top = 45
+Width = 177
+esobligatorio = .T.
+Name = "cboComprobante"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.hîÍ	‚¸, ..\generalint\libs\strings.höÎ‚¸,	 cierres.hþÏHÇ,[END RESERVED1]
+[EOF]

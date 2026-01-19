@@ -1,0 +1,1337 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0XQ3S1
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.Checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0XQ3S2
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = -1
+Left = -1
+Height = 443
+Width = 629
+DoCreate = .T.
+Caption = "Solicitud de Cálculo de RxT"
+acciondefault = CIE_PA_RxTSolicitar 
+accionpost = CIE_PA_RxTSolicitar 
+Name = "frmProcesamientoRxTCMV"
+grdSelec.ColumnCount = 5
+grdSelec.Column1.ColumnOrder = 1
+grdSelec.Column1.ControlSource = "chk"
+grdSelec.Column1.Width = 21
+grdSelec.Column1.Resizable = .F.
+grdSelec.Column1.Sparse = .F.
+grdSelec.Column1.Visible = .T.
+grdSelec.Column1.DynamicCurrentControl = "IIF(Estado = 'H' ,'chk2','chk1')"
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ColumnOrder = 3
+grdSelec.Column2.ControlSource = "Descrip"
+grdSelec.Column2.Width = 243
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Visible = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.Alignment = 2
+grdSelec.Column3.ColumnOrder = 4
+grdSelec.Column3.ControlSource = "FechaProc"
+grdSelec.Column3.Width = 107
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Visible = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 2
+grdSelec.Column4.ControlSource = "CC"
+grdSelec.Column4.Width = 33
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.Alignment = 2
+grdSelec.Column5.ControlSource = "Fecha"
+grdSelec.Column5.Width = 100
+grdSelec.Column5.Name = "Column5"
+grdSelec.Height = 232
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.TabIndex = 3
+grdSelec.Top = 132
+grdSelec.Width = 528
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 564
+Proxyloader1.Top = 300
+Proxyloader1.TabIndex = 6
+Proxyloader1.Name = "Proxyloader1"
+cmdcerrar.Top = 130
+cmdcerrar.Left = 549
+cmdcerrar.TabIndex = 4
+cmdcerrar.Name = "cmdcerrar"
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 360
+cntBot.Left = 545
+cntBot.Width = 81
+cntBot.Height = 36
+cntBot.Enabled = .F.
+cntBot.Visible = .F.
+cntBot.TabIndex = 5
+cntBot.Name = "cntBot"
+proxyloader.Left = 564
+proxyloader.Top = 276
+proxyloader.TabIndex = 8
+proxyloader.claseent = PA
+proxyloader.claseres = ResPALista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 24
+cmdTraer.Left = 548
+cmdTraer.TabIndex = 2
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE armado
+** Si la Fecha del ultimo cierre ES MENOR EN UN DIA A LA FECHA DE rANGO = H
+** Si la Fecha del ultimo cierre ES MENOR EN mas de un DIA A LA FECHA DE rANGO = P
+** Si la Fecha del ultimo cierre ES mayor LA FECHA Contable = N
+* Si la fecha Ultimo cierre es mayor o = a la de RANGO = N
+
+Select RxTCMV
+If Reccount() > 0 
+	Scan
+		If	ThisForm.cempregtipocc1.cntFechas.cntFecha.txtDate.value -1 = RxTCMV.Fecha and RxTCMV.Estado = "P"
+			Replace RxTCMV.Estado With "H"
+		Endif 
+		If RxTCMV.Fecha >= ThisForm.cempregtipocc1.cntFechas.cntFecha.txtDate.value	
+			Replace RxTCMV.Estado With "N"
+		Endif 
+	Endscan 
+	ThisForm.chkMarcar.Value = 0
+Else
+	ThisForm.chkMarcar.Value = 0
+EndIf
+
+Go top
+
+
+ENDPROC
+PROCEDURE actualizar
+
+Local lcSiNo
+lnEmpresa = Thisform.cempregtipocc1.cboEmpresa.Value
+lnRegion = Thisform.cempregtipocc1.cboRegion.Value
+
+Select RxTCMV
+
+Wait Window Nowait "Procesando...."
+
+ldfechaD = Thisform.cempregtipocc1.cntFechas.CntFecha.txtDate.Value
+ldfechaH = Thisform.cempregtipocc1.cntFechas.CntFechaH.txtDate.Value
+
+
+*!*	If Month(ldfechad) <> Month(ldfechah) or Year(ldfechad) <> Year(ldfechah)
+*!*		lcConfirmar= "No puede ejecutarse el proceso para una fecha hasta mayor al ultimo día del mes seleccionado"
+*!*		goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+*!*		Return .f.
+*!*	endif
+
+
+*preguntar si desea correr el RxTCMV
+If ldfechaH # ldfechaD
+	lcConfirmar="Se solicitará el Cálculo del " + ;
+		IIF(Thisform.idproceso = 3, "Resultado por Tenencia", "Costo de Mercaderias Vendidas y Premios DPL") + ;
+		" en el período del " + Alltrim(Dtoc(ldfechaD)) + ;
+		" al " + Alltrim(Dtoc(ldfechaH))+ " para los Centros de Costo seleccionados."
+Else
+	lcConfirmar="Se solicitará el Cálculo del " + ;
+		IIF(Thisform.idproceso = 3, "Resultado por Tenencia", "Costo de Mercaderias Vendidas y Premios DPL") + ;
+		" del día " + Alltrim(Dtoc(ldfechaH)) + ;
+		" para los Centros de Costo seleccionados."
+Endif
+
+If goPresentador.Mensaje(lcConfirmar ,MB_YesNo+MB_IconQuestion,Informa) # 6
+	Return .F.
+Endif
+
+*!* Deshabilito el chk para que no lo cambien mientras procesa
+Thisform.grdSelec.column1.chk2.Enabled = .F.
+
+Select idb, Ts From (Thisform.Alias );
+	where chk = 1 Into Cursor procXML
+
+loRes = Createobject('CRes')
+loRes.Reset
+loRes.AddCursor('procXML')
+loRes.ReqFormats = 'TS.ATT'
+lcXml   = loRes.Save('procXML')
+loRes = Null
+
+*!*	StrToFile(lcXml,'C:\proc.XML')
+
+Use In procXML
+
+*-- Cambio el estado de las cuotas
+*Thisform.pxyLista.Invocar(, "CambiarEstadoXML",lcXml,'CuotasXML',tcEstado)
+Thisform.pxyEntidad.Invocar( , "SolicitarxIDB",lcXml,'procXML', Thisform.idproceso,ldfechaD, ldfechaH)
+If Not Empty(Thisform.pxyEntidad.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyEntidad.Err)
+	Thisform.errwarning()
+*!*	Thisform.grdSelec.Enabled  = .T.
+	Return .F.
+Endif
+
+
+* avisar que el proceso ha terminado
+lcConfirmar=" La solicitud se ha generado "
+goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+
+*!* Vuelvo a habilitar el chk
+Thisform.grdSelec.column1.chk2.Enabled = .T.
+
+Thisform.Requery()
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lcResultado
+
+lnEmpresa = Thisform.cempregtipocc1.cboEmpresa.Value
+lnRegion = ThisForm.cempregtipocc1.cboRegion.Value
+lcTipo = ThisForm.cempregtipocc1.cntTipoCC.cboTipoCC.Value
+Thisform.Empresa=Thisform.cempregtipocc1.cboEmpresa.Value
+Thisform.Region=ThisForm.cempregtipocc1.cboRegion.Value
+Thisform.tipo=ThisForm.cempregtipocc1.cntTipoCC.cboTipoCC.Value
+Thisform.Fechadesde=ThisForm.cempregtipocc1.cntFechas.cntFecha.txtDate.Value 
+Thisform.Fechahasta=ThisForm.cempregtipocc1.cntFechas.CntFechaH.txtDate.Value 
+
+If Empty(thisform.fechadesde) or Empty(thisform.fechahasta)
+	gopresentador.Mensaje('No se han completado el rango de fechas',MB_OK+MB_ICONINFORMATION,Informa)
+	Return .f.
+endif	
+
+*-- Filtro con los combos1
+If lcTipo = 'X'
+	Select * from CC ;
+	WHERE IdTipo in ('C','D','E','F','P','R','S','T') ;
+	Group By CC ;
+	Into Cursor LocalesACC ReadWrite 
+Else
+	Select * from CC  ;
+	Where ThisForm.cempregtipocc1.cntTipoCC.cboTipoCC.Value = CC.IdTipo ;
+	Group By CC ;
+	Into Cursor LocalesACC ReadWrite
+Endif 
+
+IF thisform.idproceso = 3
+	If Thisform.cempregtipocc1.ccadena1.cboCadenas.Value <> 99999
+		Select * from LocalesACC ;
+		WHERE IdCadena = Thisform.cempregtipocc1.ccadena1.cboCadenas.Value ;
+		Into Cursor LocalesACC ReadWrite 
+	EndIf 
+ENDIF
+
+Select LocalesACC 
+Index On CC Tag CC
+
+*!* El campo Cadena no se lo utiliza mas se envia siempre en 0 (todos)
+Thisform.pxyLista.invocar( Thisform.resLista, 'ListarUltimoProceso',thisform.idproceso, LnEmpresa, lnRegion ,Thisform.Fechahasta)
+* Thisform.pxyLista.invocar( Thisform.resLista, 'ListarUltimoProceso',lnRegion ,LnEmpresa, 0)
+If !Empty(Thisform.pxyLista.err.Value)
+	Thisform.err.setfrom( Thisform.pxyLista.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+*!*	Select R.* ;
+*!*	From RxTCMV R ;
+*!*	Inner join LocalesACC L on R.CC=L.CC ;
+*!*	into cursor RxTCMV Readwrite
+
+Scan
+	If Not Seek(RxTCMV.CC,"LocalesACC")
+		Delete 
+	Endif 
+Endscan
+Select RxTCMV
+Count To lnRegistros
+If lnRegistros = 0
+	gopresentador.Mensaje('No se han encontrado datos',MB_OK+MB_ICONINFORMATION,Informa)
+Endif 
+
+
+Thisform.Armado()
+
+Select RxTCMV
+If Reccount() > 0
+	Thisform.chkMarcar.Enabled = .T.
+	If Reccount() = 1 And Estado = "P"
+		Thisform.chkMarcar.Enabled = .F. 
+	Endif 
+Else
+	Thisform.chkMarcar.Enabled = .F. 
+Endif 
+
+ENDPROC
+PROCEDURE Init
+Lparameters  liIdProceso
+Local lcReqFormats, lores	
+
+Thisform.IdProceso = liIdProceso
+If liidproceso = 4
+	thisform.acciondefault = 'CIE_PA_CMVSolicitar'
+	thisform.accionpost = 'CIE_PA_CMVSolicitar'
+endif
+
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+With Thisform.cempregtipocc1
+	.cntFechas.cntFecha.txtdate.value = goapp.getsvrdate('D') - 1
+	.cntFechas.cntFechaH.txtdate.value = goapp.getsvrdate('D') - 1
+	.usatodas = .F.
+	.usatodastipocc = .T.
+	.muestradefault = .T.
+Endwith	
+
+If not ThisForm.Cempregtipocc1.invocarproxy()
+	Return .F.
+EndIf
+If !Empty(ThisForm.Err.Value)
+	ThisForm.ErrWarning( "No pudo armar la información de Empresa - Región", ThisForm.Err)
+	Return .F.
+EndIf
+
+Thisform.cempregtipocc1.cntTipoCC.cboTipoCC.RowSource = ''
+IF liIdProceso = 3
+	SELECT * from TiposCCaux WHERE IdTipo in ('C','D','E','F','P','R','S','T','X') INTO CURSOR TiposCCaux
+	Thisform.cempregtipocc1.cntTipoCC.cboTipoCC.RowSource = 'TiposCCAux.Descrip, IdTipo'
+	Thisform.cempregtipocc1.cntTipoCC.cboTipoCC.Value = 'X'
+	thisform.cempregtipocc1.cnttipocc.cbotipocC.Enabled = .t.
+	thisform.cempregtipocc1.ccadena1.Visible = .t.
+else	
+	SELECT * from TiposCCaux WHERE IdTipo in ('S') INTO CURSOR TiposCCaux
+	Thisform.cempregtipocc1.cntTipoCC.cboTipoCC.RowSource = 'TiposCCAux.Descrip, IdTipo'
+	Thisform.cempregtipocc1.cntTipoCC.cboTipoCC.Value = 'S'
+	thisform.cempregtipocc1.cnttipocc.cbotipocC.Enabled = .f.
+	thisform.cempregtipocc1.ccadena1.Visible = .f.
+endif
+
+
+
+*!* Obtiene los CC para los cuales tiene acceso el usuario
+Select IdEmpresa, IdRegion From EmpReg Into Cursor Alcance
+loRes = CreateObject('CRes')
+loRes.Reset
+loRes.AddCursor('Alcance')
+*-- siempre que paso un xml
+loRes.ReqFormats = 'TS.ATT' 
+lcXmlAlcance   = loRes.Save('Alcance')
+loRes = Null
+
+USE in Alcance
+IF Thisform.IdProceso = 3
+	thisform.Caption = 'Generación RxT'
+else	
+	thisform.Caption = 'Generacion CMV / DPL'
+endif
+
+Wait Window 'Cargando ' +  thisform.Caption NOWAIT
+
+Thisform.pxyCC.invocar(Thisform.resCC, "ListarxEmpRegEstadoSGL", goApp.idPais, goApp.NomApp, Thisform.acciondefault, lcXmlAlcance, 'Alcance')
+If not Empty(Thisform.pxyCC.Err.Value)
+	Thisform.ErrWarning('Error al Recuperar Empresa-Región-CC', Thisform.pxyCC.Err)
+	*ThisForm.Err.SetFrom(Thisform.pxyCC.Err)
+	Return .F.
+EndIf
+
+If Reccount("CC")=0
+	gopresentador.Mensaje('No tiene accesos a ningun CC.'+Chr(13)+'Verifique accesos con Seguridad Informática.',MB_OK+MB_ICONEXCLAMATION,Informa)
+	Return .F.
+EndIf
+
+*-- Cargo cadenas
+Thisform.cempregtipocc1.ccadena1.invocarproxy(Thisform.cempregtipocc1.cboEmpresa.Value)
+Thisform.cempregtipocc1.ccadena1.cboCadenas.Value = 99999
+
+thisform.permisoproc = (thisform.pxyacceso.invocar( , "AccederOP", "CIE_PA_RxTCMVProc" ) = "S")
+thisform.cmdcorrerproc.Visible = thisform.permisoproc
+
+
+
+Wait Clear
+ENDPROC
+PROCEDURE grdSelec.recordsource_assign
+LPARAMETERS vNewVal
+If Not DoDefault(vNewVal)
+	Return .F.
+Endif
+dynbc=	"IIF( RxTCMV.ESTADO = 'H' , " +  ;
+	Str(ThisForm.Ccontainer2.Cshape1.BackColor) +  ;
+		", IIF( RxTCMV.ESTADO = 'P', " + ;
+	Str(ThisForm.Ccontainer2.Cshape2.BackColor) + ;
+		", " + ;
+	Str(ThisForm.Ccontainer2.Cshape3.BackColor) + "))"  
+	
+This.SetAll("DynamicBackColor" , dynbc, "Column")
+
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Used ("RxTCMV")
+	Select RxTCMV
+	Locate For chk = 1
+	If Found ()
+		Thisform.cmdprocesa.Enabled = .T.
+	Else
+		Thisform.cmdprocesa.Enabled = .F.
+	Endif
+	Go Top
+Endif
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+cantidad
+empresa
+region
+tipo
+fechadesde
+fechahasta
+idproceso
+permisoproc
+*armado 
+*actualizar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QF124Q9U
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 564
+Top = 204
+TabIndex = 8
+ZOrderSet = 7
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0ME9NP
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer2
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = 372
+Left = 240
+Width = 288
+Height = 65
+TabIndex = 7
+pccaption = Referencias
+Name = "Ccontainer2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0XQ3S1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmProcesamientoRxTCMV.Ccontainer2
+[START PROPERTIES]
+Caption = "Habilitado para el día siguiente al último solicitado"
+Left = 36
+Top = 26
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0ME9NQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmProcesamientoRxTCMV.Ccontainer2
+[START PROPERTIES]
+Caption = "Habilitado"
+Left = 36
+Top = 7
+BackColor = 255,0,0
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0XQ3S1
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmProcesamientoRxTCMV.Ccontainer2
+[START PROPERTIES]
+Top = 8
+Left = 12
+Height = 15
+Width = 15
+BackStyle = 1
+BackColor = 215,255,215
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0XQ3S1
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape2
+[PARENT] frmProcesamientoRxTCMV.Ccontainer2
+[START PROPERTIES]
+Top = 27
+Left = 12
+Height = 15
+Width = 15
+BackStyle = 1
+BackColor = 255,255,204
+Name = "Cshape2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0ME9NZ
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape3
+[PARENT] frmProcesamientoRxTCMV.Ccontainer2
+[START PROPERTIES]
+Top = 45
+Left = 12
+Height = 15
+Width = 15
+BackStyle = 1
+BackColor = 255,190,190
+Name = "Cshape3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0ME9O0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmProcesamientoRxTCMV.Ccontainer2
+[START PROPERTIES]
+Caption = "No Habilitado"
+Left = 36
+Top = 45
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0XQ3S1
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdProcesa
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = 99
+Left = 549
+Picture = ..\media\b_solicitar.jpg
+DownPicture = ..\media\b_solicitar_over.jpg
+DisabledPicture = ..\media\b_solicitar_off.jpg
+Enabled = .F.
+ToolTipText = "Procesa"
+Name = "cmdProcesa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+*-- Llamada al metodo
+Thisform.actualizar()
+
+Thisform.chkMarcar.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0N5A75
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarcar
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = 372
+Left = 12
+Height = 15
+Width = 138
+Caption = "Marcar/Desmarcar Todos"
+Value = 0
+Enabled = .F.
+TabIndex = 9
+Visible = .T.
+ZOrderSet = 10
+Name = "chkMarcar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+If This.Value = 1
+	Update RxTCMV Set Chk = 1 Where ESTADO = "H"
+Else
+	Update RxTCMV Set Chk = 0 Where ESTADO = "H"
+Endif
+Go Top
+If Used ("RxTCMV")
+	Select RxTCMV
+	Locate For Chk = 1
+	If Found ()
+		Thisform.cmdprocesa.Enabled = .T.
+	Else
+		Thisform.cmdprocesa.Enabled = .F.
+	Endif
+	Go Top
+Endif
+
+Thisform.grdSelec.Refresh
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0QLQO6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Caption = "pxyEntidad"
+Left = 564
+Top = 252
+TabIndex = 5
+claseent = PA
+enablebuffering = .T.
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QH0ON13F
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Caption = "pxyACC"
+Left = 564
+Top = 180
+claseent = Acceso
+claseres = ResCadenaFiltLista
+sistema = ACC
+autoinvocalias = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QH0ON13G
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Caption = "pxyMNL"
+Left = 564
+Top = 228
+sistema = MNL
+claseent = Region
+claseres = ResRegionLista
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ0P2DUQ
+[CLASS] cempregtipocc
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] Cempregtipocc1
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = 24
+Left = 12
+Width = 528
+Height = 96
+Name = "Cempregtipocc1"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 55
+cboEmpresa.SpecialEffect = 1
+cboEmpresa.Top = 12
+cboEmpresa.Width = 118
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Height = 17
+cboRegion.Left = 228
+cboRegion.SpecialEffect = 1
+cboRegion.Top = 12
+cboRegion.Width = 120
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 7
+lblEmpresa.Top = 14
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 188
+lblRegion.Top = 13
+lblRegion.Name = "lblRegion"
+cboCC.Name = "cboCC"
+lblCC.Name = "lblCC"
+Proxyloader5.Left = 12
+Proxyloader5.Top = 36
+Proxyloader5.Name = "Proxyloader5"
+CntTipoCC.cboTipoCC.Left = 12
+CntTipoCC.cboTipoCC.Top = 11
+CntTipoCC.cboTipoCC.Name = "cboTipoCC"
+CntTipoCC.lblTipoCC.Left = 13
+CntTipoCC.lblTipoCC.Top = 50
+CntTipoCC.lblTipoCC.Name = "lblTipoCC"
+CntTipoCC.Top = 49
+CntTipoCC.Left = 12
+CntTipoCC.Width = 168
+CntTipoCC.Height = 36
+CntTipoCC.Name = "CntTipoCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Thisform.cempregtipocc1.ccadena1.invocarproxy(This.Value)
+
+If Vartype (Thisform.Empresa) = 'N'
+	If Thisform.Empresa <> this.Value
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+
+
+
+ENDPROC
+PROCEDURE cboRegion.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Vartype (Thisform.Region) = 'N'
+	If Thisform.Region <> this.Value
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+
+ENDPROC
+PROCEDURE CntTipoCC.cboTipoCC.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Vartype (Thisform.Tipo) = 'C'
+	If Thisform.Tipo <> this.Value
+		thisform.invocarproxy ()
+		thisform.Refresh()
+	EndIf
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ0P2DV0
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] frmProcesamientoRxTCMV.Cempregtipocc1
+[START PROPERTIES]
+Top = 49
+Left = 192
+Width = 324
+Height = 36
+TabIndex = 4
+pccaption = Fechas
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ0P2DV1
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecha
+[PARENT] frmProcesamientoRxTCMV.Cempregtipocc1.cntFechas
+[START PROPERTIES]
+Top = 12
+Left = 49
+Width = 118
+Height = 18
+TabIndex = 2
+Name = "cntFecha"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If This.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Value = GoApp.GetSvrDate('D') - 1
+EndIf
+
+thisform.cempregtipocc1.cntFechas.cntFechaH.txtDate.Value = this.Value
+
+If Vartype (Thisform.Fechadesde) = 'D' 
+	If Thisform.Fechadesde <> this.Value
+		If not empty(this.value) and !EMPTY(thisform.cempregtipocc1.cntfechas.cntfechaH.txtdate.value)
+			thisform.invocarproxy ()
+			thisform.Refresh()
+		endif
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+ThisForm.grdSelec.Refresh()
+
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Parent.txtDate.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Parent.txtDate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ0P2DV2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] frmProcesamientoRxTCMV.Cempregtipocc1.cntFechas
+[START PROPERTIES]
+Caption = "Desde: "
+Left = 13
+Top = 12
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ0P2DV3
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CntFechaH
+[PARENT] frmProcesamientoRxTCMV.Cempregtipocc1.cntFechas
+[START PROPERTIES]
+Top = 12
+Left = 204
+TabIndex = 4
+Name = "CntFechaH"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Value = GoApp.GetSvrDate('D') - 1
+EndIf
+
+If Vartype (Thisform.FechaHasta) = 'D' 
+	If thisform.fechahasta <> this.Value
+		If not empty(this.value) and !EMPTY(thisform.cempregtipocc1.cntfechas.cntfecha.txtdate.value)
+			thisform.invocarproxy ()
+			thisform.Refresh()
+		endif
+	EndIf
+EndIf
+
+If !Empty(This.Value) AND !EMPTY(thisform.cempregtipocc1.cntfechas.cntfecha.txtdate.Value)
+		If This.Value < Thisform.cempregtipocc1.cntfechas.cntfecha.txtdate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			This.Value = {//}
+			Return .F.
+		EndIf 
+EndIf 
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Used("ModuloRegion")
+	Select ModuloRegion
+	Delete All
+endif
+
+ThisForm.grdSelec.Refresh()
+
+If Not DoDefault()
+	Return .F.
+Endif
+If This.Parent.txtDate.Value >= GoApp.GetSvrDate('D')
+	gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+	This.Parent.txtDate.Value = GoApp.GetSvrDate('D') - 1
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ0P2DV4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblfechaHasta
+[PARENT] frmProcesamientoRxTCMV.Cempregtipocc1.cntFechas
+[START PROPERTIES]
+Caption = "Hasta: "
+Height = 15
+Left = 170
+Top = 12
+Width = 37
+TabIndex = 3
+Name = "lblfechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11V0P5V8R
+[CLASS] ccadena
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] Ccadena1
+[PARENT] frmProcesamientoRxTCMV.Cempregtipocc1
+[START PROPERTIES]
+Top = 12
+Left = 357
+todos = .T.
+Name = "Ccadena1"
+cboCadenas.Left = 44
+cboCadenas.Top = 0
+cboCadenas.esobligatorio = .F.
+cboCadenas.Name = "cboCadenas"
+Clbl1.Name = "Clbl1"
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboCadenas.Valid
+If !DoDefault()
+	Return .F.
+Endif
+
+
+thisform.invocarproxy ()
+thisform.Refresh()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WS0YBWTP
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Caption = "pxyBloquearPantalla"
+Height = 15
+Left = 12
+Top = 0
+Width = 119
+TabIndex = 20
+claseent = COTCbioPcio
+autoinvocmetodo = 
+sistema = COT
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ZN0PVVWH
+[CLASS] controlusuarios
+[CLASSLOC] ..\generalint\libs\conectados.vcx
+[BASECLASS] container
+[OBJNAME] Controlusuarios
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = 408
+Left = 0
+Name = "Controlusuarios"
+pxyConectados.Name = "pxyConectados"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _12M10K3IZ
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdCorrerProc
+[PARENT] frmProcesamientoRxTCMV
+[START PROPERTIES]
+Top = 409
+Left = 549
+Picture = ..\media\b_procesar.jpg
+DownPicture = ..\media\b_procesar_over.jpg
+DisabledPicture = ..\media\b_procesar_off.jpg
+Enabled = .T.
+ToolTipText = "Procesa"
+Name = "CmdCorrerProc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+lnEmpresa = Thisform.cempregtipocc1.cboEmpresa.Value
+lnRegion = ThisForm.cempregtipocc1.cboRegion.Value
+
+*preguntar si desea correr el proceso 
+lcConfirmar= "Desea ejecutar el proceso de todas las solicitudes de la Empresa/Región seleccionada ? " + Chr(13) + ;
+"El proceso demorará varios minutos."
+If goPresentador.Mensaje(lcConfirmar ,MB_YesNo+MB_IconQuestion,Informa) # 6
+	Return .F.
+Endif
+
+If thisform.idproceso = 3
+
+*	lcparam = "03" + STR(lnempresa,2) + STR(lnregion, 2) &&+ "18:3008:30" 
+lcparam = "03" + STR(0,2) + STR(0, 2) && + "18300830" 
+
+Else
+*	lcparam = "04" + STR(lnempresa,2) + STR(lnregion, 2) &&+ "18:3008:30" 
+lcparam = "04" + STR(0,2) + STR(0, 2) && + "18300830" 
+
+EndIf
+
+
+xx = ThisForm.pxyEntidad.Invocar( , "ProcesarRxTCMV", lcparam)
+If !Empty(Thisform.pxyEntidad.err.Value)
+	Thisform.err.setfrom( Thisform.pxyEntidad.err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+
+* avisar que el proceso ha terminado
+lcConfirmar=" El proceso ha finalizado "
+goPresentador.Mensaje(lcConfirmar ,MB_OK+MB_IconInformation,Informa)
+
+Thisform.Requery()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44F
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column1
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44G
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chk1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column1
+[START PROPERTIES]
+Top = 25
+Left = 11
+Caption = ""
+Enabled = .F.
+Visible = .T.
+Name = "chk1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Used ("RxTCMV")
+	Select RxTCMV
+	wrecno = Recno()
+	Locate For chk = 1
+	If Found ()
+		ThisForm.cmdprocesa.Enabled = .T.
+	Else
+		ThisForm.cmdprocesa.Enabled = .F.
+	EndIf
+	Go wrecno
+	This.Parent.Parent.Refresh()	
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44H
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chk2
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column1
+[START PROPERTIES]
+Top = 25
+Left = 23
+Caption = ""
+Name = "chk2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Used ("RxTCMV")
+	Select RxTCMV
+	wrecno = Recno()
+	Locate For chk = 1
+	If Found ()
+		ThisForm.cmdprocesa.Enabled = .T.
+	Else
+		ThisForm.cmdprocesa.Enabled = .F.
+	EndIf
+	Go wrecno
+	This.Parent.Parent.Refresh()	
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44I
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44J
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44K
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Ult. Fh. Procesada"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0YN44L
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column3
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0Y6E4F
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column4
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0Y6E4G
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column4
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1200W4SAU
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Ult. Fh. Solicitada"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1200W4SAV
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmProcesamientoRxTCMV.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h.Œ’Œ*/[END RESERVED1]
+[EOF]

@@ -1,0 +1,1241 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] frmrepdOCeMPRESA_NOA
+[START PROPERTIES]
+Height = 450
+Width = 434
+DoCreate = .T.
+Caption = "Reporte de ND / NC Empresa no Asociados a Orden de Pago "
+acciondefault = FAC_Reportes_Consulta
+invocaempregxacc = .T.
+Name = "frmrepdOCeMPRESA_NOA"
+Proxyloader1.TabIndex = 5
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Top = 8
+botonerarpt.controlrpt.Left = 0
+botonerarpt.controlrpt.pathrpt = reports\repDocEmpresa_noA.rpt
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.pxyConectados.Name = "pxyConectados"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 360
+botonerarpt.Left = 132
+botonerarpt.Width = 212
+botonerarpt.Height = 28
+botonerarpt.TabIndex = 2
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.TabIndex = 4
+Proxyloader2.claseent = FacProvRpt
+Proxyloader2.claseres = ResRPTNDNCEmpLista
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 360
+cmdCerrar.Left = 349
+cmdCerrar.TabIndex = 3
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.llenarcbo()
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE datosoc
+
+Select Distinc IdOC ;
+	From Cabecera ;
+	Into Cursor OCAux
+	
+*-- Armo el Xml
+loRes = CreateObject('CRes')
+loRes.Reset
+loRes.AddCursor('OCAux')
+*-- siempre que paso un xml
+loRes.ReqFormats = 'TS.ATT'
+lxOC = loRes.Save('OCAux')
+lxTagOC = 'OCAux'
+
+USE in OCAux
+
+Wait Window "Buscando Datos de la OC..." NoWait
+ThisForm.MousePointer = 99
+
+*-- Invoco al sp
+ThisForm.pxyOC.Invocar(ThisForm.ResOC,"ListarxXmlIdOc",lxOC,lxTagOC)
+
+If !Empty(ThisForm.pxyOC.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyOC.Err)
+	Thisform.MsgError = ThisForm.pxyOC.Err.Msg
+	Return .F.
+EndIf
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+*-- Agrego el cursor al res
+ThisForm.ResDatos.AddCursor('DescOC')
+ENDPROC
+PROCEDURE exportar
+Local lcSql
+
+If ThisForm.cntDatos.optPor.Value =1
+	lcSql =  "Select Proveedor, FhGeneracion, CompDet, Legal, NroSecuencia, FhVigencia, Motivo, Moneda, ApeyNom, Estado "
+Else
+	lcSql =  "Select FhGeneracion, CompDet, Legal, NroSecuencia, FhVigencia, Proveedor, Division, Motivo, Moneda, ApeyNom, Estado "
+EndIf
+
+lcSql = lcSql + "from Notas Into cursor Exportar"
+*--Ejecuto consulta
+&lcSql
+
+Return .T.
+ENDPROC
+PROCEDURE impuestos
+Wait Window "Armando Reporte..." NoWait
+ThisForm.MousePointer = 99
+
+*-- Inserto las descripciones de los impuestos fijos
+Select Fijos
+Replace all DescImpFac with 'Costo Fact. sin Impuestos'
+Replace all DescIVAP With 'I.V.A.'
+Replace all DescImpIntP With 'Impuestos Internos'
+
+*-- Junto los impuesto Variables por factura en un mismo registro
+Create Cursor Impuestos(IdEmpresa I,IdRegion I, IdMovP I,Idb I,IdConcepto I,DescripImpuesto c(50),AjVarProv Y,AjVarProvMB Y,;
+						AjVarEmpMB Y,AjVarEmp Y)
+
+*-- Agrego los variables
+Scan
+	Insert Into Impuestos(IdEmpresa,IdRegion,IdMovP,Idb,IdConcepto,DescripImpuesto,AjVarEmp,AjVarEmpMB) ;
+	Values(Variables_Emp.IdEmpresa,Variables_Emp.IdRegion,Variables_Emp.IdMovP,Variables_Emp.Idb,Variables_Emp.IdConcepto,;
+			Variables_Emp.ImpVarEmp,Variables_Emp.AjVarEmp,Variables_Emp.AjVarEmpMB)
+EndScan
+
+*-- Agrego los Variables para el prpveedor
+Select Variables_Prov
+Scan
+	lnEmpresa = Variables_Prov.IdEmpresa
+	lnRegion = Variables_Prov.IdRegion
+	lnIdMovP = Variables_Prov.IdMovP
+	lnIdb = Variables_Prov.Idb
+	lnConcepto = Variables_Prov.IdConcepto
+
+	Select Impuestos
+	Locate For Impuestos.IdEmpresa = lnEmpresa And Impuestos.IdRegion = lnRegion And ;
+				Impuestos.IdMovP = lnIdMovP And Impuestos.Idb = lnIdb And Impuestos.IdConcepto = lnConcepto
+	If Found()
+			Replace Impuestos.AjVarProv With Variables_Prov.AjVarProv,;
+					Impuestos.AjVarProvMB With Variables_Prov.AjVarProvMB
+	Else
+		Insert Into Impuestos(IdEmpresa,IdRegion,IdMovP,Idb,IdConcepto,DescripImpuesto,AjVarProv,AjVarProvMB) ;
+		Values(Variables_Prov.IdEmpresa,Variables_Prov.IdRegion,Variables_Prov.IdMovP,Variables_Prov.Idb,Variables_Prov.IdConcepto,;
+				Variables_Prov.ImpVarProv,Variables_Prov.AjVarProv,Variables_Prov.AjVarProvMB)
+	EndIf
+EndScan
+
+*-- Inserto los Fijos
+Select Fijos
+Scan
+	*-- Sin Impuestos
+	Insert Into Impuestos(IdEmpresa,IdRegion,IdMovP,Idb,DescripImpuesto, ;
+				AjVarEmp,AjVarEmpMB, ;
+				AjVarProv,AjVarProvMB) ;
+	Values(Fijos.IdEmpresa,Fijos.IdRegion,Fijos.IdMovP,Fijos.Idb,Fijos.DescImpFac, ;
+			Fijos.AjFacSiE,Fijos.AjFacSiEmb, ;
+			Fijos.AjFacSiP,Fijos.AjFacSiPmb)
+	
+	*-- IVA
+	Insert Into Impuestos(IdEmpresa,IdRegion,IdMovP,Idb,DescripImpuesto,;
+				AjVarEmp,AjVarEmpMB,;
+				AjVarProv,AjVarProvMB) ;
+	Values(Fijos.IdEmpresa,Fijos.IdRegion,Fijos.IdMovP,Fijos.Idb,Fijos.DescIvaP,;
+			Fijos.AjIvaE,Fijos.AjIvaEmb,;
+			Fijos.AjIvaP,Fijos.AjIvaPmb)
+	
+	*-- Impuestos Internos
+	Insert Into Impuestos(IdEmpresa,IdRegion,IdMovP,Idb,DescripImpuesto,;
+				AjVarEmp,AjVarEmpMB,;
+				AjVarProv,AjVarProvMB) ;
+	Values(Fijos.IdEmpresa,Fijos.IdRegion,Fijos.IdMovP,Fijos.Idb,Fijos.DescImpIntP,;
+			Fijos.AjImpIntE,Fijos.AjImpIntEmb,;
+			Fijos.AjImpIntP,Fijos.AjImpItnPmb)
+
+EndScan
+
+If Used('Totales')
+	USE in Totales
+EndIf
+
+DO case
+	Case ThisForm.cntDatos.optSeleccion.Value = 1
+		*-- Totales x Fh Generacion
+		Select C.Idp,C.Division,C.Usuario,C.FhGeneracion,I.IdMovP,I.Idb, Sum(I.AjVarEmpMB) As TotalEmpMb, Sum(I.AjVarProvMB) As TotalProvMb ;
+			From Impuestos I ;
+			Left Join Cabecera C on C.Idb = I.Idb And C.IdMovP = I.IdMovP ;
+			Into Cursor Totales ;
+			Group by C.FhGeneracion
+
+	Case ThisForm.cntDatos.optSeleccion.Value = 2
+		*-- Totales x usuario/Fh Generacion
+
+		Select C.Idp,C.Division,C.Usuario,C.FhGeneracion,I.IdMovP,I.Idb, Sum(I.AjVarEmpMB) As TotalEmpMb, Sum(I.AjVarProvMB) As TotalProvMb ;
+			From Impuestos I ;
+			Left Join Cabecera C on C.Idb = I.Idb And C.IdMovP = I.IdMovP ;
+			Into Cursor Totales ;
+			Group by C.Usuario,C.FhGeneracion
+	
+	Case ThisForm.cntDatos.optSeleccion.Value = 3
+		*-- Totales x usuario/Fh Generacion
+		Select C.Idp,C.Division,C.Usuario,C.FhGeneracion,I.IdMovP,I.Idb, Sum(I.AjVarEmpMB) As TotalEmpMb, Sum(I.AjVarProvMB) As TotalProvMb ;
+			From Impuestos I ;
+			Left Join Cabecera C on C.Idb = I.Idb And C.IdMovP = I.IdMovP ;
+			Into Cursor Totales ;
+			Group by C.Idp,C.Division
+
+EndCase	
+
+*-- Armo una tabla de motivos
+Select Distinct Idb,IdMovP,Motivo ;
+	From Motivos ;
+	Into Cursor MotivosAju
+
+USE in Motivos
+
+Select Idb,IdMovP,Motivo ;
+	From MotivosAju ;
+	Into Cursor Motivos
+	
+USE in MotivosAju
+
+Wait Clear
+ThisForm.MousePointer = 0
+
+*-- Agrego al res las tablas de Impuestos
+ThisForm.ResDatos.AddCursor('Impuestos')
+ThisForm.ResDatos.AddCursor('Motivos')
+ThisForm.ResDatos.AddCursor('Totales')
+
+ENDPROC
+PROCEDURE limpiar
+
+With ThisForm.cntDatos
+	.cntEmp_Reg.cboEmpresa.Value = 0
+	.cntEmp_Reg.cboEmpresa.Enabled = .T.
+	.cntEmp_Reg.cboRegion.RowSource = Space(0)
+	.cntEmp_Reg.cboRegion.Enabled = .T.
+	.cntEmp_Reg.lblCC.Visible = .F.
+	
+	.cntFechas.cntFechaD.txtDate.Value = {//}
+	.cntFechas.cntFechaH.txtDate.Value = {//}
+	
+	.optPor.Value = 1
+	
+	.cntRango.cboTipoDoc.Value = '0'
+*	.cntRango.cboMotivo.Value = -1
+	.cntRango.lblProv.Visible = .F.
+	
+	.chkImprimir.Value = 0
+	.cntEmp_Reg.cboEmpresa.SetFocus
+EndWith
+
+If Used('ResultaCC')
+	USE in ResultaCC
+EndIf
+
+If Used('ResultaProv')
+	USE in ResultaProv
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+PROCEDURE llenarcbo
+*-- Lleno el cbo de Empresas
+If Used('EmpReg')
+	Select Distinct IdEmpresa,Empresa ;
+		From EmpReg ;
+		Where Estado = 'A' ;
+		Into Cursor EmpresasAcc ;
+		Order By Empresa
+		
+		ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.RowSource = 'EmpresasAcc.Empresa,IdEmpresa'
+Else
+	GoPresentador.Mensaje("Verifique permisos para este punto.",Mb_OK+Mb_IconInformation,Informa)
+	Return .F.	
+EndIf
+
+**LEO**	*-- Cargo cbo de motivos contables
+**LEO**	If Used('MotivoCom')
+**LEO**		Select * ;
+**LEO**			From MotivoCom ;
+**LEO**			Into Cursor MotivosAj ReadWrite;
+**LEO**			Order by Descrip
+**LEO**		
+**LEO**		Insert into MotivosAj(IdMotivoCom,Descrip) Values(-1,'[Todos]')
+**LEO**		ThisForm.cntDatos.cntRango.cboMotivo.RowSource = 'MotivosAj.Descrip,IdMotivoCom'
+**LEO**		ThisForm.cntDatos.cntRango.cboMotivo.Value = -1
+**LEO**	EndIf
+
+*-- Lleno el Tipo de Doc
+With ThisForm.cntDatos.cntRango.cboTipoDoc
+	.AddItem('Nota de Débito',1,1)
+	.AddListItem ('7',1,2)
+	.AddItem('Nota de Crédito',2,1)
+	.AddListItem ('8',2,2)
+	.AddItem('[Todos]',3,1)
+	.AddListitem('0',3,2)
+	.Value = '0'
+EndWith
+
+ENDPROC
+PROCEDURE preparardatos
+*-- Invoco sp q me devuelve los datos para el Boleto
+*-- Parametros generales
+lnEmpresa = ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.Value
+lnRegion = ThisForm.cntDatos.cntEmp_Reg.cboRegion.Value
+ldDesde = Iif(Empty(ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value),Null,;
+					ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value)
+ldHasta = Iif(Empty(ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value),Null,;
+					ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value)
+lnTipoDoc = Val(ThisForm.cntDatos.cntRango.cboTipoDoc.Value)
+lnMotivo = 0 &&Iif(ThisForm.cntDatos.cntRango.cboMotivo.Value=-1,0,ThisForm.cntDatos.cntRango.cboMotivo.Value)
+
+*-- XML CC
+If Used('ResultaCC')
+	Select Distinc Idb ;
+		From ResultaCC ;
+		Into Cursor LosCC
+		
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('LosCC')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT'
+	lxCC = loRes.Save('LosCC')
+	lxTagCC = 'LosCC'
+	
+	USE in LosCC
+Else
+	lxCC = '<LosCC></LosCC>'
+	lxTagCC = 'LosCC'
+EndIf
+
+*-- XML de Proveedores
+If Used('ResultaProv')
+	Select Distinc Idp, Division ;
+		From ResultaProv ;
+		Into Cursor LosProv
+		
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('LosProv')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT'
+	lxProv = loRes.Save('LosProv')
+	lxTagProv = 'LosProv'
+	
+	USE in LosProv
+Else
+	lxProv = '<LosProv></LosProv>'
+	lxTagProv = 'LosProv'
+EndIf
+
+*-- Invocacion del Sp para q me devuelva los datos del Reporte
+Wait Window "Armando Reporte..." NoWait
+ThisForm.MousePointer = 11
+
+ThisForm.ResDatos.Reset
+ThisForm.ResDatos.CreateFromStruct()
+ThisForm.pxyDatos.Invocar(ThisForm.ResDatos,"RPTListarNDNCEmpNoAsOP",lxProv,lxTagProv,lxCC,lxTagCC,lnEmpresa,lnRegion,;
+																	  lnTipoDoc,lnMotivo,ldDesde,ldHasta)
+If !Empty(ThisForm.pxyDatos.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyDatos.Err)
+	Thisform.ErrWarning()
+	Return Null
+EndIf
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+If Reccount('Notas') = 0
+	This.Err.SetNew(,SinDatos)
+	Thisform.ErrWarning()
+	Return Null
+EndIf
+
+Return ThisForm.ResDatos
+
+ENDPROC
+PROCEDURE prepararlistafiltros
+If ThisForm.cntDatos.chkImprimir.Value = 1
+	ldDesde = ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value
+	ldHasta = ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value
+	lcTipoDoc = Iif(ThisForm.cntDatos.cntRango.cboTipoDoc.value='0','Todos',;
+				Alltrim(ThisForm.cntDatos.cntRango.cboTipoDoc.DisplayValue))
+**LEO**		lcMotivo = Iif(ThisForm.cntDatos.cntRango.cboMotivo.Value=-1,'Todos',;
+**LEO**					Alltrim(ThisForm.cntDatos.cntRango.cboMotivo.DisplayValue))
+	
+	With ThisForm.botonerarpt.controlrpt
+		.Agregarfiltro("Fh. Emisión desde",ldDesde)
+		.Agregarfiltro("Fh. Emisión hasta",ldHasta)
+		.Agregarfiltro("Tipo de Doc.",lcTipoDoc)
+	EndWith
+	
+	Return .T.
+EndIf
+
+*		.Agregarfiltro("Motivo",lcMotivo)
+ENDPROC
+PROCEDURE prepararparametros
+lcEmpresa = Alltrim(ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.DisplayValue)
+lcRegion = Alltrim(ThisForm.cntDatos.cntEmp_Reg.cboRegion.DisplayValue)
+lcPor = ThisForm.cntDatos.optPor.Value
+
+With ThisForm.botonerarpt.controlrpt
+	.agregarparametro("lcEmpresa",lcEmpresa)
+	.agregarparametro("lcRegion",lcRegion)
+	.agregarparametro("lcPor",lcPor)
+EndWith
+
+Return .T.
+
+ENDPROC
+PROCEDURE traermoneda
+Wait Window "Buscando Moneda..." NoWait
+ThisForm.MousePointer = 99
+
+*-- Busco moneda compra
+lnIdMoneda = Cabecera.IdMoneda
+ThisForm.pxyCotMoneda.Invocar(ThisForm.ResCotMoneda,"Leer",lnIdMoneda)
+
+If !Empty(ThisForm.pxyCotMoneda.Err.Value)
+	Thisform.MsgError = ThisForm.pxyCotMoneda.Err.Msg
+	Wait clear
+	ThisForm.MousePointer = 0
+	Return .F.
+EndIf
+
+If Reccount('CotMonedas') = 0
+	Thisform.MsgError = 'No se encontro Moneda para la Compra'
+	Return .F.
+	Wait clear
+	ThisForm.MousePointer = 0
+Else
+	Select Cabecera
+	Replace all DescripMoneda With CotMonedas.Descrip
+EndIf
+
+Wait clear
+ThisForm.MousePointer = 0
+
+ENDPROC
+PROCEDURE validacion
+*-- Prendo/Apago Botonera de Impresion segun datos obligatorios
+If !Empty(ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.Value)	And ;
+	!Empty(ThisForm.cntDatos.cntEmp_Reg.cboRegion.Value)	And ;
+	!Empty(ThisForm.cntDatos.cntRango.cboTipoDoc.Value)		And ;
+	!Empty(ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value)	And ;
+	!Empty(ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value)
+
+*	!Empty(ThisForm.cntDatos.cntRango.cboMotivo.Value)		And ;	
+	
+	If Used('ResultaCC')
+		If Reccount('ResultaCC') = 0
+			ThisForm.botonerarpt.cmdoptions1.Enabled = .F.
+			Return .F.
+		EndIf
+	Else
+		ThisForm.botonerarpt.cmdoptions1.Enabled = .F.
+		Return .F.
+	EndIf
+	
+Else
+	ThisForm.botonerarpt.cmdoptions1.Enabled = .F.
+	Return .F.
+EndIf
+
+ThisForm.botonerarpt.cmdoptions1.Enabled = .T.
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+msgerror
+*validacion 
+*llenarcbo 
+*datosoc 
+*traermoneda 
+*impuestos 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] frmrepdOCeMPRESA_NOA
+[START PROPERTIES]
+Top = 24
+Left = 36
+Width = 353
+Height = 316
+TabIndex = 1
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optPor
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos
+[START PROPERTIES]
+ButtonCount = 2
+Height = 33
+Left = 29
+Top = 247
+Width = 294
+TabIndex = 4
+pccaption = Ordenado por
+Name = "optPor"
+Option1.Caption = "Fecha"
+Option1.Left = 63
+Option1.Top = 9
+Option1.AutoSize = .T.
+Option1.Name = "Option1"
+Option2.Caption = "Proveedor"
+Option2.Left = 162
+Option2.Top = 9
+Option2.AutoSize = .T.
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntEmp_Reg
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos
+[START PROPERTIES]
+Top = 5
+Left = 29
+Width = 294
+Height = 80
+TabIndex = 1
+Name = "cntEmp_Reg"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 79
+Top = 8
+TabIndex = 1
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 6
+Value = 0
+Height = 17
+Left = 126
+TabIndex = 2
+Top = 7
+Width = 127
+esobligatorio = .T.
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*- Genero el cursor para llenar cboRegion
+If !Empty(This.Value)
+	This.Parent.cboRegion.Value = 0
+	This.Parent.cboRegion.RowSource = Space(0)
+	
+	If Used('ResultaCC')
+		USE in ResultaCC
+	EndIf
+	This.Parent.lblCC.Visible = .F.
+
+	If Used('RegionesAcc')
+		USE IN RegionesAcc
+	EndIf
+
+	Select Distinct IdRegion, Region ;
+		From EmpReg ;
+		Where IdEmpresa = This.Value ;
+		Into Cursor RegionesAcc
+
+	This.Parent.cboRegion.RowSource = "RegionesAcc.Region, IdRegion"
+EndIf
+
+If !ThisForm.EstaCancelando()
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegion
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+Caption = "Región:"
+Left = 87
+Top = 32
+TabIndex = 3
+Name = "lblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 6
+Value = 0
+Height = 17
+Left = 126
+TabIndex = 4
+Top = 31
+Width = 127
+esobligatorio = .T.
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If Empty(This.Parent.cboEmpresa.Value)
+		GoPresentador.Mensaje('No ha Seleccionado una Empresa',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+		This.Value = 0
+		Return .F.
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCC
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+Top = 51
+Left = 143
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 6
+ToolTipText = "Selección de Proveedor"
+esobligatorio = .T.
+Name = "cmdCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lnEmpresa = This.Parent.cboEmpresa.Value
+lnRegion = This.Parent.cboRegion.Value
+lcAccion = Thisform.AccionDefault
+
+If !Empty(lnEmpresa)
+	If Empty(lnRegion)
+		If Alltrim(Upper(RegionesAcc.Region)) == 'NACIONAL'
+			goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarCC with lnEmpresa,lnRegion,lcAccion", ThisForm, .T.)
+		Else
+			goPresentador.Mensaje("Debe seleccionar Región.",Mb_ok+Mb_IconInformation,Informa)
+			Return .F.
+		EndIf
+	Else
+		goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarCC with lnEmpresa,lnRegion,lcAccion", ThisForm, .T.)
+	EndIf
+Else
+	goPresentador.Mensaje('Debe seleccionar Empresa - Región.',Mb_ok+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+If Used('ResultaCC')
+	If Reccount('ResultaCC') <> 0
+		This.Parent.lblCC.Visible = .T.
+		This.Parent.cboEmpresa.Enabled = .F.
+		This.Parent.cboRegion.Enabled = .F.
+	Else
+		This.Parent.lblCC.Visible = .F.
+		This.Parent.cboEmpresa.Enabled = .T.
+		This.Parent.cboRegion.Enabled = .T.		
+	EndIf
+Else
+	This.Parent.lblCC.Visible = .F.
+	This.Parent.cboEmpresa.Enabled = .T.
+	This.Parent.cboRegion.Enabled = .T.
+EndIf
+
+Thisform.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblArticulos
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Centro de Costo"
+Height = 15
+Left = 50
+Top = 57
+Width = 92
+TabIndex = 5
+Name = "lblArticulos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene CC"
+Height = 15
+Left = 197
+Top = 57
+Visible = .F.
+Width = 50
+TabIndex = 7
+ForeColor = 255,0,0
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX11LKC2
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRango
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos
+[START PROPERTIES]
+Top = 90
+Left = 29
+Width = 294
+Height = 82
+TabIndex = 2
+Name = "cntRango"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMotivo
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+Caption = "Motivo comercial:"
+Enabled = .F.
+Left = 49
+Top = 71
+Visible = .F.
+TabIndex = 4
+Name = "lblMotivo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3G
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboMotivo
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Enabled = .F.
+Height = 17
+Left = 136
+TabIndex = 5
+Top = 70
+Visible = .F.
+Width = 125
+esobligatorio = .T.
+Name = "cboMotivo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.EstaCancelando()
+	ThisForm.Validacion()
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3Z
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdProv
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+Top = 41
+Left = 98
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 7
+ToolTipText = "Selección de Proveedor"
+Name = "cmdProv"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lnEmpresa = This.Parent.Parent.cntEmp_Reg.cboEmpresa.Value
+lnRegion = This.Parent.Parent.cntEmp_Reg.cboRegion.Value
+lcAccion = Thisform.acciondefault
+
+If !Empty(lnEmpresa)
+	If Empty(lnRegion)
+		If Alltrim(Upper(RegionesAcc.Region)) == 'NACIONAL'
+			goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarProv with lnEmpresa,lnRegion,lcAccion", ThisForm, .T.)
+		Else
+			goPresentador.Mensaje("Debe seleccionar Región.",Mb_ok+Mb_IconInformation,Informa)
+			Return .F.
+		EndIf
+	Else
+		goPresentador.EjecutarFormulario("Do Form Forms\_SeleccionarProv with lnEmpresa,lnRegion,lcAccion", ThisForm, .T.)
+	EndIf
+Else
+	goPresentador.Mensaje('Debe seleccionar Empresa - Región.',Mb_ok+Mb_IconInformation,Informa)
+	Return .F.
+EndIf
+
+If Used('ResultaProv')
+	If Reccount('ResultaProv') <> 0
+		This.Parent.lblProv.Visible = .T.
+	Else
+		This.Parent.lblProv.Visible = .F.
+	EndIf
+Else
+	This.Parent.lblProv.Visible = .F.
+EndIf
+
+Thisform.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX40
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeleccionProv
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Proveedor"
+Height = 15
+Left = 35
+Top = 47
+Width = 61
+TabIndex = 6
+Name = "lblSeleccionProv"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX41
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblProv
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene Proveedores"
+Height = 15
+Left = 149
+Top = 47
+Visible = .F.
+Width = 108
+TabIndex = 3
+ForeColor = 255,0,0
+Name = "lblProv"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PK0NDV75
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoDoc
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+Caption = "Tipo de Documento:"
+Left = 34
+Top = 15
+TabIndex = 1
+Name = "lblTipoDoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PK0NDV76
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoDoc
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntRango
+[START PROPERTIES]
+BoundColumn = 2
+Height = 17
+Left = 134
+TabIndex = 2
+Top = 14
+Width = 125
+esobligatorio = .T.
+Name = "cboTipoDoc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.EstaCancelando()
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX11LKC3
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos
+[START PROPERTIES]
+Top = 184
+Left = 29
+Width = 294
+Height = 49
+TabIndex = 3
+pccaption = Fecha de Generación de la Nota
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX11LKC4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 70
+Top = 7
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88N
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 72
+Top = 28
+TabIndex = 3
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaD
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntFechas
+[START PROPERTIES]
+Top = 6
+Left = 112
+TabIndex = 2
+Name = "cntFechaD"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaD.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.Estacancelando()
+	If !Empty(This.Value)
+		If !Empty(This.Parent.Parent.cntFechaH.txtDate.Value)
+			If This.Value > This.Parent.Parent.cntFechaH.txtDate.Value
+				GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = {//}
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88P
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaH
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos.cntFechas
+[START PROPERTIES]
+Top = 27
+Left = 112
+TabIndex = 4
+Name = "cntFechaH"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaH.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.Estacancelando()
+	If !Empty(This.Value)
+		If !Empty(This.Parent.Parent.cntFechaD.txtDate.Value)
+			If This.Value < This.Parent.Parent.cntFechaD.txtDate.Value
+				GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = {//}
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkImprimir
+[PARENT] frmrepdOCeMPRESA_NOA.cntDatos
+[START PROPERTIES]
+Top = 291
+Left = 147
+Caption = "Imprimir Parámetros de Selección"
+TabIndex = 5
+Name = "chkImprimir"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0WZ1OK
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmrepdOCeMPRESA_NOA
+[START PROPERTIES]
+Caption = "pxyMotivosCom"
+Left = 132
+Top = 408
+claseent = MotivosCom
+claseres = ResMotivoComLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RU94I
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] frmrepdOCeMPRESA_NOA
+[START PROPERTIES]
+Caption = "pxyCOTMoneda"
+Left = 24
+Top = 408
+autoinvocmetodo = 
+claseent = COTMoneda
+sistema = COT
+claseres = ResCOTMonedaLista
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.höbcwQ/ ..\generalint\libs\strings.hþcqwQ/ ..\libs\_facturacion.hecwQ/[END RESERVED1]
+[EOF]

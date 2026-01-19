@@ -1,0 +1,739 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7F
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0OZM7P
+[CLASS] cformrpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] form
+[OBJNAME] repasiencons
+[START PROPERTIES]
+Height = 320
+Width = 375
+DoCreate = .T.
+Caption = "Asientos Consolidados"
+acciondefault = CIE_FHCONTABLE_CONSULTA
+accionpost = CIE_FHCONTABLE_CONSULTA
+Name = "repasiencons"
+Proxyloader1.Left = 36
+Proxyloader1.Top = 300
+Proxyloader1.TabIndex = 9
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.cmdVistaPrevia.Top = 48
+botonerarpt.cmdVistaPrevia.Left = 96
+botonerarpt.cmdVistaPrevia.Visible = .F.
+botonerarpt.cmdVistaPrevia.Name = "cmdVistaPrevia"
+botonerarpt.cmdImprimir.Top = 48
+botonerarpt.cmdImprimir.Left = 180
+botonerarpt.cmdImprimir.Visible = .F.
+botonerarpt.cmdImprimir.Name = "cmdImprimir"
+botonerarpt.controlrpt.Top = 50
+botonerarpt.controlrpt.Left = -2
+botonerarpt.controlrpt.report = Report\
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.cmdGenerarRpd.Top = 52
+botonerarpt.cmdGenerarRpd.Left = 30
+botonerarpt.cmdGenerarRpd.Name = "cmdGenerarRpd"
+botonerarpt.cmdLimpiar.Top = 12
+botonerarpt.cmdLimpiar.Left = 95
+botonerarpt.cmdLimpiar.Name = "cmdLimpiar"
+botonerarpt.cmdExportar.Top = 12
+botonerarpt.cmdExportar.Left = 180
+botonerarpt.cmdExportar.Visible = .T.
+botonerarpt.cmdExportar.Name = "cmdExportar"
+botonerarpt.Proxyloader3.Left = -1
+botonerarpt.Proxyloader3.Top = 62
+botonerarpt.Proxyloader3.Name = "Proxyloader3"
+botonerarpt.Top = 252
+botonerarpt.Left = -27
+botonerarpt.Width = 264
+botonerarpt.Height = 48
+botonerarpt.TabIndex = 10
+botonerarpt.Name = "botonerarpt"
+cmdCerrar.Top = 263
+cmdCerrar.Left = 237
+cmdCerrar.TabIndex = 7
+cmdCerrar.Name = "cmdCerrar"
+Proxyloader2.Left = 192
+Proxyloader2.Top = 300
+Proxyloader2.TabIndex = 8
+Proxyloader2.claseent = CierreModulo
+Proxyloader2.claseres = ResCuentasProLista
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE validacion
+If !Empty(Thisform.cboModulo.Value) and Thisform._cempreg1.cboEmpresa.Value<>0 ;
+ and Thisform._cempreg1.cboRegion.Value<>0;
+ and !Empty(Thisform.cntFechas.cntDesde.txtDate.Value) ;
+ and !Empty(Thisform.cntFechas.cntHasta.txtDate.Value)
+	With Thisform.botonerarpt
+		.cmdExportar.Enabled 	= .T.
+	EndWith
+Else
+	With Thisform.botonerarpt
+		.cmdExportar.Enabled	= .F.
+	EndWith
+EndIf
+
+
+ENDPROC
+PROCEDURE exportar
+*-- Armo un Cursor con todos los datos del rpt para luego exportar a DBF o XML
+
+*-- Limpio por si qdo algun error colgado
+ThisForm.Err.Value = 0
+
+*-- Ejecuto el prepararDatos para q me traiga los datos del rpt
+Wait window "Obteniendo datos para exportación..." NoWait
+ThisForm.MousePointer = 11
+
+ThisForm.Preparardatos()
+
+If !Used('CUENTAS') or Reccount('CUENTAS') = 0
+	Return .F.
+EndIf
+
+Select * From Cuentas into cursor Exportar
+
+Select Cuentas
+Zap 
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+
+
+ENDPROC
+PROCEDURE obtener_fhcierre
+*-- Obtengo ultima fecha de cierre
+
+Local lnIdModulo, lnIdEmpresa, lnIdRegion
+
+lnIdModulo				= 	Thisform.cboModulo.Value
+lnIdEmpresa				=	Thisform._cempreg1.cboEmpresa.Value 
+lnIdRegion				=	Thisform._cempreg1.cboRegion.Value 
+
+Thisform.lblFecha.Caption =	''
+Thisform.fecha=Null
+
+If !Empty(lnIdModulo) and !Empty(lnIdEmpresa) and !Empty(lnIdRegion)
+	Thisform.pxyFhCierre.Invocar(Thisform.ResFhCierre,"BuscarxModReg",lnIdModulo, lnIdEmpresa, lnIdRegion)
+	If !Empty(Thisform.pxyFhCierre.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyFhCierre.Err)
+		Thisform.errwarning()
+		Return .F.
+	EndIf
+
+	If Used('UltimoCierre') and Reccount('UltimoCierre')>0
+		Thisform.lblFecha.Caption =	Dtoc(UltimoCierre.Fecha)
+		Thisform.fecha=UltimoCierre.Fecha
+	EndIf 
+EndIf 
+ENDPROC
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+*!*  && Comentado por AAL 4-4-2005  vers. 3.3.3.1
+*!*	 Local wdatetime
+*!*	 wdatetime = goapp.getsvrdate('T') 
+
+*!*	 && verifico dia y hora - Restriccion Horario Reportes
+*!*	If Dow(wdatetime)<> 7 and Dow(wdatetime)<> 1
+*!*		If wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 7, 00, 0)   and ;
+*!*		wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 15, 00, 0) 
+*!*				gopresentador.Mensaje('Debe realizar esta consulta a partir de las 15 hasta las 7 para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+*!*				Return .F.
+*!*		EndIf 
+*!*	EndIf
+ 
+Thisform._cempreg1.invocarproxy()
+If !Empty(Thisform.Err.Value)
+	Thisform.ErrWarning( "No pudo armar la información de Empresa - Región ", Thisform.Err)
+	Return .F.
+EndIf
+
+*-- Empresa todas no se usa
+Delete From Empresa where IdEmpresa = 999
+
+Create Cursor Modulo (IdModulo Int, Descrip char(16))
+
+Insert into Modulo (IdModulo, Descrip) Values (1,'Ingresos')
+Insert into Modulo (IdModulo, Descrip) Values (2,'Facturación')
+Insert into Modulo (IdModulo, Descrip) Values (3,'Pagos')
+Insert into Modulo (IdModulo, Descrip) Values (4,'SGL')
+Insert into Modulo (IdModulo, Descrip) Values (6,'Backoffice')
+Insert into Modulo (IdModulo, Descrip) Values (7,'Cierres')
+Insert into Modulo (IdModulo, Descrip) Values (18,'Transformaciones')
+Insert into Modulo (IdModulo, Descrip) Values (19,'Solo SGL')
+**Insert into Modulo (IdModulo, Descrip) Values (8,'Info Gerencial')
+
+Thisform.limpiar(.T.)
+
+ENDPROC
+PROCEDURE limpiar
+Lparameters lcInicio
+
+If !lcInicio
+	With Thisform._cempreg1
+		.cboEmpresa.value= 0
+		.cboRegion.value = 0
+		.cboEmpresa.Enabled = .T.
+		.cboRegion.Enabled = .T.
+	EndWith
+EndIf
+
+Thisform.lblFecha.Caption =	''
+Thisform.cboModulo.Value = 0
+Thisform.antmod = 0
+Thisform.antemp = 0
+Thisform.antreg = 0
+
+With Thisform.cntFechas
+	.cntDesde.txtDate.Value= {}
+	.cntHasta.txtDate.Value = {}
+EndWith 
+
+With Thisform.botonerarpt
+	.cmdExportar.Enabled	= .F.
+	.cmdVistaPrevia.Enabled = .F.
+	.cmdImprimir.Enabled 	= .F.
+EndWith
+
+Thisform.opttipo.Valid
+ENDPROC
+PROCEDURE preparardatos
+Local lnIdModulo, lnIdEmpresa, lnIdRegion, ldFechaD, ldFechaH
+
+Thisform.MousePointer = 11
+Wait Window "Cargando Reporte " Nowait
+
+
+*--------------------------------------------------
+* Parametros del Sp
+*--------------------------------------------------
+lnIdModulo				= 	Thisform.cboModulo.Value
+lnIdEmpresa				=	Thisform._cempreg1.cboEmpresa.Value 
+lnIdRegion				=	Thisform._cempreg1.cboRegion.Value 
+ldFechaD 				=	Thisform.cntFechas.cntDesde.txtDate.Value
+ldFechaH				=	Thisform.cntFechas.cntHasta.txtDate.Value
+
+*-------------------------------------------------------------
+*         Invoco al Proxy del Reporte 
+*-------------------------------------------------------------
+
+Thisform.botonerarpt.controlrpt.pathrpt = "Reports\RepAsienCons.rpt"
+	
+If Thisform.opttipo.Value = 1 && Definitivo
+	lcSp = "RPTListarDef"
+	*-- Si alguna de las fechas ingresadas es menor a la fecha de Cierre
+	*-- no deberia consultar al sp  de cierre Definitivo
+	*-- Si hay fecha de cierre (Null) si hace la consulta
+	If IsNull(Thisform.fecha)
+		This.Err.SetNew(,SinDatos)
+		GoPresentador.Mensaje("No hay fecha de cierre, ejecute el listado provisorio.",Mb_Ok+Mb_IconInformation,INFORMA)
+		Thisform.MousePointer = 0
+		Wait Clear
+		Return .F.
+	EndIf 
+	
+	If (ldFechaH>Thisform.Fecha) or (ldFechaD>Thisform.Fecha)
+		This.Err.SetNew(,SinDatos)
+		GoPresentador.Mensaje("El rango de fechas ingresado es mayor a la fecha de cierre",Mb_Ok+Mb_IconInformation,INFORMA)
+		Thisform.MousePointer = 0
+		Wait Clear
+		Return .F.
+	EndIf 
+	
+Else && Provisorio
+	lcSp = "RPTListarPro"
+EndIf
+
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+Thisform.pxyDatos.Invocar(Thisform.ResDatos,lcSp,lnIdModulo, lnIdEmpresa, lnIdRegion, ldFechaD, ldFechaH)
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDatos.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+*---------------------------------------------------------
+	*Si no trajo datos para el reporte
+*---------------------------------------------------------
+If Reccount('CUENTAS') = 0
+	Thisform.MousePointer = 0
+	Wait Clear
+	This.Err.SetNew(,SinDatos)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+
+Thisform.MousePointer = 0
+Wait Clear
+
+*--Devuelvo el Resource
+Return Thisform.ResDatos
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+antmod
+antreg
+antemp
+fecha
+*validacion 
+*exportar 
+*obtener_fhcierre 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0PL8EE
+[CLASS] _cempreg
+[CLASSLOC] ..\libs\ccierres.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg1
+[PARENT] repasiencons
+[START PROPERTIES]
+Top = 84
+Left = 60
+Width = 276
+Height = 60
+TabIndex = 4
+pccaption = Selección
+usatodas = .T.
+Name = "_cempreg1"
+cboEmpresa.Left = 84
+cboEmpresa.Top = 10
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 84
+cboRegion.Top = 32
+cboRegion.Name = "cboRegion"
+lblEmpresa.Left = 35
+lblEmpresa.Top = 11
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 43
+lblRegion.Top = 33
+lblRegion.Name = "lblRegion"
+cboCC.Left = 72
+cboCC.Top = 84
+cboCC.Name = "cboCC"
+lblCC.Left = 7
+lblCC.Top = 85
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.antemp # This.Value
+	Thisform.obtener_fhcierre
+	Thisform.antemp = This.Value
+EndIf 
+
+Thisform.validacion
+ENDPROC
+PROCEDURE cboRegion.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.antreg # This.Value
+	Thisform.obtener_fhcierre
+	Thisform.antreg = This.Value
+EndIf 
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD0
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] repasiencons
+[START PROPERTIES]
+Top = 186
+Left = 60
+Width = 276
+Height = 60
+TabIndex = 5
+pccaption = Fecha
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD1
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntDesde
+[PARENT] repasiencons.cntFechas
+[START PROPERTIES]
+Top = 9
+Left = 91
+TabIndex = 1
+Name = "cntDesde"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If !Thisform.estacancelando()
+***Bosky***		If This.Value >= GoApp.GetSvrDate('D')
+***Bosky***			gopresentador.Mensaje('La fecha no puede ser mayor que ayer',MB_OK+MB_ICONINFORMATION,Informa)
+***Bosky***			This.Value = GoApp.GetSvrDate('D') - 1
+***Bosky***			Return .F.
+***Bosky***		EndIf
+	If !EMPTY(this.value) and ;
+ 	 !EMPTY(Thisform.cntFechas.cntHasta.txtDate.Value)
+		If this.value > Thisform.cntFechas.cntHasta.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			this.value = {//}
+			Return .F.
+		Else			
+			If Thisform.cntFechas.cntHasta.txtDate.Value>Gomonth(this.value,1)
+				GoPresentador.Mensaje("'La diferencia entre fecha no puede ser mayor a 1 Mes'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				this.value = {//}
+				Return .F.
+			EndIf 
+		EndIf
+	EndIf
+	Thisform.Validacion()
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] repasiencons.cntFechas
+[START PROPERTIES]
+Caption = "Desde : "
+Left = 50
+Top = 11
+TabIndex = 3
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RD3
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntHasta
+[PARENT] repasiencons.cntFechas
+[START PROPERTIES]
+Top = 33
+Left = 91
+TabIndex = 2
+Name = "cntHasta"
+txtDate.TabIndex = 1
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.TabIndex = 3
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.TabIndex = 2
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+		If !Empty(This.Value) and This.Value > GoApp.GetSvrDate('D')
+			gopresentador.Mensaje('La fecha no puede ser mayor que hoy',MB_OK+MB_ICONINFORMATION,Informa)
+			This.Value = GoApp.GetSvrDate('D') 
+			Return .F.
+		EndIf
+   If !Empty(This.Value) and;
+	 !EMPTY(Thisform.cntFechas.cntDesde.txtDate.Value)
+		If This.Value < Thisform.cntFechas.cntDesde.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			This.Value = {//}
+			Return .F.
+		Else
+				If Thisform.cntFechas.cntHasta.txtDate.Value>Gomonth(Thisform.cntFechas.cntDesde.txtDate.Value,1)
+					GoPresentador.Mensaje("'La diferencia entre fecha no puede ser mayor a 1 Mes'.",Mb_Ok+Mb_IconInformation,INFORMA)
+					this.value = {//}
+					Return .F.
+				EndIf 
+		EndIf
+	EndIf 
+	Thisform.Validacion()
+EndIf 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PE0Q2RDA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] repasiencons.cntFechas
+[START PROPERTIES]
+Caption = "Hasta : "
+Left = 52
+Top = 35
+TabIndex = 4
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0NMJIA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMax
+[PARENT] repasiencons.cntFechas
+[START PROPERTIES]
+Caption = "(Max. 1 mes)"
+Left = 204
+Top = 34
+TabIndex = 5
+ForeColor = 0,0,255
+Name = "lblMax"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0US12UYN1
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] opttipo
+[PARENT] repasiencons
+[START PROPERTIES]
+Height = 36
+Left = 60
+Top = 12
+Width = 276
+TabIndex = 1
+Name = "opttipo"
+Option1.Caption = "Definitivo"
+Option1.Height = 17
+Option1.Left = 12
+Option1.Top = 12
+Option1.Width = 72
+Option1.Name = "Option1"
+Option2.Caption = "Provisorio"
+Option2.Height = 17
+Option2.Left = 168
+Option2.Top = 12
+Option2.Width = 72
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault() 
+	Return .F.
+EndIf 
+
+If this.Value=1
+	Select Modulo
+	Set Filter To IdModulo<=8
+	Select Region
+	Set Filter To IdRegion <> 999 
+Else
+	Select Modulo
+	Set Filter To	
+	Select Region
+	Set Filter To 
+EndIf 
+
+Thisform.cboModulo.Value=0
+Thisform.antmod=0
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0US12ZU8N
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboModulo
+[PARENT] repasiencons
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Modulo.Descrip, IdModulo"
+Value = 0
+Height = 17
+Left = 144
+TabIndex = 3
+Top = 60
+Width = 144
+Name = "cboModulo"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Thisform.antmod # This.Value
+	Thisform.obtener_fhcierre
+	Thisform.antmod = This.Value
+EndIf 
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UT0PYD5J
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] repasiencons
+[START PROPERTIES]
+Caption = "pxyFhCierre"
+Left = 108
+Top = 300
+TabIndex = 11
+ZOrderSet = 9
+claseent = UltimoCierre
+claseres = ResUltimoCierreLista
+autoinvocmetodo = 
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UT0KZ7C4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblModulo
+[PARENT] repasiencons
+[START PROPERTIES]
+Caption = "Módulo"
+Left = 104
+Top = 60
+TabIndex = 2
+Name = "lblModulo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UT0QBY10
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhCierre
+[PARENT] repasiencons
+[START PROPERTIES]
+Caption = "Fecha de Cierre:"
+Left = 60
+Top = 156
+TabIndex = 12
+Name = "lblFhCierre"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UT0QBY11
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFecha
+[PARENT] repasiencons
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 144
+Top = 156
+Width = 84
+TabIndex = 13
+Name = "lblFecha"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\ciestrings.hÞë”Œ*/ ..\generalint\libs\strings.hæì’Œ*/	 cierres.hîí‘Œ*/[END RESERVED1]
+[EOF]

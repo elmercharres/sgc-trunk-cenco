@@ -1,0 +1,608 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAH
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] libroivacompras
+[START PROPERTIES]
+DataSession = 2
+Height = 315
+Width = 462
+DoCreate = .T.
+Caption = "Generación Libro Iva Compras"
+acciondefault = no tiene
+Name = "libroivacompras"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Left = 146
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Left = 242
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.claseent = FacComprobaTer
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 40
+pgfSolapa.Left = 6
+pgfSolapa.Width = 450
+pgfSolapa.Height = 228
+pgfSolapa.pccaption = Generación Libro Iva Compras
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave, lnIdParam, lnUltimafhGen, lnModulo
+Local lnIdEmpresa, lnIdRegion
+If !DoDefault(lccodacc, luClave)
+	Return .F.
+Endif
+
+*!*	Blanquea Empresa y Región
+With Thisform.pgfsolapa.page1.ccboempresaregion1
+	.idempresa=0
+	.idempresaant=0
+	.idregion=0
+	.idregion=0
+EndWith
+
+*!*	Empresa Región
+Thisform.pgfSolapa.page1.ccboempresaregion1.invocarproxy()
+ENDPROC
+PROCEDURE cmdAceptar.Click
+Local lnidempresa, lnidregion, lnidb, ldfechadesde, ldfechahasta, lnidempresa, lnidregion
+If Thisform.esalta
+	If Not Thisform.completoobligatorios()
+		Return .F.
+	Endif
+Endif
+
+lnidempresa		= Thisform.pgfsolapa.page1.ccboempresaregion1.idempresa
+lnidregion		= Thisform.pgfsolapa.page1.ccboempresaregion1.idregion
+ldfechadesde	= Thisform.pgfsolapa.page1.cfechadesde.txtdate.Value
+ldfechahasta	= Thisform.pgfsolapa.page1.cfechahasta.txtdate.Value
+
+If Empty(ldfechadesde)
+	gopresentador.mensaje(fhdesdevacia,mb_ok+mb_iconinformation,Informa )
+	Return .F.
+Endif
+
+*!*	Genera Libro Iva Compras
+If Thisform.invocarproxygenerarivacompras("GenerarLibroIvaCompras", ldfechadesde, ldfechahasta, lnidempresa, lnidregion,'E')
+	gopresentador.mensaje(GENLICOK,mb_ok+mb_iconinformation,Informa )
+else
+	Return .F.
+Endif
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters lnidempresa, lnidregion, tcmetodo
+
+Thisform.pxycc.invocar( Thisform.rescc, tcmetodo ,lnidempresa, lnidregion, 0,'FAC','ARG',Thisform.acciondefault)
+If !Empty(Thisform.pxycc.err.Value)
+	Thisform.err.setfrom( Thisform.pxycc.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxycc.err)
+	Return .F.
+Endif
+If Reccount('CcLista') = 0
+	gopresentador.mensaje(SINDATOSCC,mb_ok+mb_iconinformation,Informa )
+	Thisform.pgfSolapa.page1.cbocc.RowSource=""
+	Return .F.
+Else
+	Insert Into CClista(Descrip) Values("Todos")
+	Select CClista
+	Index On Str(cc) tag idxcc
+	Go top
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxygenerarivacompras
+Parameters lcMetodo, ldfhdesde, ldfhhasta, lnIdEmpresa, lnIdRegion, lcTipo
+
+Thisform.pxyComprobaTer.Invocar( null, lcMetodo, ldfhdesde, ldfhhasta, lnIdEmpresa, lnIdRegion, lcTipo)
+If not Empty(Thisform.pxyComprobaTer.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyComprobaTer.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyComprobaTer.Err)
+	Return .F.
+EndIf
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarproxyultimocierre
+Parameters lnModulo, lnIdRegion
+Local lnUltimafhGen
+Thisform.pxyUltimoCierre.Invocar( Thisform.resUltimoCierre, "BuscarxModReg", lnModulo, lnIdRegion)
+If Not Empty(Thisform.pxyUltimoCierre.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyUltimoCierre.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyUltimoCierre.Err)
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE traeultimafhiva
+Parameters lnIdEmpresa, lnIdRegion, llIngreso
+Local lnUltimafhGen
+lnIdParam = 1			&& Libro Iva Compras
+Thisform.pxyParametros.Invocar( Thisform.resParametros, "Leer",lnIdParam, lnIdEmpresa, lnIdRegion)
+If not Empty(Thisform.pxyParametros.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyParametros.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyParametros.Err)
+	Return .F.
+EndIf
+
+If llIngreso
+	If Reccount("Parametros") = 0
+		gopresentador.mensaje(NOULTFHGENIVA,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	EndIf
+EndIf
+
+lnUltimafhGen = Ctod(Parametros.Valor)
+Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Value = lnUltimafhGen + 1
+
+Return .T.
+ENDPROC
+PROCEDURE ultimafechacierre
+Local lnmodulo, lnidregion
+lnmodulo	= 2		&& 'FAC'
+lnidregion	= Thisform.pgfsolapa.page1.ccboempresaregion1.idregion
+If !Thisform.invocarproxyultimocierre(lnmodulo,lnidregion)
+	Return {//}
+Endif
+
+Return ultimocierre.fecha
+
+ENDPROC
+PROCEDURE validarfechas
+Local ldfechadesde, ldfechahasta
+ldfechadesde = Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Value
+ldfechahasta = Thisform.pgfSolapa.page1.cfechaHasta.txtDate.Value
+
+*!*	Compara las dos fechas ingresadas
+If Not Empty(ldfechadesde) And Not Empty(ldfechahasta)
+	If ldfechadesde > ldfechahasta
+		gopresentador.mensaje(fechadesdehasta,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+	If ldfechahasta < ldfechadesde
+		gopresentador.mensaje(fechahastadesde,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*invocarproxycc 
+*validarfechas 
+*invocarproxygenerarivacompras 
+*traeultimafhiva 
+*invocarproxyultimocierre 
+*ultimafechacierre 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] libroivacompras
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 216
+Top = 0
+TabIndex = 11
+ZOrderSet = 30
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] libroivacompras
+[START PROPERTIES]
+Caption = "pxyComprobaTer"
+Left = 72
+Top = 0
+TabIndex = 11
+ZOrderSet = 30
+claseent = FacComprobaTer
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS11GB99
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] libroivacompras
+[START PROPERTIES]
+Caption = "pxyNdNcEmp"
+Left = 72
+Top = 12
+TabIndex = 11
+ZOrderSet = 30
+claseent = NdNcEmp
+autoinvocmetodo = 
+claseres = ResNdNcEmpLista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OT0ROQTW
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] libroivacompras
+[START PROPERTIES]
+Caption = "pxyParametros"
+Left = 276
+Top = 29
+TabIndex = 11
+ZOrderSet = 30
+claseent = Parametros
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OY0NKJ22
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] libroivacompras
+[START PROPERTIES]
+Caption = "pxyUltimoCierre"
+Left = 36
+Top = 24
+TabIndex = 11
+ZOrderSet = 30
+claseent = UltimoCierre
+autoinvocmetodo = 
+claseres = ResUltimoCierreLista
+sistema = CIE
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0ZKJ42
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CCBOEMPRESAREGION1
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 36
+Left = 88
+Width = 265
+Height = 48
+BorderWidth = 0
+TabIndex = 1
+Name = "CCBOEMPRESAREGION1"
+LblRegion.Left = 15
+LblRegion.Top = 28
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 7
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 56
+cboEmpresa.Top = 4
+cboEmpresa.Width = 161
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 56
+cboRegion.Top = 27
+cboRegion.Width = 161
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE empprealcambiar
+Thisform.pgfSolapa.page1.cbocc.RowSource=""
+ENDPROC
+PROCEDURE regpostalcambiar
+Note: Comentado Ale 12/06/2002, no se tiene en cuenta el CC
+*!*	If Not Thisform.InvocarproxyCC(This.idempresa,This.idregion,"ListarBocasxERC")
+*!*		Return .f.
+*!*	EndIf
+
+*!*	With Thisform.pgfSolapa.page1.cboCC
+*!*		.BoundColumn=2
+*!*		.RowSource="Iif(CClista.cc = 0,CCLista.Descrip, Alltrim(Str(CCLista.CC))+'-' + CCLista.Descrip),cc)"
+*!*		.RowSourceType= 6
+*!*		.ListIndex=1
+*!*	EndWith
+
+*!*	If !Thisform.traeultimafhiva(This.idempresa,This.idregion,.T.)
+*!*		Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Value = {//}
+*!*		Return .F.
+*!*	EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Centro de Costo:"
+Left = 57
+Top = 88
+Visible = .F.
+TabIndex = 6
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0ZKJ43
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 144
+TabIndex = 2
+Top = 87
+Visible = .F.
+Width = 161
+Name = "cboCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fecha de Generación"
+Left = 37
+Top = 132
+TabIndex = 7
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 164
+Top = 132
+TabIndex = 8
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0ZKJ44
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl4
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 166
+Top = 156
+TabIndex = 9
+Name = "Clbl4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0ZNLN4
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaDesde
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 132
+Left = 200
+TabIndex = 3
+ZOrderSet = 16
+Name = "CFechaDesde"
+txtDate.Enabled = .T.
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Enabled = .F.
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Value)
+	If !Thisform.validarfechas()
+		This.Value = {//}
+		Return .F.
+	Endif
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0ZNLN5
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaHasta
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 156
+Left = 200
+TabIndex = 4
+ZOrderSet = 17
+Name = "CFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+Local lcmodulo, lnidregion, ldfechacierre
+If Not DoDefault()
+	Return .F.
+Endif
+If !Empty(This.Value)
+	If !Thisform.validarfechas()
+		This.Value = {//}
+		Return .F.
+	Endif
+
+*!*	Valida contra la fecha de último cierre
+	lcmodulo	= 2
+	lnidregion	= Thisform.pgfsolapa.page1.ccboempresaregion1.idregion
+
+	ldfechacierre = Thisform.UltimaFechaCierre()
+	If !Empty(ldfechacierre)
+		If This.Value > ldfechacierre
+			gopresentador.mensaje("La fecha hasta no puede ser mayor que la última fecha de cierre",mb_ok+mb_iconinformation,Informa )
+			This.Value = {//}
+			Return .F.
+		EndIf
+	EndIf
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkVerAnt
+[PARENT] libroivacompras.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 133
+Left = 317
+Height = 15
+Width = 116
+Caption = "Versiones anteriores"
+TabIndex = 5
+Visible = .F.
+Name = "chkVerAnt"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*!*	Habilita o no el ingreso de la fecha desde
+If This.Value = 1
+	Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Enabled= .T.
+	Thisform.pgfSolapa.page1.cfechaDesde.cmdPickDate.Enabled= .T.
+Else
+	Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Enabled= .F.
+	Thisform.pgfSolapa.page1.cfechaDesde.cmdPickDate.Enabled= .F.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hqIÚ. ..\generalint\libs\strings.hrÌi©. ..\libs\_facturacion.h&s»i©.[END RESERVED1]
+[EOF]

@@ -1,0 +1,492 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HC0QBA2L
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HC0QBA2M
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmselss
+[START PROPERTIES]
+DataSession = 1
+Height = 337
+Width = 325
+DoCreate = .T.
+AutoCenter = .T.
+Caption = "Selección de Sector / Sección"
+WindowType = 1
+acciondefault = FAC_Reportes_Consulta
+accionform = FAC_Reportes_Consulta
+Name = "frmselss"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters lcAccion
+
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+
+*-- Cargando Datos tree view Sector / Seccion
+Thisform.cargar_arbol_sectsec()
+
+*-- Si hay una selección previa se actualiza el arból
+Thisform.cargar_arbol_sectsec_presel()
+
+
+
+
+
+
+ENDPROC
+PROCEDURE cargar_arbol_sectsec
+Local lcXML
+
+*-- Traigo los articulos para los q el usuario tiene acceso
+
+
+ThisForm.pxyArticulosAcc.Invocar( ThisForm.ResArticulosAcc, "ListarArticulosXPaisUsrOp", goApp.IdPais, ThisForm.accionform ,goApp.Usuario)
+If !Empty(ThisForm.pxyArticulosAcc.Err.Value)					
+	ThisForm.Err.SetFrom(ThisForm.pxyArticulosAcc.Err)
+	ThisForm.ErrWarning()
+	Thisform.MousePointer = 0
+	Wait clear
+	Return .F.
+EndIf
+
+*-- Cargo el 1er cursor de la estructura
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',1, Thisform.accionform, goApp.IdPais)	
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Sectores'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+
+
+
+*-- cargo el 2do cursor
+
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',2, ThisForm.accionform, goApp.IdPais)
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Secciones'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector C(1), Seccion C(1), Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+	
+
+
+*-- A la descripcion le concateno el codigo
+Select Sectores
+Scan
+	Replace Descrip With Alltrim(Sector)+'-'+Alltrim(Descrip)
+EndScan
+
+*-- A la descripcion le concateno el codigo
+Select Secciones
+Scan
+	Replace Descrip With Alltrim(Seccion)+'-'+Alltrim(Descrip)
+EndScan
+
+
+*-- Armo el cursor final
+If Used('Arbol')
+	use in Arbol
+EndIf
+
+*-- Creo el cursor q va a llenar el arbol
+Create CURSOR Arbol (IdClave I(4), IdPadre I(4), Nivel I(4), IdSector I, SectorD c(30), IdSeccion I, SeccionD c(30))
+				 			
+*-- Organizo los datos para q aparezcan en el TreeView
+*-- Datos Del Padre
+Select Sectores
+lnIdClave = 0
+lnIdPadre = 0
+lnNivel = 1
+Scan
+	lnIdClave = lnIdClave + 1
+	Insert INTO Arbol (IdClave,IdPadre,Nivel,IdSector,SectorD) Values(lnIdClave, lnIdPadre, lnNivel, Val(Sectores.Sector), Alltrim(Sectores.Descrip))
+EndScan
+
+*-- Rama Sectores segun Sección
+Select Secciones
+Scan
+	lnNivel 	=	2
+	lnIdClave 	=	lnIdClave + 1
+	lnIdSector	=	Int(Val(Secciones.Sector))
+	lnId 		=	Int(Val(Secciones.Seccion))
+	lcSec		=	Alltrim(Secciones.Descrip)
+	Select Sectores
+	Locate For Int(Val(Sectores.Sector)) = lnIdSector
+	If Found()
+		Select Arbol
+		Locate For Arbol.IdSector = lnIdSector
+		If Found()
+			lnIdPadre = Arbol.IdClave
+			Insert INTO Arbol(IdClave,IdPadre,Nivel,IdSeccion,SeccionD,IdSector) Values(lnIdClave, lnIdPadre, lnNivel,lnId , lcSec, lnIdSector )
+		EndIf
+	EndIf
+EndScan
+
+Select Arbol
+Index On IdPadre Tag IdPadre
+
+Scan
+	lcClave = "K"+Alltrim(Str(IdClave))
+	If Nivel = 1
+		lcDescrip = Alltrim(SectorD)
+	Else
+		lcDescrip = Alltrim(SeccionD)
+	EndIf
+	lcPadre = Iif(IdPadre = 0,"","K"+Alltrim(Str(IdPadre)))
+	llok = ThisForm.cntSS.trvsector.agregaritem (lcClave, lcDescrip, lcPadre)
+EndScan
+
+Return Empty(ThisForm.Err.Value)
+ENDPROC
+PROCEDURE cargar_arbol_sectsec_presel
+*-- Arbol de Sector / Seccion
+If Used('ResSectSe')
+	
+	SELECT ResSectSe
+	SCAN
+		IF NOT Thisform.cntSS.trvSector.estaseleccionado(ResSectSe.IdClave)
+			Thisform.cntSS.trvSector.seleccionaritem(ResSectSe.IdClave)
+		EndIf	
+	ENDSCAN
+
+ENDIF
+
+
+
+
+ENDPROC
+PROCEDURE recupero_trv_sector
+*-- Arbol de Sector / Seccion
+If Used('ResSectSe')
+	USE IN ResSectSe
+EndIf
+
+*--Recupero los datos del arbol
+Select Arbol
+AFields(Resulta)
+Create Cursor ResSectSe from array Resulta
+
+Select Arbol
+Scan
+	lcClave = "K"+Alltrim(Str(Arbol.IdClave))
+	If Thisform.cntSS.trvSector.estaseleccionado(lcClave)
+		Insert INTO ResSectSe(IdClave,IdPadre,Nivel,IdSector,IdSeccion,SectorD) ;
+  		 Values(Arbol.IdClave,Arbol.IdPadre,Arbol.Nivel,Arbol.IdSector,Arbol.IdSeccion,Alltrim(Str(Arbol.IdSector))+Alltrim(Str(Arbol.IdSeccion)))
+	EndIf
+EndScan
+
+*-- Queda el cursor ResSectSe con los datos
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*cargar_arbol_sectsec 
+*recupero_trv_sector 
+*cargar_arbol_sectsec_presel 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0PTRC1
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntSS
+[PARENT] frmselss
+[START PROPERTIES]
+Top = 28
+Left = 38
+Width = 228
+Height = 240
+TabIndex = 1
+pccaption = Sector / Sección
+Name = "cntSS"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0PTRC2
+[CLASS] ctreeview
+[CLASSLOC] ..\generalint\libs\ctreeview.vcx
+[BASECLASS] olecontrol
+[OBJNAME] TrvSector
+[PARENT] frmselss.cntSS
+[START PROPERTIES]
+Top = 14
+Left = 9
+Height = 190
+Width = 210
+Name = "TrvSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+*** ActiveX Control Event ***
+If !DoDefault()
+	Return .F.
+EndIf
+
+*-- Si se puede seleccionar (Activo)
+If !This.estaseleccionado(This.SelectedItem.Key)
+	This.SeleccionarAncestros(This.SelectedItem.Key)
+	This.SeleccionarDescendientes(This.SelectedItem.Key)
+Else
+	If !This.TieneHermanosSeleccionados(This.SelectedItem.Key)
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+		This.DesSeleccionarAncestros(This.SelectedItem.Key)
+	Else
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+	EndIf
+EndIf
+
+Local lnCant, lnCantSel
+lnCantSel = This.contaritemsseleccionados()
+If Empty(lnCantSel)
+	This.Parent.chkMarca.Value = 0
+Else
+	lnCant = This.contaritems()
+	If lnCantSel = lnCant
+		This.Parent.chkMarca.Value = 1
+	Else
+		This.Parent.chkMarca.Value = 2
+	EndIf
+EndIf
+
+
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=37644
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=26800
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0PTRCH
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkMarca
+[PARENT] frmselss.cntSS
+[START PROPERTIES]
+Top = 216
+Left = 48
+Caption = "Marcar / Desmarcar todos"
+TabIndex = 4
+Name = "chkMarca"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.MousePointer = 11
+Wait Window "Procesando Sector Sección..." Nowait
+Thisform.Enabled=.F.
+
+If Empty(This.Value)
+	This.Parent.trvsector.Desseleccionartodo()
+Else
+	This.Parent.trvsector.SeleccionarTodo()
+EndIf
+
+Wait clear
+ThisForm.MousePointer = 0
+Thisform.Enabled=.T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0PXQ0C
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmselss
+[START PROPERTIES]
+Caption = "pxyArticulosAcc"
+Left = 140
+Top = 0
+TabIndex = 14
+autoinvocmetodo = 
+claseent = ACCESO
+claseres = ResArticulosAccLista
+sistema = ACC
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0PXQ0D
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmselss
+[START PROPERTIES]
+Caption = "pxyEstructura"
+Left = 140
+Top = 14
+TabIndex = 6
+claseent = Estructura
+sistema = MNA
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0QZJE1
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSeleccionar
+[PARENT] frmselss
+[START PROPERTIES]
+Top = 279
+Left = 52
+Picture = ..\generalint\media\b_seleccionar.jpg
+DownPicture = ..\generalint\media\b_seleccionar_over.jpg
+DisabledPicture = ..\generalint\media\b_seleccionar_off.jpg
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 2
+ToolTipText = "Salir con selección"
+Name = "cmdSeleccionar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+Thisform.recupero_trv_sector ()
+
+If Used('ResSectSe')
+	IF RECCOUNT('ResSectSe') > 0
+			ThisForm.Release()
+	ELSE
+		goPresentador.Mensaje("Debe seleccionar algún Sector / Sección.",Mb_Ok+Mb_IconInformation,INFORMA)												
+		Return .F.
+	ENDIF
+ELSE
+	ThisForm.Release()
+ENDIF
+
+
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2HL0QZJE2
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir
+[PARENT] frmselss
+[START PROPERTIES]
+Top = 280
+Left = 174
+Picture = ..\generalint\media\b_salir.jpg
+DownPicture = ..\generalint\media\b_salir_over.jpg
+DisabledPicture = ..\generalint\media\b_salir_off.jpg
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 3
+ToolTipText = "Salir"
+Name = "Cmdsalir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+
+If Used('ResSectSe')
+	If goPresentador.Mensaje("Se perderán los datos seleccionados, desea salir?", MB_ICONQUESTION+MB_YESNO, INFORMA) = 6 		
+		USE IN ResSectSe
+		ThisForm.Release()
+	EndIf
+Else
+		ThisForm.Release()
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hN G†µ6 ..\generalint\libs\strings.hV¡‡†µ6 ..\libs\_facturacion.h^¢K†µ6 ..\libs\fac_shared.hf£K†µ6[END RESERVED1]
+[EOF]

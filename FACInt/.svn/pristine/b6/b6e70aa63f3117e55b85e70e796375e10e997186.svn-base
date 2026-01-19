@@ -1,0 +1,1885 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6X
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] conssugajuste
+[START PROPERTIES]
+DataSession = 2
+Top = 0
+Left = -3
+Height = 407
+Width = 631
+DoCreate = .T.
+Caption = "Consulta de Sugerencia de Ajuste"
+acciondefault = NO TIENE
+formdat =  forms\_SugerenciaAjusteDat
+expclave = idb
+autorequery = .T.
+alias = FacSugAjuste
+entidaddefault = SugAjuste
+accionpost = NO TIENE
+idgrupodep = 3
+Name = "conssugajuste"
+grdSelec.ColumnCount = 13
+grdSelec.Column1.ColumnOrder = 3
+grdSelec.Column1.Width = 94
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ColumnOrder = 1
+grdSelec.Column2.Width = 98
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 4
+grdSelec.Column3.Width = 171
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 7
+grdSelec.Column4.Width = 112
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 5
+grdSelec.Column5.Width = 126
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ColumnOrder = 6
+grdSelec.Column6.Width = 114
+grdSelec.Column6.ReadOnly = .T.
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.Alignment = 2
+grdSelec.Column7.ColumnOrder = 8
+grdSelec.Column7.Width = 102
+grdSelec.Column7.ReadOnly = .T.
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.ColumnOrder = 9
+grdSelec.Column8.ReadOnly = .T.
+grdSelec.Column8.Name = "Column8"
+grdSelec.Column9.ColumnOrder = 10
+grdSelec.Column9.Width = 181
+grdSelec.Column9.ReadOnly = .T.
+grdSelec.Column9.Name = "Column9"
+grdSelec.Column10.Alignment = 2
+grdSelec.Column10.ColumnOrder = 11
+grdSelec.Column10.Width = 101
+grdSelec.Column10.ReadOnly = .T.
+grdSelec.Column10.Name = "Column10"
+grdSelec.Column11.Alignment = 2
+grdSelec.Column11.ColumnOrder = 12
+grdSelec.Column11.Width = 98
+grdSelec.Column11.ReadOnly = .T.
+grdSelec.Column11.Name = "Column11"
+grdSelec.Column12.Alignment = 2
+grdSelec.Column12.ColumnOrder = 13
+grdSelec.Column12.Width = 114
+grdSelec.Column12.ReadOnly = .T.
+grdSelec.Column12.Name = "Column12"
+grdSelec.Column13.ColumnOrder = 2
+grdSelec.Column13.ReadOnly = .T.
+grdSelec.Column13.Name = "Column18"
+grdSelec.Height = 161
+grdSelec.Left = 7
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 4
+grdSelec.Top = 183
+grdSelec.Width = 617
+grdSelec.ZOrderSet = 6
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 552
+Proxyloader1.Top = 12
+Proxyloader1.TabIndex = 9
+Proxyloader1.ZOrderSet = 0
+Proxyloader1.Name = "Proxyloader1"
+cmdcerrar.Top = 378
+cmdcerrar.Left = 549
+cmdcerrar.TabIndex = 8
+cmdcerrar.ZOrderSet = 1
+cmdcerrar.Name = "cmdcerrar"
+cntBot.cmdModif.Top = 0
+cntBot.cmdModif.Left = 204
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Enabled = .F.
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdseleccionar.Enabled = .F.
+cntBot.cmdseleccionar.Visible = .F.
+cntBot.cmdseleccionar.Name = "cmdseleccionar"
+cntBot.cmdeliminar.Enabled = .F.
+cntBot.cmdeliminar.Visible = .F.
+cntBot.cmdeliminar.Name = "cmdeliminar"
+cntBot.cmdConsultar.Top = 0
+cntBot.cmdConsultar.Left = 12
+cntBot.cmdConsultar.DisabledPicture = ..\generalint\media\b_ver_off.jpg
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 345
+cntBot.Left = 369
+cntBot.Width = 96
+cntBot.Height = 28
+cntBot.TabIndex = 5
+cntBot.ZOrderSet = 2
+cntBot.Name = "cntBot"
+proxyloader.Left = 552
+proxyloader.Top = 36
+proxyloader.TabIndex = 10
+proxyloader.ZOrderSet = 3
+proxyloader.claseres = ResSugAjusteLista
+proxyloader.claseent = SugAjuste
+proxyloader.sistema = FAC
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 72
+cmdTraer.Left = 552
+cmdTraer.DownPicture = ..\generalint\media\b_traer_over.jpg
+cmdTraer.DisabledPicture = ..\generalint\media\b_traer_off.jpg
+cmdTraer.Enabled = .F.
+cmdTraer.TabIndex = 3
+cmdTraer.ZOrderSet = 4
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion , tcAplicacion
+
+Local ldFechaSvr
+
+If Pcount() < 2
+	tcAplicacion = "FAC"
+Endif
+
+Do Case
+Case tcAplicacion == 'FAC'
+	Thisform.Caption = 'Consulta de Sugerencias de Ajustes (Facturación)'
+*--Accesos
+	Thisform.acciondefault = 'FAC_SugAjuste_Consulta'
+	Thisform.accionpost = 'FAC_SugAjuste_Consulta'
+Case tcAplicacion == 'SGL'
+	Thisform.Caption = 'Consulta de Sugerencias de Ajustes (SGL)'
+*--Accesos
+	Thisform.acciondefault = 'SGL_SugAjuste_Consulta'
+	Thisform.accionpost = 'SGL_SugAjuste_Consulta'
+Endcase
+
+If !DoDefault(tcAccion)
+	Return .F.
+Endif
+
+*!*	Empresa Región
+Thisform.Ccboempresaregion1.invocarproxy()
+
+*!*	Datos por defecto
+*!*	Thisform.filtroestado( .t., .f. )
+ldFechaSvr = GoApp.GetSvrDate('D')
+Thisform.Idp = 0
+With Thisform.cntFiltrosBusqueda
+	.cFechaDesde.txtDate.Value = ldFechaSvr - 2
+	.cFechaHasta.txtDate.Value = ldFechaSvr
+Endwith
+
+Thisform.habilitatraer()
+
+
+ENDPROC
+PROCEDURE asignacc
+Local lnopcion
+
+lnopcion = Thisform.cntfiltrosbusqueda.opttipobusqueda.Value
+
+If lnopcion = 2	Or lnopcion = 1	&& Por Boleto, Numero
+	Thisform.cntfiltrosbusqueda.txtNroCC.Value = CClista.cc
+EndIf
+ENDPROC
+PROCEDURE asignaclavecompuesta
+Parameters BotonAccion
+* Este metodo arma una clave compuesta para pasarselo al formulario .DAT
+*!*	If BotonAccion = "M"  Or BotonAccion = "C"       && Modifica o elimina
+
+lClaveCompuesta =	Alltrim(Str(FACSugAjuste.IDb)) + "¦" +;
+					Alltrim(Str(FACSugAjuste.IDMovSugAj))
+
+*!*	Else
+*!*	EndIf
+
+Thisform.ClaveCompuesta = lClaveCompuesta
+Return
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Private lnIdb, lnIdMovSugAj
+lnIdb = FacSugAjuste.Idb
+lnIdMovSugAj = FacSugAjuste.IdMovSugAj
+Select(ThisForm.Alias)
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovSugAj,'C'], ThisForm, .F. )
+EndIf
+
+
+ENDPROC
+PROCEDURE deshabilitabotones
+Thisform.cntbot.cmdconsultar.Enabled= .F.
+Thisform.cmdaceptar1.Enabled= .F.
+Thisform.cmdrechazar1.Enabled= .F.
+
+ENDPROC
+PROCEDURE filtroboletopago
+*!*	Parameters lHabilita, llEnabled
+
+*!*	With Thisform.cntfiltrosbusqueda
+*!*		.txtTipoComp.Visible	= lHabilita
+*!*		.txtNroCC.Visible		= lHabilita
+*!*		.txtNumero.Visible		= lHabilita
+*!*		.lblBoletoPago.Visible	= lHabilita
+*!*		.txtTipoComp.Value		= TIPOCOMP_BOLETOPAGO
+
+*!*		.txtNroCC.Enabled		= llEnabled
+*!*		.txtNumero.Enabled		= llEnabled
+*!*	Endwith
+
+*!*	Thisform.asignacc()
+
+ENDPROC
+PROCEDURE filtrocc
+*!*	Parameters lHabilita, llEnabled
+
+*!*	With Thisform.cntfiltrosbusqueda
+*!*		.cfechadesde.Visible	= lHabilita
+*!*		.lblfechadesde.Visible	= lHabilita
+*!*		.cfechahasta.Visible	= lHabilita
+*!*		.lblfechahasta.Visible	= lHabilita
+*!*	Endwith
+
+ENDPROC
+PROCEDURE filtroestado
+*!*	Parameters lHabilita, llEnabled
+
+*!*	With Thisform.cntFiltrosBusqueda
+*!*		.cFechaDesde.Visible	= lHabilita
+*!*		.lblFechaDesde.Visible	= lHabilita
+*!*		.cFechaHasta.Visible	= lHabilita
+*!*		.lblFechaHasta.Visible	= lHabilita
+*!*		.lblEstado.Visible		= lHabilita
+*!*		.cboEstado.Visible		= lHabilita
+
+*!*		If llEnabled
+*!*			.cFechaDesde.Habilitar()
+*!*			.cFechaHasta.Habilitar()
+*!*		Else
+*!*			.cFechaDesde.DesHabilitar()
+*!*			.cFechaHasta.DesHabilitar()
+*!*		Endif
+*!*		.cboEstado.Enabled = llEnabled
+*!*	Endwith
+
+ENDPROC
+PROCEDURE filtronumero
+*!*	Parameters lHabilita, llEnabled
+
+*!*	With Thisform.cntfiltrosbusqueda
+*!*		.txtTipoComp.Visible		= lHabilita
+*!*		.txtNroCC.Visible			= lHabilita
+*!*		.txtNumero.Visible			= lHabilita
+*!*		.lblNroSugerencia.Visible	= lHabilita
+*!*		.txtTipoComp.Value			= TIPOCOMP_SUGAJUSTE
+
+*!*		.txtNroCC.Enabled			= llEnabled
+*!*		.txtNumero.Enabled			= llEnabled
+*!*	Endwith
+
+ENDPROC
+PROCEDURE filtroprovdiv
+*!*	Parameters lHabilita, llEnabled
+
+*!*	With Thisform.cntFiltrosBusqueda
+*!*		.cntproveedor.Visible	= lHabilita
+*!*		.cfechadesde.Visible	= lHabilita
+*!*		.lblfechadesde.Visible	= lHabilita
+*!*		.cfechahasta.Visible	= lHabilita
+*!*		.lblfechahasta.Visible	= lHabilita
+*!*		.cntproveedor.Height	= 55
+*!*		.cntproveedor.txtProv.esobligatorio =lHabilita
+*!*		.cntproveedor.habilitarcontroles()
+*!*	Endwith
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+Local lnTIPOCOMP_SUGAJUSTE, lnTIPOCOMP_BOLETOPAGO
+
+lnTIPOCOMP_SUGAJUSTE = TIPOCOMP_SUGAJUSTE		&& 36
+lnTIPOCOMP_BOLETOPAGO= TIPOCOMP_BOLETOPAGO		&& 16
+
+With This
+	.RecordSourceType= 1
+	.RecordSource = "FacSugAjuste"
+	.column1.ControlSource = "FacSugAjuste.FhGeneracion"
+	.column2.ControlSource = "'"+Alltrim(Str(lnTIPOCOMP_SUGAJUSTE))+"' + '-' + Padl(FacSugAjuste.cc,4,'0') + '-' + Padl(FacSugAjuste.IdMovSugAj,8,'0')"
+	.column3.ControlSource = "FacSugAjuste.DescripCC"
+	.column4.ControlSource = "'"+Alltrim(Str(lnTIPOCOMP_BOLETOPAGO))+"' + '-' + Padl(FacSugAjuste.cc,4,'0') + '-' + Padl(FacSugAjuste.IdmovFactProv,8,'0')"
+	.column5.ControlSource = "FacSugAjuste.DescripProv"
+	.column6.ControlSource = "FacSugAjuste.DescripDiv"
+	.column7.ControlSource = "FacSugAjuste.IdArticulo"
+	.column8.ControlSource = "FacSugAjuste.Referencia"
+	.column9.ControlSource = "FacSugAjuste.DescripArt"
+	.column10.ControlSource = "FacSugAjuste.Scanning"
+	.column11.ControlSource = "FacSugAjuste.UxB"
+	.column12.ControlSource = "FacSugAjuste.CantidadSug"
+	.column18.ControlSource = "FacSugAjuste.DescripEstado"
+EndWith
+
+This.Refresh
+ENDPROC
+PROCEDURE habilitabotones
+Thisform.cntbot.cmdconsultar.Enabled= .T.
+
+Thisform.cmdaceptar1.Enabled	= FacSugAjuste.Estado == "P"
+Thisform.cmdrechazar1.Enabled	= FacSugAjuste.Estado == "P"
+
+*!*	If FacSugAjuste.Estado = 'P'
+*!*		Thisform.cmdaceptar1.Enabled= .T.
+*!*		Thisform.cmdrechazar1.Enabled= .T.
+*!*	Else
+*!*		Thisform.cmdaceptar1.Enabled= .F.
+*!*		Thisform.cmdrechazar1.Enabled= .F.
+*!*	*!*		gopresentador.mensaje('La sugerencia de ajuste no podrá ser aceptada porque no tiene estado pendiente',mb_ok+mb_iconinformation,Informa )
+*!*	*!*		Return .F.
+*!*	EndIf
+
+If FacSugAjuste.Estado = 'R'
+	Thisform.cntBot.cmdconsultar.Enabled= .T.	
+	Thisform.cmdaceptar1.Enabled= .F.
+EndIf
+Thisform.Refresh
+
+ENDPROC
+PROCEDURE habilitabusqueda
+*	Habilita los rangos de búsqueda según la opción seleccionada
+Local lnOpcion, llEnabled
+
+With Thisform
+	lnOpcion	= .cntFiltrosBusqueda.opttipobusqueda.Value
+	llEnabled	= .cntFiltrosBusqueda.opttipobusqueda.Enabled
+
+	With .cntFiltrosBusqueda
+*-------------------------------------------------------------
+*		Visualizacion de objetos
+*-------------------------------------------------------------
+*		Por Estado
+		.cFechaDesde.Visible	= Inlist( lnOpcion, 3, 4 )
+		.lblFechaDesde.Visible	= Inlist( lnOpcion, 3, 4 )
+		.cFechaHasta.Visible	= Inlist( lnOpcion, 3, 4 )
+		.lblFechaHasta.Visible	= Inlist( lnOpcion, 3, 4 )
+		.lblEstado.Visible		= ( lnOpcion = 4 )
+		.cboEstado.Visible		= ( lnOpcion = 4 )
+
+*		Por Boleto
+		.txtTipoComp.Visible	= Inlist( lnOpcion, 1, 2 )
+		.txtNroCC.Visible		= Inlist( lnOpcion, 1, 2 )
+		.txtNumero.Visible		= Inlist( lnOpcion, 1, 2 )
+		.lblBoletoPago.Visible	= ( lnOpcion = 2 )
+
+*		Por Proveedor/Division
+		.cntProveedor.Visible	= ( lnOpcion = 3 )
+		.cntproveedor.txtProv.Enabled = ( lnOpcion = 3 )
+		.cntProveedor.txtProv.EsObligatorio = ( lnOpcion = 3 )
+
+*		Por Numero
+		.lblNroSugerencia.Visible	= ( lnOpcion = 1 )
+
+*-------------------------------------------------------------
+*		Habilitacion de objetos
+*-------------------------------------------------------------
+		If llEnabled
+			.cFechaDesde.Habilitar()
+			.cFechaHasta.Habilitar()
+		Else
+			.cFechaDesde.DesHabilitar()
+			.cFechaHasta.DesHabilitar()
+		Endif
+		.cboEstado.Enabled		= llEnabled
+		.txtNroCC.Enabled		= llEnabled
+		.txtNumero.Enabled		= llEnabled
+
+		Do Case
+			Case lnOpcion = 1
+				.txtTipoComp.Value		= TIPOCOMP_SUGAJUSTE
+				Thisform.AsignaCC()
+			Case lnOpcion = 2
+				.txtTipoComp.Value		= TIPOCOMP_BOLETOPAGO
+				.cntProveedor.Height	= 55
+				.cntProveedor.HabilitarControles()
+		Endcase
+
+	Endwith
+Endwith
+
+ENDPROC
+PROCEDURE habilitatraer
+*!*	Habilita el botón Traer si se ingresaron datos válidos para la búsqueda
+Local lnopcion, lhabilita, lnCC, lnNumero, ldFechaDesde, ldFechaHasta, lnArticulo, lnReferencia,;
+	lnProveedor, lnDivision, lcNroCC, lnIdEmpresa, lnIdRegion
+
+lnopcion = Thisform.cntfiltrosbusqueda.opttipobusqueda.Value
+lhabilita = .F.
+lnCC = Thisform.cbocc.Value
+ldFechaDesde = Thisform.cntfiltrosbusqueda.cfechadesde.txtdate.Value
+ldFechaHasta = Thisform.cntfiltrosbusqueda.cfechahasta.txtdate.Value
+lnProveedor = Thisform.cntfiltrosbusqueda.cntproveedor.txtprov.Value
+lnDivision = Thisform.cntfiltrosbusqueda.cntproveedor.cboDivision.Value
+lnTipoComp = Thisform.cntfiltrosbusqueda.txtTipoComp.Value
+lcNroCC = Thisform.cntfiltrosbusqueda.txtNroCC.Value
+lnNumero = Thisform.cntfiltrosbusqueda.txtNumero.Value
+lcEstado = Thisform.cntfiltrosbusqueda.cboestado.Value
+lnIdEmpresa = Thisform.ccboempresaregion1.idempresa
+lnIdRegion = Thisform.ccboempresaregion1.idregion
+
+Do Case
+*!*	Por Número
+	Case lnopcion =  1
+		If Not Empty(lcNroCC) And Not Empty(lnNumero)
+			lhabilita = .T.
+		Endif
+
+*!*	Por Boleto de pago
+	Case lnopcion =  2
+		If Not Empty(lcNroCC) And Not Empty(lnNumero)
+			lhabilita = .T.
+		Endif
+
+*!*	Por Proveedor / División
+	Case lnopcion =  3
+		If Not Empty(lnProveedor) And Not Empty(lnDivision) ;
+				And Not Empty(ldFechaDesde) And Not Empty(ldFechaHasta)
+			lhabilita = .T.
+		Endif
+
+*!*	Por Estado
+	Case lnopcion =  4
+		If Not Empty(lcEstado) And Not Empty(ldFechaDesde) And Not Empty(ldFechaHasta);
+				And Not Isnull(lnIdEmpresa) And Not Isnull(lnIdRegion)
+			lhabilita = .T.
+		Endif
+
+	Otherwise
+		lhabilita = .F.
+Endcase
+
+Thisform.cmdtraer.Enabled = lhabilita
+
+ENDPROC
+PROCEDURE invocarproxy
+Local ldFechaSvr
+
+If Not Thisform.CompletoObligatorios()
+	Return .F.
+Endif
+
+*!*	Llama a distintos servicios dependiendo del tipo de búsqueda
+Local lnopcion, lnNumero, lnCC, lnIdEmpresa, lnIdRegion, ldFechaDesde, ldFechaHasta,;
+	lnArticulo, lnIdP, lnDivision, lnIdb, lnCount
+
+lnIdb = 0
+
+lnopcion = Thisform.cntfiltrosbusqueda.opttipobusqueda.Value
+
+lnNumero = Thisform.cntFiltrosBusqueda.txtNumero.Value
+lnCC = Alltrim(Thisform.cboCC.Value)
+lcNroCC = Thisform.cntfiltrosbusqueda.txtNroCC.Value
+lnNumero = Thisform.cntfiltrosbusqueda.txtNumero.Value
+Select CCLista
+lnRecno = Recno()
+Go top
+Locate For CCLista.CC = lcNroCC
+If Found()
+	lnIdb = CCLista.Idb
+EndIf
+Go lnRecno
+
+lnIdEmpresa = Thisform.cCBOEMPRESAREGION1.idempresa
+lnIdRegion = Thisform.cCBOEMPRESAREGION1.idregion
+ldFechaDesde = Thisform.cntFiltrosBusqueda.cfechaDesde.txtDate.Value
+If Empty(ldFechaDesde)
+	ldFechaDesde = null
+EndIf
+ldFechaHasta = Thisform.cntFiltrosBusqueda.cfechaHasta.txtDate.Value
+If Empty(ldFechaHasta)
+	ldFechaHasta = null
+EndIf
+
+lnIdP = Thisform.Idp
+lnDivision = Thisform.cntFiltrosBusqueda.cntproveedor.cbodivision.Value
+lcEstado = Thisform.cntfiltrosbusqueda.cboestado.Value
+
+Do Case
+*!*	Por Número (BizSugAjuste.ListarxCod)
+	Case lnopcion =  1
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxCod', lnIdEmpresa, lnIdRegion, lnIdb, lnNumero, lcNroCC)
+
+*!*	Por Boleto de pago (BizSugAjuste.ListarxBoleto)
+	Case lnopcion =  2
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxBoleto',lnIdEmpresa, lnIdRegion, lnIdb, lnNumero, lnCC)
+
+*!*	Por Proveedor / División (BizSugAjuste.ListarxProvDivFhGen)
+	Case lnopcion =  3
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxProDivFGen', lnIdEmpresa,;
+			 lnIdRegion, lnIdP, lnDivision, ldFechaDesde, ldFechaHasta, lnCC)
+
+*!*	Por Estado (BizSugAjuste.ListarxEstado)
+	Case lnopcion =  4
+		If lcEstado = "V"		&& Vencidas
+			lcEstado = "P"		&& Pendientes
+		EndIf
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxEstado',;
+			lnIdEmpresa, lnIdRegion, lcEstado,ldFechaDesde, ldFechaHasta, lnCC)
+
+Endcase
+
+If !Empty(Thisform.pxylista.err.Value)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxylista.err)
+	Return .F.
+EndIf
+
+*!*	SI LA BUSQUEDA NO TRAJO DATOS, INFORMAR
+*--------------------------------------------------------------------
+* La propiedad 'OcultarMensaje' es de modo predetermiando Falso(.F.)
+* pero en el caso que se ejecute este metodo desde otro formulario
+* se le pasa el parametro en True(.T.) para que si no encuentra ningun
+* registro no muestre ningún mensaje .
+*--------------------------------------------------------------------
+Select FacSugAjuste
+If Not Thisform.OcultarMensaje
+	If Reccount() = 0
+		gopresentador.mensaje(sindatos,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	EndIf
+EndIf
+
+ldFechaSvr = GoApp.GetSvrDate('D')
+
+*!*	Localiza las sug. de ajuste vencidas
+Replace descripestado With "Vencida", estado With "V" For facsugajuste.fhgeneracion + 2 < ldFechaSvr;
+		And estado = "P" All
+Go top
+lcEstado = Thisform.cntfiltrosbusqueda.cboestado.Value
+
+DO case
+	Case lnOpcion = 4 And lcEstado = "V"
+		Delete For facsugajuste.fhgeneracion + 2 >= ldFechaSvr
+*!*		Case lnOpcion = 4 And lcEstado = "P"
+*!*			Delete For facsugajuste.fhgeneracion + 2 < ldFechaSvr
+Endcase
+Count to lnCount
+Go top
+If lnCount = 0
+	If Not Thisform.OcultarMensaje
+		gopresentador.mensaje(sindatos,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	EndIf
+	Thisform.deshabilitabotones()
+Else
+	If Thisform.OcultarMensaje
+		Thisform.grdSelec.SetFocus()
+		Thisform.habilitabotones()
+	EndIf
+EndIf
+Go top
+
+
+Thisform.OcultarMensaje = .F.
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters lnidempresa, lnidregion, tcmetodo
+
+lnidempresa = Thisform.ccboempresaregion1.idempresa
+lnidregion = Thisform.ccboempresaregion1.idregion
+Thisform.cboCC.Enabled = .T.
+*"ListarxEmpRegEstadoSGL", goApp.idPais, goApp.NomApp, Thisform.accionpost, lcXmlAlcance, 'Alcance')
+Local loRes
+loRes = Createobject('Cres')
+loRes.ReqFormats = 'TS.ATT'
+If Used('Alcance')
+	USE In Alcance
+EndIf
+Create Cursor Alcance (idempresa I, idregion I)
+Insert Into Alcance (idempresa, idregion) Values (lnIdempresa, lnidregion)
+loRes.AddCursor('Alcance')
+lcXmlAlcance = loRes.Save()
+Thisform.pxycc.invocar( Thisform.rescc, "ListarxEmpRegEstadoSGL", goApp.IdPais, goApp.NomApp,Thisform.acciondefault, lcXmlAlcance, 'Alcance')
+If !Empty(Thisform.pxycc.err.Value)
+	Thisform.err.setfrom( Thisform.pxycc.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxycc.err)
+	Return .F.
+EndIf
+If Not Used('CClista')
+	Select * from CC Into Cursor CCLista Where .F. ReadWrite
+EndIf
+Select CClista
+Zap
+Append From Dbf('CC')
+If Reccount('CcLista') = 0
+	gopresentador.mensaje(sindatos,mb_ok+mb_iconinformation,Informa )
+	Thisform.cbocc.RowSource=""
+	Return .F.
+Else
+	If Reccount('CcLista') > 1
+		Insert Into CClista(Descrip) Values("Todos")
+	Else
+		ThisForm.cboCC.Enabled = .F.		
+	EndIf
+	Select CClista
+	Index On Str(cc) tag idxcc
+EndIf
+
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxydivision
+*!*	Invoca al proxy que trae datos del Proveedor - División
+Parameters lnCodProv, tcMetodo
+
+Thisform.pxydivision.invocar( Thisform.resdivision, tcMetodo ,lnCodProv)
+If !Empty(Thisform.pxydivision.err.Value)
+	Thisform.err.setfrom( Thisform.pxydivision.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxydivision.err)
+	Return .F.
+Endif
+If Reccount('Prov') = 0
+	gopresentador.mensaje(sindatos,mb_ok+mb_iconinformation,Informa )
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE limpiardatos
+With Thisform.cntFiltrosBusqueda
+	.txtNroCC.Value = 0
+	.txtNumero.Value = 0
+EndWith
+ENDPROC
+PROCEDURE limpiargrillas
+If Used("FacSugAjuste")
+	Select FacSugAjuste
+	Delete All
+	Thisform.grdSelec.RecordSource = ""
+	Thisform.grdSelec.refresh	
+EndIf
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idp Código del proveedor
+clavecompuesta
+ocultarmensaje
+fechahoy Fecha actual del server
+*habilitabusqueda 
+*invocarproxydivision 
+*habilitatraer Habilita el botón Traer
+*filtronumero 
+*filtroboletopago 
+*filtroestado 
+*filtrocc 
+*filtroprovdiv 
+*asignaclavecompuesta 
+*habilitabotones 
+*invocarproxycc 
+*limpiargrillas 
+*deshabilitabotones 
+*limpiardatos 
+*asignacc 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PLYIA
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CCBOEMPRESAREGION1
+[PARENT] conssugajuste
+[START PROPERTIES]
+Top = 12
+Left = 12
+TabIndex = 1
+ZOrderSet = 5
+Name = "CCBOEMPRESAREGION1"
+LblRegion.Name = "LblRegion"
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+CBOREGION.Name = "CBOREGION"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE emppostalcambiar
+With Thisform.cntFiltrosBusqueda.optTipoBusqueda
+	.Enabled = Not ( Isnull( This.idEmpresa ) And Isnull( This.IdRegion ) )
+	.Refresh
+EndWith
+
+ENDPROC
+PROCEDURE regpostalcambiar
+With Thisform.cntFiltrosBusqueda.cntproveedor
+	.BlanquearProveedor()
+	.idEmpresa	= This.idEmpresa
+	.idRegion	= This.idRegion
+Endwith
+
+Thisform.LimpiarGrillas()
+Thisform.DeshabilitaBotones()
+Thisform.cntFiltrosBusqueda.Enabled = Not Empty(This.idRegion)
+
+With Thisform.cboCC
+	.BoundColumn	= 2
+	.RowSource		= "Iif(CClista.cc = 0,CCLista.Descrip, Alltrim(Str(CCLista.CC))+'-' + CCLista.Descrip),cc)"
+	.RowSourceType	= 6
+	.ListIndex		= 1
+Endwith
+
+With Thisform.cntFiltrosBusqueda.optTipoBusqueda
+	.Enabled = .T.
+	.Refresh
+	.Valid
+Endwith
+
+ENDPROC
+PROCEDURE regprealcambiar
+Thisform.cboCC.RowSourceType = 0
+If Not Thisform.InvocarproxyCC(This.idempresa,This.idregion,"ListarBocasxERC")
+	Return .F.
+Endif
+
+Thisform.HabilitaTraer()
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntFiltrosBusqueda
+[PARENT] conssugajuste
+[START PROPERTIES]
+Top = 48
+Left = 7
+Width = 541
+Height = 130
+TabIndex = 2
+ZOrderSet = 7
+pccaption = Filtros de Búsqueda
+Name = "CntFiltrosBusqueda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6X
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoBusqueda
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+ButtonCount = 4
+Enabled = .F.
+Height = 82
+Left = 7
+Top = 24
+Width = 145
+TabIndex = 1
+Name = "optTipoBusqueda"
+Option1.Caption = "Por Número"
+Option1.Value = 0
+Option1.Height = 17
+Option1.Left = 10
+Option1.TabIndex = 4
+Option1.Top = 59
+Option1.Width = 151
+Option1.Name = "Option1"
+Option2.Caption = "Por Boleto"
+Option2.Height = 17
+Option2.Left = 10
+Option2.TabIndex = 2
+Option2.Top = 23
+Option2.Width = 137
+Option2.Name = "Option2"
+Option3.FontName = "Tahoma"
+Option3.FontSize = 8
+Option3.BackStyle = 0
+Option3.Caption = "Por Proveedor / División"
+Option3.Height = 17
+Option3.Left = 10
+Option3.TabIndex = 3
+Option3.Top = 41
+Option3.Width = 137
+Option3.Name = "Option3"
+Option4.FontName = "Tahoma"
+Option4.FontSize = 8
+Option4.BackStyle = 0
+Option4.Caption = "Por Estado"
+Option4.Value = 1
+Option4.Height = 17
+Option4.Left = 10
+Option4.TabIndex = 1
+Option4.Top = 5
+Option4.Width = 137
+Option4.Name = "Option4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+Thisform.limpiardatos()
+
+ENDPROC
+PROCEDURE Refresh
+If Not DoDefault()
+	Return .F.
+Endif
+This.SetAll( "Enabled", This.Enabled )
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.HabilitaBusqueda()
+Thisform.HabilitaTraer
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0PLYIA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Left = 196
+Top = 62
+Visible = .F.
+TabIndex = 4
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8HNQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroSugerencia
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Nro. Sugerencia:"
+Left = 176
+Top = 44
+Visible = .F.
+TabIndex = 7
+Name = "lblNroSugerencia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8HNR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaHasta
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Left = 198
+Top = 87
+Visible = .F.
+TabIndex = 5
+Name = "lblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaDesde
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Top = 62
+Left = 263
+Visible = .F.
+Name = "CFechaDesde"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local ldfechahasta
+ldfechahasta = This.Parent.Parent.cfechahasta.txtdate.Value
+
+If Not Empty(ldfechahasta) And Not Empty(This.Value)
+	If This.Value > ldfechahasta
+		gopresentador.mensaje(FECHADESDEHASTA,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+Endif
+
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6X
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaHasta
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Top = 86
+Left = 263
+Visible = .F.
+Name = "CFechaHasta"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local ldfechadesde
+ldfechadesde = This.Parent.Parent.cfechadesde.txtdate.Value
+
+If Not Empty(ldfechadesde) And Not Empty(This.Value)
+	If This.Value < ldFechaDesde
+		gopresentador.mensaje(FECHAHASTADESDE,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+Endif
+
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblBoletoPago
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Nro. Boleto de Pago:"
+Left = 158
+Top = 44
+Visible = .F.
+TabIndex = 7
+Name = "lblBoletoPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstado
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "70,0"
+RowSourceType = 1
+RowSource = "Pendiente,P,Aceptada,A,Rechazada,R,Vencida,V"
+Value = P
+Enabled = .F.
+Height = 17
+ColumnLines = .F.
+Left = 263
+TabIndex = 2
+Top = 36
+Visible = .F.
+Width = 97
+Name = "cboEstado"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+DoDefault()
+
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+
+ENDPROC
+PROCEDURE Valid
+DoDefault()
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0QSBW9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEstado
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 225
+Top = 36
+Visible = .F.
+TabIndex = 6
+Name = "lblEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0L44XI
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRazonsocial
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = ""
+Left = 406
+Top = 8
+Visible = .F.
+TabIndex = 5
+Name = "lblRazonsocial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0MMYI2
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTipoComp
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Alignment = 3
+Value = 
+Enabled = .F.
+Format = "ZR"
+Height = 17
+InputMask = ""
+Left = 268
+TabIndex = 2
+Top = 43
+Visible = .F.
+Width = 29
+Name = "txtTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0MMYI3
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroCC
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = "ZR"
+Height = 17
+InputMask = "9999"
+Left = 300
+TabIndex = 3
+Top = 43
+Visible = .F.
+Width = 63
+Name = "txtNroCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0NGF3D
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNumero
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = "Z"
+Height = 17
+InputMask = "99999999"
+Left = 366
+TabIndex = 4
+Top = 43
+Visible = .F.
+Width = 100
+Name = "txtNumero"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE Valid
+Thisform.HabilitaTraer
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] cntproveedor
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntProveedor
+[PARENT] conssugajuste.CntFiltrosBusqueda
+[START PROPERTIES]
+Top = 2
+Left = 200
+Width = 337
+Height = 55
+Visible = .F.
+TabIndex = 7
+mostrardivision = .T.
+Name = "cntProveedor"
+Clbl3.Name = "Clbl3"
+lblDivision.Name = "lblDivision"
+txtProv.Name = "txtProv"
+CmdBuscarProv.Name = "CmdBuscarProv"
+cboDivision.Name = "cboDivision"
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader1.Name = "Proxyloader1"
+Ccuit1.lblCuit.Name = "lblCuit"
+Ccuit1.txtCuit.Name = "txtCuit"
+Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+Ccuit1.Name = "Ccuit1"
+LblDescProv.Name = "LblDescProv"
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader5.Name = "Proxyloader5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE divpostalcambiar
+Thisform.Idp = Prov.Idp
+Thisform.HabilitaTraer
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+
+ENDPROC
+PROCEDURE provpostalcambiar
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE reubicarobjetos
+*
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] conssugajuste
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 288
+Top = 378
+TabIndex = 11
+ZOrderSet = 30
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0OFE6W
+[CLASS] cmdaceptar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdaceptar1
+[PARENT] conssugajuste
+[START PROPERTIES]
+Top = 345
+Left = 466
+Picture = ..\generalint\media\b_aceptar.jpg
+Enabled = .F.
+TabIndex = 6
+accion = AcepRech
+Name = "Cmdaceptar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Private lnIdb, lnIdMovSugAj
+lnIdb = FacSugAjuste.Idb
+lnIdMovSugAj = FacSugAjuste.IdMovSugAj
+Select(ThisForm.Alias)
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave, loFormPadre
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	loFormPadre= thisform
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovSugAj,'A', loFormPadre], ThisForm, .F. )
+	This.Enabled= .F.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0X9C2Q
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] conssugajuste
+[START PROPERTIES]
+Caption = "pxyDivision"
+Left = 360
+Top = 378
+TabIndex = 12
+ZOrderSet = 11
+claseent = Division
+sistema = MNP
+claseres = ResDivisionLista
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NM0J029N
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] conssugajuste
+[START PROPERTIES]
+Height = 17
+Left = 420
+TabIndex = 2
+Top = 16
+Width = 180
+esobligatorio = .T.
+Name = "cboCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Local lnopcion
+
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+
+Thisform.AsignaCC
+
+Thisform.HabilitaTraer()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NM0J029O
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] conssugajuste
+[START PROPERTIES]
+Caption = "CC:"
+Left = 394
+Top = 18
+TabIndex = 6
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NN0QXAQH
+[CLASS] cmdrechazar
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdrechazar1
+[PARENT] conssugajuste
+[START PROPERTIES]
+Top = 345
+Left = 550
+Enabled = .F.
+TabIndex = 7
+accion = AcepRech
+Name = "Cmdrechazar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Private lnIdb, lnIdMovSugAj
+lnIdb = FacSugAjuste.Idb
+lnIdMovSugAj = FacSugAjuste.IdMovSugAj
+Select(ThisForm.Alias)
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave, loFormPadre
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	loFormPadre= Thisform
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovSugAj,'R', loFormPadre], ThisForm, .F. )
+	This.Enabled= .F.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9T
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Fecha Gener."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9U
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9V
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Numero"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9W
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9X
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column3
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9Y
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IK9Z
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column4
+[START PROPERTIES]
+Caption = "Nro. Boleto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA0
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA1
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column5
+[START PROPERTIES]
+Caption = "Proveedor"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA2
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA3
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column6
+[START PROPERTIES]
+Caption = "División"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column6
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column7
+[START PROPERTIES]
+Caption = "Artículo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column7
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA7
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column8
+[START PROPERTIES]
+Caption = "Referencia"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA8
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKA9
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column9
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAA
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAB
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column10
+[START PROPERTIES]
+Caption = "Scanning"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAC
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column10
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAD
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column11
+[START PROPERTIES]
+Caption = "UxB"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAE
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column11
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column12
+[START PROPERTIES]
+Caption = "Cantidad sugerida"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND10IKAG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column12
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0SER2M
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] conssugajuste.grdSelec.Column18
+[START PROPERTIES]
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0SER2N
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] conssugajuste.grdSelec.Column18
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hY@z×0 ..\generalint\libs\strings.hZRz×0 ..\libs\_facturacion.h&[ÔeÞ0[END RESERVED1]
+[EOF]

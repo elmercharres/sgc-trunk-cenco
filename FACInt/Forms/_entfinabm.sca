@@ -1,0 +1,439 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0LTR0Y
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession 
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0LTR0Z
+[CLASS] cformabm
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmEntFinAbm
+[START PROPERTIES]
+DataSession = 2
+Top = 3
+Left = 7
+Height = 349
+Width = 454
+DoCreate = .T.
+Comment = "Permite visualizar las instituciones financieras, bancos incluídos, con sus sucursales."
+Caption = "Selección de Institución Financiera"
+nrecno = 0
+expclave = IdEntidadFin
+formdat = forms\_entfinsucdat
+autorequery = .T.
+defaultaccion = AMC
+acciondefault = no tiene
+Name = "frmEntFinAbm"
+grdSelec.ColumnCount = 2
+grdSelec.Column1.ControlSource = "Descrip"
+grdSelec.Column1.Width = 286
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = "Estado"
+grdSelec.Column2.Width = 43
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Sparse = .F.
+grdSelec.Column2.DynamicCurrentControl = "IIF(Estado == 'A' ,'imgActiva','imgInactiva')"
+grdSelec.Column2.Name = "Column2"
+grdSelec.Height = 290
+grdSelec.Highlight = .T.
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.RecordSource = "EntFinLista"
+grdSelec.Top = 0
+grdSelec.Width = 349
+grdSelec.permitedobleclick = .T.
+grdSelec.hacerdobleclick = Iif(thisform.cntBot.cmdModif.Enabled = .T.,thisform.cntBot.cmdModif.Click(),.T.)
+grdSelec.Name = "grdSelec"
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 264
+cmdCerrar.Left = 372
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 52
+cntBot.Name = "cntBot"
+proxyloader.Left = 384
+proxyloader.Top = 36
+proxyloader.claseent = EntFin
+proxyloader.claseres = ResEntFinLista
+proxyloader.sistema = PAG
+proxyloader.Name = "proxyloader"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+LPARAMETERS tcAccion, tcFuncionCtaBan
+Local LnAcceso
+Local lcAplicacion
+
+ThisForm.FuncionCtaBan = tcFuncionCtaBan
+
+
+If !DoDefault(tcAccion)
+	Return .F.
+EndIf
+
+* Control de Accesos GN 
+Thisform.entidaddefault = "EntFin"
+
+lcAplicacion = goApp.NomApp
+
+
+ThisForm.acciondefault  = lcAplicacion + "_EntFin_Consulta"  
+ThisForm.accionpost		= lcAplicacion + "_EntFin_Consulta"  
+
+LnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", lcAplicacion + "_EntFin_Alta" )
+If not IsNull(LnAcceso)
+  if LnAcceso = 'S'
+    Thisform.cntBot.cmdNuevo.Visible = .T.
+  Else
+    Thisform.cntBot.cmdNuevo.Visible = .F.
+  Endif  
+EndIf
+
+LnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", lcAplicacion + "_EntFin_Modificacion" )
+If not IsNull(LnAcceso)
+  if LnAcceso = 'S'
+    Thisform.cntBot.cmdModif.Visible = .T.
+  Else
+    Thisform.cntBot.cmdModif.Visible = .F.
+  Endif  
+EndIf
+
+* Control de Accesos GN 
+
+
+ENDPROC
+PROCEDURE requery
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Not Empty(Thisform.nRecno) And (Thisform.nRecno =< Reccount(Thisform.Alias))
+	Goto Thisform.nRecno In (Thisform.Alias)
+Endif
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+If not DoDefault(nColIndex)
+	Return .f.
+EndIf
+
+thisform.nRecno = Recno( thisform.Alias )
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+Thisform.nRecno = Recno(Thisform.Alias)
+
+*-------------------------------------------------
+*------- CODIGO COPIADO DE CLASE BASE     --------
+*------- P/AGREGAR PARAMETRO A INVOCACION --------
+*-------------------------------------------------
+Select(ThisForm.Alias)
+
+If Not Eof()
+
+PRIVATE pcFormDat, pxExpClave, pcFuncionCtaBan
+pcFormDat = (ThisForm.FormDat)
+pxExpClave= Eval(ThisForm.ExpClave)
+pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!		
+goPresentador.EjecutarFormulario;
+	([Do Form (pcFormDat) With 'M', pxExpClave, pcFuncionCtaBan], Thisform, .F. )
+	*               comando                    , form    , no modal
+EndIf
+*-------------------------------------------------
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+*-------------------------------------------------
+*------- CODIGO COPIADO DE CLASE BASE     --------
+*------- P/AGREGAR PARAMETRO A INVOCACION --------
+*-------------------------------------------------
+Thisform.nRecno = Recno(Thisform.Alias)
+
+PRIVATE pcFormDat, pcFuncionCtaBan
+pcFormDat = (ThisForm.FormDat)
+pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!
+goPresentador.EjecutarFormulario;
+	([Do Form (pcFormDat) With 'A', .f., pcFuncionCtaBan], ThisForm, .F. )
+	*               comando        , form    , no modal
+
+*-------------------------------------------------
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+*-------------------------------------------------
+*------- CODIGO COPIADO DE CLASE BASE     --------
+*------- P/AGREGAR PARAMETRO A INVOCACION --------
+*-------------------------------------------------
+Select(ThisForm.Alias)
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave, pcFuncionCtaBan
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!
+	goPresentador.EjecutarFormulario; 
+		([Do Form (pcFormDat) With 'C', pxExpClave, pcFuncionCtaBan], ThisForm, .F. )
+EndIf
+*-------------------------------------------------
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+nrecno
+funcionctaban Tipo de cuenta bancaria : "P" (Pago) o "D" (Depósito) - Indica el tipo de cuentas bancarias que se manejarán
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUIOJ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer2
+[PARENT] frmEntFinAbm
+[START PROPERTIES]
+Top = 308
+Left = 12
+Width = 128
+Height = 34
+TabIndex = 10
+ZOrderSet = 8
+pccaption = Estado
+Name = "Ccontainer2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUIOK
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] Cimage2
+[PARENT] frmEntFinAbm.Ccontainer2
+[START PROPERTIES]
+Picture = ..\generalint\media\aceptar.gif
+Stretch = 1
+BackStyle = 0
+Height = 25
+Left = 0
+Top = 5
+Width = 26
+ZOrderSet = 8
+Name = "Cimage2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUIOL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmEntFinAbm.Ccontainer2
+[START PROPERTIES]
+Caption = "Inactiva"
+Left = 86
+Top = 8
+ZOrderSet = 9
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUIOM
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmEntFinAbm.Ccontainer2
+[START PROPERTIES]
+Caption = "Activa"
+Left = 27
+Top = 8
+ZOrderSet = 10
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUION
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] Cimage1
+[PARENT] frmEntFinAbm.Ccontainer2
+[START PROPERTIES]
+Picture = ..\generalint\media\cancelar.gif
+Stretch = 1
+BackStyle = 0
+Height = 25
+Left = 59
+Top = 5
+Width = 26
+ZOrderSet = 11
+Name = "Cimage1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0O2X4E
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinAbm.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0O2X4F
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmEntFinAbm.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0O2X4G
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinAbm.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUIOO
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgActiva
+[PARENT] frmEntFinAbm.grdSelec.Column2
+[START PROPERTIES]
+Picture = ..\generalint\media\aceptar.gif
+Stretch = 1
+Height = 25
+Left = 285
+Top = 321
+Width = 26
+Name = "imgActiva"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0WUIOP
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgInactiva
+[PARENT] frmEntFinAbm.grdSelec.Column2
+[START PROPERTIES]
+Picture = ..\generalint\media\cancelar.gif
+Stretch = 1
+Height = 25
+Left = 285
+Top = 321
+Width = 26
+Name = "imgInactiva"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If thisform.cntBot.cmdModif.Enabled = .T. and thisform.cntBot.cmdModif.visible = .T.
+	thisform.cntBot.cmdModif.Click()
+Else
+	Return .t.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hækSÒ,[END RESERVED1]
+[EOF]

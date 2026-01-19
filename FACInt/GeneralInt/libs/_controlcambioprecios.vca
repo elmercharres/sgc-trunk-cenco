@@ -1,0 +1,342 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WY11LM92
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] controlcp
+[START PROPERTIES]
+Width = 103
+Height = 21
+BackStyle = 1
+Visible = .F.
+BackColor = 255,0,0
+BorderColor = 0,0,255
+Name = "controlcp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE armarxml
+*-- arma un xml con el nombre del cursor pasado por paramaero
+
+Lparameters tcCursorName	
+
+With CreateObject("Cres")
+	.DefaultTableType="C"
+	.SetReqFormats("TS.ATT")
+	.AddCursor(tcCursorName)
+	This.cxml=.Save()
+	
+	If !Empty(.Err.Value)
+		Thisform.err.SetFrom(.Err)
+		Thisform.ErrWarning()
+		Return .F.
+	EndIf
+EndWith
+ENDPROC
+PROCEDURE runlistar
+*--  Lista los CP que estan corriendo para todos los tipos de CP para todas las Emp/Reg
+
+Local lcCorre, lcMensaje
+
+ThisForm.pxyControlCP.Invocar(ThisForm.ResControlCP,'RunListar')
+If !Empty(ThisForm.pxyControlCP.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyControlCP.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+
+If Used('RunCPLista') and Reccount('RunCPLista')>0
+	Local lnIdempresa
+
+	Select RunCPLista
+	Index On IdEmpresa Tag IdEmpresa
+	Set Order To 1
+
+	lcMensaje = "En este momento se están ejecutando los siguientes Cambios de Precios: "+Chr(13)
+	
+	lnIdEmpresa = -1
+	Select RunCPLista
+	Scan
+		If RunCPLista.Idempresa <> lnIdEmpresa
+			lnIdEmpresa = RunCPLista.Idempresa
+			lcMensaje = lcMensaje +Chr(13)+ Alltrim(RunCPLista.Empresa) +Chr(13)
+		EndIf
+		
+		lcMensaje = lcMensaje + Alltrim(RunCPLista.Region) +': ' + Alltrim(RunCPLista.Descrip) + ' Nro: '+ Alltrim(Str(RunCPLista.NroCambio)) + ' Usuario: ' + Alltrim(RunCPLista.Usuario )  + Chr(13)
+	EndScan
+	GoPresentador.Mensaje(lcMensaje,Mb_Ok+Mb_IconInformation,INFORMA)
+
+	*-- NO Bloquea
+Endif
+ENDPROC
+PROCEDURE runlistarbloq
+*--  Lista los CP que estan corriendo para todos los tipos de CP para todas las Emp/Reg
+*--  Bloquea
+
+Local lcMensaje
+
+ThisForm.pxyControlCP.Invocar(ThisForm.ResControlCP,'RunListar')
+If !Empty(ThisForm.pxyControlCP.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyControlCP.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+
+If Used('RunCPLista') and Reccount('RunCPLista')>0
+	Local lnIdempresa
+
+	Select RunCPLista
+	Index On IdEmpresa Tag IdEmpresa
+	Set Order To 1
+
+	lcMensaje = "El sistema se encuentra BLOQUEADO por la ejecución del Cambio de Precios. Reintente en unos minutos."+Chr(13)
+	lcMensaje = lcMensaje + "Los siguientes cambios estan en ejecución: "+Chr(13)
+	
+	lnIdEmpresa = -1
+	Select RunCPLista
+	Scan
+		If RunCPLista.Idempresa <> lnIdEmpresa
+			lnIdEmpresa = RunCPLista.Idempresa
+			lcMensaje = lcMensaje +Chr(13)+ Alltrim(RunCPLista.Empresa) +Chr(13)
+		EndIf
+		
+		lcMensaje = lcMensaje + Alltrim(RunCPLista.Region) +': ' + Alltrim(RunCPLista.Descrip) + ' Nro: '+ Alltrim(Str(RunCPLista.NroCambio)) + ' Usuario: ' + Alltrim(RunCPLista.Usuario )  + Chr(13)
+	EndScan
+	GoPresentador.Mensaje(lcMensaje,Mb_Ok+Mb_IconInformation,INFORMA)
+
+	*-- Bloquea
+	Return .F.
+Endif
+ENDPROC
+PROCEDURE runtresxxml
+lparameters	tcXml, tcTagCursor
+
+Local lcXmlSP, lnCantidad
+Local lnIdempresa
+
+*-- 3 opciones de parametros
+*-- 1) El primer parametro vacio y en el segundo recibe el nombre de un cursor
+*--    que automaticamente lo baja a XML	
+*-- 2) recibe el XML y el Tag
+*-- 3) Los 2 param. vacios chekea para todas las Emp/Reg
+
+*-- Lista los CP Tradicional y Extraordinario que estan corriendo
+*-- e indica si pasaron el proceso 3.
+*-- Recibe un XML de Emp/Reg.
+
+If Empty(tcXml)
+	If Empty(tcTagCursor)
+		*-- Chekea para todas las Emp/Reg
+		lcXmlSP = ''
+	Else
+		*-- Arma el xml con los datos del cursor (Deberia venir IdEmpresa, IdRegion)
+		If !This.armarxml(tcTagCursor)
+			Return .F.
+		Endif
+		lcXmlSP = This.cxml
+	EndIf
+Else
+	lcXmlSP = tcXml
+EndIf
+
+ThisForm.pxyControlCP.Invocar(ThisForm.ResControlCP,'RunTresxXML',lcXmlSP,tcTagCursor)
+If !Empty(ThisForm.pxyControlCP.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyControlCP.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+
+If Used('RunCPLista') and Reccount('RunCPLista')>0
+	
+	Select RunCPLista
+	Count For RunCPLista.Paso='N' to lnCantidad
+	
+	If lnCantidad = 0
+		Select RunCPLista
+		Index On IdEmpresa Tag IdEmpresa
+		Set Order To 1
+
+		lcMensaje = "En este momento se están ejecutando Cambios de Precios, tenga en cuenta que la información modificada en esta pantalla no viajará en los siguientes: "+Chr(13)
+		
+		lnIdEmpresa = -1
+		Select RunCPLista
+		Scan
+			If RunCPLista.Idempresa <> lnIdEmpresa
+				lnIdEmpresa = RunCPLista.Idempresa
+				lcMensaje = lcMensaje +Chr(13)+ Alltrim(RunCPLista.Empresa) +Chr(13)
+			EndIf
+			
+			lcMensaje = lcMensaje + Alltrim(RunCPLista.Region) +': ' + Alltrim(RunCPLista.Descrip) + ' Nro: '+ Alltrim(Str(RunCPLista.NroCambio)) + ' Usuario: ' + Alltrim(RunCPLista.Usuario )  + Chr(13)
+		EndScan
+		GoPresentador.Mensaje(lcMensaje,Mb_Ok+Mb_IconInformation,INFORMA)
+
+		*-- NO Bloquea
+	Else
+
+		Select RunCPLista
+		Index On IdEmpresa Tag IdEmpresa
+		Set Order To 1
+
+		lcMensaje = "El sistema se encuentra BLOQUEADO por la ejecución del Cambio de Precios. Reintente en unos minutos."+Chr(13)
+		lcMensaje = lcMensaje + "Los siguientes cambios estan en ejecución: "+Chr(13)
+		
+		
+		lnIdEmpresa = -1
+		Select RunCPLista
+		Scan
+			If RunCPLista.Idempresa <> lnIdEmpresa
+				lnIdEmpresa = RunCPLista.Idempresa
+				lcMensaje = lcMensaje +Chr(13)+ Alltrim(RunCPLista.Empresa) +Chr(13)
+			EndIf
+			
+			lcMensaje = lcMensaje + Alltrim(RunCPLista.Region) +': ' + Alltrim(RunCPLista.Descrip) + ' Nro: '+ Alltrim(Str(RunCPLista.NroCambio)) + ' Usuario: ' + Alltrim(RunCPLista.Usuario )  + Chr(13)
+		EndScan
+		GoPresentador.Mensaje(lcMensaje,Mb_Ok+Mb_IconInformation,INFORMA)
+
+		*-- Bloquea
+		Return .F.
+	EndIf
+Endif
+
+
+
+
+
+ENDPROC
+PROCEDURE runxempreg
+Lparameters tnIdEmpresa, tnIdRegion
+
+*--  Devuelve 'S' si esta corriendo un CP para la Emp/Reg recibida por parametro
+*--  Muestra un aviso y deja seguir
+
+Local lcCorre
+
+lcCorre = ThisForm.pxyControlCP.Invocar(,'RunxEmpReg',tnIdEmpresa, tnIdRegion )
+If !Empty(ThisForm.pxyControlCP.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyControlCP.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If lcCorre='S'
+	lcMensaje = "El sistema se encuentra BLOQUEADO por la ejecución del Cambio de Precios."+Chr(13)+"Reintente en unos minutos."
+	GoPresentador.Mensaje(lcMensaje,Mb_Ok+Mb_IconInformation,INFORMA)
+	*-- Bloquea
+	Return .F.
+Endif
+ENDPROC
+PROCEDURE runxxml
+lparameters	tcXml, tcTagCursor
+
+Local lcXmlSP
+
+*-- 2 opciones de parametros
+*-- 1) El primer parametro vacio y en el segundo recibe el nombre de un cursor
+*--    que automaticamente lo baja a XML	
+*-- 2) recibe el XML y el Tag
+
+*-- Lista todos los CP que estan corriendo  /     Recibe un XML de Emp/Reg.
+
+If Empty(tcXml)
+	If Empty(tcTagCursor)
+		GoPresentador.Mensaje("Error al recibir los parámetros del método",Mb_Ok+Mb_IconInformation,INFORMA)
+	Else
+		*-- Arma el xml con los datos del cursor (Deberia venir IdEmpresa, IdRegion)
+		If !This.armarxml(tcTagCursor)
+			Return .F.
+		Endif
+		lcXmlSP = This.cxml
+	EndIf
+Else
+	lcXmlSP = tcXml
+EndIf
+
+ThisForm.pxyControlCP.Invocar(ThisForm.ResControlCP,'RunxXML',lcXmlSP,tcTagCursor)
+If !Empty(ThisForm.pxyControlCP.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyControlCP.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If Used('RunCPLista') and Reccount('RunCPLista')>0
+		Select RunCPLista
+		Index On IdEmpresa Tag IdEmpresa
+		Set Order To 1
+
+		lcMensaje = "El sistema se encuentra BLOQUEADO por la ejecución del Cambio de Precios. Reintente en unos minutos."+Chr(13)
+		lcMensaje = lcMensaje + "Los siguientes cambios estan en ejecución: "+Chr(13)
+		
+		
+		lnIdEmpresa = -1
+		Select RunCPLista
+		Scan
+			If RunCPLista.Idempresa <> lnIdEmpresa
+				lnIdEmpresa = RunCPLista.Idempresa
+				lcMensaje = lcMensaje +Chr(13)+ Alltrim(RunCPLista.Empresa) +Chr(13)
+			EndIf
+			
+			lcMensaje = lcMensaje + Alltrim(RunCPLista.Region) +': ' + Alltrim(RunCPLista.Descrip) + ' Nro: '+ Alltrim(Str(RunCPLista.NroCambio)) + ' Usuario: ' + Alltrim(RunCPLista.Usuario )  + Chr(13)
+		EndScan
+		GoPresentador.Mensaje(lcMensaje,Mb_Ok+Mb_IconInformation,INFORMA)
+
+		*-- Bloquea
+		Return .F.
+Endif
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+2[END RESERVED2]
+[START RESERVED3]
+cxml
+*runlistar 
+*runtresxxml 
+*runxempreg 
+*runxxml 
+*armarxml 
+*runlistarbloq 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1660ZTCHE
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] controlcp
+[START PROPERTIES]
+Caption = "pxyControlCP"
+Left = 12
+Top = 0
+autoinvocmetodo = 
+claseres = ResControlCPLista
+claseent = COTCP
+sistema = COT
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] controlcp
+[START RESERVED1]
+ 	 strings.hÞ£ãb®.[END RESERVED1]
+[EOF]

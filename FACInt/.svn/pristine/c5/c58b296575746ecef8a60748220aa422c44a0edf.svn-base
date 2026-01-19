@@ -1,0 +1,1412 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 0
+Left = 0
+Width = 0
+Height = 0
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmABMSectorSeccion
+[START PROPERTIES]
+DataSession = 1
+Top = 7
+Left = 5
+Height = 284
+Width = 671
+DoCreate = .T.
+Caption = "Sectores y Secciones disponibles"
+WindowType = 1
+aliasgrd = ("TMP_Sector_Seccion")
+importetotal = 0
+impinttotal = 0
+acciondefault = NO TIENE
+Name = "frmABMSectorSeccion"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcCodAcc, tlImputaVariosCC, tnIdEmpresa, tnIdRegion
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.CodAcc = tcCodAcc
+Thisform.ImputaVariosCC = ( tlImputaVariosCC = 1 )
+Thisform.IdEmpresa = tnIdEmpresa
+Thisform.IdRegion = tnIdRegion
+*!*	Muestra el combo CC si corresponde
+With Thisform
+	.cboCC.Visible = .ImputaVariosCC
+	.lblcc.Visible = .ImputaVariosCC
+	If !.ImputaVariosCC
+		.cbosector.Left			= 20
+		.lblsector.Left			= 20
+		.cboSeccion.Left		= 175
+		.lblSeccion.Left		= 175
+		.cmdagregar.Left		= 332
+		.grdSectorSeccion.Width = .grdSectorSeccion.Width - .grdSectorSeccion.column4.Width
+		.shpSectorSeccion.Width	= .grdSectorSeccion.Width
+		.grdSectorSeccion.column4.Width = 0
+		
+		.lblTotal.left 			= 240
+		.txtTotal.left 			= 275
+		.lblImpInt.left 		= 396
+		.txtTotalImpInt.left 	= 450
+		.width 					= 560
+	Else
+*!*	Trae los datos para el combo CC
+		If !.InvocarProxyCC()
+			Return .F.
+		EndIf
+*!*	Hace visible la columna del CC
+		.grdSectorSeccion.column4.Visible = .T.
+		.grdSectorSeccion.column4.Width = 111
+	EndIf
+EndWith
+
+*!*	Boundear la grilla al cursor definido en Thisform.AliasGRD
+Thisform.grdSectorSeccion.Bind()
+
+*!*	Colocar el foco en el primer registro de la grilla.
+Select ( Thisform.AliasGRD )
+If Reccount( Thisform.AliasGRD ) > 0
+	Thisform.Calcular_Total()
+	Select ( Thisform.AliasGRD )
+	Goto Top
+Endif
+*!*	Si es una consulta, deshabilitar todos los campos y botones necesarios
+If Thisform.CodAcc = "C"
+	Thisform.ModoConsulta()
+*!*	Si imputa varios CC busca la descripción de cada uno de los CC
+	If Thisform.Imputavarioscc
+		Select ( Thisform.AliasGRD )
+		Scan
+			Select CCLista
+			Locate for Idb = Evaluate( Thisform.AliasGRD + ".IdbCC" )
+			If Found()
+				Select ( Thisform.AliasGRD )
+				Replace DescripCC With CCLista.Descrip
+			EndIf
+		EndScan
+		Go top
+	EndIf
+Else
+	Thisform.shpSectorSeccion.PCCaption = "Agregar Sector/Sección"
+	Thisform.cmdEliminar.Enabled = Thisform.GrillaConDatos()
+EndIf
+
+Select TotalConcepto
+Go top
+Thisform.txtTotalConcepto.Value = TotalConcepto.Importe
+Locate For Upper( NomCampo ) = Upper( "ImpIntImp" )
+If Not Found()
+	lcMSG = "Error de consistencia de datos, no se encuentra 'ImpIntImp'."
+Else
+	Thisform.txtTotalImpIntConcepto.Value = TotalConcepto.Importe
+	Go Top
+EndIf
+
+
+ENDPROC
+PROCEDURE aceptar
+*-------------------------------------------------------------------
+* Puesto por compatibilidad ya que el boton ACEPTAR llama a este metodo
+*-------------------------------------------------------------------
+Local lcMSG
+lcMSG = ""
+
+If Thisform.CodAcc <> "C"
+	If Not Thisform.ValidarTotales()
+		Return .F.
+	Else
+*!*	Recorrer todos los Sectores/Secciones ingresados y verificar
+*!*	que tengar cargado su importe
+		Select ( Thisform.AliasGRD )
+		Scan For Not Deleted()
+*!* Modificado 6/6/2003
+*			If Empty( Evaluate( Thisform.AliasGRD + ".Importe" ) )
+			If Empty( Evaluate( Thisform.AliasGRD + ".Importe" ) ) and ;
+			   Empty( Evaluate( Thisform.AliasGRD + ".IVAExento" ) ) and ;
+			   Empty( Evaluate( Thisform.AliasGRD + ".ImpInt" ) )
+
+				lcMSG = "No puede ingresar un Sector/Sección sin Importe, ni IVA Exento, ni Imp.Int."
+			Endif
+		Endscan
+		Goto Top
+	Endif
+
+	If Not Empty( lcMSG )
+		goPresentador.Mensaje( lcMSG, MB_Ok + MB_IconExclamation, Informa )
+		Thisform.PonerFocoEnGrilla()
+	Else
+*!*	Actualizar los datos en el cursor
+		=Tableupdate( 1, .T., Thisform.AliasGRD )
+	Endif
+Endif
+
+Return Empty( lcMSG )
+
+ENDPROC
+PROCEDURE agregarss
+*-------------------------------------------------------------------
+* Agregar un registro e inicializar las columnas para el nuevo registro
+* de Sector/Seccion.
+*-------------------------------------------------------------------
+Select ( Thisform.AliasGRD )
+Append Blank
+Replace Sector			With Sectores.Sector		,;
+		Desc_Sector		With Sectores.Descrip		,;
+		Seccion			With Aux_Secciones.Seccion	,;
+		Desc_Seccion	With Aux_Secciones.Descrip	,;
+		SS				With Aux_Secciones.SS		
+
+If Thisform.imputavarioscc
+	Replace IdbCC			With CCLista.Idb			,;
+			DescripCC	With CCLista.Descrip
+EndIf
+
+*!*	Habilitar el boton de Eliminar si la grilla contiene datos.
+Thisform.cmdEliminar.Enabled = Thisform.GrillaConDatos()
+
+Thisform.InicializarCarga()
+
+Return .T.
+
+ENDPROC
+PROCEDURE calcular_impint
+*-------------------------------------------------------------------
+* Sumar el total de todos los importes ingresados.
+*-------------------------------------------------------------------
+Local lcAlias, lnRecno
+
+lcAlias = Alias()
+lnRecno = Recno( Alias() )
+
+*!*	Calcular el total
+Select ( Thisform.AliasGRD )
+Sum (ImpInt) To Thisform.ImpIntTotal
+Thisform.txtTotalImpInt.Value = Thisform.ImpIntTotal
+
+*!*	Restaurar la poaicion del registro original
+If Not Empty( lcAlias )
+	Select ( lcAlias )
+	If lnRecno <= Reccount( lcAlias )
+		Goto lnRecno
+	Endif
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE calcular_total
+*-------------------------------------------------------------------
+* Sumar el total de todos los importes ingresados.
+*-------------------------------------------------------------------
+Local lcAlias, lnRecno
+
+lcAlias = Alias()
+lnRecno = Recno( Alias() )
+
+*!*	Calcular el total
+Select ( Thisform.AliasGRD )
+** EM **
+* Sum (Importe + IVAExento) To Thisform.ImporteTotal
+Sum (Importe) To Thisform.ImporteTotal
+Thisform.txtTotal.Value = Thisform.ImporteTotal
+
+*!* Calcular el ImpIntTotal
+Sum (ImpInt) To Thisform.ImpIntTotal
+Thisform.txtTotalImpInt.Value = Thisform.ImpIntTotal
+*!*
+
+*!*	Restaurar la poaicion del registro original
+If Not Empty( lcAlias )
+	Select ( lcAlias )
+	If lnRecno <= Reccount( lcAlias )
+		Goto lnRecno
+	Endif
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE cancelar
+*-------------------------------------------------------------------
+* Puesto por compatibilidad ya que el boton CANCELAR llama a este metodo
+*-------------------------------------------------------------------
+
+*!*	Cancelar las modificaciones
+Select ( Thisform.AliasGRD )
+=Tablerevert(.T., Thisform.AliasGRD)
+
+Return .T.
+
+ENDPROC
+PROCEDURE crearcursorseccion
+*-------------------------------------------------------------------
+* Crear el cursor con las Secciones del Sector
+*-------------------------------------------------------------------
+Select *							;
+	from Secciones					;
+	where Sector = Sectores.Sector	;
+	into Cursor Aux_Secciones ;
+	order by sector, Seccion
+Goto Top
+
+If Reccount( "Aux_Secciones" ) = 0
+	goPresentador.Mensaje( "No se encontraron secciones disponibles para el sector.", MB_Ok + MB_IconExclamation, Informa )
+	Return .F.
+Endif
+Thisform.SetearComboSecciones()
+
+Return .T.
+
+ENDPROC
+PROCEDURE grillacondatos
+*-------------------------------------------------------------------
+* Verifica que existan datos no borrados en el cursor de la grilla
+*-------------------------------------------------------------------
+Local lnTotalReg, lnRecno
+lnTotalReg = 0
+
+Select ( Thisform.AliasGRD )
+If Reccount( Thisform.AliasGRD ) > 0
+*!*	Si no esta vacio el cursor, ver si existen registros sin borrar
+*!*	para habilitar el boton de "Eliminar"
+	lnRecno = Recno( Thisform.AliasGRD )
+	Count For Not Deleted() To lnTotalReg
+*!*		If lnRecno <= Reccount( Thisform.AliasGRD )
+	If lnRecno <= lnTotalReg
+		Goto lnRecno
+	Else
+		Goto Top
+	Endif
+Endif
+
+Return ( lnTotalReg > 0 )
+
+ENDPROC
+PROCEDURE inicializarcarga
+*-------------------------------------------------------------------
+* Inicializar los campos y combos de las columnas de la grilla
+*-------------------------------------------------------------------
+With Thisform
+	.cboSector.ListIndex	= 0
+	.cboSeccion.ListIndex	= 0
+	.cboSeccion.Enabled		= .F.
+	.PonerFocoEnGrilla()
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+Local lnIdEmpresa, lnIdRegion
+lnIdEmpresa = Thisform.idempresa
+lnIdRegion = Thisform.idregion
+
+Thisform.pxycc.invocar( Thisform.rescc,"ListarBocasxERC",lnidempresa, lnidregion, 0,'FAC','ARG','FAC_Nota_ConsultaEmp')
+If !Empty(Thisform.pxycc.err.Value)
+	Thisform.err.setfrom( Thisform.pxycc.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxycc.err)
+	Return .F.
+Endif
+If Reccount('CcLista') = 0
+	gopresentador.mensaje(CCNOPER,mb_ok+mb_iconinformation,Informa )
+	Thisform.cboCC.RowSource=""
+	Return .F.
+EndIf
+
+Replace Descrip With Padl(CC,4,'0') + ' - ' + Alltrim(Descrip) all
+Index On Padl(CC,4,'0') tag Orden
+
+Thisform.cboCC.BoundColumn=2
+Thisform.cboCC.RowSource="CCLista.Descrip,Idb"
+Thisform.cboCC.RowSourceType=6
+Thisform.cboCC.ListIndex=1
+
+Return .T.
+ENDPROC
+PROCEDURE modoconsulta
+*-------------------------------------------------------------------
+* En modo consulta la mayoria de los controles se deshabilitan.
+*-------------------------------------------------------------------
+With Thisform
+	.shpSectorSeccion.PCCaption = ""
+	.shpSectorSeccion.Visible	= .F.
+	.lblSeccion.Visible			= .F.
+	.lblSector.Visible			= .F.
+	.lblCC.Visible				= .F.
+
+*!*	Desahbilitar los combos
+	.cboSeccion.Enabled	= .F.
+	.cboSector.Enabled	= .F.
+	.cboSeccion.Visible	= .F.
+	.cboSector.Visible	= .F.
+	.cboCC.Visible		= .F.
+
+*!*	Permitir desplazarse por la grilla
+	.grdSectorSeccion.Enabled	= .T.
+	.grdSectorSeccion.ReadOnly	= .T.
+	.grdSectorSeccion.Height	= 175
+	.grdSectorSeccion.Top		= 12
+
+*!*	Dejar habilitado solo el boton de Aceptar
+	.cmdAgregar.Enabled		= .F.
+	.cmdAgregar.Visible		= .F.
+	.cmdEliminar.Enabled	= .F.
+	.cmdEliminar.Visible	= .F.
+	.cmdAceptar.Enabled		= .T.
+	.cmdCancelar.Enabled	= .F.
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE ponerfocoengrilla
+*-------------------------------------------------------------------
+* Refresca la grilla y pone el foco en la columna del importe
+*-------------------------------------------------------------------
+
+With Thisform.grdSectorSeccion
+	.SetFocus()
+	.Click()
+	.Column3.SetFocus()
+	.Refresh()
+Endwith
+
+Return .T.
+
+
+
+ENDPROC
+PROCEDURE setearcombosecciones
+*-------------------------------------------------------------------
+* Setear el combo de las Secciones del Sector.
+*-------------------------------------------------------------------
+With Thisform.cboSeccion
+	.RowSourceType	= 0
+	.RowSource		= "Alltrim(Aux_Secciones.Seccion)+' - '+Alltrim(Aux_Secciones.Descrip), Seccion"
+	.RowSourceType	= 2
+	.Enabled		= Reccount( "Aux_Secciones" ) > 1
+	.ListIndex		= Iif( .Enabled, 0, Recno( "Aux_Secciones" ) )
+Endwith
+
+ENDPROC
+PROCEDURE validarsectorseccion
+*-------------------------------------------------------------------
+* Validar que el Sector y/o la Seccion sean correctas.
+*-------------------------------------------------------------------
+Lparameters tnNumero
+
+Local lcAliasGRD, lcMSG, lnValidar_SS
+lcAliasGRD = Thisform.AliasGRD
+lnValidar_SS = 0
+lcMSG = ""
+
+*!*	Solamente validar a partir del primer registro en adelante.
+If Reccount( Thisform.AliasGRD ) > 0
+	Do Case
+		Case tnNumero = 1 && Validar el sector
+*!*			Si el Sector solo tiene una Seccion y ya ha sido ingresada, mostrar un error.
+			If Reccount( "Aux_Secciones" ) = 1
+				Select ( Thisform.AliasGRD )
+				Count For Sector = Sectores.Sector To lnValidar_SS
+				If lnValidar_SS > 0
+					lcMSG = "El Sector tiene una sola sección y ya ha sido ingresado."
+				Endif
+			Endif
+		Case tnNumero = 2 && Validar el Sector/Seccion
+			Select ( Thisform.AliasGRD )
+			Count For Sector = Aux_Secciones.Sector	;
+				And Seccion = Aux_Secciones.Seccion	;
+				to lnValidar_SS
+			If lnValidar_SS > 0
+				lcMSG = "El Sector/Seccion ya ha sido ingresado."
+			Endif
+*!*	Si imputa varios CC valida que no se repita CC/Sector/Sección
+		Case tnNumero = 3 && Validar el CC/Sector/Seccion
+			Select ( Thisform.AliasGRD )
+			Count For Sector = Aux_Secciones.Sector	;
+				And Seccion = Aux_Secciones.Seccion	;
+				And	IdbCC	= CCLista.Idb			;
+				to lnValidar_SS
+			If lnValidar_SS > 0
+				lcMSG = "El CC/Sector/Seccion ya ha sido ingresado."
+			Endif
+	Endcase
+Endif
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_Ok + MB_IconExclamation, Informa )
+Endif
+
+Return Empty(lcMSG)
+
+ENDPROC
+PROCEDURE validartotales
+Local lcrecno
+
+*-------------------------------------------------------------------
+* Validar los totales ingresados contra los conceptos.
+*-------------------------------------------------------------------
+Local lcMSG
+lcMSG = ""
+
+Select "TotalConcepto"
+
+lcrecno = Recno ("TotalConcepto")
+
+Locate For Upper( NomCampo ) = Upper( "CFactsimpImp" )
+If Not Found()
+	lcMSG = "Error de consistencia de datos, no se encuentra 'CFactsimpImp'."
+Else
+
+	* 10/04/2006 El CFSI se carga desde la pantalla de Totales x Tipo de Iva
+	If Empty( TotalConcepto.Importe ) and thisform.importetotal > 0
+*!*		En el caso que se ingresen primero los Sectores/Secciones antes que
+*!*		los importes de los conceptos fijos, guardar el total de los SS en
+*!*		el concepto fijo 'CFactsimpImp' (Concepto de Facturacion sin Impuesto).
+
+*!* 	Replace TotalConcepto.Importe With Thisform.ImporteTotal
+		goPresentador.Mensaje( "El Costo Facturado sin Impuestos debe " ;
+			+ " ser cargado desde la pantalla de apertura por Tipo de Iva ", MB_Ok + MB_IconExclamation, Informa )
+		Return .F.
+	Else
+		If TotalConcepto.Importe <> Thisform.ImporteTotal
+			lcMSG = "La suma total de todos los Importes debe ser igual " ;
+				+ "al Costo Facturado sin Impuestos cargado, que es de: " ;
+				+ Alltrim( Str( TotalConcepto.Importe, 12, 2 ) ) + "."
+		Endif
+	Endif
+Endif
+
+*!*
+If Empty( lcMSG )
+	Locate For Upper( NomCampo ) = Upper( "ImpIntImp" )
+	If Not Found()
+		lcMSG = "Error de consistencia de datos, no se encuentra 'ImpIntImp'."
+	Else
+		If Empty( TotalConcepto.Importe )
+	*!*		En el caso que se ingresen primero los Sectores/Secciones antes que
+	*!*		los importes de los conceptos fijos, guardar el total de los SS en
+	*!*		el concepto fijo 'ImpIntImp' (Concepto de Impuestos Internos).
+			Replace TotalConcepto.Importe With Thisform.ImpIntTotal
+			lcrecno = Recno("TotalConcepto")
+		Else
+			If TotalConcepto.Importe <> Thisform.ImpIntTotal
+				lcMSG = "La suma total de todos los Impuestos Internos debe ser igual "	;
+					+ "al Impuesto Interno cargado, que es de: "				;
+					+ Alltrim( Str( TotalConcepto.Importe, 12, 2 ) ) + "."
+			Else
+				lcrecno = Recno("TotalConcepto")
+			Endif
+		Endif
+	Endif
+EndIf
+*!*
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_Ok + MB_IconExclamation, Informa )
+Endif
+
+Select "TotalConcepto"
+Go lcrecno
+
+Return Empty( lcMSG )
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+aliasgrd
+importetotal
+codacc
+imputavarioscc
+idempresa
+idregion
+impinttotal
+*aceptar 
+*cancelar 
+*validarsectorseccion 
+*agregarss 
+*inicializarcarga 
+*setearcombosecciones 
+*grillacondatos 
+*crearcursorseccion 
+*validartotales 
+*calcular_total 
+*ponerfocoengrilla 
+*modoconsulta 
+*invocarproxycc 
+*calcular_impint 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1K5
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpSectorSeccion
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Top = 5
+Left = 12
+Height = 43
+Width = 528
+ZOrderSet = 0
+Name = "shpSectorSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TL
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAceptar
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Top = 245
+Left = 378
+TabIndex = 10
+ZOrderSet = 2
+Name = "cmdAceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*!*	Si imputa varios CC verifica que se ingresen distintos CC al de la cabecera
+Local IdbCCCab, lnCount
+IdbCCCab = 0
+lnCount = 0
+
+If Thisform.CodAcc <> "C"
+	If Used('CC')
+		IdbCCCab = CC.Idb
+	Endif
+
+	If Used('TMP_Sector_Seccion')
+		Select TMP_Sector_Seccion
+		Count To lnCount
+		If lnCount > 0
+			Locate For IdbCC <> IdbCCCab
+			If !Found()
+				gopresentador.mensaje("Ud. ha seleccionado 'Imputa a varios CC/Sector/Sección' debe ingresar distintos CC.", mb_Ok + MB_IconExclamation, Informa )
+				Return .F.
+			Endif
+		Endif
+	Endif
+Endif
+
+If !DoDefault()
+	Return .F.
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VD0TM
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCancelar
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Top = 245
+Left = 462
+TabIndex = 11
+ZOrderSet = 3
+Name = "cmdCancelar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ16S4RS
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdSectorSeccion
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+ColumnCount = 6
+Height = 119
+Left = 12
+Panel = 1
+TabIndex = 5
+Top = 61
+Width = 648
+ZOrderSet = 4
+autobind = .F.
+Name = "grdSectorSeccion"
+Column1.ColumnOrder = 2
+Column1.Width = 143
+Column1.Name = "Column1"
+Column2.ColumnOrder = 3
+Column2.Width = 139
+Column2.Name = "Column2"
+Column3.ColumnOrder = 4
+Column3.Width = 81
+Column3.Name = "Column3"
+Column4.ColumnOrder = 1
+Column4.Width = 111
+Column4.Visible = .F.
+Column4.Name = "Column4"
+Column5.Name = "Column5"
+Column6.Name = "Column6"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE bind
+*!*	Lparameters lcAlias
+
+*!*	If Not DoDefault( lcAlias )
+*!*		Return .F.
+*!*	Endif
+
+With This
+	.RecordSource	= Thisform.AliasGRD
+	.ReadOnly		= .F.
+	.column1.ControlSource	= .RecordSource + ".Desc_Sector"
+	.column1.text1.Style	= 1
+
+	.column2.ControlSource	= .RecordSource + ".Desc_Seccion"
+	.column2.text1.Style	= 1
+
+	.column3.ControlSource	= .RecordSource + ".Importe"
+	.column3.Format			= "999999999999999.99"
+	.column3.InputMask		= "999999999999999.99"
+
+	.column4.ControlSource	= .RecordSource + ".DescripCC"
+	.column4.text1.Style	= 1
+
+	.column5.ControlSource	= .RecordSource + ".IVAExento"
+	.column5.Format			= "999999999999999.99"
+	.column5.InputMask		= "999999999999999.99"
+
+	.column6.ControlSource	= .RecordSource + ".ImpInt"
+	.column6.Format			= "999999999999999.99"
+	.column6.InputMask		= "999999999999999.99"
+Endwith
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1K6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column1
+[START PROPERTIES]
+Caption = "Sector"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1K7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1K8
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column2
+[START PROPERTIES]
+Caption = "Sección"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1K9
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1KA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column3
+[START PROPERTIES]
+Caption = "Importe"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1KB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE KeyPress
+LPARAMETERS nKeyCode, nShiftAltCtrl
+
+*!*	Select ( Thisform.AliasGRD )
+*!*	lnRecno = Recno( Alias() )
+*!*	Go Top
+*!*	lnPrim = Recno( Alias() )
+*!*	Go bottom
+*!*	lnUlti = Recno( Alias() )
+*!*	Goto lnRecno
+
+*!*	*-- TECLAS: Tab 9 - Down Arrow 24 - Enter 13
+*!*	*--  		Up arrow 5 - Shift tab 15
+
+*!*	*-- Si esta en el ultimo o en el primero de la grilla
+*!*	If (lnRecno=lnPrim and (nKeyCode = 5 or nKeyCode = 15)) ;
+*!*	 or	(lnRecno=lnUlti and (nKeyCode = 9 or nKeyCode = 24 or nKeyCode = 13))		
+*!*		*!*	En el alta poner el foco en el combo de Sectores.
+*!*		If Thisform.CodAcc = "A"
+*!*			If Thisform.Imputavarioscc
+*!*				Thisform.cbocc.SetFocus()
+*!*			Else
+*!*				Thisform.cboSector.SetFocus()
+*!*			EndIf
+*!*		Endif
+*!*	Else
+*!*		*-- Me quedo en la grila y ...
+*!*		
+*!*		*-- Shift + Tab => me posiciono en el registro anterior
+*!*		If nKeyCode = 15
+*!*			Skip -1 in Alias()
+*!*			Thisform.grdSectorSeccion.Refresh
+*!*		Else
+*!*			*-- Tab / Enter => me posiciono en el registro siguiente
+*!*			If nKeyCode = 9 or nKeyCode = 13
+*!*				Skip 1 in Alias()
+*!*			EndIf 	
+*!*			Thisform.grdSectorSeccion.Refresh
+*!*		EndIf
+*!*	EndIf
+
+
+ENDPROC
+PROCEDURE LostFocus
+Thisform.Calcular_Total()
+
+
+ENDPROC
+PROCEDURE Valid
+If This.Value < 0
+	goPresentador.Mensaje( "No se permiten cargar valores negativos.", MB_Ok + MB_IconExclamation, Informa )
+	This.Value = 0
+	Return .F.	
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SO0Y1HPY
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column4
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SO0Y1HPZ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+Visible = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WX11XDAP
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column5
+[START PROPERTIES]
+Caption = "IVA Exento"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WX11XDAQ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 212,208,200
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE LostFocus
+Thisform.Calcular_Total()
+
+
+ENDPROC
+PROCEDURE Valid
+If This.Value < 0
+	goPresentador.Mensaje( "No se permiten cargar valores negativos.", MB_Ok + MB_IconExclamation, Informa )
+	This.Value = 0
+	Return .F.	
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WX11XDAR
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column6
+[START PROPERTIES]
+Caption = "Imp. Int."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WX11XDAS
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmABMSectorSeccion.grdSectorSeccion.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 212,208,200
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE KeyPress
+LPARAMETERS nKeyCode, nShiftAltCtrl
+
+Select ( Thisform.AliasGRD )
+lnRecno = Recno( Alias() )
+Go Top
+lnPrim = Recno( Alias() )
+Go bottom
+lnUlti = Recno( Alias() )
+Goto lnRecno
+
+*-- TECLAS: Tab 9 - Down Arrow 24 - Enter 13
+*--  		Up arrow 5 - Shift tab 15
+
+*-- Si esta en el ultimo o en el primero de la grilla
+If (lnRecno=lnPrim and (nKeyCode = 5 or nKeyCode = 15)) ;
+ or	(lnRecno=lnUlti and (nKeyCode = 9 or nKeyCode = 24 or nKeyCode = 13))		
+	*!*	En el alta poner el foco en el combo de Sectores.
+	If Thisform.CodAcc = "A"
+		If Thisform.Imputavarioscc
+			Thisform.cbocc.SetFocus()
+		Else
+			Thisform.cboSector.SetFocus()
+		EndIf
+	Endif
+Else
+	*-- Me quedo en la grila y ...
+	
+	*-- Shift + Tab => me posiciono en el registro anterior
+	If nKeyCode = 15
+		Skip -1 in Alias()
+		Thisform.grdSectorSeccion.Refresh
+	Else
+		*-- Tab / Enter => me posiciono en el registro siguiente
+		If nKeyCode = 9 or nKeyCode = 13
+			Skip 1 in Alias()
+		EndIf 	
+		Thisform.grdSectorSeccion.Refresh
+	EndIf
+EndIf
+
+
+ENDPROC
+PROCEDURE LostFocus
+Thisform.calcular_total()
+* Thisform.calcular_impint()
+
+
+ENDPROC
+PROCEDURE Valid
+If This.Value < 0
+	goPresentador.Mensaje( "No se permiten cargar valores negativos.", MB_Ok + MB_IconExclamation, Informa )
+	This.Value = 0
+	Return .F.	
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0K5QIU
+[CLASS] cmdeliminar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdEliminar
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Top = 245
+Left = 12
+Enabled = .F.
+TabIndex = 12
+ZOrderSet = 5
+Name = "cmdEliminar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+Select ( Thisform.AliasGRD )
+Delete
+
+*!*	Habilitar el boton de Eliminar si la grilla contiene datos.
+This.Enabled = Thisform.GrillaConDatos()
+Thisform.Calcular_Total()
+Thisform.PonerFocoEnGrilla()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSector
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "Alltrim(Sectores.Sector) + ' - ' + Alltrim(Sectores.Descrip), Sector"
+Height = 17
+Left = 158
+TabIndex = 2
+Top = 23
+Width = 146
+ZOrderSet = 6
+Name = "cboSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+If Not Thisform.CrearCursorSeccion()
+	This.Value = ""
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VA1KC
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSeccion
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 308
+TabIndex = 3
+Top = 23
+Width = 146
+ZOrderSet = 6
+Name = "cboSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SN0VRS02
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Height = 17
+Left = 20
+TabIndex = 1
+Top = 23
+Visible = .F.
+Width = 132
+ZOrderSet = 6
+Name = "cboCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSector
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Caption = "Sectores"
+Left = 158
+Top = 10
+Name = "lblSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VC71Q
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeccion
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Caption = "Secciones del Sector"
+Left = 308
+Top = 10
+Name = "lblSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OR0VC71R
+[CLASS] cmdagregar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAgregar
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Top = 15
+Left = 458
+TabIndex = 4
+Name = "cmdAgregar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+Endif
+
+With Thisform
+	If Empty( .cboSector.Value ) Or Empty( .cboSeccion.Value )
+		goPresentador.Mensaje( "Debe seleccionar el Sector y la Sección.", MB_Ok + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+Endwith
+
+If Thisform.imputavarioscc
+	If Not Thisform.ValidarSectorSeccion(3)
+		Return .F.
+	Endif
+Else
+	If Not Thisform.ValidarSectorSeccion(2)
+		Return .F.
+	EndIf
+EndIF
+
+Thisform.AgregarSS()
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTotal
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "999999999999999.99"
+Left = 377
+Top = 194
+Width = 116
+Name = "txtTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTotal
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Total:"
+Left = 341
+Top = 195
+ToolTipText = "Importe + IVA Exento"
+Name = "lblTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZRP
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTotalConcepto
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "999999999999999.99"
+Left = 118
+Top = 194
+Width = 116
+Name = "txtTotalConcepto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0VAZS9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Caption = "CFSI Cargado:"
+Left = 36
+Top = 195
+ToolTipText = "Costo Fact. sin Impuestos"
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SN0VRS03
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Caption = "CC"
+Left = 20
+Top = 10
+Visible = .F.
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WY0YUWFR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblImpInt
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Imp. Int.:"
+Left = 507
+Top = 195
+ToolTipText = "Imp. Internos"
+Name = "lblImpInt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WY0YUWFS
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTotalImpIntConcepto
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "999999999999999.99"
+Left = 117
+Top = 217
+Width = 116
+Name = "txtTotalImpIntConcepto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SO0VUERE
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCC
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 84
+Top = 12
+TabIndex = 2
+ZOrderSet = 20
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "_pxyCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WY0YUWFT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Imp. Int. Cargado:"
+Left = 12
+Top = 218
+ToolTipText = "Imp. Internos"
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WY12I02R
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTotalImpInt
+[PARENT] frmABMSectorSeccion
+[START PROPERTIES]
+FontBold = .T.
+Alignment = 1
+Value = 0
+Enabled = .F.
+Format = ""
+Height = 17
+InputMask = "999999999999999.99"
+Left = 563
+Top = 194
+Width = 98
+Name = "txtTotalImpInt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hÞ»e0 ..\generalint\libs\strings.hæ¼qwQ/ ..\libs\_facturacion.hî½ád•3 ..\libs\fac_shared.hö¾ád•3[END RESERVED1]
+[EOF]

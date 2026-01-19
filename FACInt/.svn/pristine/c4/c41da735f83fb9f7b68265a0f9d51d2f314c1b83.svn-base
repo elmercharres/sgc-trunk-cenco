@@ -1,0 +1,815 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] frmrepLibroIva
+[START PROPERTIES]
+Height = 271
+Width = 444
+DoCreate = .T.
+BorderStyle = 3
+Caption = "Reporte de Libro IVA Compra"
+acciondefault = FAC_Reportes_Consulta
+invocaempregxacc = .T.
+Name = "frmrepLibroIva"
+Proxyloader1.TabIndex = 5
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Top = 1
+botonerarpt.controlrpt.Left = 168
+botonerarpt.controlrpt.Visible = .F.
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.PXYCONECTADOS.Name = "PXYCONECTADOS"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 239
+botonerarpt.Left = 144
+botonerarpt.Width = 216
+botonerarpt.Height = 37
+botonerarpt.TabIndex = 2
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.TabIndex = 4
+Proxyloader2.claseent = FacComprobaTer
+Proxyloader2.claseres = ResRPTLibroIvaCompLista
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 240
+cmdCerrar.Left = 360
+cmdCerrar.TabIndex = 3
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.llenarcbo()
+	Return .F.
+EndIf
+
+Thisform.limpiar
+ENDPROC
+PROCEDURE acumuladatos
+*-- Voy acumulando los resultados del SP en cursores auxiliares para despues mandar todo junto
+If Used('LibroIvaComprasAux')
+	Select LibroIvaCompras
+	Scan
+		Insert into LibroIvaComprasAux (FhGen, Pref, Nro, TipoCliProv, CliProv,MontoG, Comis, Iva, ImpInt, PerIva, PerIngBru, PerIngBruBA, Total, DescripComp) Values (LibroIvaCompras.FhGen, LibroIvaCompras.Pref, LibroIvaCompras.Nro, LibroIvaCompras.TipoCliProv, LibroIvaCompras.CliProv, LibroIvaCompras.MontoG, LibroIvaCompras.Comis, LibroIvaCompras.Iva, LibroIvaCompras.ImpInt, LibroIvaCompras.PerIva, LibroIvaCompras.PerIngBru, LibroIvaCompras.PerIngBruBA, LibroIvaCompras.Total, LibroIvaCompras.DescripComp)
+	EndScan
+Else
+	Select * From LibroIvaCompras Into Cursor LibroIvaComprasAux READWRITE
+EndIf
+
+If Used('TotalesIvaComprasAux')
+	Select TotalesIvaCompras
+	Scan
+		Insert into TotalesIvaComprasAux (TipoComp, MontoGravado, Comision, IVA, IvaExento, ImpInt , Perc_IVA, Perc_Ing_Bru, Perc_Ing_Bru_BA, MontoTotal) Values (TotalesIvaCompras.TipoComp, TotalesIvaCompras.MontoGravado, TotalesIvaCompras.Comision, TotalesIvaCompras.IVA, TotalesIvaCompras.IvaExento, TotalesIvaCompras.ImpInt , TotalesIvaCompras.Perc_IVA, TotalesIvaCompras.Perc_Ing_Bru, TotalesIvaCompras.Perc_Ing_Bru_BA, TotalesIvaCompras.MontoTotal)
+	EndScan
+Else
+	Select * From TotalesIvaCompras Into Cursor TotalesIvaComprasAux READWRITE
+EndIf
+
+ENDPROC
+PROCEDURE datoscli
+*-- Proveedores
+Select Distinct CliProv ;
+	From LibroIvaCompras ;
+	Where TipoCliProv = 'P' ;
+	Into Cursor LosProv
+
+If Reccount('LosProv') <> 0
+	
+EndIf
+
+*-- Empresas
+Select Distinct CliProv ;
+	From LibroIvaCompras ;
+	Where TipoCliProv = 'E' ;
+	Into Cursor LasEmp
+
+*-- Clientes
+Select Distinct CliProv ;
+	From LibroIvaCompras ;
+	Where TipoCliProv = 'C' ;
+	Into Cursor LosCli
+
+
+ENDPROC
+PROCEDURE exportar
+Local lcSql
+*-- Armo un Cursor con todos los datos del rpt para luego exportar a DBF o XML
+
+
+If ThisForm.cntDatos.optTipo.Value = 1
+	Select TipoComp as Comprobante, MontoGravado, Comision, IVA, IvaExento, ImpInt, ;
+	 (MontoGravado+Comision+IVA+IvaExento+ImpInt) as SubTotal, Perc_IVA,  ;
+	 Perc_Ing_Bru as Perc_IIBB , Perc_Ing_Bru_BA as PERC_IIBsAs, MontoTotal as Total;
+	 From TotalesIvaCompras into cursor exportar
+Else
+	Select A.fhGen as Fecha, ;
+	(Alltrim(A.Pref)+'-'+Alltrim(Nro)) as NComprob, ;
+	(Alltrim(A.DescripComp)) as TipoComp, ;
+	B.descrip as RazonSocial, ;
+	B.Cuit, ;
+	A.TipoCliProv, ;
+	A.CliProv, ;
+	A.MontoG as Monto, ;
+	A.Comis, ;
+	A.Iva as MontoIVA, ;
+	A.ImpInt, ;
+	A.PerIva, ;
+	A.PerIngBru as PercepIb, ;
+	A.PerIngBruBA as PercepIbb, ;
+	A.Total ;
+    From LibroIvaCompras A ;
+	Left join Adicional B on A.CliProv=B.Id into cursor exportar
+	
+EndIf
+
+ENDPROC
+PROCEDURE limpiar
+
+With ThisForm.cntDatos
+	.cntEmp_Reg.cboEmpresa.Value = 0
+	.cntEmp_Reg.cboRegion.Value = 0
+	.cntEmp_Reg.cboRegion.RowSource = ''
+	.cntFechas.cntFechaD.txtDate.Value = {//}
+	.cntFechas.cntFechaH.txtDate.Value = {//}
+	.cntNumero.txtNro.Value = 0
+	.optTipo.Value = 1
+	.cntEmp_Reg.cboEmpresa.SetFocus
+EndWith
+
+ThisForm.Validacion()
+
+ENDPROC
+PROCEDURE llenarcbo
+*-- Lleno el cbo de Empresas
+If Used('EmpReg')
+	Select Distinct IdEmpresa,Empresa ;
+		From EmpReg ;
+		Where Estado = 'A' ;
+		Into Cursor EmpresasAcc ;
+		Order By Empresa
+		
+		ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.RowSource = 'EmpresasAcc.Empresa,IdEmpresa'
+Else
+	GoPresentador.Mensaje("Verifique permisos para este punto.",Mb_OK+Mb_IconInformation,Informa)
+	Return .F.	
+EndIf
+
+ENDPROC
+PROCEDURE preparardatos
+*-- Invoco sp q me devuelve los datos para el Boleto
+*-- Parametros generales
+lnEmpresa = ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.Value
+lnRegion = ThisForm.cntDatos.cntEmp_Reg.cboRegion.Value
+ldDesde = Iif(Empty(ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value),Null,;
+					ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value)
+ldHasta = Iif(Empty(ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value),Null,;
+					ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value)
+lnTipo = Iif(ThisForm.cntDatos.optTipo.Value=1,'R','D')
+
+Wait Window "Armando Reporte..." NoWait
+ThisForm.MousePointer = 11
+
+*-- RPT Segun opcion
+If ThisForm.cntDatos.optTipo.Value = 1
+	*-- Resumido (traigo todo junto)
+	ThisForm.botonerarpt.controlrpt.Pathrpt = 'Reports\RepLibroIvaRES.Rpt'
+	ThisForm.ResDatos.Reset
+	ThisForm.ResDatos.CreateFromStruct()
+	ThisForm.pxyDatos.Invocar(ThisForm.ResDatos,"RPTLibroIvaComp",ldDesde,ldHasta,lnEmpresa,lnRegion,lnTipo)
+
+	If !Empty(ThisForm.pxyDatos.Err.Value)
+		ThisForm.Err.SetFrom(ThisForm.pxyDatos.Err)
+		Thisform.ErrWarning()
+		Return .F.
+	EndIf
+Else
+	*-- Detallado
+	ThisForm.botonerarpt.controlrpt.Pathrpt = 'Reports\RepLibroIva.Rpt'
+	*-- Invocacion del Sp para q me devuelva los datos del Reporte
+
+	*-- Como pincha con "String to long to fit", parceo por fecha y llamo al sp cada 5 dias para q la info
+	*-- q devulve no sea mucha
+	Local ldDesdeAux,ldHastaAux
+
+	*-- Voy fraccionando la fecha de a 5 dias para q no pinche
+	ldDesde = ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value
+	ldHasta = ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value
+
+	*-- Inicializo el Desde y el Hasta en variables aux para controlar el rango solicitado
+	ldHastaAux = ldDesde + 4
+	ldDesdeAux = ldDesde
+	If ldHastaAux > ldHasta
+		ldHastaAux = ldHasta
+	EndIf
+
+	*-- Variable de control, .F. sigue, .T. sale
+	liSale = .F.
+
+	ThisForm.ResDatos.Reset
+	ThisForm.ResDatos.CreateFromStruct()
+
+	DO While(!liSale)
+		If ldHasta = ldHastaAux
+			*-- ejecuta el sp, acumula y sale
+			liSale = .T.
+		EndIf
+
+		Wait Windows "Procesando desde "+Alltrim(DtoC(ldDesdeAux))+" Hasta "+Alltrim(DtoC(ldHastaAux))+"..." Nowait
+		ThisForm.MousePointer = 11
+		
+		ThisForm.pxyDatos.Invocar(ThisForm.ResDatos,"RPTLibroIvaComp",ldDesdeAux,ldHastaAux,lnEmpresa,lnRegion,lnTipo)
+
+		If !Empty(ThisForm.pxyDatos.Err.Value)
+			ThisForm.Err.SetFrom(ThisForm.pxyDatos.Err)
+			Thisform.ErrWarning()
+			Return .F.
+		EndIf
+		
+		*-- Voy acumulando los datos q devuelve
+		Thisform.AcumulaDatos()
+		
+		If liSale
+			Select * From LibroIvaComprasAux Into Cursor LibroIvaCompras READWRITE
+			Select * From TotalesIvaComprasAux Into Cursor TotalesIvaCompras READWRITE
+			USE in LibroIvaComprasAux
+			USE in TotalesIvaComprasAux
+			Exit
+		EndIf
+		
+		*-- Sumo 5 dias al desde y al hasta
+		ldDesdeAux = ldHastaAux + 1
+		If ldDesdeAux > ldHasta
+			ldDesdeAux = ldHasta - ldDesdeAux
+		EndIf
+
+		ldHastaAux = ldHastaAux + 5
+		If ldHastaAux > ldHasta
+			ldHastaAux = ldHasta
+		EndIf
+	EndDo
+
+EndIf
+
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+If Reccount('LibroIvaCompras') = 0
+	This.Err.SetNew(,SinDatos)
+	Thisform.ErrWarning()
+	Return .F.
+Else
+	If ThisForm.cntDatos.optTipo.Value = 2
+		*-- Segun q tipo de Cliente es traigo Nombre y Cuit
+		Select Distinct TipoCliProv As Tipo,CliProv As Id;
+			From LibroIvaCompras ;
+			Into Cursor Clientes
+
+		*-- Armo el Xml
+		loRes = CreateObject('CRes')
+		loRes.Reset
+		loRes.AddCursor('Clientes')
+		*-- siempre que paso un xml
+		loRes.ReqFormats = 'TS.ATT'
+		lxClientes = loRes.Save('Clientes')
+		lxTagClientes = 'Clientes'
+		loRes = null	
+		USE in Clientes
+
+		ThisForm.pxyListarCPE.Invocar(ThisForm.ResListarCPE,"ListarCPE",lxClientes,lxTagClientes)
+
+		If !Empty(ThisForm.pxyListarCPE.Err.Value)
+			ThisForm.Err.SetFrom(ThisForm.pxyListarCPE.Err)
+			Thisform.ErrWarning()
+			Return .F.
+		EndIf
+		
+		ThisForm.ResDatos.AddCursor('Adicional')
+	EndIf
+EndIf
+
+Return ThisForm.ResDatos
+
+ENDPROC
+PROCEDURE prepararparametros
+lcEmpresa = Alltrim(ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.DisplayValue)
+lcRegion = Alltrim(ThisForm.cntDatos.cntEmp_Reg.cboRegion.DisplayValue)
+ldFhD = ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value
+ldFhH = ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value
+
+With ThisForm.botonerarpt.controlrpt
+	.agregarparametro("lcEmpresa",lcEmpresa)
+	.agregarparametro("lcRegion",lcRegion)
+	.agregarparametro("ldFhD",ldFhD)
+	.agregarparametro("ldFhH",ldFhH)
+	.agregarparametro("lnNumero",Thisform.cntDatos.cntNumero.txtnro.Value)
+	.agregarparametro("lcTipo",Iif(ThisForm.cntDatos.optTipo.Value=1,'R','D'))
+EndWith
+
+Return .T.
+
+ENDPROC
+PROCEDURE validacion
+*-- Prendo/Apago Botonera de Impresion segun datos obligatorios
+If !Empty(ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.Value)	And ;
+	!Empty(ThisForm.cntDatos.cntEmp_Reg.cboRegion.Value)	And ;
+	!Empty(ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value) And ;
+	!Empty(ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value) And ;
+	!Empty(ThisForm.cntDatos.cntNumero.txtNro.Value)
+
+	ThisForm.botonerarpt.cmdoptions1.Enabled= .T.
+Else
+	ThisForm.botonerarpt.cmdoptions1.Enabled= .F.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*validacion 
+*llenarcbo 
+*datoscli 
+*acumuladatos 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3G
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] frmrepLibroIva
+[START PROPERTIES]
+Top = 12
+Left = 36
+Width = 373
+Height = 204
+TabIndex = 1
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3I
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntEmp_Reg
+[PARENT] frmrepLibroIva.cntDatos
+[START PROPERTIES]
+Top = 13
+Left = 19
+Width = 335
+Height = 67
+TabIndex = 1
+Name = "cntEmp_Reg"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3J
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] frmrepLibroIva.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 58
+Top = 15
+TabIndex = 1
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3K
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegion
+[PARENT] frmrepLibroIva.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+Caption = "Región:"
+Left = 66
+Top = 36
+TabIndex = 3
+Name = "lblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3L
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] frmrepLibroIva.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 6
+Value = 0
+Height = 17
+Left = 107
+TabIndex = 4
+Top = 35
+Width = 156
+esobligatorio = .T.
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If Empty(This.Parent.cboEmpresa.Value)
+		GoPresentador.Mensaje('No ha Seleccionado una Empresa',Mb_Ok+Mb_IconExclamation+MB_def1,INFORMA)
+		This.Value = 0
+		Return .F.
+	EndIf
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3O
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] frmrepLibroIva.cntDatos.cntEmp_Reg
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 6
+Value = 0
+Height = 17
+Left = 107
+TabIndex = 2
+Top = 14
+Width = 156
+esobligatorio = .T.
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+*- Genero el cursor para llenar cboRegion
+If !Empty(This.Value)
+	This.Parent.cboRegion.Value = 0
+	This.Parent.cboRegion.RowSource = Space(0)
+
+	If Used('RegionesAcc')
+		USE IN RegionesAcc
+	EndIf
+
+	Select Distinct IdRegion, Region ;
+		From EmpReg ;
+		Where IdEmpresa = This.Value ;
+		Into Cursor RegionesAcc
+
+	This.Parent.cboRegion.RowSource = "RegionesAcc.Region, IdRegion"
+EndIf
+
+ThisForm.Validacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88P
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] frmrepLibroIva.cntDatos
+[START PROPERTIES]
+Top = 127
+Left = 19
+Width = 158
+Height = 52
+TabIndex = 3
+pccaption = Fecha de Carga
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88Q
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] frmrepLibroIva.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 5
+Top = 9
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88R
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] frmrepLibroIva.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 7
+Top = 30
+TabIndex = 3
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88S
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaD
+[PARENT] frmrepLibroIva.cntDatos.cntFechas
+[START PROPERTIES]
+Top = 8
+Left = 45
+TabIndex = 2
+Name = "cntFechaD"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaD.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.Estacancelando()
+	If !Empty(This.Value)
+		If !Empty(This.Parent.Parent.cntFechaH.txtDate.Value)
+			If This.Value > This.Parent.Parent.cntFechaH.txtDate.Value
+				GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = {//}
+				Return .F.
+			EndIf
+		EndIf
+	
+**LEO**			This.Esobligatorio = .T.
+**LEO**			This.Parent.Parent.cntFechaH.txtDate.Esobligatorio = .T.
+**LEO**		Else
+**LEO**			If Empty(This.Parent.Parent.cntFechaH.txtDate.Value)
+**LEO**				This.Esobligatorio = .F.
+**LEO**				This.Parent.Parent.cntFechaH.txtDate.Esobligatorio = .F.
+**LEO**			EndIf
+	EndIf
+	
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0JD88T
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaH
+[PARENT] frmrepLibroIva.cntDatos.cntFechas
+[START PROPERTIES]
+Top = 29
+Left = 45
+TabIndex = 4
+Name = "cntFechaH"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaH.txtDate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.Estacancelando()
+	If !Empty(This.Value)
+		If !Empty(This.Parent.Parent.cntFechaD.txtDate.Value)
+			If This.Value < This.Parent.Parent.cntFechaD.txtDate.Value
+				GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = {//}
+				Return .F.
+			EndIf
+		EndIf
+**LEO**			This.Esobligatorio = .T.
+**LEO**			This.Parent.Parent.cntFechaD.txtDate.Esobligatorio = .T.
+**LEO**		Else
+**LEO**			This.Esobligatorio = .F.
+**LEO**			This.Parent.Parent.cntFechaD.txtDate.Esobligatorio = .F.
+	EndIf
+	
+	ThisForm.Validacion()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OQ0MV7RQ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNumero
+[PARENT] frmrepLibroIva.cntDatos
+[START PROPERTIES]
+Top = 127
+Left = 183
+Width = 171
+Height = 52
+TabIndex = 4
+Name = "cntNumero"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblnroOc
+[PARENT] frmrepLibroIva.cntDatos.cntNumero
+[START PROPERTIES]
+Caption = "Prox. N° hoja:"
+Left = 4
+Top = 18
+TabIndex = 1
+Name = "lblnroOc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNro
+[PARENT] frmrepLibroIva.cntDatos.cntNumero
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "9999999999"
+Left = 74
+MaxLength = 10
+TabIndex = 2
+Top = 17
+Width = 80
+Name = "txtNro"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Thisform.Estacancelando()
+	Thisform.Validacion()
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0SF0VKT5S
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipo
+[PARENT] frmrepLibroIva.cntDatos
+[START PROPERTIES]
+Height = 24
+Left = 90
+Top = 90
+Width = 192
+TabIndex = 2
+Name = "optTipo"
+Option1.Caption = "Resumido"
+Option1.Left = 20
+Option1.Top = 3
+Option1.Name = "Option1"
+Option2.Caption = "Detallado"
+Option2.Left = 111
+Option2.Top = 3
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+Thisform.validacion
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RO0YCNU9
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmrepLibroIva
+[START PROPERTIES]
+Caption = "pxyListarCPE"
+Left = 252
+Top = 0
+autoinvocmetodo = 
+claseent = FacComprobaTer
+claseres = ResRPTListarCPELista
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h¦Œ
+Mh- ..\generalint\libs\strings.h®Æs—. ..\libs\_facturacion.h¶Ž^u-[END RESERVED1]
+[EOF]

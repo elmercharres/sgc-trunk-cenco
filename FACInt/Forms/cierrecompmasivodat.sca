@@ -1,0 +1,407 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0M8D5J
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0M8D5K
+[CLASS] cformdatdet
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmFechaOperacionDat
+[START PROPERTIES]
+Height = 109
+Width = 309
+DoCreate = .T.
+Caption = "Datos de Fecha de Cierre de Comprobante"
+acciondefault = NO TIENE
+alias = TipoCompGrilla
+Name = "frmFechaOperacionDat"
+Proxyloader1.TabIndex = 9
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 77
+cmdAceptar.Left = 77
+cmdAceptar.TabIndex = 6
+cmdAceptar.ZOrderSet = 2
+cmdAceptar.Name = "cmdAceptar"
+cmdRevertir.Top = 78
+cmdRevertir.Left = 252
+cmdRevertir.TabIndex = 7
+cmdRevertir.Visible = .F.
+cmdRevertir.ZOrderSet = 3
+cmdRevertir.Name = "cmdRevertir"
+cmdCancelar.Top = 77
+cmdCancelar.Left = 157
+cmdCancelar.TabIndex = 8
+cmdCancelar.ZOrderSet = 4
+cmdCancelar.Name = "cmdCancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE listarxidb
+Lparameters tcXml, tcTagXml
+ThisForm.MousePointer = 11
+ThisForm.pxyFechaContableLista.Invocar(ThisForm.ResFechaContableLista , 'ListarxIdbXml', tcXml, tcTagXml)
+If Not Empty(ThisForm.pxyFechaContableLista.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyFechaContableLista.Err)
+	ThisForm.ErrWarning()
+	ThisForm.MousePointer = 0
+	Return .F.
+EndIf
+ThisForm.MousePointer = 0
+Return .T.
+
+ENDPROC
+PROCEDURE recuperarnuevasfechas
+Select Distinct Idb;
+From CCBis ;
+Into Cursor AuxTraerFecha
+
+With CreateObject("cRes")
+	.ReqFormats = "TS.ATT"
+	.AddCursor("AuxTraerFecha")
+	lcXmlIdb = .Save()
+EndWith
+
+USE In AuxTraerFecha
+ThisForm.Listarxidb(lcXmlIdb, "AuxTraerFecha")
+Local lcRec
+Select CCGrilla
+If Not Eof()
+	lcRec = Recno()
+Else
+	lcRec = 0
+EndIf
+
+Select 0 as Sel, C.Idb, T.IdTipoComp, T.Descripcomp, ;
+		Iif(IsNull(F.Fecha), Ctod("  /  /    "), F.Fecha) As Fecha, ;
+		(T.IdModulo = 4 And ThisForm.PermisoSGL) Or (T.IdModulo = 2 And ThisForm.PermisoFAC) As Permiso,;
+		Iif(IsNull(F.Fecha), '', F.Ts) As TS;
+	from CCGrilla C ;
+		inner join TipoComp T on .T. ;
+		left join Fechascontables F On C.Idb = F.Idb And T.idTipocomp = f.idtipocomp;
+	Into Cursor TipoCompOriginal ReadWrite
+
+ThisForm.Nograbo = .F.
+Select CCGrilla
+If Not Empty(lcRec)
+	Go lcRec
+EndIf
+ENDPROC
+PROCEDURE haycambios
+*-- Por Necesidad se sobreescrio el metodo de la clase base
+*-- OVERRIDE
+
+*-- Como no apunta a ningun cursor de la clase donde se va a gabar
+*-- (reciese hace cuando Acepta la pantalla) entonces solamente lo controla con la propiedad Modifico
+Return ThisForm.Modifico
+ENDPROC
+PROCEDURE Init
+Lparameters tcCodAcc, tcAlias, tlVariosCC, tlVariosTipoComp, tlPermisoSGL, tlPermisoFAC
+If Not DoDefault(tcCodAcc, tcAlias)
+	Return .F.
+EndIf
+ThisForm.PermisoSGL = tlPermisoSGL
+ThisForm.PermisoFAC = tlPermisoFAC
+Local lnAltura
+ThisForm.lblVariosCC.Visible = tlVariosCC
+Thisform.lblVariosTipoComp.Visible = tlVariosTipoComp
+lnAltura = 0
+If Not tlVariosCC
+	Thisform.lblVariosTipoComp.Top = ThisForm.lblVariosCC.Top
+	lnAltura = 15
+EndIf
+If Not tlVariosTipoComp
+	lnAltura = lnAltura + 15
+EndIf
+
+If Not Empty(lnAltura)
+	ThisForm.CntPpal.Height = ThisForm.CntPpal.Height - lnAltura
+	ThisForm.cmdAceptar.Top = ThisForm.cmdAceptar.Top - lnAltura
+	ThisForm.cmdCancelar.Top = ThisForm.cmdCancelar.Top - lnAltura
+	ThisForm.Height = ThisForm.Height - lnAltura
+EndIf
+If Used("AuxModificar")
+	USE In AuxModificar
+EndIf
+
+If Not Empty(TipoCompGrilla.Idb)
+	Select Idb, IdTipoComp, Fecha, Ts;
+		From TipoCompGrilla;
+		Where Sel = 1;
+		Into Cursor AuxModificar ReadWrite
+Else
+	Select C.Idb, IdTipoComp, Fecha, T.Ts;
+		From TipoCompGrilla T;
+			Inner Join CCGrilla C On C.Sel = 1;
+		Where T.Sel = 1;
+		Into Cursor AuxModificar ReadWrite
+EndIf
+
+Select Distinct Fecha;
+	From AuxModificar;
+	Into Cursor AuxMismaFecha
+
+Go Top
+If Reccount("AuxMismaFecha") = 1
+	Select AuxMismaFecha
+	Go Top
+	ThisForm.cntFecha.txtDate.Value = AuxModificar.Fecha
+EndIf
+
+USE In AuxMismaFecha
+
+ThisForm.Modifico = .F.
+ENDPROC
+PROCEDURE cmdAceptar.Click
+If Empty(ThisForm.cntFecha.txtDate.Value)
+	goPresentador.Mensaje(FALTANDATOS, MB_OK + MB_ICONINFORMATION,AVISO)
+	ThisForm.cntFecha.txtDate.SetFocus
+	Return .F.
+Else
+	Thisform.MousePointer = 11
+	Local ldFecha, lcXml
+	ldFecha = ThisForm.cntFecha.txtDate.Value
+	Update AuxModificar Set Fecha = ldFecha
+	With CreateObject("cRes")
+		.ReqFormats = "TS.ATT"
+		.AddCursor("AuxModificar")
+		lcXML = .Save()
+	EndWith
+
+	ThisForm.pxyFechaContable.Invocar( , "Actualizar", lcXml, 'AuxModificar')
+	If Not Empty(ThisForm.pxyFechaContable.Err.Value)
+		If ThisForm.pxyFechaContable.Err.Value = 2
+			goPresentador.Mensaje(ThisForm.pxyFechaContable.Err.Msg , Mb_Ok + Mb_IconInformation, Informa)
+			*-- Recupera las fechas nuevas
+			ThisForm.RecuperarNuevasFechas()
+		Else
+			ThisForm.Err.SetFrom(ThisForm.pxyFechaContable.Err)
+			ThisForm.ErrWarning()
+		EndIf
+		ThisForm.MousePointer = 0
+		ThisForm.cntFecha.TxtDate.Value = {}
+		ThisForm.cntFecha.TxtDate.SetFocus()
+		Return .F.
+	EndIf
+	Thisform.MousePointer = 0
+	ThisForm.Release
+	Return .T.
+EndIf
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+modifico
+oldfecha
+permisosgl
+permisofac
+*listarxidb 
+*recuperarnuevasfechas 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0N6YI2
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntPpal
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+Top = 7
+Left = 8
+Width = 293
+Height = 62
+TabIndex = 1
+ZOrderSet = 0
+Name = "cntPpal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0MDL66
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaOperacion
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+Caption = "Fecha de Opreración:"
+Left = 18
+Top = 17
+TabIndex = 4
+ZOrderSet = 6
+Name = "lblFechaOperacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PX0P8W0I
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblVariosCC
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Modificacion para varios CC"
+Left = 18
+Top = 33
+ForeColor = 255,0,0
+Name = "lblVariosCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PX0P8W0J
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblVariosTipoComp
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Modificación para varios tipos de comprobantes"
+Left = 18
+Top = 48
+Width = 272
+ForeColor = 255,0,0
+Name = "lblVariosTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PG0M8D5J
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFecha
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+Top = 15
+Left = 130
+TabIndex = 5
+ZOrderSet = 8
+Name = "cntFecha"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.When
+ThisForm.OldFecha = This.Value
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If ThisForm.OldFecha # This.Value
+	ThisForm.Modifico = .T.
+EndIf
+
+If Not Empty(This.Value)
+	If This.Value > GoApp.GetSvrDate('D')
+		GoPresentador.Mensaje(FECHAINGRESADAMAYOR, Mb_Ok + Mb_IconInformation, Informa)
+		This.Value = {}
+		Return .F.
+	EndIf
+	Local ldFechaMin
+	Select Max(O.Fecha) As Fecha ;
+		From TipoCompOriginal O;
+			Inner Join AuxModificar A On O.Idb = A.Idb And O.IdTipoComp = A.IdTipoComp;
+		Into cursor AuxFechaMin
+	Select AuxFechaMin
+	If This.Value < AuxFechaMin.Fecha
+		GoPresentador.Mensaje('La fecha no puede ser menor a la(s) fecha(s) ya cargada(s).', Mb_Ok + Mb_IconInformation, Informa)
+		This.Value = {}
+		USE In AuxFechaMin
+		Return .F.
+	EndIf
+	USE In AuxFechaMin
+EndIf
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If Not This.Parent.txtDate.Valid()
+	This.SetFocus
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PY0R52FG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+Caption = "pxyFechaContable"
+Left = -3
+Top = 66
+claseent = FechaContable
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PY10GKOM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmFechaOperacionDat
+[START PROPERTIES]
+Caption = "pxyFechaContableLista"
+Height = 15
+Left = 3
+Top = 96
+Width = 133
+claseres = ResFechaContableLista
+claseent = FechaContable
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hÞƒ~â,[END RESERVED1]
+[EOF]

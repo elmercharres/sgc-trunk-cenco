@@ -1,0 +1,977 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0XKRFT
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0XKRFU
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] _provconsabm
+[START PROPERTIES]
+DataSession = 2
+Height = 312
+Width = 467
+DoCreate = .T.
+AutoCenter = .T.
+BorderStyle = 2
+Caption = "Consulta de Proveedores"
+sectorquellama = ''
+vengode = ''
+expclave = IdP
+formdat = forms\datosbasicosdat
+autorequery = .T.
+acciondefault = MNP_DatosBAsicos_Consulta
+Name = "_provconsabm"
+grdSelec.ColumnCount = 2
+grdSelec.Column1.ControlSource = "CodigoProv"
+grdSelec.Column1.Width = 82
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = "RazonSocial"
+grdSelec.Column2.Width = 273
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.DeleteMark = .F.
+grdSelec.Height = 209
+grdSelec.HighlightRow = .T.
+grdSelec.Left = 8
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.RecordMark = .F.
+grdSelec.RecordSource = "ProvDivCons"
+grdSelec.ScrollBars = 2
+grdSelec.TabIndex = 9
+grdSelec.Top = 96
+grdSelec.Width = 372
+grdSelec.ZOrderSet = 0
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 308
+Proxyloader1.Top = 1
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 279
+cmdCerrar.Left = 386
+cmdCerrar.TabIndex = 11
+cmdCerrar.ZOrderSet = 3
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 90
+cntBot.Left = 383
+cntBot.TabIndex = 10
+cntBot.ZOrderSet = 4
+cntBot.Name = "cntBot"
+proxyloader.Left = 248
+proxyloader.Top = 1
+proxyloader.TabIndex = 13
+proxyloader.ZOrderSet = 5
+proxyloader.claseent = Prov
+proxyloader.claseres = ResProvLista
+proxyloader.autoinvocmetodo = 
+proxyloader.sistema = MNP
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 59
+cmdTraer.Left = 387
+cmdTraer.Height = 26
+cmdTraer.Width = 74
+cmdTraer.FontBold = .T.
+cmdTraer.Picture = ..\generalint\media\b_traer.jpg
+cmdTraer.DownPicture = ..\generalint\media\b_traer_over.jpg
+cmdTraer.DisabledPicture = ..\generalint\media\b_traer_off.jpg
+cmdTraer.Cancel = .F.
+cmdTraer.Caption = ""
+cmdTraer.TabIndex = 5
+cmdTraer.ZOrderSet = 2
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Activate
+Return DoDefault()
+*Nodefault
+*-- Porque no quiero que se vaya el foco
+*-- la loka malaña
+
+ENDPROC
+PROCEDURE Init
+Lparameters lcCodAcc, lnIdEmpresa, lnIdRegion, lcXml, lcTagxml, llTodos, tlIgnorarPermisos, TlValidarProvEsta
+******************************************************************************
+* Consulta de proveedores compartida por todos los módulos menos MNP
+* Originalmente copiada de MNP y modificada por Daniel Altman
+* Utilizada desde:
+*	- Compras, ON Acuerdos no económicos, SGL , SRA
+* lcxml: este parametro recibe el alcance de empresa region, es OPCIONAL
+* llTodos: [OPCIONAL] .T. si trae TODOS los proveedores
+*					  .F. sólo los activos
+*			Este flag funciona SÓLO en el caso que se trate de EMPRESAS y REGIONES en XML
+*			NO FUNCIONA si se envia empresa y región fuera del xml
+******************************************************************************
+This.validarprovestadodevolucion = TlValidarProvEsta
+** parche hasta que se defina el tema.
+** Especial porque no necesitamos validación de accesos (o validar contra otra accion)
+
+Do Case
+	Case goApp.NomApp == 'SRA'
+		Thisform.AccionDefault = 'NO TIENE'
+	Case goApp.NomApp == 'PAG'
+		Thisform.AccionDefault = 'NO TIENE'
+	Case goApp.NomApp == 'FAC'
+		Thisform.AccionDefault = 'NO TIENE'
+	Case goApp.NomApp == 'COM'
+		Thisform.AccionDefault = 'NO TIENE'
+	Case goApp.NomApp == 'XXX'
+*/* etc...
+	Otherwise
+*/* queda la accion que tiene el form
+Endcase
+
+*-- Si no se quiere chequear permisos en MNP, se debe setear este param. en .T.
+If tlIgnorarPermisos
+	Thisform.AccionDefault = 'NO TIENE'
+Endif
+
+If Not DoDefault(lcCodAcc)
+	Return .F.
+Endif
+
+Thisform.Todos = llTodos
+
+If Vartype(lcXml) = 'L'
+	lcXml= ''
+Endif
+
+If Vartype(lcTagxml) = 'L'
+	lcTagxml= ''
+Endif
+
+*-- guarda el alcance de Empresa Region
+Thisform.xmlempreg = lcXml
+Thisform.tagxmlempreg = lcTagxml
+
+*--Inhabilito al principio las opciones de filtrado
+Thisform.idempresa = lnIdEmpresa
+Thisform.idregion = lnIdRegion
+Thisform.ExpClave = 'CodigoProv'
+
+*-- Inhabilito al principio los filtros
+Thisform.txtCuit.Visible 	   = .F.
+Thisform.txtnombreprov.Visible = .F.
+
+*-- Leo el formato del Cuit
+Thisform.LeerCuit(goApp.IdPais) && Rescato el Dato Impositivo y el formato
+Select InfoCUIT
+Thisform.optBusqueda.Option3.Caption = InfoCUIT.Descrip
+Thisform.txtCuit.InputMask = InfoCUIT.Formato
+
+*-- Hasta que no haya datos en la grilla inhabilito el boton seleccionar
+Thisform.CntBot.cmdseleccionar.Enabled = .F.
+
+ENDPROC
+PROCEDURE Unload
+If !Empty(ThisForm.Alias)
+	Set FILTER TO  &&Libero el filtro para MNP
+endif
+If Empty(DoDefault()) &&No va Not DoDefault() porque devueltve valor numerico
+	Return .F.
+Else
+	Return IIf(Not Empty(ThisForm.Alias),Evaluate(ThisForm.expclave),0)	
+EndIf	
+ENDPROC
+PROCEDURE cmdTraer.Click
+Local lcAux
+
+ThisForm.TodoOk = .T.  && Propiedad que indica si se completo correctamente los campos para la busqueda o no.
+
+lcAux = Strtran(ThisForm.txtCuit.Value,'-','')
+
+DO Case
+	CASE ThisFOrm.optBusqueda.option1.Value = 1
+		If LEN(ALLTRIM(STR(IIF(EMPTY(ThisForm.txtCodProv.Value),0,ThisForm.txtCodProv.Value)))) < 2
+			goPresentador.Mensaje('Debe ingresar por lo menos dos dígitos para iniciar la búsqueda.', Mb_Ok+Mb_IconInformation, INFORMA)
+			ThisForm.TodoOK = .F.
+		EndIf
+
+	CASE ThisFOrm.optBusqueda.option2.Value = 1					
+		If LEN(UPPER(ALLTRIM(ThisForm.txtNombreProv.Value))) < 2
+			goPresentador.Mensaje('Debe ingresar por lo menos dos letras para iniciar la búsqueda.', Mb_Ok+Mb_IconInformation, INFORMA)
+			ThisForm.TodoOK = .F.
+		EndIf
+
+	CASE ThisFOrm.optBusqueda.option3.Value = 1		
+		If Empty(lcAux)
+			goPresentador.Mensaje('Debe ingresar un número para iniciar la búsqueda.', Mb_OK+Mb_IconInformation,INFORMA)			
+			ThisForm.TodoOk = .F.
+		EndIf
+EndCase
+		
+IF ThisForm.TodoOk
+			
+	ThisForm.filtrocod    = Iif(Empty(ThisForm.txtCodProv.Value),0,ThisForm.txtCodProv.Value)
+	ThisForm.filtrocuit   = Iif(Empty(lcAux),'',Upper(Alltrim(ThisForm.txtCuit.Value)))
+	ThisForm.filtronombre = Upper(Alltrim(ThisForm.txtnombreprov.Value))
+
+	If Not DoDefault()
+		Return .F.
+	EndIf	
+
+	Select (ThisForm.Alias)
+	Index on CodigoProv tag Pepito
+
+	ThisForm.Refresh
+
+	If Not Empty(ThisForm.Alias)
+		If !("S" $ ThisForm.accion)
+			ThisForm.cntBot.cmdConsultar.Enabled = Iif(!Empty(Reccount(ThisForm.Alias)),.T.,.F.)
+			ThisForm.cntBot.cmdNuevo.Enabled = Iif(ThisForm.sectorquellama == 'COMPRAS', .T., .F.)	
+		EndIf
+
+		If Empty(Reccount(ThisForm.Alias))
+			Do Case
+				Case ThisFOrm.optBusqueda.Value = 1
+					ThisForm.txtCodProv.Value = 0
+					ThisForm.txtCodProv.SetFocus()
+
+				Case ThisFOrm.optBusqueda.Value = 2
+					ThisForm.txtNombreProv.Value = ''
+					ThisForm.txtNombreProv.SetFocus()
+
+				Case ThisFOrm.optBusqueda.Value = 3
+					ThisForm.txtCuit.Value = ''
+					ThisForm.txtCuit.SetFocus()
+			EndCase
+		EndIf
+	Else
+		goPresentador.Mensaje("El proveedor es inexistente o no está habilitado para esa empresa/región", Mb_Ok + Mb_IconExclamation, INFORMA)
+
+		Do Case
+			Case ThisFOrm.optBusqueda.Value = 1
+				ThisForm.txtCodProv.Value = 0
+				ThisForm.txtCodProv.SetFocus()
+
+			Case ThisFOrm.optBusqueda.Value = 2
+				ThisForm.txtNombreProv.Value = ''
+				ThisForm.txtNombreProv.SetFocus()
+
+			Case ThisFOrm.optBusqueda.Value = 3
+				ThisForm.txtCuit.Value = ''
+				ThisForm.txtCuit.SetFocus()
+		EndCase
+
+		Return .F.
+	EndIf
+	ThisForm.cntBot.cmdseleccionar.Enabled = (Reccount(ThisForm.Alias) > 0)
+	If (Reccount(ThisForm.Alias) > 0)
+		ThisForm.grdSelec.SetFocus()
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Private Param1, Param2, Param3
+
+Select(ThisForm.Alias)
+
+If Not Eof()
+
+	Param1 = 'C'
+	Param2 = eval(ThisForm.expclave)
+	Param3 = ThisForm.Vengode
+		
+	goPresentador.EjecutarFormulario('Do Form '+(ThisForm.FormDat)+' with Param1, Param2, Param3', ThisForm, .F.)
+
+EndIf
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+Private Param1, Param2, Param3
+
+If not Eof('ProvCons')
+
+	Select(ThisForm.Alias)
+
+	If Not Eof()
+
+		Param1 = 'M'
+		Param2 = Iif(Thisform.sectorquellama = 'IMPUESTOS', ProvCons.Idp, ProvCons.CodigoProv)
+		Param3 = Thisform.sectorquellama
+		
+		goPresentador.EjecutarFormulario('Do Form '+(ThisForm.FormDat)+' with Param1, Param2, Param3', ThisForm, .F.)
+	
+	EndIf
+
+EndIf 	
+
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+Private Param1, Param2, Param3
+
+Param1 = 'A'
+Param2 = ''
+Param3 = Thisform.sectorquellama
+		
+goPresentador.EjecutarFormulario('Do Form '+(ThisForm.FormDat)+' with Param1, Param2, Param3', ThisForm, .F.)
+
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+If !DoDefault()
+	Return .f.
+EndIf
+
+Do Case
+*!*		Case Upper(ThisForm.sectorquellama) <> 'IMPUESTOS'
+
+	If Not(Thisform.verificarpermiso())
+		Thisform.cntBot.cmdModif.Enabled=.F.
+	Else
+		If !( "S" $ ThisForm.accion )
+			Thisform.cntBot.cmdModif.Enabled=.T.
+		EndIf
+	EndIf	
+
+*!*		Case (ThisForm.sectorquellama) == 'IMPUESTOS'
+
+*!*		If Upper(Eval(ThisForm.Alias+'.EstadoDC'))== 'S'
+*!*			Thisform.cntBot.cmdModif.Enabled=.T.
+*!*		Else
+*!*			Thisform.cntBot.cmdModif.Enabled=.F.		
+*!*		EndIf		
+EndCase	
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.Parent.Resizecolumnas()
+ENDPROC
+PROCEDURE invocarproxy
+*******************************************************************************
+* Realiza la búsqueda de los proveedores activos de la empresa y región recibidas
+* como parámetro en el Init
+*******************************************************************************
+LOCAL lcFilterName, lcFilterValue, lnTipoBusqueda
+lnTipoBusqueda = ThisForm.optBusqueda.Value
+IF This.validarprovestadodevolucion = .t.
+	do case
+		CASE (lnTipoBusqueda = 1)
+			lcFilterName =  "ListarActivoCompdevolXCod"
+			lcFilterValue = ThisForm.FiltroCod
+		CASE (lnTipoBusqueda = 2)
+			lcFilterName = "ListarActivoCompdevolXRazon"
+			lcFilterValue = ThisForm.FiltroNombre
+		CASE (lnTipoBusqueda = 3)
+			lcFilterName = "ListarActivoCompdevolxIdent"
+			lcFilterValue = ThisForm.FiltroCuit
+	ENDCASE
+ELSE
+	do case
+		CASE (lnTipoBusqueda = 1)
+			lcFilterName = Iif(Empty(Thisform.xmlempreg), "ListarActivoCompXCod", Iif(ThisForm.Todos,"ListarCodXml","ListarActCompXCodXml"))
+			lcFilterValue = ThisForm.FiltroCod
+		CASE (lnTipoBusqueda = 2)
+			lcFilterName = Iif(Empty(Thisform.xmlempreg), "ListarActivoCompXRazon",Iif(ThisForm.Todos,"ListarRazonXml","ListarActCompXRazonXml"))
+			lcFilterValue = ThisForm.FiltroNombre
+		CASE (lnTipoBusqueda = 3)
+			lcFilterName = Iif(Empty(Thisform.xmlempreg), "ListarActivoCompxIdent",Iif(ThisForm.Todos,"ListarIdentXml","ListarActCompxIdentXml"))
+			lcFilterValue = ThisForm.FiltroCuit
+	ENDCASE
+ENDIF
+ThisForm.MousePointer = 11
+
+If Empty(Thisform.xmlempreg)
+	ThisForm.pxyListaProv.Invocar( thisform.reslistaprov , "ListarxEmpRegFiltro" , ThisForm.FiltroCod, ThisForm.FiltroNombre, ThisForm.FiltroCuit, ThisForm.IdEmpresa, ThisForm.IdRegion)
+Else
+	ThisForm.pxyListaProv.Invocar( thisform.reslistaprov , Iif(ThisForm.Todos,"ListarProvxEmpReg","ListarxEmpRegFiltroXml") , ThisForm.FiltroCod, ThisForm.FiltroNombre, ThisForm.FiltroCuit, Thisform.xmlempreg, Thisform.tagxmlempreg )
+EndIf
+
+ThisForm.MousePointer = 0
+If not Empty(ThisForm.pxyListaProv.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyListaProv.Err)
+EndIf	
+	
+ThisForm.Alias = 'ProvCons'
+
+Select ProvCons
+Go Top
+If Eof()
+	goPresentador.Mensaje("El proveedor es inexistente", Mb_Ok + Mb_IconExclamation, INFORMA)
+	Return .F.
+EndIf	
+
+If Empty(Thisform.xmlempreg)
+	ThisForm.pxyLista.Invocar( ThisForm.resLista, lcFilterName ,ThisForm.IdEmpresa, ThisForm.IdRegion, lcFilterValue)	
+Else
+	ThisForm.pxyLista.Invocar( ThisForm.resLista, lcFilterName ,lcFilterValue, Thisform.xmlempreg, thisform.tagxmlempreg)	
+EndIf
+
+ThisForm.MousePointer = 0
+If not Empty(ThisForm.pxyLista.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyLista.Err)
+EndIf
+
+ThisForm.Alias = 'ProvCons'
+
+SELECT (ThisForm.Alias)
+COUNT TO Aux
+IF This.validarprovestadodevolucion = .t.
+	IF Aux = 0
+		goPresentador.Mensaje("El proveedor no está habilitado para esa empresa/región o No esta habilitado para la devolución", Mb_Ok + Mb_IconExclamation, INFORMA)
+		RETURN .F.
+	Else		
+		Return (ThisForm.Err.Value=0)
+	EndIf	
+ELSE
+	IF Aux = 0
+		goPresentador.Mensaje("El proveedor no está habilitado para esa empresa/región", Mb_Ok + Mb_IconExclamation, INFORMA)
+		RETURN .F.
+	Else		
+		Return (ThisForm.Err.Value=0)
+	EndIf	
+ENDIF
+ENDPROC
+PROCEDURE leercuit
+Lparameters lcIdPais
+
+* Realiza invocacion para leer el tipo de CUIT
+ThisForm.MousePointer = 99
+ThisForm.pxyleerInfoCuit.Invocar(ThisForm.ResleerInfoCuit, "LeerCUIT", lcIdPais)
+ThisForm.MousePointer = 0
+If not Empty(ThisForm.pxyleerInfoCuit.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyleerInfoCuit.Err)
+EndIf
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE validacioncuit
+Lparameters lcidpais, lcnroimpos
+Do Case
+	Case lcidpais == 'ARG'
+
+		tccuit = AllTrim(lcnroimpos)
+
+		Do Case
+			Case Len(tccuit) <> 13
+				goPresentador.Mensaje("Número de CUIT incompleto",Mb_Ok+Mb_IconInformation,INFORMA)
+				ThisForm.txtCuit.Value = ''
+				Return .F.
+			Case Len(AllTrim(Left(tccuit,2))) <> 2
+				goPresentador.Mensaje("El prefijo del CUIT es inválido",Mb_Ok+Mb_IconInformation,INFORMA)			
+				ThisForm.txtCuit.Value = ''
+				Return .F.
+			Case Len(AllTrim(Left(tccuit,2) + Substr(tccuit,4,8))) <> 10
+				goPresentador.Mensaje("La parte central del cuit es invalida",Mb_Ok+Mb_IconInformation,INFORMA)			
+				ThisForm.txtCuit.Value = ''
+				Return .F.
+			Case Empty(Substr(tccuit,13,1))
+				goPresentador.Mensaje("El sufijo del CUIT es inválido",Mb_Ok+Mb_IconInformation,INFORMA)			
+				ThisForm.txtCuit.Value = ''
+				Return .F.
+		Endcase
+
+		lnprefijo = Val(Left(tccuit,2))
+		lncentro  = Val(Left(tccuit,2) + Substr(tccuit,4,8))
+		lnsufijo  = Val(Substr(tccuit,13,1))
+		IF lnprefijo <> 90
+			If lnprefijo <> 20 And lnprefijo <> 23 And lnprefijo <> 24 And lnprefijo <> 27 And lnprefijo <> 30 And;
+					lnprefijo <> 33 And lnprefijo <> 34 And lnprefijo <> 50 And lnprefijo <> 40 And lnprefijo <> 43 And;
+					lnprefijo <> 47 And lnprefijo <> 53
+			   goPresentador.Mensaje("El prefijo del CUIT es inválido",Mb_Ok+Mb_IconInformation,INFORMA)							
+			   ThisForm.txtCuit.Value = ''
+			   Return .F.
+			Endif
+
+			lnsuma = Val(Substr(tccuit,1,1)) * 5 + Val(Substr(tccuit,2,1)) * 4 + Val(Substr(tccuit,4,1)) * 3 + ;
+				Val(Substr(tccuit,5,1)) * 2 + Val(Substr(tccuit,6,1)) * 7 + Val(Substr(tccuit,7,1)) * 6 + ;
+				Val(Substr(tccuit,8,1)) * 5 + Val(Substr(tccuit,9,1)) * 4 + Val(Substr(tccuit,10,1)) * 3 + ;
+				Val(Substr(tccuit,11,1)) * 2
+
+			lnentero  = Int(lnsuma / 11)
+			lncompara = lnsuma - ( lnentero * 11 )
+
+			Do Case
+				Case lncompara = 0 And lnsufijo = 0
+					Return .T.
+				Case lncompara = 0 And lnsufijo <> 0
+				    goPresentador.Mensaje("CUIT inválido",Mb_Ok+Mb_IconInformation,INFORMA)										
+				    ThisForm.txtCuit.Value = ''
+					Return .F.
+				Case (lncompara <> 0) And (lnsufijo <> 11 - lncompara)
+				    goPresentador.Mensaje("CUIT inválido",Mb_Ok+Mb_IconInformation,INFORMA)										
+				    ThisForm.txtCuit.Value = ''
+					Return .F.
+				Otherwise
+					Return .T.
+			Endcase
+		ELSE
+			IF lnsufijo = 0
+				Return .T.
+			ELSE
+				goPresentador.Mensaje("CUIT Inválido",Mb_Ok+Mb_IconInformation,INFORMA)	
+				RETURN .F.
+			ENDIF
+		ENDIF
+		
+	Case lcidpais == 'CHI'
+
+		lcDigitoVerif = Right(Alltrim(lcNroImpos),1)
+
+		tcCuit = Left(AllTrim(lcNroImpos),8)
+		lnAux = 2
+		lnsuma = 0
+		lcResultado=''
+		For i = Len(tcCuit) To 1 Step -1
+			lnsuma = lnsuma + (Val(substr(tcCuit, i, 1)) * lnAux)
+			lnAux = lnAux + 1
+			If lnAux > 7
+				lnAux = 2
+			Endif
+		Endfor
+
+		lnentero = Int(lnsuma / 11)
+
+		lnresto = 11 - (lnsuma - (lnentero * 11))
+
+		If lnresto = 11 then
+			lcDigito = "0"
+		Else
+			If lnresto = 10 then
+				lcDigito = "K"
+			Else
+				lcDigito = Str(lnresto)
+			Endif
+		Endif
+
+		lcResultado = Alltrim(lcDigito)
+		
+		If lcResultado # lcDigitoVerif
+			goPresentador.Mensaje("Digito Verificador incorrecto",Mb_Ok+Mb_IconInformation,INFORMA)												
+			ThisForm.txtCuit.Value = ''
+			Return .F.
+		Else
+			Return .T.			
+		EndIf			
+
+Endcase
+
+ENDPROC
+PROCEDURE verificarpermiso
+*-- Si se llamó a la consulta desde el menú MNP y el campo mnp='C' o
+*-- si se llamó a la consulta desde otro menú y el campo mnp # 'C'
+*-- retorna .T.
+
+Local lcAcceso
+
+Select(ThisForm.Alias)
+lcAcceso = Thisform.Alias + '.mnp'
+
+Return Iif(Upper(Thisform.SectorQueLlama)=='MNP', Iif( Upper(&lcAcceso)=='C',.T.,.F. ),Iif(Upper(&lcAcceso)=='C',.F.,.T.))
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+sectorquellama
+vengode
+filtrocod
+filtronombre
+filtrocuit
+idempresa Empresa a la cual debe pertenecer el proveedor
+idregion Región a la cual debe pertenecer el proveedor. Corresponde a la empresa de la propiedad IdEmpresa
+todook
+tagxmlempreg
+xmlempreg
+todos De uso interno. .T.: Trae todos los proveedores. .F.: Trae sólo los activos.
+validarprovestadodevolucion
+*verificarpermiso 
+*leercuit 
+*validacioncuit 
+*ejecutarfiltros 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0C10RCKC2
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optBusqueda
+[PARENT] _provconsabm
+[START PROPERTIES]
+ButtonCount = 3
+Height = 68
+Left = 9
+Top = 17
+Width = 356
+TabIndex = 12
+ZOrderSet = 6
+pccaption = 
+Name = "optBusqueda"
+Option1.FontBold = .T.
+Option1.Caption = "Código de Proveedor"
+Option1.Value = 1
+Option1.Left = 5
+Option1.SpecialEffect = 1
+Option1.Style = 0
+Option1.Top = 4
+Option1.AutoSize = .T.
+Option1.Name = "Option1"
+Option2.FontBold = .T.
+Option2.Caption = "Razón Social"
+Option2.Value = 0
+Option2.Left = 5
+Option2.SpecialEffect = 1
+Option2.Style = 0
+Option2.Top = 26
+Option2.AutoSize = .T.
+Option2.Name = "Option2"
+Option3.FontBold = .T.
+Option3.FontName = "Tahoma"
+Option3.BackStyle = 0
+Option3.Caption = "xxxxxx"
+Option3.Value = 0
+Option3.Height = 15
+Option3.Left = 5
+Option3.SpecialEffect = 1
+Option3.Style = 0
+Option3.Top = 48
+Option3.Width = 61
+Option3.Name = "Option3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Option1.Click
+ThisForm.txtCodProv.Visible    = .T.
+ThisForm.txtnombreprov.Value   = ''
+ThisForm.txtnombreprov.Visible = .F.
+ThisForm.txtCuit.Value 	       = ''
+ThisForm.txtCuit.Visible 	   = .F.
+
+ThisForm.txtCodProv.SetFocus()
+
+ENDPROC
+PROCEDURE Option2.Click
+ThisForm.txtCodprov.Value   = ''
+ThisForm.txtCodprov.Visible = .F.
+ThisForm.txtnombreprov.Visible = .T.
+ThisForm.txtCuit.Value 	       = ''
+ThisForm.txtCuit.Visible 	   = .F.
+
+ThisForm.txtnombreprov.SetFocus()
+
+ENDPROC
+PROCEDURE Option3.Click
+ThisForm.txtCodprov.Value      = ''
+ThisForm.txtCodprov.Visible    = .F.
+ThisForm.txtNombreProv.Value   = ''
+ThisForm.txtNombreProv.Visible = .F.
+ThisFOrm.txtCuit.Visible       = .T.
+
+ThisForm.txtCuit.SetFocus()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0XKRFU
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCodProv
+[PARENT] _provconsabm
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+InputMask = "9999999"
+Left = 174
+TabIndex = 2
+Top = 20
+Width = 70
+ZOrderSet = 7
+esobligatorio = .T.
+Name = "txtCodProv"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+This.Value = 0
+
+ENDPROC
+PROCEDURE Valid
+If !Thisform.estacancelando() and !Empty(This.Value)
+	If !(This.Value > 0)
+		goPresentador.Mensaje("Código de Proveedor Inválido", Mb_Ok + Mb_IconExclamation, INFORMA)
+		This.Value = 0
+		Return .F.
+	EndIf	
+	DoDefault()
+EndIf	
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0C10RCKCD
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNombreProv
+[PARENT] _provconsabm
+[START PROPERTIES]
+Height = 17
+Left = 174
+TabIndex = 3
+Top = 43
+Width = 176
+ZOrderSet = 8
+esobligatorio = .T.
+Name = "txtNombreProv"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+This.Value = ''
+ENDPROC
+PROCEDURE Valid
+*-- Valido el Text de razon social
+If !Thisform.estacancelando() And !Empty(This.Value)
+	Local ln, lc, aux_name
+	*--Validamos que solo se ingresen Letras, números o blancos.
+	aux_name=''
+	lc = 0
+	ln = Len(This.Value)
+	For i=1 to ln
+		If !(IsAlpha(Substr(This.Value,i,1)) Or IsBlank(Substr(This.Value,i,1)) Or IsDigit(Substr(This.Value,i,1)) Or Substr(This.Value,i,1) = '.'Or Substr(This.Value,i,1) = '-')
+			lc = lc + 1			
+		Else
+			aux_name = aux_name + Substr(This.Value,i,1)				
+		EndIf
+	EndFor
+
+	If lc # 0
+		goPresentador.Mensaje("El campo Razón Social es inválido",MB_OK+MB_ICONINFORMATION,INFORMA)
+		This.Value = ' '
+		Return .F.
+	EndIf
+EndIf	
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0C20PJECT
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCuit
+[PARENT] _provconsabm
+[START PROPERTIES]
+Left = 174
+TabIndex = 4
+Top = 66
+Width = 98
+DisabledForeColor = 0,0,0
+ZOrderSet = 14
+esobligatorio = .T.
+Name = "txtCuit"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+This.Value = ''
+ENDPROC
+PROCEDURE Valid
+Local lcAux
+
+lcAux = Strtran(This.Value,'-','')
+
+If Empty(lcAux)
+	Return .T.
+Else
+	If Not ThisForm.validacioncuit(goApp.IdPais,This.Value)
+		Return .F.
+	EndIf	
+EndIf		
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0C20PN5OT
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] _provconsabm
+[START PROPERTIES]
+Caption = "pxyLeerInfoCuit"
+Left = 152
+Top = 1
+Width = 93
+TabIndex = 14
+ZOrderSet = 15
+claseent = Prov
+sistema = MNP
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0C20PN5OU
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] _provconsabm
+[START PROPERTIES]
+Caption = "pxyDatosImpositivos"
+Height = 15
+Left = 20
+Top = 1
+Width = 123
+TabIndex = 15
+ZOrderSet = 16
+claseent = Prov
+sistema = MNP
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0760ZSJFI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] _provconsabm
+[START PROPERTIES]
+Caption = "pxyListaProv"
+Left = 372
+Top = 1
+claseres = ResOPDProvLista
+claseent = Prov
+autoinvocmetodo = 
+sistema = MNP
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0YSA4C
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] _provconsabm.grdSelec.Column1
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+Alignment = 2
+Caption = "Cód. Prov."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0YSA4D
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] _provconsabm.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+ThisForm.cntBot.cmdseleccionar.Click()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0YSA4E
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] _provconsabm.grdSelec.Column2
+[START PROPERTIES]
+FontBold = .T.
+FontName = "Tahoma"
+Alignment = 2
+Caption = "Razón Social"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0BI0YSA4F
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] _provconsabm.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+ThisForm.cntBot.cmdseleccionar.Click()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h†n{00[END RESERVED1]
+[EOF]

@@ -1,0 +1,1317 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3N5
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] consfactprovabm
+[START PROPERTIES]
+DataSession = 2
+Top = 0
+Left = 9
+Height = 470
+Width = 614
+DoCreate = .T.
+Caption = "Consulta de la Factura del Proveedor"
+acciondefault = FAC_FacProv_Consulta
+formdat = forms\consfac
+entidaddefault = FacProv
+accionpost = FAC_FacProv_Consulta
+expclave = IdMovP
+Name = "consfactprovabm"
+grdSelec.ColumnCount = 10
+grdSelec.Column1.ColumnOrder = 1
+grdSelec.Column1.Width = 103
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.Alignment = 2
+grdSelec.Column2.ColumnOrder = 3
+grdSelec.Column2.Width = 62
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 5
+grdSelec.Column3.Width = 100
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 6
+grdSelec.Column4.Width = 73
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 7
+grdSelec.Column5.Width = 106
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ColumnOrder = 8
+grdSelec.Column6.Width = 102
+grdSelec.Column6.ReadOnly = .T.
+grdSelec.Column6.Name = "Column7"
+grdSelec.Column7.ColumnOrder = 9
+grdSelec.Column7.Width = 105
+grdSelec.Column7.ReadOnly = .T.
+grdSelec.Column7.Name = "Column8"
+grdSelec.Column8.ColumnOrder = 10
+grdSelec.Column8.Width = 110
+grdSelec.Column8.ReadOnly = .T.
+grdSelec.Column8.Name = "Column6"
+grdSelec.Column9.ColumnOrder = 2
+grdSelec.Column9.Width = 230
+grdSelec.Column9.ReadOnly = .T.
+grdSelec.Column9.Name = "Column9"
+grdSelec.Column10.Alignment = 2
+grdSelec.Column10.ColumnOrder = 4
+grdSelec.Column10.ReadOnly = .T.
+grdSelec.Column10.Name = "Column10"
+grdSelec.Height = 221
+grdSelec.Left = 3
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 7
+grdSelec.Top = 163
+grdSelec.Width = 605
+grdSelec.ZOrderSet = 5
+grdSelec.coloractiverow = .F.
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 405
+Proxyloader1.Top = 112
+Proxyloader1.TabIndex = 2
+Proxyloader1.ZOrderSet = 2
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 432
+cmdCerrar.Left = 534
+cmdCerrar.Width = 75
+cmdCerrar.TabIndex = 6
+cmdCerrar.ZOrderSet = 3
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 143
+cntBot.cmdModif.Left = 93
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.TabIndex = 2
+cntBot.cmdModif.Visible = .T.
+cntBot.cmdModif.accion = Modificar
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 24
+cntBot.cmdNuevo.Left = 3
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 0
+cntBot.cmdSeleccionar.Left = 3
+cntBot.cmdSeleccionar.Visible = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 84
+cntBot.cmdEliminar.Left = 3
+cntBot.cmdEliminar.Visible = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 143
+cntBot.cmdConsultar.Left = 14
+cntBot.cmdConsultar.Visible = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 252
+cntBot.Left = 284
+cntBot.Width = 172
+cntBot.Height = 180
+cntBot.TabIndex = 4
+cntBot.ZOrderSet = 0
+cntBot.Name = "cntBot"
+proxyloader.Left = 552
+proxyloader.Top = 0
+proxyloader.TabIndex = 8
+proxyloader.ZOrderSet = 4
+proxyloader.claseent = FacProv
+proxyloader.claseres = ResfacprovLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 128
+cmdTraer.Left = 528
+cmdTraer.TabIndex = 3
+cmdTraer.ZOrderSet = 6
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion
+
+If Not DoDefault(tcAccion)
+	Return .F.
+Endif
+
+Thisform.liempresa = 0
+Thisform.liregion = 0
+
+Thisform.cmdTraer.Enabled = .F.
+Thisform.cntBot.cmdConsultar.Enabled = .F.
+ThisForm.cntBot.cmdModif.Visible= .T.
+ThisForm.cntBot.cmdModif.Enabled = .F.
+thisform.cmdRestaurar.Enabled =.F.
+
+
+If Not Thisform.Cfiltrosconsulta1.iniciar("Boleto de Pago",TIPOCOMP_BOLETOPAGO)
+	Return .F.
+Endif
+
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+If !DoDefault()
+	Return .F.
+Endif
+
+ThisForm.Cmdanular1.Enabled = .F.
+ThisForm.cmdRestaurar.Enabled = .F.
+
+
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+
+Select(ThisForm.Alias)
+
+If Not Eof()
+	IF TYPE("goPresentador") != "O"
+		Local lnIdb, lnIdMovP
+		lnIdb	 	= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovP	= Evaluate(ThisForm.Alias + ".IdMovP")
+
+		Do Form (ThisForm.FormDat) With 'C', lnIdb, lnIdMovP
+	ELSE
+		PRIVATE pcFormDat, lnIdb, lnIdMovP
+		pcFormDat = (ThisForm.FormDat)
+		lnIdb 		= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovp	= Evaluate(ThisForm.Alias + ".IdMovP")
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovP], Thisform, .F. )
+			*               comando                    , form    , no modal
+
+	ENDIF
+
+EndIf
+
+ENDPROC
+PROCEDURE cntBot.cmdModif.Click
+Local tnIdb, tnIdMovP, tcESTADO
+Local lncontCtaCte, lnCount
+
+Select(Thisform.Alias)
+
+tnIdb 		= Evaluate(Thisform.Alias + ".Idb")
+tnIdMovP 	= Evaluate(Thisform.Alias + ".IdMovP")
+
+**20/11/2006 Diego Piña
+**21/04/2007 Diego Piña - Se puede modificar siempre.
+*!*	If !Thisform.ComprobanteEnviado()
+*!*		Return .F.
+*!*	ENDIF
+
+
+
+If InList(FACFacturas.Estado,'C','M') then
+
+	If not thisform.invocarproxyctacte(tnIdb, tnIdMovP)
+		Return .F.
+	Else
+		Select CtaCte
+		Count to lncontCtaCte
+		Go top
+		If lncontCtaCte > 0 then
+			If Ttod(CtaCte.FhCancel) <> {} then
+				goPresentador.Mensaje( "Este Boleto ya ha sido pagado y no se puede modificar", MB_ok + MB_IconExclamation, Informa )
+				Return .F.
+			EndIf
+		Else
+			goPresentador.Mensaje( "No se pudieron leer los datos de la Cuenta Corriente", MB_ok + MB_IconExclamation, Informa )
+			Return .F.
+		EndIf
+	EndIf
+ENDIF
+
+
+If Not Eof()
+	If Type("goPresentador") != "O"
+		Local lnIdb, lnIdMovP
+		lnIdb	 	= tnIdb
+		lnIdMovP	= tnIdMovP
+		Do Form (Thisform.FormDat) With 'M', lnIdb, lnIdMovP
+	Else
+		Private pcFormDat, lnIdb, lnIdMovP
+		pcFormDat = (Thisform.FormDat)
+		lnIdb 		= tnIdb
+		lnIdMovP	= tnIdMovP
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'M', lnIdb, lnIdMovP], Thisform, .F. )
+		*               comando                    , form    , no modal
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE comprobanteenviado
+** Alejandro Valente: 27/10/2006 Verifico si el comprobante se envió a SAP
+** Diego Piña		: 21/11/2006 Modificado para la nueva arquitectura
+LOCAL tnIdb, tnIdMovP, tnIdEmpresa, tnIdRegion, tnIdTipoCompDet, lnCount
+
+tnIdb 			= Evaluate(Thisform.Alias + ".Idb")
+tnIdMovP 		= Evaluate(Thisform.Alias + ".IdMovP")
+tnIdTipoCompDet = Evaluate(Thisform.Alias + ".IdTipoCompDet")
+tnIdEmpresa 	= Thisform.cfiltrosconsulta1.ccboempresaregion1.Idempresa
+tnIdRegion  	= Thisform.cfiltrosconsulta1.ccboempresaregion1.Idregion
+
+If not thisform.invocarproxysapCompEnvioProvCab(tnIdEmpresa, tnIdRegion, tnIdb, tnIdMovP, tnIdTipoCompDet)
+	Return .F. && Se envió o dio error. En ambos casos el error ya está trapeado.
+	
+	
+*	goPresentador.Mensaje( "Este Boleto ya ha sido enviado a SAP y no se puede modificar.", MB_ok + MB_IconExclamation, Informa )
+*!*	Else
+*!*		If Used('ComprobanteEnviado')
+*!*			SELECT ComprobanteEnviado
+*!*			CALCULATE CNT() TO lnCount
+*!*			IF lnCount > 0
+*!*				goPresentador.Mensaje( "El comprobante ya se envió a SAP. No se pueden modificar los datos.", MB_ok + MB_IconExclamation, Informa )
+*!*				llEnviado = .T.
+*!*			Endif
+*!*		EndIf
+	
+EndIf
+
+RETURN .T.
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+Lparameters nColIndex
+
+Local cEstado
+
+If Not DoDefault(nColIndex)
+	Return .F.
+Endif
+
+Thisform.cntBot.cmdConsultar.Enabled = .T.
+
+cEstado = Evaluate(Alias() + ".Estado")
+
+If Thisform.accion = 'C' then
+** 13/04/07 Se comenta porque todavia no suben los cambios de anulaciones, cuando suban comentar esta linea
+*	Thisform.Cmdanular1.Enabled = (cEstado = 'P')
+** 04/12/2006 Alejandro Valente
+** No se pueden anular bp con estado = E-Pendiente de Aceptación, N-Pendiente de Confirmación, A-Anuladas
+** 13/04/07 Se comenta porque todavia no suben los cambios de anulaciones
+	ThisForm.Cmdanular1.Enabled = (Not INLIST(cEstado,'E','N','A'))
+	ThisForm.cmdRestaurar.Enabled = (cEstado = 'A')
+Endif
+
+If Thisform.accion = 'C' then
+	ThisForm.cntBot.cmdModif.Enabled  = (cEstado <> 'A')
+Endif
+		
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+Select (lcAlias)
+Index On Dtos(FhGeneracion)+Alltrim(Str(CC)) Tag fhCC
+
+With This
+	.RecordSource = ""
+	.Refresh()
+	If Not Isnull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = "Padl(CC,4,'0')+'-'+Padl(IdMovP,8,'0')"
+		.column2.ControlSource = lcAlias + ".FhGeneracion"
+		.column3.ControlSource = "Padl(CodigoProv,4,'0') + ' ' + RazonSocial"
+		.column4.ControlSource = "Padl(Division,1,'0') + ' ' + Denominacion"
+		.column5.ControlSource = lcAlias + ".Descripcd"
+		.column6.ControlSource = lcAlias + ".NroOc"
+		.column7.ControlSource = lcAlias + ".NroComp"
+		.column8.ControlSource = "Padl(CC,4,'0') + ' ' + DescripCC"
+		.column9.ControlSource = lcAlias + ".DescEstado"
+		.column10.ControlSource = lcAlias + ".FhVtoBoleto"
+
+		Thisform.cntReferencia.SetearGrilla( This )
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE invocarproxy
+
+* Valida los controles que son obligatorios
+If Not Thisform.ValidarControles(Thisform)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+If Not Thisform.Cfiltrosconsulta1.Invocarproxy()
+	Return .F.
+Endif
+
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters lcMetodo, lnIdb
+Thisform.REScc.reset()
+
+Thisform.pxycc.Invocar( thisform.REScc, lcMetodo, lnIdb)
+If !Empty(Thisform.pxycc.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxycc.Err)
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+If Reccount("CC") = 0
+	goPresentador.Mensaje(CCNOPER,Mb_IconExclamation,INFORMA)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyctacte
+Lparameters tnIdb, tnIdMov
+
+Thisform.pxyCtaCte.Invocar( thisform.ResCtaCte, "LeerXComp", TIPOCOMP_BOLETOPAGO, tnIdb, tnIdMov )
+If !Empty(Thisform.pxyCtaCte.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCtaCte.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCtaCte.Err)
+	Return .F.
+EndIf
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarproxysapcompenvioprovcab
+
+Lparameters tnIdEmpresa, tnIdRegion, tnIdb, tnIdMov, tnIdTipoCompDet
+
+* Thisform.pxySAPCompEnvioProvCab.Invocar( thisform.ResSapCompEnvioProvCab , "ComprobanteEnviado", tnIdEmpresa, tnIdRegion, tnIdb, tnIdMov, tnIdTipoComp)
+Thisform.pxySAPCompEnvioProvCab.Invocar( , "ComprobanteEnviado", tnIdEmpresa, tnIdRegion, tnIdb, tnIdMov, tnIdTipoCompDet)
+If !Empty(Thisform.pxySAPCompEnvioProvCab.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxySAPCompEnvioProvCab.Err, Thisform.pxySAPCompEnvioProvCab.Err.Value)
+	Thisform.ErrWarning()
+*	Thisform.ErrWarning("Fallo de invocación", Thisform.pxySAPCompEnvioProvCab.Err)
+	ThisForm.Err.Reset
+	Return .F.
+EndIf
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+liempresa
+liregion
+*invocarproxyctacte 
+*invocarproxysapcompenvioprovcab 
+*comprobanteenviado 
+*invocarproxycc 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] cfiltrosconsulta
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cfiltrosconsulta1
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Top = 0
+Left = 5
+Width = 541
+Height = 156
+TabIndex = 1
+ZOrderSet = 1
+Name = "Cfiltrosconsulta1"
+optTipoBusqueda.Option1.Left = 5
+optTipoBusqueda.Option1.Top = 5
+optTipoBusqueda.Option1.Name = "Option1"
+optTipoBusqueda.Option2.Left = 5
+optTipoBusqueda.Option2.Top = 24
+optTipoBusqueda.Option2.Name = "Option2"
+optTipoBusqueda.Option3.Left = 5
+optTipoBusqueda.Option3.Top = 43
+optTipoBusqueda.Option3.Name = "Option3"
+optTipoBusqueda.Option4.Left = 5
+optTipoBusqueda.Option4.Top = 62
+optTipoBusqueda.Option4.Name = "Option4"
+optTipoBusqueda.Option5.Left = 5
+optTipoBusqueda.Option5.Top = 81
+optTipoBusqueda.Option5.Name = "Option5"
+optTipoBusqueda.Option6.Left = 5
+optTipoBusqueda.Option6.Top = 100
+optTipoBusqueda.Option6.Name = "Option6"
+optTipoBusqueda.TabIndex = 2
+optTipoBusqueda.Name = "optTipoBusqueda"
+cntFiltros.cntproveedor.Clbl3.Name = "Clbl3"
+cntFiltros.cntproveedor.txtProv.esobligatorio = .T.
+cntFiltros.cntproveedor.txtProv.Name = "txtProv"
+cntFiltros.cntproveedor.CmdBuscarProv.Name = "CmdBuscarProv"
+cntFiltros.cntproveedor.cboDivision.Name = "cboDivision"
+cntFiltros.cntproveedor.Proxyloader2.Name = "Proxyloader2"
+cntFiltros.cntproveedor.Proxyloader1.Name = "Proxyloader1"
+cntFiltros.cntproveedor.Ccuit1.lblCuit.Name = "lblCuit"
+cntFiltros.cntproveedor.Ccuit1.txtCuit.Name = "txtCuit"
+cntFiltros.cntproveedor.Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+cntFiltros.cntproveedor.Ccuit1.Name = "Ccuit1"
+cntFiltros.cntproveedor.LblDescProv.Name = "LblDescProv"
+cntFiltros.cntproveedor.Proxyloader3.Name = "Proxyloader3"
+cntFiltros.cntproveedor.Proxyloader4.Name = "Proxyloader4"
+cntFiltros.cntproveedor.Proxyloader5.Name = "Proxyloader5"
+cntFiltros.cntproveedor.lblDivision.Name = "lblDivision"
+cntFiltros.cntproveedor.Name = "cntproveedor"
+cntFiltros.cntFechaDesdeGeneracion.txtDate.Name = "txtDate"
+cntFiltros.cntFechaDesdeGeneracion.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.cntFechaDesdeGeneracion.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.cntFechaDesdeGeneracion.Name = "cntFechaDesdeGeneracion"
+cntFiltros.cntFechaHastaGeneracion.txtDate.Name = "txtDate"
+cntFiltros.cntFechaHastaGeneracion.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.cntFechaHastaGeneracion.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.cntFechaHastaGeneracion.Name = "cntFechaHastaGeneracion"
+cntFiltros.LblDesdeGeneracion.Name = "LblDesdeGeneracion"
+cntFiltros.LblHastaGeneracion.Name = "LblHastaGeneracion"
+cntFiltros.LblEstado.Name = "LblEstado"
+cntFiltros.LblCC.Name = "LblCC"
+cntFiltros.LblDesdeCC.Name = "LblDesdeCC"
+cntFiltros.CboEstado.Name = "CboEstado"
+cntFiltros.LblHastaCC.Name = "LblHastaCC"
+cntFiltros.cboCC.Name = "cboCC"
+cntFiltros.cntFechaDesdeCC.txtDate.Name = "txtDate"
+cntFiltros.cntFechaDesdeCC.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.cntFechaDesdeCC.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.cntFechaDesdeCC.Name = "cntFechaDesdeCC"
+cntFiltros.cntFechaHastaCC.txtDate.Name = "txtDate"
+cntFiltros.cntFechaHastaCC.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.cntFechaHastaCC.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.cntFechaHastaCC.Name = "cntFechaHastaCC"
+cntFiltros.cntDesdeProv.txtDate.Name = "txtDate"
+cntFiltros.cntDesdeProv.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.cntDesdeProv.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.cntDesdeProv.Name = "cntDesdeProv"
+cntFiltros.cntHastaProv.txtDate.Name = "txtDate"
+cntFiltros.cntHastaProv.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.cntHastaProv.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.cntHastaProv.Name = "cntHastaProv"
+cntFiltros.LblDesde.Name = "LblDesde"
+cntFiltros.LblHasta.Name = "LblHasta"
+cntFiltros.LblNroOrden.Name = "LblNroOrden"
+cntFiltros.txtNroOrden.Alignment = 3
+cntFiltros.txtNroOrden.Value = 0
+cntFiltros.txtNroOrden.Name = "txtNroOrden"
+cntFiltros.Scanning1.chkScanning.Alignment = 1
+cntFiltros.Scanning1.chkScanning.Name = "chkScanning"
+cntFiltros.Scanning1.lblEtiqueta.Name = "lblEtiqueta"
+cntFiltros.Scanning1.Proxyloader1.Name = "Proxyloader1"
+cntFiltros.Scanning1.TxtIdMov.Name = "TxtIdMov"
+cntFiltros.Scanning1.txtTipoComp.Name = "txtTipoComp"
+cntFiltros.Scanning1.TxtCC.Name = "TxtCC"
+cntFiltros.Scanning1.TxtScanning.Name = "TxtScanning"
+cntFiltros.Scanning1.Proxyloader6.Name = "Proxyloader6"
+cntFiltros.Scanning1.cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+cntFiltros.Scanning1.Top = 41
+cntFiltros.Scanning1.Left = 36
+cntFiltros.Scanning1.Name = "Scanning1"
+cntFiltros.LblFechaDesdeEstado.Name = "LblFechaDesdeEstado"
+cntFiltros.LblFechaHastaEstado.Name = "LblFechaHastaEstado"
+cntFiltros.CntFechaHastaEstado.txtDate.Name = "txtDate"
+cntFiltros.CntFechaHastaEstado.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.CntFechaHastaEstado.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.CntFechaHastaEstado.Name = "CntFechaHastaEstado"
+cntFiltros.CntFechaDesdeEstado.txtDate.Name = "txtDate"
+cntFiltros.CntFechaDesdeEstado.Lbloblig1.Name = "Lbloblig1"
+cntFiltros.CntFechaDesdeEstado.cmdPickDate.Name = "cmdPickDate"
+cntFiltros.CntFechaDesdeEstado.Name = "CntFechaDesdeEstado"
+cntFiltros.Top = 36
+cntFiltros.Left = 181
+cntFiltros.Width = 342
+cntFiltros.Height = 118
+cntFiltros.TabIndex = 3
+cntFiltros.Name = "cntFiltros"
+Ccboempresaregion1.LblRegion.Name = "LblRegion"
+Ccboempresaregion1.LblEmpresa.Name = "LblEmpresa"
+Ccboempresaregion1.cboEmpresa.Name = "cboEmpresa"
+Ccboempresaregion1.Proxyloader8.Name = "Proxyloader8"
+Ccboempresaregion1.cboRegion.Name = "cboRegion"
+Ccboempresaregion1.TabIndex = 1
+Ccboempresaregion1.Name = "Ccboempresaregion1"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader2.TabIndex = 5
+Proxyloader2.Name = "Proxyloader2"
+Proxyloader3.TabIndex = 6
+Proxyloader3.Name = "Proxyloader3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Ccboempresaregion1.emppostalcambiar
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.cntBot.cmdConsultar.Enabled = .F.
+ThisForm.cntBot.cmdModif.Enabled = .F.
+ThisForm.Cmdanular1.Enabled = .F.
+ThisForm.cmdRestaurar.Enabled = .F.
+This.Parent.optTipoBusqueda.Enabled = ( Not Isnull(This.IdEmpresa) ) And ( Not Isnull(This.IdRegion ) )
+This.Parent.cntFiltros.Enabled = ( Not Isnull(This.IdEmpresa) ) And ( Not Isnull(This.IdRegion ) )
+This.Parent.optTipoBusqueda.Refresh
+
+
+ENDPROC
+PROCEDURE Ccboempresaregion1.regpostalcambiar
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ThisForm.cntBot.cmdConsultar.Enabled = .F.
+ThisForm.cntBot.cmdModif.Enabled = .F.
+ThisForm.Cmdanular1.Enabled = .F.
+ThisForm.cmdRestaurar.Enabled = .F.
+This.Parent.optTipoBusqueda.Enabled = .T.
+This.Parent.cntFiltros.Enabled = .T.
+This.Parent.optTipoBusqueda.Refresh
+
+
+ENDPROC
+PROCEDURE optTipoBusqueda.Refresh
+If Not DoDefault()
+	Return .F.
+Endif
+This.SetAll( "Enabled", This.Enabled )
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdRestaurar
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Top = 394
+Left = 534
+Width = 75
+Picture = ..\media\b_restaurar.jpg
+DownPicture = ..\media\b_restaurar_over.jpg
+DisabledPicture = ..\media\b_restaurar_off.jpg
+Enabled = .F.
+TabIndex = 5
+ZOrderSet = 7
+accion = Restaurar 
+pnkeycode = 30
+Name = "CmdRestaurar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+local llConf,lcMensaje
+Local lnIdb, lnIdMov, lnCount, lnIdMovP, lnIdEmpresa, lnIdRegion, lnCC
+
+lnIdb 		= Evaluate(Thisform.Alias + ".Idb")
+lnCC		= Evaluate(Thisform.Alias + ".cc")
+lnIdMovP 	= Evaluate(Thisform.Alias + ".IdMovP")
+lnIdEmpresa = Thisform.cfiltrosconsulta1.ccboempresaregion1.Idempresa
+lnIdRegion  = Thisform.cfiltrosconsulta1.ccboempresaregion1.Idregion
+
+
+If FacFacturas.Estado = 'A'
+		ThisForm.pxyLista.Invocar( , "RestaurarAnulada", lnIdEmpresa, lnIdRegion, FacFacturas.Idb, FacFacturas.IdTipoCompDet, ;
+					FacFacturas.IdMovP, FacFacturas.NroComp, FacFacturas.Ts, FacFacturas.Estado, FacFacturas.FhImpContable)
+EndIf
+
+
+	If ThisForm.pxyLista.Err.Value = 4
+		lcMensaje = "No se pudo Restaurar el Boleto de Pago" + CHR(13) + CHR(10) + CHR(13) + CHR(10) +;
+		 ThisForm.pxyLista.Err.MSG + CHR(13) + CHR(10)
+
+		goPresentador.Mensaje(lcMensaje,Mb_IconInformation,INFORMA)
+	Return .F.
+	ENDIF
+
+	If ThisForm.pxyLista.Err.Value # 0
+		ThisForm.ErrWarning("No se pudo Restaurar el Boleto de Pago", ThisForm.pxyLista.Err)
+	ELSE
+		** Actualiza los datos de pantalla
+		Thisform.LockScreen =.t.
+		Do Case
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 1
+				ThisForm.Cfiltrosconsulta1.cntFiltros.Scanning1.txtCC.Value = ThisForm.Cfiltrosconsulta1.lnparam1
+				thisform.cfiltrosconsulta1.cntFiltros.scanning1.txtIdMov.Value = thisform.cfiltrosconsulta1.lnparam2
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 2
+				ThisForm.Cfiltrosconsulta1.cntFiltros.cntFechaDesdeGeneracion.txtDate.Value = thisform.Cfiltrosconsulta1.lfdesdegen
+				thisform.cfiltrosconsulta1.cntFiltros.cntFechaHastaGeneracion.txtDate.Value = thisform.cfiltrosconsulta1.lfhastagen
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 3
+				 thisform.cfiltrosconsulta1.cntFiltros.txtNroOrden.Value = thisform.cfiltrosconsulta1.lnorden
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 4	
+				 thisform.cfiltrosconsulta1.cntFiltros.cboCC.Value = thisform.cfiltrosconsulta1.lncc
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaDesdeCC.txtDate.Value = thisform.cfiltrosconsulta1.lfdesdecc
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaHastaCC.txtDate.Value = thisform.cfiltrosconsulta1.lfhastacc
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 5
+				 thisform.cfiltrosconsulta1.cntFiltros.cntproveedor.txtProv.Value = thisform.cfiltrosconsulta1.lnproveedor
+				 thisform.cfiltrosconsulta1.cntFiltros.cntproveedor.cboDivision.Value = thisform.cfiltrosconsulta1.lndivision
+				 thisform.cfiltrosconsulta1.cntFiltros.cntDesdeProv.txtDate.Value = thisform.cfiltrosconsulta1.lfdesdeprov
+				 thisform.cfiltrosconsulta1.cntFiltros.cntHastaProv.txtDate.Value = thisform.cfiltrosconsulta1.lfhastaprov
+
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 6
+				 thisform.cfiltrosconsulta1.cntFiltros.cboEstado.Value = thisform.cfiltrosconsulta1.lcestado
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaDesdeEstado.txtDate.Value = thisform.cfiltrosconsulta1.lfdesdeestado
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaHastaEstado.txtDate.Value = thisform.cfiltrosconsulta1.lfhastaestado
+
+		EndCase
+	
+		Select FacFacturas
+		Count to lnCount
+		If lnCount = 1
+			Thisform.cfiltrosconsulta1.ocultarmensaje=.T.
+		EndIf
+		ThisForm.Requery
+		Thisform.LockScreen =.f.
+
+		goPresentador.Mensaje("La restauración de la secuencia Nro: " + Padl(lnCC,4,'0') + "-" + Padl(lnIdMovp,8,'0') + " se ha realizado con éxito", MB_OK+MB_IconInformation,Informa)
+Endif
+		
+
+
+
+ThisForm.Enablebuttons()
+ThisForm.cmdRestaurar.Enabled = .F.
+
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PU10ADV2
+[CLASS] creferencia
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntReferencia
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Top = 396
+Left = 3
+Width = 284
+Height = 49
+ZOrderSet = 8
+letracolor1 = C
+letracolor2 = A
+letracolor3 = E
+letracolor4 = M
+letracolor5 = N
+letracolor6 = P
+Name = "cntReferencia"
+shpColor1.Name = "shpColor1"
+lblColor1.Caption = "Correcta"
+lblColor1.Name = "lblColor1"
+shpColor2.Name = "shpColor2"
+lblColor2.Name = "lblColor2"
+shpColor3.Top = 12
+shpColor3.Left = 72
+shpColor3.BackColor = 0,0,0
+shpColor3.Name = "shpColor3"
+lblColor3.Caption = "Pend. Aceptación"
+lblColor3.Left = 87
+lblColor3.Top = 12
+lblColor3.Name = "lblColor3"
+shpColor4.Top = 24
+shpColor4.Left = 72
+shpColor4.BackColor = 0,0,255
+shpColor4.Name = "shpColor4"
+lblColor4.Caption = "Correcta c/Ajuste"
+lblColor4.Left = 87
+lblColor4.Top = 24
+lblColor4.Name = "lblColor4"
+shpColor5.Top = 12
+shpColor5.Left = 180
+shpColor5.BackColor = 0,0,0
+shpColor5.Name = "shpColor5"
+lblColor5.Caption = "Pend. Confirmación"
+lblColor5.Left = 195
+lblColor5.Top = 12
+lblColor5.Name = "lblColor5"
+shpColor6.Top = 24
+shpColor6.Left = 180
+shpColor6.BackColor = 255,0,255
+shpColor6.Name = "shpColor6"
+lblColor6.Caption = "Pen. de Ajuste"
+lblColor6.Left = 195
+lblColor6.Top = 24
+lblColor6.Name = "lblColor6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2ON0PBFT6
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdAnular1
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Top = 394
+Left = 456
+Width = 75
+Picture = ..\media\b_anular_a.jpg
+DownPicture = ..\media\b_anular_over_a.jpg
+DisabledPicture = ..\media\b_anular_off_a.jpg
+Enabled = .F.
+TabIndex = 5
+ZOrderSet = 7
+pnkeycode = 30
+accion = Anular
+Name = "CmdAnular1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+local llConf
+Local lnIdb, lnIdMov, lnCount, lnIdMovP, lnIdEmpresa, lnIdRegion, lnCC
+
+lnIdb 		= Evaluate(Thisform.Alias + ".Idb")
+lnCC		= Evaluate(Thisform.Alias + ".cc")
+lnIdMovP 	= Evaluate(Thisform.Alias + ".IdMovP")
+lnIdEmpresa = Thisform.cfiltrosconsulta1.ccboempresaregion1.Idempresa
+lnIdRegion  = Thisform.cfiltrosconsulta1.ccboempresaregion1.Idregion
+
+** 02/02/07 Alejandro Valente. Antes de anular verifico si el comprobante se envió a sap
+** 27/04/07	Diego Piña: Lo comento porque se puede anular en cualquier momento.
+** 10/05/07 Diego Piña: Se descomenta porque no va a subir el cambio para la v. 3.5.5
+*!*	If !Thisform.ComprobanteEnviado()
+*!*		Return .F.
+*!*	EndIf
+
+lnCount = 0
+
+** Comentado 02/02/07 por Alejandro Valente porque se pueden anular las facturas correctas
+** 13/04/07 Se descomenta porque todavia no tiene que subir el cambio de anulaciones
+** 27/04/07 Diego Piña: Lo comento porque se puede anular en cualquier momento.
+** 10/05/07 Diego Piña: Lo descomento porque no va a subir el cambio para la v.3.5.5
+*!*	If FacFacturas.Estado <> "P" then
+*!*		goPresentador.Mensaje("No es posible anular, la factura no se encuentra en estado pendiente de ajuste",Mb_IconInformation,INFORMA)
+*!*		Return .F.
+*!*	EndIf
+
+** 08/06/07 Diego Piña: No se pueden anular los BP pendiente de aceptación (estado E)
+If FacFacturas.Estado = "E" OR FacFacturas.Estado = "N" then
+	goPresentador.Mensaje("No es posible anular los BPs que tengan sugerencias pendientes.",Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+
+** Las facturas correctas con sugerencia de ajuste no se pueden anular
+If FacFacturas.Estado = 'M'
+*!*		If Not Thisform.InvocarProxyCC('LeerxIdb',lnIdb)
+*!*			Return .F.
+*!*		EndIf
+
+
+	Thisform.pxySugAjuste.invocar( Thisform.resSugAjuste, 'ListarxBoleto',lnIdEmpresa, lnIdRegion, lnIdb, lnIdMovP, lnCC)
+	If Used('FacSugAjuste')
+		If Reccount('FacSugAjuste') > 0
+			goPresentador.Mensaje(FACTCONAJUST,Mb_IconInformation,INFORMA)
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+ThisForm.DisableButtons(ThisForm)
+
+ThisForm.Err.Reset
+Select(ThisForm.Alias)
+If Not Eof()
+*	llConf = ThisForm.ConfirmarElim()
+* El default es eliminar invocando directamente al Biz object
+*RETURN goPresentador.Mensaje(DELETEREC, MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)=6
+	llConf = goPresentador.Mensaje("¿Confirma que desea ANULAR este elemento?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)=6
+
+	do case
+	case isnull(llConf) && invocar FormDat
+		* No implementado, COMPLETAR!
+		* DO FORM (ThisForm.FormDat) WITH 'B',EVAL(ThisForm.ExpClave)
+	case llConf
+	
+	lnIdb = FacFacturas.CC
+	lnIdMov = FacFacturas.IdMovP
+
+** Alejandro Valente 04/12/2006 Para las facturas correctas uso la función "AnularCorrecta"
+*	ThisForm.pxyLista.Invocar( , "Anular", FacFacturas.Idb, FacFacturas.IdMovP, FacFacturas.Ts)
+
+
+	If FacFacturas.Estado = 'P'
+		ThisForm.pxyLista.Invocar( , "Anular", FacFacturas.Idb, FacFacturas.IdMovP, FacFacturas.Ts, FacFacturas.Estado)
+	Else		&& estado 'C' o 'M'
+
+		ThisForm.pxyLista.Invocar( , "AnularCorrecta", lnIdEmpresa, lnIdRegion, FacFacturas.Idb, FacFacturas.IdTipoCompDet, ;
+					FacFacturas.IdMovP, FacFacturas.NroComp, FacFacturas.Ts, FacFacturas.Estado, FacFacturas.FhImpContable)
+	EndIf
+
+**se agrega mensaje de error
+	If ThisForm.pxyLista.Err.Value = 4
+		lcMensaje = "No se pudo Anular el Boleto de Pago" + CHR(13) + CHR(10) + CHR(13) + CHR(10) +;
+		 ThisForm.pxyLista.Err.MSG + CHR(13) + CHR(10)
+
+		goPresentador.Mensaje(lcMensaje,Mb_IconInformation,INFORMA)
+	Return .F.
+	ENDIF
+	
+	If ThisForm.pxyLista.Err.Value # 0
+		ThisForm.ErrWarning("No se pudo anular el Boleto de Pago", ThisForm.pxyLista.Err)
+	ELSE
+		** Actualiza los datos de pantalla
+		Thisform.LockScreen =.t.
+		Do Case
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 1
+				ThisForm.Cfiltrosconsulta1.cntFiltros.Scanning1.txtCC.Value = ThisForm.Cfiltrosconsulta1.lnparam1
+				thisform.cfiltrosconsulta1.cntFiltros.scanning1.txtIdMov.Value = thisform.cfiltrosconsulta1.lnparam2
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 2
+				ThisForm.Cfiltrosconsulta1.cntFiltros.cntFechaDesdeGeneracion.txtDate.Value = thisform.Cfiltrosconsulta1.lfdesdegen
+				thisform.cfiltrosconsulta1.cntFiltros.cntFechaHastaGeneracion.txtDate.Value = thisform.cfiltrosconsulta1.lfhastagen
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 3
+				 thisform.cfiltrosconsulta1.cntFiltros.txtNroOrden.Value = thisform.cfiltrosconsulta1.lnorden
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 4	
+				 thisform.cfiltrosconsulta1.cntFiltros.cboCC.Value = thisform.cfiltrosconsulta1.lncc
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaDesdeCC.txtDate.Value = thisform.cfiltrosconsulta1.lfdesdecc
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaHastaCC.txtDate.Value = thisform.cfiltrosconsulta1.lfhastacc
+					
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 5
+				 thisform.cfiltrosconsulta1.cntFiltros.cntproveedor.txtProv.Value = thisform.cfiltrosconsulta1.lnproveedor
+				 thisform.cfiltrosconsulta1.cntFiltros.cntproveedor.cboDivision.Value = thisform.cfiltrosconsulta1.lndivision
+				 thisform.cfiltrosconsulta1.cntFiltros.cntDesdeProv.txtDate.Value = thisform.cfiltrosconsulta1.lfdesdeprov
+				 thisform.cfiltrosconsulta1.cntFiltros.cntHastaProv.txtDate.Value = thisform.cfiltrosconsulta1.lfhastaprov
+
+			Case ThisForm.Cfiltrosconsulta1.optTipoBusqueda.Value = 6
+				 thisform.cfiltrosconsulta1.cntFiltros.cboEstado.Value = thisform.cfiltrosconsulta1.lcestado
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaDesdeEstado.txtDate.Value = thisform.cfiltrosconsulta1.lfdesdeestado
+				 thisform.cfiltrosconsulta1.cntFiltros.cntFechaHastaEstado.txtDate.Value = thisform.cfiltrosconsulta1.lfhastaestado
+
+		EndCase
+	
+		Select FacFacturas
+		Count to lnCount
+		If lnCount = 1
+			Thisform.cfiltrosconsulta1.ocultarmensaje=.T.
+		EndIf
+		ThisForm.Requery
+		Thisform.LockScreen =.f.
+
+		goPresentador.Mensaje("La anulación de la secuencia Nro: " + Padl(lnIdb,4,'0') + "-" + Padl(lnIdMov,8,'0') + " se ha realizado con éxito", MB_OK+MB_IconInformation,Informa)
+	Endif
+		
+	endcase
+EndIf
+
+ThisForm.Enablebuttons()
+ThisForm.cmdanular1.Enabled = .F.
+ThisForm.cmdRestaurar.Enabled = .F.
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_CtaCte
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Caption = "pxyCtaCte"
+Left = 283
+Top = 391
+claseent = CtaCte
+autoinvocmetodo = 
+Name = "pxy_CtaCte"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1XI0XA755
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Caption = "pxySAPCompEnvioProvCab"
+Height = 15
+Left = 324
+Top = 432
+Width = 154
+TabIndex = 14
+ZOrderSet = 12
+claseent = SAPCompEnvioProvCab
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1YK0Y9X11
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] consfactprovabm
+[START PROPERTIES]
+Caption = "pxySugAjuste"
+Height = 15
+Left = 300
+Top = 408
+Width = 81
+TabIndex = 14
+ZOrderSet = 12
+claseent = SugAjuste
+claseres = ResSugAjusteLista
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Boleto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Fh Gener."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Proveedor"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NT
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NY
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "División"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NZ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O0
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo Comp. Prov."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O1
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column7
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Comp. Prov."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column8
+[START PROPERTIES]
+Alignment = 2
+Caption = "Centro de Costo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ0R2D66
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column6
+[START PROPERTIES]
+Alignment = 2
+Caption = "OC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ0R2D67
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ0R2D68
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column9
+[START PROPERTIES]
+Alignment = 2
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ0R2D69
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OL11JP8V
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consfactprovabm.grdSelec.Column10
+[START PROPERTIES]
+Caption = "Fh Vto."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OL11JP95
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consfactprovabm.grdSelec.Column10
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h¾AG~µ6 ..\generalint\libs\strings.hÆB‡~µ6 ..\libs\_facturacion.hÎCK~µ6 ..\libs\fac_shared.hÖDK~µ6[END RESERVED1]
+[EOF]

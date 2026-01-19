@@ -1,0 +1,1770 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FY0L1YR9
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] _cempreg
+[START PROPERTIES]
+Width = 225
+Height = 81
+usatodas = .T.
+estadosdecc = 
+tiposdecc = 
+defaultemp = 0
+defaultreg = 0
+defaultcc = 0
+estadosdeemp = 
+Name = "_cempreg"
+[END PROPERTIES]
+[START PROTECTED]
+cantidadregistros
+[END PROTECTED]
+[START METHODS]
+PROCEDURE invocarproxy
+*-- Invoca al sistema de Accesos para recuperar la info 
+*-- de Empresas y Regiones
+If Empty(ThisForm.AccionPost)
+	ThisForm.Err.SetNew(-1, "Falta asignar la propiedad ThisForm.AccionPost","")
+	Return .F.
+EndIf 
+
+ThisForm.pxyAcceso.Invocar( ThisForm.resAcceso,'ListarEmpRegxPaisUsrOp',goApp.IdPais,ThisForm.AccionPost)
+If !Empty(ThisForm.pxyAcceso.Err.Value)
+	Thisform.ErrWarning('Error al Recuperar Empresa-Región-CC', ThisForm.pxyAcceso.Err)
+	*ThisForm.Err.SetFrom( ThisForm.pxyAcceso.Err)
+	Return .F.
+EndIf
+
+If Reccount('EmpReg') = 0
+	GoPresentador.Mensaje('No Tiene Permiso a Ninguna Empresa-Región',MB_OK+MB_ICONEXCLAMATION,INFORMA)
+	Return .F.
+EndIf
+
+*-- Separa en dos los cursores de Empresa y Región
+This.prepararcursores()
+
+*-- Setea las propiedades de los combos
+This.setearcombos()
+
+*-- Habilita ó deshabilita el combo de CC
+If Not This.usacc
+	This.lblCC.Visible = .F.
+	This.cboCC.Visible = .F.
+Else
+	*-- Recupera la lista de CC para todas las Empresa - Región
+	*-- que tiene accesos el usuario
+	If Not This.InvocarCC()
+		Return .F.
+	Else
+		If This.muestradefault or Not Empty(This.cboRegion.Value)
+			This.RefrescarCC(.T.)
+		EndIf
+	EndIf
+EndIf
+
+
+ENDPROC
+PROCEDURE prepararcursores
+Local lcCondicionEstadosEmp 
+
+*-- Toma los estados de las empresas a mostrar 
+*-- Activas, Inactivas ó Pendientes 
+lcCondicionEstadosEmp = Iif(Empty(This.estadosdeemp) , 'AIP', This.estadosdeemp)
+
+*-- Separa en dos los cursores de Empresa y Región
+*!*	TempEmpresa = goApp.dirtemp + Substr(Sys(2015),2)+'.dbf'
+*!*	This.dbfempresa = TempEmpresa
+
+Select IdPais, IdEmpresa, Empresa ;
+	from EmpReg ;
+	Where  Estado $ lcCondicionEstadosEmp ;
+	Group by IdEmpresa ;
+	Order by Empresa ;
+	Into Cursor Empresa ReadWrite
+*!*		Into Dbf (TempEmpresa)
+
+*!*	Use (TempEmpresa) Alias Empresa Exclusive
+
+*-- Agrega la opción Todas si corresponde
+If This.usatodas And This.CantidadRegistros("Empresa") > 1
+	Select Empresa
+*	Go Top
+	Append BLANK
+	Replace IdPais    With goApp.IdPais, ;
+			IdEmpresa With 999, ;
+			Empresa   With "<Todas>"
+	Go Top			
+EndIf
+
+*!*	TempRegion = goApp.dirtemp + Substr(Sys(2015),2)+'.dbf'
+*!*	This.dbfregion = TempRegion
+
+Select IdPais, IdEmpresa, IdRegion, Region ;
+	from EmpReg ;
+	Where  Estado $ lcCondicionEstadosEmp ;
+	Group by IdRegion ;
+	Order by Region ;
+	Into Cursor Region ReadWrite	
+*!*		Into Dbf (TempRegion)
+
+*!*	Use (TempRegion) Alias Region Exclusive
+	
+*-- Agrega la opción Todas si corresponde
+If This.usatodas And This.CantidadRegistros('Region') > 1
+	Select Region
+*	Go Top
+	Append BLANK
+	Replace IdPais    With goApp.IdPais, ;
+			IdEmpresa With 999, ;
+			IdRegion  With 999, ;
+			Region    With "<Todas>"
+	Go Top			
+EndIf
+
+ENDPROC
+PROCEDURE setearcombos
+*-- Setea las propiedades de los combos
+
+This.cboEmpresa.RowSource = "Empresa.Empresa, IdEmpresa"
+This.cboEmpresa.BoundColumn = 2
+
+lnEmpresas = This.CantidadRegistros('Empresa')
+lnRegiones = This.CantidadRegistros('Region')
+
+*-- Si solo existe una región, el combo esta deshabilitado
+If lnEmpresas = 1
+	This.cboEmpresa.ListIndex = 1
+	This.cboEmpresa.Enabled = .F.
+EndIf
+
+*-- Se para en el primer registro del combo si corresponde
+If (This.muestradefault And lnEmpresas > 1) or not Empty(This.cboEmpresa.Value)
+	If Empty(This.cboEmpresa.Value)
+		This.cboEmpresa.Value = Iif( This.defaultemp = 0, Empresa.IdEmpresa, This.defaultemp)
+	EndIf
+	*-- Selecciona las regiones según la empresa 
+	This.armarregion()
+Else
+	This.cboRegion.RowSource = "Region.Region, IdRegion"
+	This.cboRegion.BoundColumn = 2
+
+	If Not This.muestradefault
+		This.cboRegion.Enabled = .F.
+	Else
+		*-- Si solo existe una región, el combo esta deshabilitado
+		If lnRegiones = 1
+			This.cboRegion.ListIndex = 1	
+			This.cboRegion.Enabled = .F.
+		EndIf		
+	EndIf		
+EndIf
+
+*-- Se para en el primer registro del combo si corresponde
+If This.muestradefault And lnRegiones > 1
+	This.cboRegion.Value = Region.IdRegion
+EndIf
+ENDPROC
+PROCEDURE armarregion
+Local lnIdRegionAnt, lcCondicionEstadosEmp
+
+*-- Toma los estados de las empresas a mostrar 
+*-- Activas, Inactivas ó Pendientes y arma la condición del select
+lcCondicionEstadosEmp = Iif(Empty(This.estadosdeemp), 'AIP', This.estadosdeemp)
+
+*-- Selecciona las regiones de la Empresa seleccionada
+lnIdRegionAnt = This.cboRegion.Value
+
+This.cboRegion.Value = 0
+
+If Alltrim(Transform(This.cboEmpresa.Value)) # '999'
+	Select IdPais, IdEmpresa, IdRegion, Region ;
+		from EmpReg ;
+		Where Alltrim(Transform(IdEmpresa)) == Alltrim(Transform(This.cboEmpresa.Value)) ;
+		Order By Region ;
+		Into Cursor CTempReg
+Else
+	Select IdPais, IdEmpresa, IdRegion, Region ;
+		from EmpReg ;
+		Where  Estado $ lcCondicionEstadosEmp ;
+		Group by IdRegion ;
+		Order By Region ;
+		Into Cursor CTempReg
+EndIf
+
+
+This.cboRegion.RowSource = ""
+
+Select Region
+Delete ALL
+Zap
+Append FROM Dbf('CTempReg')
+
+USE in CTempReg
+
+Select Region
+
+This.cboRegion.RowSource = "Region.Region, IdRegion"
+This.cboRegion.BoundColumn = 2
+
+*-- Si solo existe una región, el combo esta deshabilitado
+If This.CantidadRegistros('Region') = 1
+	This.cboRegion.ListIndex = 1
+	This.cboRegion.Enabled = .F.
+Else
+	This.cboRegion.Enabled = .T.
+EndIf
+
+*-- Agrega la opción Todas si corresponde
+If This.usatodas And This.CantidadRegistros('Region') > 1
+	Select Region
+*	Go Top
+	Append BLANK
+	Replace IdPais    With goApp.IdPais, ;
+			IdEmpresa With 999, ;
+			IdRegion  With 999, ;
+			Region    With "<Todas>"
+	Go Top			
+EndIf
+
+This.cboRegion.RowSource = "Region.Region, IdRegion"
+This.cboRegion.BoundColumn = 2
+
+*-- Se para en el registro en que estaba si lo encuentra
+*-- sino lo deja en blanco
+If This.CantidadRegistros('Region') > 1
+	Select Region
+	Go Top
+	Locate For IdRegion = lnIdRegionAnt
+	If Not Found()
+		Go Top
+		This.cboRegion.Value = This.defaultreg
+	Else
+		This.cboRegion.Value = Region.IdRegion
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE armarxmlempreg
+*-- Arma un Xml de Empresa - Región a partir de:
+*-- Si tlCompleto = .F. --> selección de los combos 
+*-- Si tlCompleto = .T. --> todas los registros del cursor EmpReg
+Lparameters tlCompleto
+
+Local lcCondicion, lcCondEstado
+
+lcCondEstado = Iif(Empty(This.estadosdeemp), 'AIP', This.estadosdeemp)		
+
+*-- Arma la condicion Where según los valores de los combos y los 
+*-- estados de las empresas que necesita usar
+If Not tlCompleto  && según selección
+	DO Case
+	Case This.cboEmpresa.Value = 999 And This.cboRegion.Value = 999
+		lcCondicion = ".T."
+	Case This.cboEmpresa.Value = 999 And This.cboRegion.Value # 999
+		lcCondicion = "IdRegion = This.cboRegion.Value"
+	Case This.cboEmpresa.Value # 999 And This.cboRegion.Value = 999
+		lcCondicion = "IdEmpresa = This.cboEmpresa.Value"
+	Otherwise
+		lcCondicion = "IdEmpresa = This.cboEmpresa.Value And IdRegion = This.cboRegion.Value"
+	EndCase
+Else		&& Todas según estado
+	lcCondicion = ".T."	
+EndIf
+
+*-- Selecciona los datos
+Select IdEmpresa, IdRegion From EmpReg Where Estado $ lcCondEstado And &lcCondicion Into Cursor Alcance
+
+*-- Agrega el cursor al Resource
+Thisform.resAcceso.AddCursor('Alcance')
+
+*-- Recupera los datos de Empresa - Región en formato XML
+lcReqFormats = Thisform.resAcceso.ReqFormats
+Thisform.resAcceso.ReqFormats = 'TS.ATT'
+lcXmlAlcance = Thisform.resAcceso.Save('Alcance')
+Thisform.resAcceso.ReqFormats = lcReqFormats
+
+Return lcXmlAlcance
+ENDPROC
+PROCEDURE invocarcc
+
+*-- Recupera la lista de CC para todas las Empresa - Región
+*-- que tiene accesos el usuario
+Local lcXmlAlcance, lnCantReg, lcEstados, lcCondTipo,lcCondSoloPD
+
+*-- Arma el XML de Alcance de Empresa - Región
+lcXmlAlcance = This.armarxmlempreg(.T.)
+
+*--Trae la lista de CC activos e inactivos(Estado Default = '' - Ambos) según las empresas - región por default
+Thisform.pxyCC.invocar(Thisform.resCC, "ListarxEmpRegEstadoSGL", goApp.idPais, goApp.NomApp, Thisform.accionpost, lcXmlAlcance, 'Alcance')
+If not Empty(Thisform.pxyCC.Err.Value)
+	Thisform.ErrWarning('Error al Recuperar Empresa-Región-CC', Thisform.pxyCC.Err)
+	*ThisForm.Err.SetFrom(Thisform.pxyCC.Err)
+	Return .F.
+EndIf
+
+*-- Si no muestra default en los combos
+If Not This.muestradefault
+	This.cboCC.Enabled = .F.
+	Return
+EndIf
+
+*-- Toma los estados de CC a seleccionar
+lcEstados = Iif(Empty(This.estadosdecc), 'AI', This.estadosdecc)
+
+*-- Toma los tipos de CC a seleccionar
+lcCondTipo = Iif(Empty(This.tiposdecc), '.T.', "cc.Idtipo $ '" + This.tiposdecc + "'")
+
+*-- Condición para mostrar solo los PD 
+lcCondSoloPD = Iif(This.solopd,"Upper(cc.PD) = 'S'",'.T.')
+
+Select * from cc ;
+	where cc.estado $ lcEstados and &lcCondTipo  and &lcCondSoloPD ;
+	Order By CC, Descrip ;
+	into cursor CCBis readwrite
+
+Select CCBis
+Count to lnCantReg
+Go Top
+
+*-- Si no tiene permisos a ningún CC
+If lnCantReg = 0
+	*goPresentador.Mensaje( 'No tiene permisos a ningún Centro de Costos para la Empresa - Región',MB_OK+MB_ICONEXCLAMATION,INFORMA)
+
+	With This.cboCC
+		.RowSource = ''
+		.Enabled = .F.	
+	EndWith
+
+	Return .F.
+EndIf
+
+If lnCantReg > 1 And This.usatodas
+	Go bottom in CCbis
+	numcc = CCBis.idb
+	Append Blank in CCBis 
+	Replace CCBis.descrip with '<Todos>', CCBis.idb with numcc +1, CCBis.CC with 0
+EndIf
+
+
+*-- Asigna el RowSource
+With This.cboCC
+	.RowSource = "Alltrim(Str(CCBis.cc,4)) + '  ' + Alltrim(CCBis.Descrip), Idb"
+	.Enabled = .T.	
+	.Value = This.defaultcc
+EndWith
+*-- Si solo existe un CC, el combo esta deshabilitado
+If lnCantReg = 1
+	This.cboCC.ListIndex = 1
+	This.cboCC.Enabled = .F.
+EndIf
+
+ENDPROC
+PROCEDURE refrescarcc
+*-- Parámetro para mostrar ó no mensaje de permisos a cc 
+Lparameters llNoMuestraMensaje
+
+*-- Selecciona los CC para cada elección de Empresa - Región
+Local lnCantReg, lcCondicion,  lcCondSoloPD, lcEstados, lcCondTipo
+
+*-- Arma la condicion Where según los valores de los combos
+DO Case
+Case This.cboEmpresa.Value = 999 And This.cboRegion.Value = 999
+	lcCondicion = ".T."
+Case This.cboEmpresa.Value = 999 And This.cboRegion.Value # 999
+	lcCondicion = "IdRegion = This.cboRegion.Value"
+Case This.cboEmpresa.Value # 999 And This.cboRegion.Value = 999
+	lcCondicion = "IdEmpresa = This.cboEmpresa.Value"
+Otherwise
+	lcCondicion = "IdEmpresa = This.cboEmpresa.Value And IdRegion = This.cboRegion.Value"
+EndCase
+
+*This.cboCC.RowSource = ''
+
+	With This.cboCC
+		.Value = 0
+		.RowSource = ''
+		.Enabled = .F.	
+	EndWith
+
+*-- Selecciona los datos
+If Used('CCBis')
+	Use In CCBis
+EndIf
+
+*-- Toma los estados de CC a seleccionar
+lcEstados = Iif(Empty(This.estadosdecc), 'AI', This.estadosdecc)
+
+*-- Toma los tipos de CC a seleccionar
+lcCondTipo = Iif(Empty(This.tiposdecc), '.T.', "Idtipo $ '" + This.tiposdecc + "'")
+
+*-- Condición para mostrar solo los PD 
+lcCondSoloPD = Iif(This.solopd,"Upper(cc.PD) = 'S'",'.T.')
+
+Select * from cc ;
+	where cc.estado $ lcEstados and &lcCondTipo and &lcCondicion  and &lcCondSoloPD ;
+	Order By CC, Descrip ;
+	into cursor CCBis readwrite
+
+Count to lnCantReg
+Go Top
+
+*-- Si no tiene permisos a ningún CC
+If lnCantReg = 0
+
+	If Not llNoMuestraMensaje
+		goPresentador.Mensaje( 'No tiene permisos a ningún Centro de Costos para la Empresa - Región',MB_OK+MB_ICONEXCLAMATION,INFORMA)
+	EndIf
+
+*Daniel*		With This.cboCC
+*Daniel*			.Value = 0
+*Daniel*			.RowSource = ''
+*Daniel*			.Enabled = .F.	
+*Daniel*		EndWith
+
+	Return .F.
+EndIf
+
+*-- Si hay mas de una boca y necesita opcion de todas
+If lnCantReg > 1 And This.usatodas
+	Go bottom in CCbis
+	numcc = CCBis.idb
+	Append Blank in CCBis 
+	replace CCBis.descrip with '<Todos>', CCBis.idb with numcc +1, CCBis.CC with 0
+EndIf
+
+*-- Asigna las propiedades
+With This.cboCC
+	.RowSource = "Alltrim(Str(CCBis.cc,4)) + '  ' + Alltrim(CCBis.Descrip), Idb"
+	.Enabled = .T.
+	.Value = This.defaultcc
+EndWith
+
+
+*-- Si solo existe un CC el combo esta deshabilitado
+If lnCantReg = 1
+	This.cboCC.ListIndex = 1
+	This.cboCC.Enabled = .F.
+EndIf
+
+ENDPROC
+PROCEDURE cantidadregistros
+Lparameters lcCursor, llGoTop
+
+Select (lcCursor)
+lnPos = Iif(Eof(), NULL, Recno())
+Count To lnCantidad
+If !IsNull(lnPos) Then
+	Go lnPos
+Else
+	If (llGoTop) Then
+		Go Top
+	EndIf
+EndIf
+
+Return lnCantidad
+ENDPROC
+PROCEDURE armarxmlidb
+*-- Parametros :
+*--			lcAlias = Alias con el que arma el XML
+*--			lnIdb = Idb seleccionado si es cero indica todos
+Lparameters  lcAlias
+
+If Used('CCBis')
+
+	Select CCbis
+	Locate for idb = This.cboCC.value
+	If Found() And CCbis.CC = 0
+		*-- Arma el XML de Alcance de los Locales seleccionados
+		lnIdb = 0
+	Else
+		lnIdb = This.cboCC.value
+	EndIf
+
+	loRes = CreateObject('cRes')
+	lores.SetReqFormats('TS.ATT')
+	*-- Si existe el Cursor lo elimino
+	If Used(lcAlias)
+		Select (lcAlias)
+		Use
+	EndIf
+	*-- Segun sea todos o uno en particular	
+	If !Empty(lnIdb)
+		Create CURSOR (lcAlias) (idb I)
+		Append BLANK
+		Replace Idb With lnIdb
+	Else
+		Select Idb From CCBis Into Cursor (lcAlias)
+	EndIf
+	lores.AddCursor(lcAlias)
+	Return lores.Save()
+Else
+	goPresentador.Mensaje('Error interno, cursor de Locales no existe.',MB_OK+MB_ICONSTOP,AVISO)	
+	Return ''
+EndIf
+ENDPROC
+PROCEDURE comprobaraccesoempreg
+*-- Comprueba que el usuario tenga acceso a los datos que tiene el cursor de Empresas - Regiones. 
+*-- Si no tiene, devuelve un valor negativo y se cancela la carga del formulario
+*-- Si usa CC también valida para el cursor de CC 
+Lparameters lnIdEmpresa, lnIdRegion, lnIdB
+
+Select EmpReg
+lnPos = Iif(Eof(), NULL, Recno())
+Go Top
+Locate For 	IdEmpresa = lnIdEmpresa And ;
+			IdRegion = lnIdRegion And ;
+			Estado = This.EstadosDeEmp
+
+If !Found() Then
+*MATIAS*		GoPresentador.Mensaje('No se tiene acceso a esa Empresa-Región. La carga no continua', ;
+*MATIAS*							Mb_Ok + Mb_IconInformation, Informa)
+	Return -1
+EndIf
+
+If !IsNull(lnPos) Then
+	Go lnPos
+EndIf
+
+If (This.UsaCC) And !Empty(lnIdb) Then
+	Select CCBis
+	lnPos = Iif(Eof(), NULL, Recno())
+	Go Top
+	
+	Locate For 	IdB = lnIdB And ;
+				Estado = This.EstadosDeCC
+	
+	If !Found() Then
+*MATIAS*			GoPresentador.Mensaje('La imagen pertenece a un Centro de Costo que el usuario no tiene acceso. La carga no continua', ;
+*MATIAS*								Mb_Ok + Mb_IconInformation, Informa)
+		Return -2
+	EndIf
+	
+	If !IsNull(lnPos) Then
+		Go lnPos
+	EndIf
+EndIf
+
+Return 0
+ENDPROC
+PROCEDURE Init
+*--	Se lo invoca desde el Init del Form de la siguiente forma por ejemplo:
+*
+*!*	ThisForm._cempreg1.invocarproxy()
+*!*	If !Empty(ThisForm.Err.Value)
+*!*		ThisForm.ErrWarning( "No pudo armar la información de Empresa - Región", ThisForm.Err)
+*!*		Return .F.
+*!*	EndIf
+
+*-- Contiene dos propiedades que opcionalmente se pueden setear
+*
+*!*	This.usatodas = .T. por default        && Indica si se agrega la opción <Todas>  a los combos
+*!*	This.muestradefault = .T. por default  && Indica si se muestra un value por default en los combos
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE Destroy
+*-- Borra las tablas temporales
+*!*	If Used('Empresa')
+*!*		USE in Empresa
+*!*		Delete File (This.dbfempresa)
+*!*	EndIf
+
+*!*	If Used('Region')
+*!*		USE in Region
+*!*		Delete File (This.dbfregion)
+*!*	EndIf
+
+If Not DoDefault()
+	Return .F.
+EndIf
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+7[END RESERVED2]
+[START RESERVED3]
+usatodas Indica si  se agrega o no la opción Todas
+muestradefault Indica si muestra por default el primer registro del cursor en los combos por defualt
+dbfempresa Guarda el nombre de la tabla de Empresas
+dbfregion Guarda el nombre de la tabla de regiones
+oldempresa Valor anterior del combo de empresa
+oldregion Valor anterior del combo de Región
+usacc Utiliza ó no el combo de CC
+oldcc Valor anterior de CC
+estadosdecc Si se necesita CC Activos(A) , Inactivos(I) ó Ambos('')
+tiposdecc Tipos de CC a visualizar. Por default todos('')
+defaultemp Valor default para el combo de empresa 
+defaultreg Valor default para el combo de region
+defaultcc Valor default para el combo de CC
+estadosdeemp Si se necesita Empresas Activos(A) , Inactivos(I), Pendientes (P) ó Todas('')
+solopd Para mostrar solo Puntos de Distribución
+*invocarproxy 
+*prepararcursores Separa los cursores de Empresa y Región
+*setearcombos Setea las propiedades de los combos
+*armarregion Rearma las regiones para una Empresa dada
+*armarxmlempreg Devuelve un XML con formato TS.ATT con los valores seleccionados
+*invocarcc Trae la lista de CC para todas las Empresa - Región con permisos
+*refrescarcc Selecciona los CC según la empresa - región elegida
+*cantidadregistros A partir de una cadena (Cursor) devuelve la cantidad de registros
+*armarxmlidb 
+*comprobaraccesoempreg Comprueba que el usuario tenga acceso a los datos que tiene el cursor de Regiones. Si no tiene, devuelve un valor negativo y se cancela la carga del formulario
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+ciestrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FY0L7W4B
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresa
+[PARENT] _cempreg
+[START PROPERTIES]
+ColumnCount = 1
+RowSourceType = 2
+Value = 0
+Height = 17
+Left = 74
+TabIndex = 1
+Top = 12
+Width = 132
+Name = "cboEmpresa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE When
+this.Parent.oldempresa = This.Value
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If This.Parent.oldempresa # This.Value
+	*-- Recupera las regiones
+	This.Parent.ArmarRegion()
+	
+	*-- Recupera la lista de CC por Empresa - Región
+	If This.Parent.usacc And Not Empty(This.Parent.cboRegion.Value)
+		This.Parent.refrescarcc()	
+	EndIf
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FY0L7W4C
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] _cempreg
+[START PROPERTIES]
+ColumnCount = 1
+RowSourceType = 2
+Value = 0
+Height = 17
+Left = 74
+TabIndex = 2
+Top = 34
+Width = 132
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If This.Value # This.Parent.OldRegion
+	*-- Recupera la lista de CC por Empresa - Región
+	If This.Parent.usacc And Not Empty(This.Parent.cboEmpresa.Value)
+		This.Parent.RefrescarCC()
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE When
+this.Parent.oldregion = This.Value
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FY0L7W4L
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpresa
+[PARENT] _cempreg
+[START PROPERTIES]
+Caption = "Empresa: "
+Left = 25
+Top = 13
+TabIndex = 3
+Name = "lblEmpresa"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0FY0L7W4M
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegion
+[PARENT] _cempreg
+[START PROPERTIES]
+Caption = "Región: "
+Left = 33
+Top = 35
+TabIndex = 4
+Name = "lblRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0GJ0VOONW
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] _cempreg
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 1
+RowSourceType = 2
+Value = 0
+Enabled = .F.
+Height = 17
+Left = 74
+Top = 56
+Width = 132
+Name = "cboCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE When
+This.Parent.oldcc = This.Value
+
+ENDPROC
+PROCEDURE Valid
+Local lnRec
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0GJ0VOONX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] _cempreg
+[START PROPERTIES]
+Caption = "C. de Costo: "
+Height = 15
+Left = 9
+Top = 57
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] _cempreg
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ciestrings.h¶À|U- ..\generalint\libs\strings.h¾Ð|U- ..\forms\cierres.hÆÀ|U-[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KH0PADK9
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cregion
+[START PROPERTIES]
+Width = 175
+Height = 17
+BackStyle = 0
+BorderWidth = 0
+Name = "cregion"
+[END PROPERTIES]
+[START PROTECTED]
+setearcombo
+[END PROTECTED]
+[START METHODS]
+PROCEDURE invocarproxy
+*-- Invoca al sistema de Accesos para recuperar la información de las Regiones 
+If Used("Regiones")
+	this.existecursor = .T.
+	SELECT Regiones
+Else 
+	this.existecursor = .F.
+
+	Thisform.pxyRegion.Invocar( ThisForm.resRegion,'ListarRegionXUsrAplicPais',goApp.IdPais,goApp.NomApp)
+	If !Empty(ThisForm.pxyRegion.Err.Value)
+		ThisForm.pxyRegion.Err.SetFrom( ThisForm.pxyRegion.Err)
+		Return .F.	
+	EndIf
+EndIf 
+If this.acceso 
+	Select regiones
+	Count To lnCantidad 
+	Go top
+	If This.todos And lnCantidad = This.cantidad 
+		Insert Into regiones (Descrip,idRegion) Values("<Todos>",0)
+		Select regiones
+		Go top
+	Endif 
+Else
+	Select regiones
+	If This.todos And Reccount() > 0
+		Insert Into regiones (Descrip,idRegion) Values("<Todos>",0)
+		Select regiones
+		Go top
+	Endif 
+Endif 
+*-- Setea las propiedades del combo
+This.setearcombo()
+
+
+ENDPROC
+PROCEDURE setearcombo
+*-- Si solo existe una región, el combo esta deshabilitado
+* Creo dos nuevas Propiedades a GoApp
+* Asigno Valores de inicio
+
+If Reccount("Regiones") = 1
+	This.cboRegion.Enabled = .F.
+Else
+	This.cboRegion.Enabled = .T.
+Endif
+If Empty(goApp.IdRegionActiva)
+	goApp.IdRegionActiva = regiones.idregion
+	goApp.DescripRegionActiva = regiones.Descrip
+Endif
+This.cboRegion.Value = goApp.IdRegionActiva
+This.idregion = goApp.IdRegionActiva
+
+
+
+ENDPROC
+PROCEDURE Destroy
+If Not this.existecursor And Used("regiones")
+	USE IN Regiones
+Endif
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+existecursor
+idregion
+todos
+acceso Se utiliza para agregar el todos solo si tiene acceso
+cantidad
+*invocarproxy Debe llamarse siempre desde el Init del formulario
+*setearcombo Setea el estado del combo
+*alcambiar Se ejecuta despues del InteractiveChange
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KH0R73T1
+[CLASS] ccombobox
+[CLASSLOC] ..\..\cieint\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboRegion
+[PARENT] cregion
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSourceType = 2
+RowSource = "regiones.descrip,idregion"
+ControlSource = "regiones.idregion"
+Height = 17
+ColumnLines = .F.
+Left = 48
+Top = 0
+Width = 122
+Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+IF NOT DODEFAULT()
+	RETURN .F.
+ENDIF
+goapp.IdRegionActiva = regiones.idregion
+goapp.DescripRegionActiva = regiones.Descrip
+this.Parent.Idregion = regiones.idregion
+THIS.PARENT.alcambiar()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KH0R73T4
+[CLASS] clbl
+[CLASSLOC] ..\..\cieint\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cregion
+[START PROPERTIES]
+Caption = "Región:"
+Left = 0
+Top = 1
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KH10W25C
+[CLASS] proxyloader
+[CLASSLOC] ..\..\cieint\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cregion
+[START PROPERTIES]
+Caption = "pxyRegion"
+Left = 108
+Top = 1
+sistema = ACC
+claseent = Acceso
+autoinvocmetodo = 
+claseres = ResRegionLista
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cregion
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KI0QR8D2
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] cempresa
+[START PROPERTIES]
+Width = 180
+Height = 17
+BackStyle = 0
+BorderWidth = 0
+Name = "cempresa"
+[END PROPERTIES]
+[START PROTECTED]
+existecursor^
+[END PROTECTED]
+[START METHODS]
+PROCEDURE invocarproxy
+Lparameters tnIdRegion
+
+This.IdRegion = tnIdRegion
+
+
+*If Used("EmpresaRegion")
+If Used("curComboEmpresas")
+	Select EmpresaRegion
+	This.existecursor = .T.
+Else
+	This.existecursor = .F.
+	Thisform.pxyEmpresas.Invocar( Thisform.resEmpresas, 'Listar', goApp.IdPais, goApp.NomApp)
+	If !Empty(Thisform.pxyEmpresas.Err.Value)
+		Thisform.ErrWarning("Fallo de invocación", Thisform.pxyEmpresas.Err)
+		Return .F.
+	Endif
+
+	*-- Setea las propiedades del combo
+
+Endif
+Go Top
+This.SetearCombo()
+
+ENDPROC
+PROCEDURE setearcombo
+Local lcWhere, lcAlias
+*lcAlias = "curComboEmpresas_" + Alltrim(Str(This.IdRegion))
+
+This.cboEmpresas.ControlSource = Space(0)
+This.cboEmpresas.RowSource = Space(0)
+
+If Not This.existecursor
+	*	If Used("curComboEmpresas")
+	*		Use In curComboEmpresas
+	*	Endif
+	* Arma la condición
+	*lcWhere = "WHERE IdRegion = goApp.IdRegionActiva AND "
+	If Empty(This.IdRegion)
+		lcWhere = "WHERE IdRegion = goApp.IdRegionActiva "
+	Else
+		lcWhere = "WHERE IdRegion = This.IdRegion "
+	Endif
+	*IF NOT EMPTY(piIdRegion)
+	*	lcWhere = lcWhere + "IdRegion = piIdRegion AND "
+	*ENDIF
+
+	*IF lcWhere == "WHERE "
+	*	lcWhere = ""
+	*ELSE
+	*	lcWhere = LEFT(lcWhere, LEN(lcWhere) - 4)
+	*ENDIF
+
+	* Crea el cursor a mostrar
+	Select * From EmpresaRegion ;
+		&lcWhere ;
+		Into Cursor curComboEmpresas Readwrite
+*		Into Cursor &lcAlias Readwrite
+	*		INTO Cursor curComboEmpresasTmp
+
+	If This.todos 
+		Insert Into curComboEmpresas (Descrip,idempresa) Values("<Todos>",99999)
+		Go top
+	Endif 
+	*	Create Cursor curComboEmpresas (IdEmpresa I, IdRegion I, Descrip C(30))
+
+	*	Select curComboEmpresas
+	*	Append From Dbf("curComboEmpresasTmp")
+	*	Go Top
+	*	Use In curComboEmpresasTmp
+Endif
+
+
+*This.cboEmpresas.ControlSource = lcAlias + ".idempresa"
+*This.cboEmpresas.RowSource = lcAlias + ".Descrip,IdEmpresa"
+This.cboEmpresas.ControlSource = "curComboEmpresas.idempresa"
+This.cboEmpresas.RowSource = "curComboEmpresas.Descrip,IdEmpresa"
+
+*-- Si solo existe una empresa, el combo esta deshabilitado
+*If Reccount(lcAlias) = 1
+If Reccount("curComboEmpresas") = 1
+	This.cboEmpresas.Enabled = .F.
+Else
+	This.cboEmpresas.Enabled = .T.
+Endif
+
+
+*This.IdEmpresa = &lcAlias..IdEmpresa
+*This.cboEmpresas.Value = &lcAlias..IdEmpresa
+This.IdEmpresa = curComboEmpresas.IdEmpresa
+This.cboEmpresas.Value = curComboEmpresas.IdEmpresa
+
+ENDPROC
+PROCEDURE Destroy
+If Not This.existecursor
+*	Local lcAlias
+*	lcAlias = "curComboEmpresas_" + Alltrim(Str(This.IdRegion))
+
+*	If Used(lcAlias)
+*		Use In &lcAlias
+	IF USED("curComboEmpresas")
+		USE IN curComboEmpresas
+	Endif
+	If Used("EmpresaRegion")
+		Use In EmpresaRegion
+	Endif
+Endif
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+idempresa Valor de retorno de la empresa seleccionada
+existecursor
+idregion
+todos
+*invocarproxy Debe llamarse siempre desde el Init del formulario
+*setearcombo Setea el estado del combo
+*alcambiar Se ejecuta despues del InteractiveChange
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KO0NCYRL
+[CLASS] ccombobox
+[CLASSLOC] ..\..\cieint\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresas
+[PARENT] cempresa
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSourceType = 2
+Height = 17
+ColumnLines = .F.
+Left = 48
+Top = 0
+Width = 122
+esobligatorio = .T.
+Name = "cboEmpresas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+*Local lcAlias
+*lcAlias = "curComboEmpresas_" + Alltrim(Str(This.Parent.IdRegion))
+
+This.Parent.IdEmpresa = curComboEmpresas.IdEmpresa
+*This.Parent.IdEmpresa = &lcAlias..IdEmpresa
+This.Parent.alcambiar()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KI0UQKGE
+[CLASS] clbl
+[CLASSLOC] ..\..\cieint\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] cempresa
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 0
+Top = 1
+TabIndex = 1
+ZOrderSet = 8
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KI0UQKGN
+[CLASS] proxyloader
+[CLASSLOC] ..\..\cieint\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] cempresa
+[START PROPERTIES]
+Caption = "pxyEmpresas"
+Left = 92
+Top = 1
+TabIndex = 14
+ZOrderSet = 25
+claseent = Empresas
+claseres = ResEmpresasLista
+autoinvocmetodo = 
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cempresa
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KN0ZSBKA
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] ccadena
+[START PROPERTIES]
+Width = 180
+Height = 17
+BackStyle = 0
+BorderWidth = 0
+Name = "ccadena"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE invocarproxy
+Lparameters tnIdEmpresa
+
+This.IdEmpresa = tnIdEmpresa
+
+*-- Invoca al sistema de Accesos para recuperar la información de las Regiones
+If Used("EmpresaCadenaRegion ")
+	Select EmpresaCadenaRegion 
+	This.existecursor = .T.
+Else
+	This.existecursor = .F.
+*	Thisform.pxyCadenas.Invocar( Thisform.resCadenas, "ListarxPaisAplicOp", goApp.IdPais, goApp.NomApp, "PENDIENTE")
+*	Modificado el 06/08/2002 porque no trae las cadenas sin una accion
+	Thisform.pxyCadenas.Invocar( Thisform.resCadenas, "ListarxPaisAplicOp", goApp.IdPais, goApp.NomApp, thisform.acciondefault)
+	If !Empty(Thisform.pxyCadenas.Err.Value)
+		Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCadenas.Err)
+		Return .F.
+	Endif
+
+	*-- Setea las propiedades del combo
+
+Endif
+Go Top
+This.SetearCombo()
+
+
+
+
+
+
+ENDPROC
+PROCEDURE setearcombo
+Local lcWhere
+
+This.cboCadenas.ControlSource = Space(0)
+This.cboCadenas.RowSource = Space(0)
+
+If Not This.existecursor
+	If Not Empty(This.IdEmpresa)
+		lcWhere = "WHERE IdEmpresa = This.IdEmpresa "
+	Endif
+
+	* Crea el cursor a mostrar
+	Select IdEmpresa, IdCadena, Descrip From EmpresaCadenaRegion ;
+		&lcWhere ;
+		Order by Descrip ;
+		Into Cursor curComboCadenas Readwrite
+Endif
+
+If This.todos 
+	Insert Into curComboCadenas (Descrip,IdCadena) Values("<Todos>",99999)
+Endif 
+
+This.cboCadenas.ControlSource = "curComboCadenas.IdCadena"
+This.cboCadenas.RowSource = "curComboCadenas.Descrip,IdCadena"
+
+*-- Si solo existe una cadena, el combo esta deshabilitado
+If Reccount("curComboCadenas") = 1
+	This.cboCadenas.Enabled = .F.
+Else
+	This.cboCadenas.Enabled = .T.
+Endif
+
+This.IdCadena = curComboCadenas.IdCadena
+This.cboCadenas.Value = curComboCadenas.IdCadena
+
+
+ENDPROC
+PROCEDURE Destroy
+If Not This.existecursor
+	If Used("curComboCadenas")
+		Use In curComboCadenas
+	Endif
+	If Used("EmpresaCadenaRegion")
+		Use In EmpresaCadenaRegion
+	Endif
+Endif
+
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+idcadena Valor de retorno de la cadena seleccionada
+existecursor
+idempresa
+todos
+*invocarproxy Debe llamarse siempre desde el Init del formulario
+*setearcombo Setea el aspecto del combo
+*alcambiar Se ejecuta despues del InteractiveChange
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KN0ZXFVD
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCadenas
+[PARENT] ccadena
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSourceType = 2
+Value = 0
+Height = 17
+ColumnLines = .F.
+Left = 48
+TabIndex = 1
+Top = 0
+Width = 122
+ZOrderSet = 5
+esobligatorio = .T.
+Name = "cboCadenas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+This.Parent.IdCadena = curComboCadenas.IdCadena
+This.Parent.AlCambiar()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KN0ZXFVN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] ccadena
+[START PROPERTIES]
+Caption = "Cadena:"
+Left = 0
+Top = 1
+TabIndex = 1
+ZOrderSet = 8
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0KN0ZXFVO
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader1
+[PARENT] ccadena
+[START PROPERTIES]
+Caption = "pxyCadenas"
+Left = 98
+Top = 1
+TabIndex = 14
+ZOrderSet = 25
+claseent = Cadena
+claseres = ResCadenasLista
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] ccadena
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0R7LTG
+[CLASS] container
+[BASECLASS] container
+[OBJNAME] clocales
+[START PROPERTIES]
+Width = 250
+Height = 17
+BackStyle = 0
+BorderWidth = 0
+estados = T
+Name = "clocales"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE invocarproxy
+Lparameters tnIdRegion, tcAccion
+
+This.ExisteCursor = (Used("CCLista"))
+
+If This.ExisteCursor And CCLista.IdRegion = tnIdRegion
+	Select CCLista
+
+	Delete For Idb = 0 In CCLista
+Else
+
+	Thisform.pxyCC.Invocar( Thisform.resCC, 'ListarBocasxERC', 0, tnIdRegion, 0, GoApp.nomapp, GoApp.idpais, tcAccion)
+	If !Empty(Thisform.pxyCC.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyCC.Err)
+		Thisform.ErrWarning()
+		Return .F.
+	Endif
+
+	*-- Setea las propiedades del combo
+Endif
+Go Top
+This.SetearCombo()
+
+ENDPROC
+PROCEDURE setearcombo
+This.cboLocales.ControlSource = ""
+This.cboLocales.RowSource = ""
+
+*-- Si solo existe una empresa, el combo esta deshabilitado
+
+Select CCLista
+Set Filter To
+
+If This.Estados = 'A'
+	Set Filter To Estado = 'A'
+Endif
+
+If This.Estados = 'I'
+	Set Filter To Estado = 'I'
+Endif
+
+This.cbolocales.Enabled = (Reccount() > 1)
+
+If This.MostrarT
+	Select CCLista
+	If Reccount() > 1
+		Append Blank
+		Replace Idb With 0, Descrip With "Todos", Estado With "A"
+	Endif
+Endif
+
+This.cboLocales.ControlSource = "CCLista.IdB"
+This.cboLocales.RowSource = "CCLista.Descrip,IdB"
+
+This.IdB = CCLista.IdB
+This.cboLocales.Value = CCLista.IdB
+
+
+ENDPROC
+PROCEDURE Destroy
+If Not This.ExisteCursor and Used("CCLista")
+	Use In CCLista
+Endif
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+idb
+mostrart Indica si el combo contendra el valor 'Todos' 
+estados Indica los estados pocibles: T = Todos, A = Activos, I = Inactivos
+existecursor
+todos
+*invocarproxy 
+*setearcombo 
+*alcambiar 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0RH4WK
+[CLASS] clbl
+[CLASSLOC] ..\..\cieint\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] clocales
+[START PROPERTIES]
+Caption = "Local: "
+Left = 0
+Top = 1
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0RH4WL
+[CLASS] ccombobox
+[CLASSLOC] ..\..\cieint\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboLocales
+[PARENT] clocales
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "160,0"
+RowSourceType = 2
+RowSource = "CCLista.Descrip, Idb"
+Height = 17
+ColumnLines = .F.
+Left = 36
+Top = 0
+Width = 204
+Name = "cboLocales"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Not DoDefault()
+	Return .F.
+Endif
+
+This.Parent.IdB = CCLista.IdB
+This.Parent.alcambiar()
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NK0RH4WM
+[CLASS] proxyloader
+[CLASSLOC] ..\..\cieint\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] clocales
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 168
+Top = 1
+TabIndex = 6
+ZOrderSet = 7
+claseent = CC
+claseres = ResCCLista
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] clocales
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WM0VCBU6
+[CLASS] _cempreg
+[CLASSLOC] ccierres.vcx
+[BASECLASS] container
+[OBJNAME] cempregtipocc
+[START PROPERTIES]
+Width = 390
+Height = 129
+defaulttipocc = X
+Name = "cempregtipocc"
+cboEmpresa.Left = 74
+cboEmpresa.SpecialEffect = 1
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+cboRegion.Left = 74
+cboRegion.SpecialEffect = 1
+cboRegion.Top = 36
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+lblEmpresa.Name = "lblEmpresa"
+lblRegion.Left = 33
+lblRegion.Top = 37
+lblRegion.Name = "lblRegion"
+cboCC.Left = 72
+cboCC.Top = 144
+cboCC.Visible = .F.
+cboCC.Name = "cboCC"
+lblCC.Left = 7
+lblCC.Top = 145
+lblCC.Name = "lblCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE setearcombos
+If Not DoDefault()
+	Return .F.
+EndIf
+
+Select *;
+	from TiposCC ;
+	into cursor TiposCCAux ReadWrite ;
+	ORDER BY Descrip
+
+*!* Obtiene los CC para los cuales tiene acceso el usuario
+Select IdEmpresa, IdRegion From EmpReg Into Cursor Alcance
+lcReqFormats = Thisform.resAcceso.ReqFormats
+Thisform.resAcceso.AddCursor('Alcance')
+*-- Recupera los datos de Empresa - Región en formato XML
+lcReqFormats = Thisform.resAcceso.ReqFormats
+Thisform.resAcceso.ReqFormats = 'TS.ATT'
+lcXmlAlcance = Thisform.resAcceso.Save('Alcance')
+Thisform.resAcceso.ReqFormats = lcReqFormats
+Thisform.pxyCC.invocar(Thisform.resCC, "ListarxEmpRegEstadoSGL", goApp.idPais, goApp.NomApp, Thisform.acciondefault, lcXmlAlcance, 'Alcance')
+If not Empty(Thisform.pxyCC.Err.Value)
+	Thisform.ErrWarning('Error al Recuperar Empresa-Región-CC', Thisform.pxyCC.Err)
+	*ThisForm.Err.SetFrom(Thisform.pxyCC.Err)
+	Return .F.
+EndIf
+
+Select distinct (IdTipo) as IdTipo From CC into cursor CCTipo 
+Index On IdTipo Tag IdTipo
+
+Select TiposCCAux 
+Scan
+	If Not Seek(TiposCCAux.IdTipo,"CCTipo")
+		Delete 
+	Endif 
+EndScan
+
+If Reccount('TiposCCAux') = 0
+	GoPresentador.Mensaje('No Tiene Permiso a Ningun Local',MB_OK+MB_ICONEXCLAMATION,INFORMA)
+	Return .F.
+EndIf
+
+*-- Inserto todos y no local
+*!*	Insert into TiposCCAux(IdTipo,Descrip) Values('Z','No Local')
+If this.usatodastipocc = .T. or this.usatodas = .T.
+	Insert into TiposCCAux(IdTipo,Descrip) Values('X','<Todas>')
+EndIf
+If Vartype(this.cntTipoCC.cboTipoCC.Value) = 'C' and this.cntTipoCC.cboTipoCC.Value = ''
+	Select TiposCCAux
+	Go Top
+	this.cntTipoCC.cboTipoCC.Value = TiposCCAux.idTipo
+EndIf
+
+*!*	Reseteo el cursor por si es utilizado en la pantalla
+If Used('CC')
+	Use In CC
+Endif
+Thisform.resCC.Reset
+
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+defaulttipocc
+usatodastipocc
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WM0VLX6R
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] cempregtipocc
+[START PROPERTIES]
+Caption = "pxyTiposCC"
+Left = 300
+Top = 12
+TabIndex = 24
+claseent = TipoCC
+claseres = ResTipoCCLista
+sistema = MNL
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12F91V
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntTipoCC
+[PARENT] cempregtipocc
+[START PROPERTIES]
+Top = 72
+Left = 12
+Width = 216
+Height = 36
+TabIndex = 3
+pccaption = Tipos de CC
+Name = "CntTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12F91W
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoCC
+[PARENT] cempregtipocc.CntTipoCC
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+RowSource = "TiposCCAux.Descrip, IdTipo"
+Height = 17
+Left = 68
+SpecialEffect = 1
+TabIndex = 1
+Top = 8
+Width = 132
+esobligatorio = .T.
+Name = "cboTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12F91X
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoCC
+[PARENT] cempregtipocc.CntTipoCC
+[START PROPERTIES]
+Caption = "Tipo de CC:"
+Left = 8
+Top = 9
+Visible = .F.
+TabIndex = 7
+Name = "lblTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cempregtipocc
+[START PROPERTIES]
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[EOF]

@@ -1,0 +1,1106 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES0
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES1
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmEntFinSucCCDat
+[START PROPERTIES]
+DataSession = 1
+Top = 8
+Left = 11
+Height = 394
+Width = 489
+DoCreate = .T.
+Caption = "Datos de la Sucursal"
+WindowType = 1
+codacc = M
+nrecno = 0
+acciondefault = no tiene
+Name = "frmEntFinSucCCDat"
+Proxyloader1.Left = 396
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 20
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE haycambios
+***************************************************************
+* Comparo los cursores originales con los que me quedaron
+***************************************************************
+Local llIguales
+
+If 	Cur_EntFinSuc.IdSucursal <> _OriginalSuc.IdSucursal Or ; 
+	Cur_EntFinSuc.Descrip <> _OriginalSuc.Descrip Or ;
+	Cur_EntFinSuc.Estado <> _OriginalSuc.Estado Or ;
+	Cur_EntFinSuc.Domicilio <> _OriginalSuc.Domicilio Or ;
+	Cur_EntFinSuc.Telefono <> _OriginalSuc.Telefono Or ;
+	Cur_EntFinSuc.Contacto <> _OriginalSuc.Contacto
+	
+	Return .T.
+EndIf
+
+*--------------------------------------------------------------
+*-- Comparo las CCs
+*-- Como no se pueden eliminar, siempre el nuevo cursor tendrá
+*-- igual o más registros que el original
+*--------------------------------------------------------------
+llIguales = .T.
+Select Cur_EntFinSucCC
+Scan For llIguales
+
+	Select _OriginalCC
+	Locate For idSucursal = Cur_EntFinSucCC.IdSucursal And IdEmpresa = Cur_EntFinSucCC.IdEmpresa ;
+			And idCtaBancaria = Cur_EntFinSucCC.IdCtaBancaria
+	
+	If Not Found()
+		llIguales = .F.
+	Else
+		
+		If 	Cur_EntFinSucCC.IdSucursal <> _OriginalCC.IdSucursal Or ;
+			Cur_EntFinSucCC.IdEmpresa <> _OriginalCC.IdEmpresa Or ;
+			Cur_EntFinSucCC.CtaCteBancaria <> _OriginalCC.CtaCteBancaria Or ; 
+			Cur_EntFinSucCC.Estado <> _OriginalCC.Estado Or ;
+			Cur_EntFinSucCC.IdCuenta <> _OriginalCC.IdCuenta Or ;
+			Cur_EntFinSucCC.IdSubcuenta <> _OriginalCC.IdSubcuenta Or ;
+			Cur_EntFinSucCC.IdSubcuentaControl <> _OriginalCC.IdSubcuentaControl Or ;
+			Cur_EntFinSucCC.IdbAdmin <> _OriginalCC.IdbAdmin 
+			llIguales = .F.
+		Endif
+	Endif
+
+EndScan
+
+Return (Not llIguales)
+ENDPROC
+PROCEDURE valid
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not ThisForm.ValidarControles( ThisForm)
+	goPresentador.Mensaje( FALTANDATOSOBLIG, Mb_IconExclamation, INFORMA )
+	Return .F.
+EndIf
+Return .T.
+
+ENDPROC
+PROCEDURE haycuentasactivas
+************************************************************
+* Indica si hay cuentas en estado 'Activa' para esta sucursal
+************************************************************
+Local lnCuentasActivas, lnRecNo
+
+lnRecNo = Iif(Eof("Cur_EntFinSucCC"), 0 , Recno("Cur_EntFinSucCC"))
+
+Select Cur_EntFinSucCC
+Count All For Estado = 'A' To lnCuentasActivas
+
+If lnRecno <> 0
+	Go lnRecNo in Cur_EntFinSucCC
+Endif
+
+Return (lnCuentasActivas > 0)
+ENDPROC
+PROCEDURE actualizaridsucursalencuentas
+Lparameters lnIdSucursal
+*******************************************************************
+* En las cuentas, actualiza el IdSucursal
+*******************************************************************
+Local lnRecNo
+
+lnRecNo = Iif(Eof("Cur_EntFinSucCC"), 0, Recno("Cur_EntFinSucCC"))
+
+Replace All IdSucursal with lnIdSucursal In Cur_EntFinSucCC
+
+If lnRecNo <> 0
+	Go lnRecNo In Cur_EntFinSucCC
+Endif
+ENDPROC
+PROCEDURE bindgrilla
+With thisForm.cntCtasCtes.grddetalle
+	.Bind()
+	.ColDescripEmp.ControlSource = "Cur_EntFinSucCC.DescripEmp"
+	.ColCtaCteBancaria.ControlSource = "Cur_EntFinSucCC.CtaCteBancaria"
+	.Refresh()
+EndWith
+
+
+ENDPROC
+PROCEDURE obtenerproxidctabancaria
+Local lnIdCtaBancaria, lnIdCtaBancariaOrig
+
+*----------------------------------------------------------
+*-- Busca el máximo entre aquellos que tiene en el cursor
+*--  auxiliar y los originales
+*-- El cursor auxiliar solamente tiene las cuentas de
+*--  la función actual y la función no forma parte de
+*--  la clave
+*----------------------------------------------------------
+Calculate Max(IdCtaBancaria) ;
+For IdEntidadFin = EntFin.IdEntidadFin And IdSucursal = Cur_EntFinSuc.IdSucursal ;
+To lnIdCtaBancaria ;
+In Cur_EntFinSucCC
+
+Calculate Max(IdCtaBancaria) ;
+For IdEntidadFin = EntFin.IdEntidadFin And IdSucursal = Cur_EntFinSuc.IdSucursal ;
+To lnIdCtaBancariaOrig ;
+In EntFinSucCC
+
+lnIdCtaBancaria = Max(lnIdCtaBancaria, lnIdCtaBancariaOrig) + 1
+*----------------------------------------------------------
+
+Return lnIdCtaBancaria
+
+
+ENDPROC
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave, lcFuncionCtaBan
+Local lcEsConsulta
+
+Thisform.CodAcc = lcCodAcc
+ThisForm.FuncionCtaBan = lcFuncionCtaBan
+
+If lcCodAcc == 'A'
+	Append Blank In Cur_EntFinSuc
+	Replace IdEntidadFin with EntFin.IdEntidadFin, ; 
+		Estado with EntFin.Estado ;
+	In Cur_EntFinSuc
+Endif
+
+If not DoDefault()
+	Return .f. 
+EndIf 
+
+
+*---------------------------------------------------------
+*-- Creo un cursor auxiliar con las cuentas bancarias de 
+*-- la sucursal.
+*-- Se hace para evitar el Set Filter, que trajo problemas
+*--	Nota: Como el cursor "EntFinSucCC" tiene buffering hay que 
+*--	utilizar un SCAN para poder ver todos los registros
+*---------------------------------------------------------
+* Creo la estructura del cursor
+Select * From EntFinSucCC	;
+	Where .F.				;
+	Into cursor "Cur_EntFinSucCC" ReadWrite
+* Agrego las cuentas de la sucursal que poseen la función
+*  que está siendo editada (Cuentas de Depósito o Pago)
+If Not (lcCodAcc == 'A')
+	Select EntFinSucCC
+	Scan for idSucursal = Cur_EntFinSuc.idSucursal And Funcion = ThisForm.FuncionCtaBan
+		Scatter memo memvar
+		Insert into "Cur_EntFinSucCC" from memvar
+	EndScan
+	Goto top in "Cur_EntFinSucCC"
+Endif
+*---------------------------------------------------------
+
+*---------------------------------------------------------
+*-- Me copio los datos de la sucursal y los de las cuentas
+*-- para después poder comparar si hubo cambios
+*---------------------------------------------------------
+Local lnIdSucursal
+Select * From Cur_EntFinSucCC Into Cursor _OriginalCC
+lnIdSucursal = Cur_EntFinSuc.idSucursal 
+Select * From Cur_EntFinSuc Where IdSucursal = lnIdSucursal Into Cursor _OriginalSuc
+Select Cur_EntFinSucCC
+Locate For IdSucursal = lnIdSucursal
+*---------------------------------------------------------
+
+
+With thisform
+	
+	lcEsConsulta = (lcCodAcc == 'C')
+	
+	*!*	HABILITO Y DESHABILITO BOTONES Y CONTROLES DE ACUERDO AL TIPO DE ACCION
+	.CntCtasCtes.Cmdmodificar.enabled	= (Not lcEsConsulta) and (Reccount("Cur_EntFinSucCC")>0)
+	.CntCtasCtes.cmdConsultar.Enabled 	= (Reccount("Cur_EntFinSucCC")>0)
+	.CntCtasCtes.CmdAgregar.Enabled		= (Not lcEsConsulta)
+	.cmdCancelar.Enabled				= (Not lcEsConsulta)
+	.txtInstFinanciera.Enabled			= .F.
+	.txtSucursal.Enabled				= (lcCodAcc == 'A') && No se habilita en el Alta
+	.txtDescripSuc.Enabled				= (Not lcEsConsulta)
+	.txtDomicilio.Enabled				= (Not lcEsConsulta)
+	.txtTelefono.Enabled				= (Not lcEsConsulta)
+	.txtContacto.Enabled				= (Not lcEsConsulta)
+	.cboEstado.Enabled					= (Not lcEsConsulta) And (EntFin.Estado == 'A') && No se puede Activar la suc si el banco está inactivo
+EndWith
+
+thisform.bindGrilla()
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+codacc
+cantidad
+lcambioestado
+lcambio
+nrecno
+tipoctaban Tipo de cuenta bancaria : "P" (Pago) o "D" (Depósito) - Indica el tipo de cuentas bancarias que se manejarán
+funcionctaban Tipo de cuenta bancaria : "P" (Pago) o "D" (Depósito) - Indica el tipo de cuentas bancarias que se manejarán
+*haycambios 
+*valid Occurs before a control loses the focus.
+*haycuentasactivas 
+*actualizaridsucursalencuentas 
+*bindgrilla 
+*obtenerproxidctabancaria Obtiene el siguiente IdCtaBancaria libre para la Entidad Financiera y Sucursal libres
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Inst. Financiera:"
+Left = 78
+Top = 13
+TabIndex = 12
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Descripción:"
+Left = 99
+Top = 59
+TabIndex = 14
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Domicilio:"
+Left = 113
+Top = 83
+TabIndex = 15
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl4
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Teléfono:"
+Left = 111
+Top = 107
+TabIndex = 16
+Name = "Clbl4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl5
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Contacto:"
+Left = 109
+Top = 131
+TabIndex = 17
+Name = "Clbl5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl8
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 120
+Top = 154
+TabIndex = 19
+Name = "Clbl8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESO
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer2
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Top = 353
+Left = 24
+Width = 128
+Height = 36
+TabIndex = 21
+ZOrderSet = 8
+pccaption = Estado
+Name = "Ccontainer2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESP
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] Cimage2
+[PARENT] frmEntFinSucCCDat.Ccontainer2
+[START PROPERTIES]
+Picture = ..\generalint\media\aceptar.gif
+BackStyle = 0
+Height = 25
+Left = 1
+Top = 5
+Width = 26
+ZOrderSet = 8
+Name = "Cimage2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmEntFinSucCCDat.Ccontainer2
+[START PROPERTIES]
+Caption = "Inactiva"
+Left = 87
+Top = 10
+ZOrderSet = 9
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmEntFinSucCCDat.Ccontainer2
+[START PROPERTIES]
+Caption = "Activa"
+Left = 28
+Top = 10
+ZOrderSet = 10
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESS
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] Cimage1
+[PARENT] frmEntFinSucCCDat.Ccontainer2
+[START PROPERTIES]
+Picture = ..\generalint\media\cancelar.gif
+BackStyle = 0
+Height = 25
+Left = 60
+Top = 5
+Width = 26
+ZOrderSet = 11
+Name = "Cimage1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl9
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Caption = "Nro. Sucursal:"
+Left = 89
+Top = 35
+TabIndex = 13
+Name = "Clbl9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESF
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtInstFinanciera
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+ControlSource = "EntFin.Descrip"
+Enabled = .F.
+Left = 168
+TabIndex = 1
+Top = 12
+Width = 204
+Name = "txtInstFinanciera"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESG
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDescripSuc
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+ControlSource = "Cur_EntFinSuc.Descrip"
+Left = 168
+MaxLength = 50
+TabIndex = 3
+Top = 59
+Width = 204
+esobligatorio = .T.
+Name = "txtDescripSuc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESH
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDomicilio
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+ControlSource = "Cur_EntFinSuc.Domicilio"
+Left = 168
+MaxLength = 100
+TabIndex = 4
+Top = 83
+Width = 204
+esobligatorio = .T.
+Name = "txtDomicilio"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESI
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTelefono
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+ControlSource = "Cur_EntFinSuc.Telefono"
+Left = 168
+MaxLength = 20
+TabIndex = 5
+Top = 107
+Width = 204
+Name = "txtTelefono"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESJ
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtContacto
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+ControlSource = "Cur_EntFinSuc.Contacto"
+Left = 168
+MaxLength = 50
+TabIndex = 6
+Top = 131
+Width = 204
+Name = "txtContacto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESM
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSucursal
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+ControlSource = "Cur_EntFinSuc.IdSucursal"
+Height = 17
+InputMask = "9999"
+Left = 168
+TabIndex = 2
+Top = 35
+Width = 100
+Name = "txtSucursal"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lnIdSuc, lnYaExiste, lnRecno
+
+* Nota: La sucursal 0 es válida
+
+lnIdSuc = This.Value
+lnRecno = Recno( "Cur_EntFinSuc" )
+
+Select Cur_EntFinSuc 
+Count All For IdSucursal = lnIdSuc To lnYaExiste
+
+*	Locate For IdSucursal = lnIdSuc
+Goto lnRecno in "Cur_EntFinSuc"
+
+*-- Como el control está bindeando, está siempre la sucursal actual
+If (lnYaExiste > 1)
+	goPresentador.mensaje( "El número de sucursal ya existe", MB_ok + MB_IconExclamation, Informa )
+	this.Value = 0
+	Return .F.
+Else
+	*-- Si se cambió el IdSucursal, actualizo las cuentas
+	ThisForm.ActualizarIdSucursalEnCuentas(this.Value)
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES0
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntCtasCtes
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Top = 180
+Left = 12
+Width = 456
+Height = 168
+TabIndex = 9
+pccaption = Cuentas Bancarias
+Name = "CntCtasCtes"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES1
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grddetalle
+[PARENT] frmEntFinSucCCDat.CntCtasCtes
+[START PROPERTIES]
+ColumnCount = 3
+Height = 144
+HighlightRow = .T.
+Left = 12
+ReadOnly = .T.
+RecordSource = "Cur_EntFinSucCC"
+Top = 12
+Width = 348
+permitedobleclick = .T.
+hacerdobleclick = Iif(This.Parent.Cmdmodificar.Enabled = .T.,This.Parent.Cmdmodificar.Click(),.T.)
+autobind = .F.
+Name = "grddetalle"
+Column1.Width = 130
+Column1.ReadOnly = .T.
+Column1.SelectOnEntry = .F.
+Column1.Name = "colDescripEmp"
+Column2.Width = 122
+Column2.ReadOnly = .T.
+Column2.SelectOnEntry = .F.
+Column2.Name = "colCtaCteBancaria"
+Column3.ControlSource = ""
+Column3.ReadOnly = .T.
+Column3.Sparse = .F.
+Column3.DynamicCurrentControl = "IIF(Estado == 'A' ,'imgActiva','imgInactiva')"
+Column3.Name = "colEstado"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE colDescripEmp.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE colCtaCteBancaria.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE colEstado.Resize
+This.parent.resizecolumnas()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES2
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colDescripEmp
+[START PROPERTIES]
+Caption = "Empresa"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES3
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colDescripEmp
+[START PROPERTIES]
+BorderStyle = 0
+ReadOnly = .T.
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If This.Parent.Parent.Parent.Cmdmodificar.Enabled
+	This.Parent.Parent.Parent.Cmdmodificar.Click()
+Else
+	Return .t.
+endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNES4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colCtaCteBancaria
+[START PROPERTIES]
+Caption = "Numero"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESA
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colCtaCteBancaria
+[START PROPERTIES]
+BorderStyle = 0
+ReadOnly = .T.
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If This.Parent.Parent.Parent.Cmdmodificar.Enabled
+	This.Parent.Parent.Parent.Cmdmodificar.Click()
+Else
+	Return .t.
+endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESB
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colEstado
+[START PROPERTIES]
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESD
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgActiva
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colEstado
+[START PROPERTIES]
+Picture = ..\generalint\media\aceptar.gif
+Stretch = 1
+Height = 25
+Left = 416
+Top = 84
+Width = 26
+Name = "imgActiva"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If This.Parent.Parent.Parent.Cmdmodificar.Enabled
+	This.Parent.Parent.Parent.Cmdmodificar.Click()
+Else
+	Return .T.
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESO
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgInactiva
+[PARENT] frmEntFinSucCCDat.CntCtasCtes.grddetalle.colEstado
+[START PROPERTIES]
+Picture = ..\generalint\media\cancelar.gif
+Stretch = 1
+Height = 25
+Left = 416
+Top = 84
+Width = 26
+Name = "imgInactiva"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If This.Parent.Parent.Parent.Cmdmodificar.Enabled
+	This.Parent.Parent.Parent.Cmdmodificar.Click()
+Else
+	Return .T.
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESP
+[CLASS] cmdagregar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdagregar
+[PARENT] frmEntFinSucCCDat.CntCtasCtes
+[START PROPERTIES]
+Top = 72
+Left = 372
+Name = "Cmdagregar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ltRet, lnIdCtaBancaria
+
+
+Thisform.nRecno = Iif(Eof("Cur_EntFinSucCC"), 0, Recno("Cur_EntFinSucCC"))
+
+*----------------------------------------------
+*- Como se va a insertar una nueva cuenta
+*- debe asignársele un IdCtaBancaria
+*- Como esa numeración es relativa a la Ent. Fin.
+*-  y sucursal, es posible hacerlo desde el front end
+*-  para evitar este trabajo al momento de 
+*-  la inserción transaccional en la base
+*----------------------------------------------
+lnIdCtaBancaria = ThisForm.ObtenerProxIdCtaBancaria()
+*----------------------------------------------
+
+If ThisForm.Err.Value = 0
+	Private pcFormDat, pcAlias, pcFuncionCtaBan, pcIdCtaBancaria
+	pcFormDat = 'Forms\_entfinsucdatdet.scx'
+	pcAlias = 'EntFinSucCC'
+	pcIdCtaBancaria = lnIdCtaBancaria
+	pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!
+	lRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'A', pcAlias, pcFuncionCtaBan, pcIdCtaBancaria], Thisform, .T. )
+	*               comando                 , form    , modal
+
+	*!*	Habilito el boton de modificar si hay algun registro en el cursor auxiliar
+	Thisform.CntCtasCtes.Cmdmodificar.Enabled = (Reccount("Cur_EntFinSucCC") > 0)
+	Thisform.CntCtasCtes.cmdconsultar.Enabled = (Reccount("Cur_EntFinSucCC") > 0)
+EndIf
+
+If Thisform.nRecno > 0
+	Goto Thisform.nRecno In "Cur_EntFinSucCC"
+Endif
+This.Parent.grddetalle.Refresh
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNESQ
+[CLASS] cmdmodificar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdmodificar
+[PARENT] frmEntFinSucCCDat.CntCtasCtes
+[START PROPERTIES]
+Top = 108
+Left = 372
+Name = "Cmdmodificar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ltRet
+
+thisform.nRecno = Iif(Eof("Cur_EntFinSucCC"), 0, Recno("Cur_EntFinSucCC"))
+
+*Select(ThisForm.Alias)
+If Not Eof("Cur_EntFinSucCC")
+	Private pcFormDat, pcAlias, pcFuncionCtaBan
+	pcFormDat = 'Forms\_entfinsucdatdet.scx'
+	pcAlias = 'Cur_EntFinSucCC'
+	pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!
+	lRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'M', pcAlias, pcFuncionCtaBan], Thisform, .T. )
+*               comando                 , form    , modal
+Endif
+
+If Thisform.nRecno > 0
+	Goto Thisform.nRecno In "Cur_EntFinSucCC"
+EndIf
+This.Parent.grddetalle.Refresh
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QB0YSY62
+[CLASS] cmdver
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdConsultar
+[PARENT] frmEntFinSucCCDat.CntCtasCtes
+[START PROPERTIES]
+Top = 36
+Left = 372
+Name = "cmdConsultar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ltRet
+
+thisform.nRecno = Iif(Eof("Cur_EntFinSucCC"), 0, Recno("Cur_EntFinSucCC"))
+
+*Select(ThisForm.Alias)
+If Not Eof("Cur_EntFinSucCC")
+	Private pcFormDat, pcAlias, pcFuncionCtaBan
+	pcFormDat = 'Forms\_entfinsucdatdet.scx'
+	pcAlias = 'Cur_EntFinSucCC'
+	pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!
+	lRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', pcAlias, pcFuncionCtaBan], Thisform, .T. )
+*               comando                 , form    , modal
+Endif
+
+If Thisform.nRecno > 0
+	Goto Thisform.nRecno In "Cur_EntFinSucCC"
+EndIf
+This.Parent.grddetalle.Refresh
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNET5
+[CLASS] cmdaceptar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdaceptar
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Top = 359
+Left = 192
+TabIndex = 10
+Name = "Cmdaceptar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If Thisform.CodAcc <> 'C'
+
+	If Not Thisform.Valid()
+		Return .F.
+	EndIf
+
+
+	If ThisForm.HayCambios()
+		
+		*--------------------------------------------------
+		*-- Paso los datos modificados de la sucursal y cuentas
+		*-- a los cursores "verdaderos"
+		*--------------------------------------------------
+		*-- Datos de la sucursal
+		Replace IdSucursal with Cur_EntFinSuc.IdSucursal, ;
+				Descrip with Cur_EntFinSuc.Descrip, ;
+				Estado with Cur_EntFinSuc.Estado, ;
+				Domicilio with Cur_EntFinSuc.Domicilio, ;
+				Telefono with Cur_EntFinSuc.Telefono, ;
+				Contacto with Cur_EntFinSuc.Contacto ;
+		In EntFinSuc
+		
+		Replace All IdSucursal with Cur_EntFinSuc.IdSucursal In Cur_EntFinSucCC
+		
+		*-- Datos de las cuentas
+		Select Cur_EntFinSucCC
+		Scan
+			* Guardar los datos en memoria
+			Scatter memo memvar
+
+			Select EntFinSucCC
+			Locate for idEmpresa = m.IdEmpresa And idSucursal = m.idSucursal ;
+				And IdCtaBancaria = m.IdCtaBancaria 
+				
+			* Actualizar del modo que corresponda
+			If Not Found()
+				Insert into EntFinSucCC from memvar
+			Else
+				Gather memo memvar
+			EndIf
+		EndScan
+		*--------------------------------------------------
+	EndIf
+EndIf
+
+Thisform.Release 
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0NNET6
+[CLASS] cmdcancelar
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdcancelar
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+Top = 359
+Left = 276
+TabIndex = 11
+Name = "Cmdcancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local llCancelar
+llCancelar = .F.
+
+If Not ThisForm.HayCambios()
+	llCancelar = .T.
+Else
+	If goPresentador.Mensaje("Cancela las Modificaciones?",Mb_YesNo+Mb_IconQuestion+MB_def2,INFORMA) = 6 Then
+		llCancelar = .T.	
+	Endif
+Endif
+
+If llCancelar 
+	If ThisForm.codacc == 'A'
+		Delete in Cur_EntFinSuc
+	Endif
+	thisform.Release
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ML105TY1
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstado
+[PARENT] frmEntFinSucCCDat
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "80,0"
+RowSourceType = 1
+RowSource = "Activa,A,Inactiva,I"
+ControlSource = "Cur_EntFinSuc.Estado"
+FirstElement = 1
+ColumnLines = .F.
+Left = 168
+NumberOfElements = 0
+TabIndex = 8
+Top = 155
+Width = 100
+esobligatorio = .T.
+Name = "cboEstado"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+**********************************************************************
+* Si inactivo la sucursal, inactiva las cuentas que estaban activas
+**********************************************************************
+If Reccount("EntFinSucCC") > 0
+	If This.Value = 'I' And ThisForm.HayCuentasActivas() 
+		GoPresentador.Mensaje('Se desactivarán las Cuentas Corrientes asociadas a la sucursal ', Mb_Ok + Mb_IconInformation, Informa )
+		Replace All Estado With 'I' In Cur_EntFinSucCC
+		Thisform.CntCtasCtes.grddetalle.Refresh
+	Endif
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h®ÐP-[END RESERVED1]
+[EOF]

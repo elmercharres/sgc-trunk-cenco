@@ -1,0 +1,704 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GUY
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GUZ
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmAvanceNumPreImp
+[START PROPERTIES]
+DataSession = 2
+Height = 290
+Width = 453
+DoCreate = .T.
+Caption = "Avance de Comprobantes Preimpresos "
+WindowType = 1
+ultnro = .F.
+acciondefault = NO TIENE
+Name = "frmAvanceNumPreImp"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 242
+cmdAceptar.Left = 144
+cmdAceptar.TabIndex = 2
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 242
+cmdCancelar.Left = 240
+cmdCancelar.TabIndex = 3
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.Left = 12
+Proxyloader1.Top = 264
+Proxyloader1.TabIndex = 5
+Proxyloader1.claseent = ContadorLegal
+Proxyloader1.autoinvocmetodo = ConsultarNro
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = "Avance de Numeración de Documentos Preimpresos"
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 0
+pgfSolapa.Left = 5
+pgfSolapa.Width = 438
+pgfSolapa.Height = 252
+pgfSolapa.TabIndex = 1
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, llReporte, lcTipoComp, lnIdbAdm, lnPrefijo
+
+If Not DoDefault(lcCodAcc) && 'M'
+	Return .F.
+Endif
+
+Thisform.llreporte = llReporte
+
+If Not Thisform.InvocarProxyUsuarioNT()
+	Return .F.
+Endif
+
+With Thisform.pgfSolapa.Page1.Ccboempresaregion1
+	.IdEmpresa = Null
+	.IdRegion  = Null
+	If Not .invocarproxy("R", "A")
+		Return .F.
+	Endif
+Endwith
+
+If Not Thisform.SetearCombo()
+	Return .F.
+Endif
+
+If Thisform.llreporte then
+	thisform.setearvalores(lcTipoComp)
+	thisform.lnidbadm = lnIdbAdm
+	thisform.lnprefijo = lnPrefijo
+	*!* thisform.invocarproxycc()
+	*!* thisform.invocarproxyccprefijo()
+	thisform.traerdatos()
+EndIf
+
+
+ENDPROC
+PROCEDURE Unload
+
+If !DoDefault()
+	Return .F.
+EndIf
+
+Return Thisform.ultnro
+
+
+ENDPROC
+PROCEDURE invocarleer
+
+*!* EM: Pisado para que no se ejecute !!!
+
+
+ENDPROC
+PROCEDURE invocarproxycc
+
+Thisform.pxyCC.Invocar( thisform.ResCC, "LeerAdminReg", ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboEmpresa.Value, ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboRegion.Value)
+If !Empty(Thisform.pxyCC.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCC.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCC.Err)
+	Return .F.
+EndIf
+
+thisform.lnidbadm = .F.
+
+If Reccount("CC") = 0
+	goPresentador.Mensaje("No se pudo obtener el CC de la Administración",Mb_IconInformation,INFORMA)
+	Return .F.
+Else
+	thisform.lnidbadm = CC.Idb
+EndIf
+
+If Used ("CC")
+	USE in CC
+EndIf
+
+thisform.rescc.reset
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarproxyccprefijo
+
+Thisform.pxyCC.Invocar( thisform.ResCC, "LeerPrefijo", ThisForm.lnidbadm)
+If !Empty(Thisform.pxyCC.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCC.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCC.Err)
+	Return .F.
+EndIf
+
+thisform.lnprefijo = .F.
+
+If Reccount("CC") = 0
+	goPresentador.Mensaje("No se pudo obtener el CC de la Administración",Mb_IconInformation,INFORMA)
+	Return .F.
+Else
+	thisform.lnprefijo = CC.PrefInterno
+EndIf
+
+If Used ("CC")
+	USE in CC
+EndIf
+
+thisform.rescc.reset
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarproxyusuariont
+
+Thisform.pgfSolapa.Page1.lblUsuario.Caption = Thisform.pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(Thisform.pxyAcceso.Err.Value)
+	Thisform.Err.SetFrom(Thisform.pxyAcceso.Err)
+	Thisform.errwarning()
+	Return .F.
+Endif
+
+
+ENDPROC
+PROCEDURE invocarpxyentidad
+
+ThisForm.pxyEntidad.Invocar(ThisForm.ResEntidad, "ConsultarNro", thisform.lnprefijo, Alltrim(ThisForm.pgfSolapa.Page1.CboTipoDoc.DisplayValue))
+If !Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEntidad.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyEntidad.Err)
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE setearcombo
+
+ThisForm.pgfSolapa.Page1.CboTipoDoc.AddItem("A",1)
+ThisForm.pgfSolapa.Page1.CboTipoDoc.AddItem("B",2)
+ThisForm.pgfSolapa.Page1.CboTipoDoc.AddItem("C",3)
+
+
+ENDPROC
+PROCEDURE setearvalores
+Lparameters lcTipoComp
+
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboEmpresa.Enabled = .F.
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.idempresa = goApp.IdEmpresaActiva
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboEmpresa.Value = goApp.IdEmpresaActiva
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.empresacambiar()
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboRegion.Enabled = .F.
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.idregion = goApp.IdRegionActiva
+ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboRegion.Value = goApp.IdRegionActiva
+
+ThisForm.pgfSolapa.Page1.CboTipoDoc.Value = lcTipoComp
+ThisForm.pgfSolapa.Page1.CboTipoDoc.Enabled = .F.
+
+
+ENDPROC
+PROCEDURE traerdatos
+
+If Not Empty( ThisForm.pgfSolapa.Page1.CboTipoDoc.DisplayValue )
+
+	Thisform.invocarpxyentidad()
+
+	If Reccount() <> 0
+		ThisForm.pgfSolapa.Page1.LblUltnro.Caption = Replicate('0',4-Len(Alltrim(Str(thisform.lnprefijo,4)))) + Alltrim(Str(thisform.lnprefijo,4)) + '-' + Replicate('0',8-Len(Alltrim(Str(contadorlegal.idMov,8)))) + Alltrim(Str(ContadorLegal.IdMov,8))
+	Else
+		ThisForm.pgfSolapa.Page1.LblUltnro.Caption = Replicate('0',4-Len(Alltrim(Str(thisform.lnprefijo,4)))) + Alltrim(Str(thisform.lnprefijo,4)) + '-' + '00000000'
+	Endif
+
+	ThisForm.pgfSolapa.Page1.TxtCant.Enabled = .T.
+	ThisForm.pgfSolapa.Page1.TxtCant.Value = 0
+	ThisForm.pgfSolapa.Page1.LblNroGen.Caption = ''
+	Thisform.nUltNro = ThisForm.pgfSolapa.Page1.LblUltnro.Caption
+	ThisForm.pgfSolapa.Page1.CboTipoDoc.Value = Alltrim(ThisForm.pgfSolapa.Page1.CboTipoDoc.displayvalue)
+
+Endif
+
+
+ENDPROC
+PROCEDURE update
+Local lnNum, lcMensaje
+
+lnNum = ThisForm.pxyEntidad.Invocar( , "Incrementar", Thisform.lnidbadm, Thisform.lnprefijo, Alltrim(ThisForm.pgfSolapa.Page1.CboTipoDoc.DisplayValue), ThisForm.pgfSolapa.Page1.TxtCant.Value, ContadorLegal.Ts, ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboEmpresa.Value, ThisForm.pgfSolapa.Page1.Ccboempresaregion1.cboRegion.Value)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEntidad.Err)
+	Return .F.
+Else
+	thisform.ultnro = lnNum
+EndIf
+
+If !Thisform.llreporte then
+	lcMensaje = "El Ultimo número generado es: " + Replicate('0',4-Len(Alltrim(Str(thisform.lnprefijo,4)))) + Alltrim(Str(thisform.lnprefijo,4)) + '-' + Replicate('0',8-Len(Alltrim(lnNum))) + Alltrim(lnNum) + Chr(13)
+	gopresentador.Mensaje(lcMensaje,MB_OK+MB_ICONINFORMATION,INFORMA )
+EndIf
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+nultnro
+lnidbadm
+lnprefijo
+llreporte
+ultnro
+*invocarproxycc 
+*invocarpxyentidad 
+*invocarproxyusuariont 
+*setearcombo 
+*invocarproxyccprefijo 
+*setearvalores 
+*traerdatos 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GUY
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCC
+[PARENT] frmAvanceNumPreImp
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 336
+Top = 257
+ZOrderSet = 9
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "_pxyCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OP0W0OMU
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyEmpresaPrenum
+[PARENT] frmAvanceNumPreImp
+[START PROPERTIES]
+Caption = "pxyEmpresaPrenum"
+Left = 336
+Top = 271
+TabIndex = 6
+ZOrderSet = 9
+claseent = Empresa
+sistema = MNO
+autoinvocmetodo = 
+claseres = ResEmpresaPrenumLista
+Name = "_pxyEmpresaPrenum"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GV8
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Ccboempresaregion1
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 32
+Left = 53
+Width = 356
+Height = 48
+BorderWidth = 0
+TabIndex = 1
+filtrarinactivas = .T.
+Name = "Ccboempresaregion1"
+LblRegion.Left = 48
+LblRegion.Top = 24
+LblRegion.TabIndex = 1
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 40
+LblEmpresa.Top = 0
+LblEmpresa.TabIndex = 2
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 96
+cboEmpresa.TabIndex = 3
+cboEmpresa.Top = 0
+cboEmpresa.Width = 118
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 240
+Proxyloader8.Top = 0
+Proxyloader8.TabIndex = 5
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 96
+cboRegion.TabIndex = 4
+cboRegion.Top = 24
+cboRegion.Width = 118
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE emppostalcambiar
+
+If Not Isnull(This.idempresa) And Not Isnull(This.idregion)
+	This.Parent.CboTipoDoc.Enabled = .T.
+	This.Parent.CboTipoDoc.Value = 0
+	This.Parent.LblUltnro.Caption = ''
+	This.Parent.TxtCant.Value = 0
+	This.Parent.LblNroGen.Caption = ''
+	This.Parent.TxtCant.Enabled = .F.
+Else
+	This.Parent.CboTipoDoc.Value = 0
+	This.Parent.CboTipoDoc.Enabled = .F.
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE invocarserviciomnl
+If Not DoDefault()
+	Return .F.
+Endif
+
+*!*	se le agrega la condición que a la empresa le corresponda numeracion preimpresa
+Thisform.pxyEmpresaPrenum.Invocar(Thisform.resEmpresaPrenum, "ListarPrenum", goApp.IdPais)
+Thisform.MousePointer = 0
+If !Empty(Thisform.pxyEmpresaPrenum.Err.Value) Then
+	Thisform.Err.SetFrom(Thisform.pxyEmpresaPrenum.Err)
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Reccount("Prenum") = 0
+	goPresentador.Mensaje( "No se pudo obtener ninguna Empresa con numeración preimpresa", MB_OK + MB_IconExclamation, Informa )
+	Return .F.
+EndIf
+
+*!*	solo se muestra la Empresa Region que utiliza numeracion preimpresa
+Delete from empresaregion where idempresa not in (select idempresa from prenum)
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE regpostalcambiar
+
+If Not Isnull(This.idempresa) And Not Isnull(This.idregion)
+	Thisform.invocarproxycc()
+	If !Empty(Thisform.lnidbadm) then
+		Thisform.invocarproxyccprefijo()
+		If !Empty(Thisform.lnprefijo)
+			This.Parent.CboTipoDoc.Enabled = .T.
+			This.Parent.CboTipoDoc.Value = 0
+			This.Parent.LblUltnro.Caption = ''
+			This.Parent.TxtCant.Value = 0
+			This.Parent.LblNroGen.Caption = ''
+			This.Parent.TxtCant.Enabled = .F.
+		EndIf
+	EndIf
+Endif
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GVD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblCC
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 296
+Top = 82
+Width = 129
+TabIndex = 15
+Name = "LblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RVP3F
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtCant
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 16
+InputMask = "999"
+Left = 149
+TabIndex = 7
+Top = 152
+Width = 84
+ZOrderSet = 43
+esobligatorio = .T.
+Name = "TxtCant"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lnNumeroDoc
+
+*!*	Valida que el número ingresado no sea negativo
+If This.Value < 0	
+	gopresentador.mensaje("La cantidad ingresada debe ser mayor a cero.",mb_IconInformation,INFORMA)
+	This.Value = 0
+	Return .F.
+EndIf
+
+If !Empty(this.Value) then
+	lnNumeroDoc = This.value + Val(Right(This.Parent.LblUltnro.caption,8))
+	This.Parent.LblNroGen.caption = Left(This.Parent.LblUltnro.caption,5)+ Replicate('0',8-Len(Alltrim(Str(lnNumeroDoc,8)))) + Alltrim(Str(lnNumeroDoc,8))
+
+	replace IdMov with lnNumeroDoc in ContadorLegal
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NF0WSZ2V
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboTipoDoc
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 149
+TabIndex = 5
+Top = 104
+Width = 118
+esobligatorio = .T.
+Name = "CboTipoDoc"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+Thisform.traerdatos()
+
+*!*	If Not Empty( This.DisplayValue )
+
+*!*		Thisform.invocarpxyentidad()
+
+*!*		If Reccount() <> 0
+*!*			This.Parent.LblUltnro.Caption = Replicate('0',4-Len(Alltrim(Str(thisform.lnprefijo,4)))) + Alltrim(Str(thisform.lnprefijo,4)) + '-' + Replicate('0',8-Len(Alltrim(Str(contadorlegal.idMov,8)))) + Alltrim(Str(ContadorLegal.IdMov,8))
+*!*		Else
+*!*			This.Parent.LblUltnro.Caption = Replicate('0',4-Len(Alltrim(Str(thisform.lnprefijo,4)))) + Alltrim(Str(thisform.lnprefijo,4)) + '-' + '00000000'
+*!*		Endif
+
+*!*		This.Parent.TxtCant.Enabled = .T.
+*!*		This.Parent.TxtCant.Value = 0
+*!*		This.Parent.LblNroGen.Caption = ''
+*!*		Thisform.nUltNro = This.Parent.LblUltnro.Caption
+*!*		this.Value = Alltrim(this.displayvalue)
+
+*!*	Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GUY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblUsuario
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "xx"
+Height = 15
+Left = 149
+Top = 80
+Width = 14
+TabIndex = 4
+ZOrderSet = 15
+Name = "lblUsuario"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NI0WPBMR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblUltnro
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 149
+Top = 130
+Width = 78
+TabIndex = 6
+ZOrderSet = 15
+Name = "LblUltnro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NI0WPBMS
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroGen
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 149
+Top = 175
+Width = 84
+TabIndex = 8
+ZOrderSet = 15
+Name = "LblNroGen"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0Q8GUY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl7
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Usuario:"
+Height = 15
+Left = 98
+Top = 80
+Width = 42
+TabIndex = 11
+ZOrderSet = 14
+Name = "Clbl7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RVP3A
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LlblTipoDocAvanzar
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Tipo de Doc. a Avanzar:"
+Height = 15
+Left = 22
+Top = 104
+Width = 118
+TabIndex = 9
+ZOrderSet = 14
+Name = "LlblTipoDocAvanzar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RVP3B
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCantAvan
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Cant. a avanzar:"
+Height = 15
+Left = 56
+Top = 152
+Width = 84
+TabIndex = 10
+ZOrderSet = 14
+Name = "lblCantAvan"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RVP3C
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblUltGener
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Último Nro.a Generar:"
+Height = 15
+Left = 33
+Top = 176
+Width = 107
+TabIndex = 13
+ZOrderSet = 14
+Name = "LblUltGener"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0ND0RVP3G
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LlbUltimoNro
+[PARENT] frmAvanceNumPreImp.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Último Número:"
+Height = 15
+Left = 65
+Top = 128
+Width = 75
+TabIndex = 12
+ZOrderSet = 14
+Name = "LlbUltimoNro"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hÖVú, ..\generalint\libs\strings.hÞ9Kñ, ..\libs\_facturacion.hædN-[END RESERVED1]
+[EOF]

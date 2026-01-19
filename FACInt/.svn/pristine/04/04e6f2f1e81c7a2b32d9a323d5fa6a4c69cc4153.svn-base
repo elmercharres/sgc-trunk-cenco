@@ -1,0 +1,851 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0PJYY9
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0VY7UQ
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmEntFinSucDat
+[START PROPERTIES]
+DataSession = 2
+Height = 349
+Width = 510
+DoCreate = .T.
+Caption = "Datos de la Institución Financiera"
+WindowState = 0
+nrecno = 0
+alias = EntFin
+aliasdet = EntFinSuc
+formdatdet = _entfinsucccdat
+acciondefault = no tiene
+Name = "frmEntFinSucDat"
+cmdaceptar.Top = 312
+cmdaceptar.Left = 174
+cmdaceptar.TabIndex = 9
+cmdaceptar.ZOrderSet = 11
+cmdaceptar.Name = "cmdaceptar"
+cmdcancelar.Top = 312
+cmdcancelar.Left = 262
+cmdcancelar.TabIndex = 10
+cmdcancelar.ZOrderSet = 10
+cmdcancelar.Name = "cmdcancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdagregar.Top = 96
+pgfSolapa.Page1.cmdagregar.Left = 395
+pgfSolapa.Page1.cmdagregar.Name = "cmdagregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 3
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.Width = 231
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.FontSize = 9
+pgfSolapa.Page1.grddetalle.Column3.CurrentControl = "imgActiva"
+pgfSolapa.Page1.grddetalle.Column3.Width = 47
+pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column3.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column3.DynamicCurrentControl = "IIF(Estado == 'A' ,'imgActiva','imgInactiva')"
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Height = 192
+pgfSolapa.Page1.grddetalle.Left = 11
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.ScrollBars = 2
+pgfSolapa.Page1.grddetalle.Top = 25
+pgfSolapa.Page1.grddetalle.Width = 377
+pgfSolapa.Page1.grddetalle.permitedobleclick = .T.
+pgfSolapa.Page1.grddetalle.hacerdobleclick = Iif(This.Parent.cmdmodificar.Enabled = .T.,This.Parent.cmdmodificar.Click(),.T.)
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdmodificar.Top = 132
+pgfSolapa.Page1.cmdmodificar.Left = 395
+pgfSolapa.Page1.cmdmodificar.Name = "cmdmodificar"
+pgfSolapa.Page1.cmdEliminar.Top = 201
+pgfSolapa.Page1.cmdEliminar.Left = 395
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.Caption = "Sucursales"
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 60
+pgfSolapa.Left = 12
+pgfSolapa.Width = 480
+pgfSolapa.Height = 271
+pgfSolapa.TabIndex = 8
+pgfSolapa.ZOrderSet = 0
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 408
+Proxyloader1.Top = 12
+Proxyloader1.TabIndex = 7
+Proxyloader1.ZOrderSet = 2
+Proxyloader1.claseent = EntFin
+Proxyloader1.sistema = PAG
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE habilitarcontroles
+With ThisForm.pgfSolapa.Page1
+	
+	.cmdEliminar.Visible= .F.
+	
+	DO CASE
+		Case ThisForm.codacc = 'A'
+			.cmdAgregar.Enabled= .T.
+			.cmdModificar.Enabled= .F.
+			.CmdVer1.Enabled= .F.
+			ThisForm.txtDescrip.Enabled = .T.
+			ThisForm.cboEstado.Enabled = .T.
+			ThisForm.ccuit1.txtCuit.Enabled = .T.
+*!*				ThisForm.cboCombinable.Enabled = .T.
+		Case ThisForm.codacc = 'C'
+			.cmdagregar.Enabled= .F.
+			.cmdmodificar.Enabled= .F.
+			.Cmdver1.Enabled= (Reccount("Cur_EntFinSuc") > 0)
+			ThisForm.txtDescrip.Enabled = .F.
+			ThisForm.cboEstado.Enabled = .F.
+			ThisForm.ccuit1.txtCuit.Enabled = .F.
+*!*				ThisForm.cboCombinable.Enabled = .F.
+		Case ThisForm.codacc = 'M'
+			.cmdmodificar.Enabled = (Reccount("Cur_EntFinSuc") > 0)
+			.Cmdver1.Enabled = .cmdmodificar.Enabled
+			.cmdagregar.Enabled = .T.
+			ThisForm.txtDescrip.Enabled = .T.
+			ThisForm.cboEstado.Enabled = .T.
+			ThisForm.ccuit1.txtCuit.Enabled = .T.
+*!*				ThisForm.cboCombinable.Enabled = .T.
+	EndCase
+EndWith
+
+ENDPROC
+PROCEDURE bindgrid
+With ThisForm.pgfSolapa.page1.grddetalle 
+	.RecordSource = "Cur_EntFinSuc"
+	.column1.ControlSource = "Cur_EntFinSuc.IdSucursal"
+	.column2.ControlSource = "Cur_EntFinSuc.Descrip"
+EndWith
+ENDPROC
+PROCEDURE haysucursalesactivas
+***************************************************************
+* Se fija si hay sucursales en estado 'Activa'
+***************************************************************
+Local lnCuentasActivas, lnRecNo
+
+lnRecNo = Iif(Eof("Cur_EntFinSuc"), 0 , Recno("Cur_EntFinSuc"))
+
+Select Cur_EntFinSuc
+Count All For Estado = 'A' To lnSucursalesActivas
+
+If lnRecno <> 0
+	Go lnRecNo in Cur_EntFinSuc
+Endif
+
+Return (lnSucursalesActivas > 0)
+ENDPROC
+PROCEDURE update
+* Se pisa este método para grabe las tablas de cabecera y los 
+* detalles, los cuales se pasan como lista en el segundo parámetro
+Local lcXml
+lcXml = ThisForm.resEntidad.Save("EntFin", "EntFinSuc,EntFinSucCC")
+
+ThisForm.pxyEntidad.Invocar( , Iif(ThisForm.EsAlta,"Insertar","Modificar"), lcXml)
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE haycambios
+Return DoDefault() or GetNextModified(0,"EntFinSuc") # 0 or GetNextModified(0,"EntFinSucCC") # 0 
+ENDPROC
+PROCEDURE Destroy
+DoDefault()
+
+ENDPROC
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave, lcFuncionCtaBan
+
+ThisForm.FuncionCtaBan = lcFuncionCtaBan
+
+If Not DoDefault(lcCodAcc, luClave)
+	Return .F.
+EndIf
+
+If thisform.CodAcc = 'A'
+	Replace Combinable with 'S', Estado with 'A' in EntFin
+	TableUpdate()
+endif
+
+*--------------------------------------------------------------
+* Paso las sucursales del este banco a un cursor auxiliar
+*
+* Se hace por lo siguiente:
+* -------------------------
+* Si se toca agregar Sucursal y se cancela, no se puede hacer
+* un TableRevert porque se pierde lo que se editó de otros bancos 
+*
+* Nota: como el cursor "EntFinSuc" tiene buffering hay que 
+* utilizar un SCAN para poder ver todos los registros
+*--------------------------------------------------------------
+* Creo el cursor vacío
+Select * From EntFinSuc	;
+	Where .F.			;
+	Into cursor "Cur_EntFinSuc" ReadWrite
+* Si no es un alta de un banco, paso las sucursales que tenía	
+If Not (ThisForm.CodAcc == 'A')
+	Select EntFinSuc
+	Scan  
+		Scatter memo memvar
+		Insert into "Cur_EntFinSuc" from memvar
+	EndScan
+	Goto top in "Cur_EntFinSuc"
+Endif
+*--------------------------------------------------------------
+
+*--------------------------------------------------------------
+* Si no es pagos, no se muestra el combo de Combinable
+*--------------------------------------------------------------
+*!*	ThisForm.cboCombinable.Visible = (lcFuncionCtaBan == "P")
+*!*	ThisForm.lblCombinable.Visible = ThisForm.cboCombinable.Visible
+ThisForm.cboCombinable.Visible = .F.
+Thisform.cboCombinable.Enabled = .F.
+ThisForm.lblCombinable.Visible = .F.
+ThisForm.lblCombinable.Enabled = .F.
+*--------------------------------------------------------------
+
+ThisForm.BindGrid()
+thisform.habilitarcontroles()
+ 
+ENDPROC
+PROCEDURE Activate
+If not DoDefault()
+	Return .F.
+EndIf
+*thisform.habilitarcontroles()
+ENDPROC
+PROCEDURE cmdaceptar.Click
+If Thisform.CodAcc <> 'C'
+
+	*------------------------------------------------------------
+	*-- Valido controles obligatorios, etc.
+	*------------------------------------------------------------
+	If Not Thisform.Valid()
+		Return .F.
+	EndIf
+	*------------------------------------------------------------
+	
+	*------------------------------------------------------------
+	*-- Paso los datos del cursor auxiliar de sucursales a los
+	*-- cursores "verdaderos"
+	*-- No se pueden eliminar sucursales
+	*------------------------------------------------------------
+	Select Cur_EntFinSuc
+	Scan
+		Scatter memo memvar
+
+		Select EntFinSuc
+		Locate for IdEntidadFin = m.IdEntidadFin And idSucursal = m.idSucursal
+
+		If Not Found()
+			Insert into EntFinSuc from memvar
+		Else
+			Gather memo memvar
+		EndIf
+	EndScan
+	*------------------------------------------------------------
+
+	*------------------------------------------------------------
+	*-- Si hay cambios, graba lo nuevo
+	*------------------------------------------------------------
+	If ThisForm.HayCambios()
+		ThisForm.Update()
+	Endif
+	*------------------------------------------------------------
+
+Endif
+
+If not Empty(ThisForm.Err.Value)
+	ThisForm.ErrWarning("No se pudieron guardar los datos")
+	ThisForm.Err.Reset
+Else
+	ThisForm.Release
+EndIf
+
+
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.cmdagregar.Click
+Thisform.nRecno = Iif( Eof("Cur_EntFinSuc"), 0, Recno("Cur_EntFinSuc"))
+
+*-------------------------------------------------
+*------- CODIGO COPIADO DE CLASE BASE     --------
+*------- P/AGREGAR PARAMETRO A INVOCACION --------
+*-------------------------------------------------
+Local ltRet
+
+PRIVATE pcFormDat,pcAliasDet, pcFuncionCtaBan
+pcFormDat = ('Forms\'+ThisForm.FormDatDet)
+pcAliasDet= thisform.AliasDet
+
+pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!	
+ltRet = goPresentador.EjecutarFormulario;
+	([Do Form (pcFormDat) With 'A', pcAliasDet, pcFuncionCtaBan], ThisForm, .T. )
+	*               comando                    , form    , modal
+
+
+Thisform.pgfSolapa.Page1.grdDetalle.Refresh
+Thisform.cancelo = ltRet
+*-------------------------------------------------
+
+If Thisform.nRecno > 0
+	Goto Thisform.nRecno In ("Cur_EntFinSuc")
+EndIf
+
+thisform.pgfSolapa.page1.grddetalle.Refresh()
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column1.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column2.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column3.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.BeforeRowColChange
+LPARAMETERS nColIndex
+if !DoDefault(nColIndex)
+	return .f.
+endif
+
+if thisform.codacc <> 'C'
+	If Reccount("Cur_EntFinSuc") > 0
+		This.Parent.cmdmodificar.Enabled= .T.
+		This.Parent.Cmdver1.Enabled= .T.
+	Else
+		This.Parent.cmdmodificar.Enabled= .F.
+		This.Parent.Cmdver1.Enabled= .F.
+	endif		
+EndIf
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.cmdmodificar.Click
+Select(ThisForm.Alias)
+Thisform.nRecno = Iif( Eof("Cur_EntFinSuc"), 0, Recno("Cur_EntFinSuc"))
+
+Local ltRet
+ltRet = .f.
+If not Eof("Cur_EntFinSuc")
+
+	PRIVATE pcFormDat,pcAliasDet, pcFuncionCtaBan
+	pcFormDat = ('Forms\'+ThisForm.FormDatDet)
+	pcAliasDet= "Cur_EntFinSuc"
+	pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!		
+	ltRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'M', pcAliasDet, pcFuncionCtaBan], ThisForm, .F. )
+		*               comando                    , form    , modal
+
+Endif
+Thisform.cancelo = ltRet
+
+If Thisform.nRecno > 0
+	Goto Thisform.nRecno In Cur_EntFinSuc
+EndIf
+thisform.pgfSolapa.page1.grddetalle.Refresh()
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+nrecno
+funcionctaban Tipo de cuenta bancaria : "P" (Pago) o "D" (Depósito) - Indica el tipo de cuentas bancarias que se manejarán
+*habilitarcontroles Habilita o deshabilita los controles de acuerdo a la cantidad de registros en la grilla.
+*bindgrid 
+*haysucursalesactivas 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0VY7V0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDescrip
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+ControlSource = "EntFin.Descrip"
+Height = 17
+Left = 132
+TabIndex = 2
+Top = 11
+Width = 228
+ZOrderSet = 3
+esobligatorio = .T.
+Name = "txtDescrip"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0VY7V1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+Caption = "Descripción:"
+Left = 63
+Top = 11
+TabIndex = 1
+ZOrderSet = 4
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0VY7V2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 84
+Top = 35
+TabIndex = 3
+ZOrderSet = 5
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0TUJ0Z
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer2
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+Top = 308
+Left = 12
+Width = 128
+Height = 36
+TabIndex = 12
+ZOrderSet = 6
+pccaption = Estado
+Name = "Ccontainer2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0PJYY9
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgActiva
+[PARENT] frmEntFinSucDat.Ccontainer2
+[START PROPERTIES]
+Picture = ..\generalint\media\aceptar.gif
+BackStyle = 0
+Height = 25
+Left = 1
+Top = 5
+Width = 26
+ZOrderSet = 8
+Name = "imgActiva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0TUJ11
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmEntFinSucDat.Ccontainer2
+[START PROPERTIES]
+Caption = "Inactiva"
+Left = 87
+Top = 10
+ZOrderSet = 9
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0TUJ12
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmEntFinSucDat.Ccontainer2
+[START PROPERTIES]
+Caption = "Activa"
+Left = 28
+Top = 10
+ZOrderSet = 10
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0PJYY9
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgInactiva
+[PARENT] frmEntFinSucDat.Ccontainer2
+[START PROPERTIES]
+Picture = ..\generalint\media\cancelar.gif
+BackStyle = 0
+Height = 25
+Left = 60
+Top = 5
+Width = 26
+ZOrderSet = 11
+Name = "imgInactiva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0VY7VA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCombinable
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+Caption = "Combinable:"
+Left = 229
+Top = 60
+TabIndex = 5
+ZOrderSet = 7
+Name = "lblCombinable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0PJYY9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstado
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "80,0"
+RowSourceType = 1
+RowSource = "Activa,A,Inactiva,I"
+ControlSource = "EntFin.Estado"
+FirstElement = 1
+ColumnLines = .F.
+Left = 132
+NumberOfElements = 0
+TabIndex = 4
+Top = 35
+ZOrderSet = 8
+esobligatorio = .T.
+Name = "cboEstado"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If Entfin.Estado = "A"
+	If This.Value = "I"
+		If ThisForm.HaySucursalesActivas() 
+			GoPresentador.Mensaje('Se desactivarán las Sucursales y sus Cuentas Corrientes asociadas a la entidad financiera ', Mb_Ok+Mb_IconInformation,Informa)
+			Replace All Estado With 'I' In Cur_EntFinSuc
+			Replace All Estado With 'I' In EntFinSucCC
+		EndIf
+	Endif
+Endif
+
+*!*	If EntFin.Estado <> this.Value
+*!*		Replace Estado With This.Value In Entfin
+*!*	EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0PJYY9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCombinable
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "20,0"
+RowSourceType = 1
+RowSource = "Si,S,No,N"
+ControlSource = "EntFin.Combinable"
+FirstElement = 1
+Height = 17
+ColumnLines = .F.
+Left = 298
+NumberOfElements = 0
+TabIndex = 6
+Top = 60
+Width = 48
+ZOrderSet = 9
+esobligatorio = .T.
+Name = "cboCombinable"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+replace combinable with this.Value in Entfin
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0Q47N2
+[CLASS] ccuit
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] Ccuit1
+[PARENT] frmEntFinSucDat
+[START PROPERTIES]
+Top = 35
+Left = 226
+TabIndex = 5
+Name = "Ccuit1"
+lblCuit.Name = "lblCuit"
+txtCuit.ControlSource = "EntFin.Cuit"
+txtCuit.Name = "txtCuit"
+pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM10KL9X
+[CLASS] cmdver
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdver1
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 61
+Left = 395
+Name = "Cmdver1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ltRet
+ltRet = .F.
+If Not Eof("Cur_EntFinSuc")
+
+	Private pcFormDat,pcAliasDet, pcFuncionCtaBan
+	pcFormDat = ('Forms\'+Thisform.FormDatDet)
+	pcAliasDet= "Cur_EntFinSuc"
+	pcFuncionCtaBan = ThisForm.FuncionCtaBan && Se agrega este parámetro!!!!!!!	
+	ltRet = goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', pcAliasDet, pcFuncionCtaBan], Thisform, .T. )
+*               comando                    , form    , modal
+
+*This.Parent.grddetalle.Refresh()
+*Thisform.pgfSolapa.Page1.grdDetalle.Refresh
+
+Endif
+Thisform.cancelo = ltRet
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0XBYGL
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Caption = "Número"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0XBYGM
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If this.Parent.Parent.Parent.cmdmodificar.Enabled = .T.
+	This.Parent.Parent.Parent.cmdmodificar.Click()
+else	
+	Return .T.
+endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0XBYGN
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0XBYGO
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If this.Parent.Parent.Parent.cmdmodificar.Enabled = .T.
+	This.Parent.Parent.Parent.cmdmodificar.Click()
+else	
+	Return .T.
+endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LM0XBYGP
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0XHZ5H
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgActiva
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Picture = ..\generalint\media\aceptar.gif
+Stretch = 1
+Height = 25
+Left = 396
+Top = 312
+Width = 26
+Name = "imgActiva"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If this.Parent.Parent.Parent.cmdmodificar.Enabled = .T.
+	This.Parent.Parent.Parent.cmdmodificar.Click()
+else	
+	Return .T.
+endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LO0XHZ5I
+[CLASS] cimage
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] image
+[OBJNAME] imgInactiva
+[PARENT] frmEntFinSucDat.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Picture = ..\generalint\media\cancelar.gif
+Stretch = 1
+Height = 25
+Left = 396
+Top = 312
+Width = 26
+Name = "imgInactiva"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+If this.Parent.Parent.Parent.cmdmodificar.Enabled = .T.
+	This.Parent.Parent.Parent.cmdmodificar.Click()
+else	
+	Return .T.
+endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h–þ~U-[END RESERVED1]
+[EOF]

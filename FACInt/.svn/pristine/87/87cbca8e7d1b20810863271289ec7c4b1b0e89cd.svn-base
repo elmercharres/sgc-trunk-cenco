@@ -1,0 +1,956 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TE
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TF
+[CLASS] cformrptoptions
+[CLASSLOC] ..\generalint\libs\coptionsrpt.vcx
+[BASECLASS] form
+[OBJNAME] repcontrolcuentas
+[START PROPERTIES]
+Height = 468
+Width = 446
+DoCreate = .T.
+Caption = "Reporte de Control de Asientos por Cuentas"
+arbolmarcado = N
+acciondefault = CIE_FHCONTABLE_CONSULTA
+Name = "repcontrolcuentas"
+Proxyloader1.TabIndex = 5
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.pxyConectados.Name = "pxyConectados"
+botonerarpt.Cmdcleanup1.Name = "Cmdcleanup1"
+botonerarpt.Cmdoptions1.Name = "Cmdoptions1"
+botonerarpt.Top = 431
+botonerarpt.Left = 146
+botonerarpt.Width = 216
+botonerarpt.Height = 28
+botonerarpt.TabIndex = 2
+botonerarpt.Name = "botonerarpt"
+Proxyloader2.TabIndex = 4
+Proxyloader2.claseres = ResRPTListarCtrlxCuentaLista
+Proxyloader2.claseent = CuentaJDE
+Proxyloader2.Name = "Proxyloader2"
+cmdCerrar.Top = 432
+cmdCerrar.Left = 360
+cmdCerrar.TabIndex = 3
+cmdCerrar.Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE validacion
+If !Empty(ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value) And ;
+	!Empty(ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value) And ;
+	Thisform.arbolmarcado='S'  And;
+	(Thisform.cntDatos.cntJDE.lblTieneCuentas.Visible= .T. or ;
+	(!Empty(ThisForm.cntDatos.cntAsientos.txtDesde.Value) And ;
+	!Empty(ThisForm.cntDatos.cntAsientos.txtHasta.Value)))
+
+	
+	ThisForm.botonerarpt.cmdoptions1.Enabled= .T.
+
+Else
+	ThisForm.botonerarpt.cmdoptions1.Enabled= .F.
+EndIf 
+
+
+
+ENDPROC
+PROCEDURE caragar_arbol
+*--Saco los tipos de Comprobante 
+Select * ;
+	From TipoCompDet;
+	Into Cursor TipoComp ReadWrite
+***Bosky***		Where Categoria # 'S' And Upper(Sip) # 'N';
+
+*-- Inicializo el TreeView de los distintos TipoComp
+*-- Primero busco los distintos tipos de IdTipoComp que van a hacer los distintos padres
+Select Distinct "P" + Alltrim(Str(IdTipoComp)) As CodPadre, Alltrim(DescripCab) As Descrip;
+	From TipoComp;
+	Into Cursor CargarTrV
+
+Select CargarTrV
+Scan
+	ThisForm.cntDatos.cntTipoMov.trvTipoComp.AgregarItem(Alltrim(CargarTrV.CodPadre), Alltrim(CargarTrV.Descrip), Null)
+EndScan
+
+USE In CargarTrV
+
+*-- Ahora cargo todos los hijos
+Select TipoComp
+Scan
+	ThisForm.cntDatos.cntTipoMov.trvTipoComp.AgregarItem('K' + Alltrim(Str(TipoComp.IdTipoCompDet)), Alltrim(TipoComp.Descrip), 'P' + Alltrim(Str(TipoComp.IdTipoComp)))
+EndScan
+ENDPROC
+PROCEDURE marcartodos
+*--Marco/Desmarco el check que recibo como parametro, que me marca o desmarca todos
+Lparameters lcAlias, lcCheckBox
+Local lnCantTotal
+Select (lcAlias)
+lnPos = Iif(Eof(), NULL, Recno())
+Count to lnCantTotal
+Count For Chk = 1 To lnCant
+
+If !IsNull(lnPos) Then
+	Go lnPos
+EndIf
+
+Thisform.ArbolMarcado='S'
+DO Case
+	Case lnCant = 0
+		lcCheck = lcCheckBox + '.Value = 0'
+		Thisform.ArbolMarcado='N'		
+	Case lnCant < lnCantTotal
+		lcCheck = lcCheckBox + '.Value = 2'
+	Otherwise
+		lcCheck = lcCheckBox + '.Value = 1'
+EndCase
+
+&lcCheck
+
+Thisform.validacion()
+ENDPROC
+PROCEDURE exportar
+Select  Cuenta, Iif(Empty(DescCue),'Inexistente en JDE',DescCue) as DescCue, Fecha, Secuencia, CompDet, Debe, Haber, (Debe + Haber) as Importe ;
+From Cuentas Into Cursor Exportar
+
+
+
+
+
+ENDPROC
+PROCEDURE prepararparametros
+With Thisform.botonerarpt.controlrpt
+	.AgregarParametro ("ldFhd",Thisform.cntDatos.cntFechas.cntFechaD.txtDate.Value)
+	.AgregarParametro ("ldFhH",Thisform.cntDatos.cntFechas.cntFechaH.txtDate.Value)
+*!*		.AgregarParametro ("lcCd",Alltrim(Thisform.cntDatos.cntCuenta.txtDesde.Value))
+*!*		.AgregarParametro ("lcCH",Alltrim(Thisform.cntDatos.cntCuenta.txtHasta.Value))
+EndWith
+ENDPROC
+PROCEDURE limpiar
+
+With ThisForm.cntDatos
+	.cntFechas.cntFechaD.txtDate.Value = {//}
+	.cntFechas.cntFechaH.txtDate.Value = {//}
+EndWith
+
+With ThisForm.cntDatos.cntAsientos
+	.txtDesde.Value = ''
+	.txthasta.Value = ''
+	.txtDesde.Enabled = .F.
+	.txthasta.Enabled = .F.
+EndWith
+	
+Select 'TipoComp'
+lnPos = Iif(Eof(), NULL, Recno())
+Update 'TipoComp' Set Chk = 0
+
+If !IsNull(lnPos) Then
+	Go lnPos
+Else 
+	Go bottom
+EndIf
+Thisform.arbolmarcado = 'N'
+ThisForm.cntDatos.cntTipoMov.trvTipoComp.Desseleccionartodo()
+Thisform.cntDatos.cntTipoMov.chkTipoMov.Value=0
+
+If Used('ResultaCta')
+	USE in ResultaCta
+EndIf 
+
+With Thisform.cntDatos.cntJDE
+	.cmdCuentas.Enabled= .T. 
+	.lblTieneCuentas.Visible= .F.
+EndWith 
+
+With ThisForm.botonerarpt
+	.cmdExportar.Enabled= .F.
+	.cmdVistaPrevia.Enabled = .F.
+	.cmdImprimir.Enabled = .F.
+EndWith 
+ENDPROC
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+Local wdatetime
+wdatetime = goapp.getsvrdate('T') 
+
+*!*	 && verifico dia y hora - Restriccion Horario Reportes
+*!*	If Dow(wdatetime)<> 7 and Dow(wdatetime)<> 1
+*!*		If wdatetime >= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 7, 00, 0)   and ;
+*!*		wdatetime <= DATETIME(Year(wdatetime), Month(wdatetime),Day(wdatetime), 15, 00, 0) 
+*!*				gopresentador.Mensaje('Debe realizar esta consulta a partir de las 15 hasta las 7 para no afectar la performance del sistema.',MB_OK+MB_ICONINFORMATION,Informa)
+*!*				Return .F.
+*!*		EndIf 
+*!*	EndIf
+
+Thisform.caragar_arbol
+ENDPROC
+PROCEDURE preparardatos
+Local lxUpdagramComp,lcTagComp,ldDesde,ldHasta,lxUpdaCuenta,lcTagCuenta,lcDesde,lcHasta
+
+*-- Invoco sp q me devuelve los datos para el Boleto
+*-- Parametros generales
+ldDesde = ThisForm.cntDatos.cntFechas.cntFechaD.txtDate.Value
+ldHasta = ThisForm.cntDatos.cntFechas.cntFechaH.txtDate.Value
+	
+*-- Invocacion del Sp para q me devuelva los datos del Reporte
+Wait Window "Armando Reporte..." NoWait
+ThisForm.MousePointer = 11
+
+*--Xml del Arbol de Tipo de Comprobante
+Select distinct IdTipoCompDet from TipoComp where chk=1 into cursor losComp
+loRes = CreateObject('CRes')
+loRes.Reset
+loRes.AddCursor('losComp')
+*-- siempre que paso un xml
+loRes.ReqFormats = 'TS.ATT' 
+lxUpdagramComp   = loRes.Save('losComp')
+lcTagComp = 'losComp'
+loRes = Null
+USE in losComp
+
+Thisform.botonerarpt.controlrpt.pathrpt = 'Reports\RepCtrlCuenta.rpt'
+ThisForm.ResDatos.Reset
+ThisForm.ResDatos.CreateFromStruct()
+
+If Thisform.cntDatos.optTipoCuenta.Value=1
+*-- Busqueda con la seleccion de la pantallita de seleccion de cuenta
+	*-- XML Cuentas Contables
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('ResultaCta')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT' 
+	lxUpdaCuenta   = loRes.Save('ResultaCta')
+	lcTagCuenta = 'ResultaCta'
+	loRes = Null
+	ThisForm.pxyDatos.Invocar(ThisForm.ResDatos,"RPTListarCtaXML",lxUpdagramComp,lcTagComp,ldDesde,ldHasta,lxUpdaCuenta,lcTagCuenta)
+Else
+*-- Busqueda con el rango desde/hasta ingresado por el usuario
+	lcDesde = Alltrim(ThisForm.cntDatos.cntAsientos.txtDesde.Value)
+	lcHasta = Alltrim(ThisForm.cntDatos.cntAsientos.txtHasta.Value)+'99'
+	ThisForm.pxyDatos.Invocar(ThisForm.ResDatos,"RPTListarCuenta",lxUpdagramComp,lcTagComp,ldDesde,ldHasta,lcDesde,lcHasta)
+EndIf 
+
+ThisForm.MousePointer = 0
+Wait Clear
+
+If !Empty(ThisForm.pxyDatos.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyDatos.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+
+If Reccount('Cuentas') = 0
+	This.Err.SetNew(,SinDatos)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+Return ThisForm.ResDatos
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+arbolmarcado
+*validacion 
+*caragar_arbol 
+*marcartodos 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TG
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] repcontrolcuentas
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 420
+Height = 408
+TabIndex = 1
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TI
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechas
+[PARENT] repcontrolcuentas.cntDatos
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 396
+Height = 36
+TabIndex = 1
+pccaption = Fecha de Generación
+Name = "cntFechas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] repcontrolcuentas.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 3
+Top = 9
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TK
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] repcontrolcuentas.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 168
+Top = 9
+TabIndex = 3
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TL
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaD
+[PARENT] repcontrolcuentas.cntDatos.cntFechas
+[START PROPERTIES]
+Top = 8
+Left = 41
+TabIndex = 2
+Name = "cntFechaD"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If !Thisform.estacancelando()
+	If !EMPTY(this.value) and ;
+ 	 !EMPTY(Thisform.cntDatos.cntFechas.cntFechaH.txtDate.Value)
+		If this.value > Thisform.cntDatos.cntFechas.cntFechaH.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			this.value = {//}
+			Return .F.
+		Else
+			If  Thisform.cntDatos.cntFechas.cntFechaH.txtDate.Value>Gomonth(this.value,1) 
+				GoPresentador.Mensaje("'La diferencia entre fecha no puede ser mayor a 1 Mes'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				this.value = {//}
+				Return .F.
+			EndIf 
+		EndIf
+	EndIf
+	Thisform.Validacion()
+Endif
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaD.txtDate.Valid()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q51BH5TM
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaH
+[PARENT] repcontrolcuentas.cntDatos.cntFechas
+[START PROPERTIES]
+Top = 8
+Left = 204
+TabIndex = 4
+Name = "cntFechaH"
+txtDate.Name = "txtDate"
+Lbloblig1.Visible = .T.
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !dodefault()
+	Return .F.
+Endif
+
+If !Thisform.estacancelando()
+	If !Empty(This.Value) and;
+	 !EMPTY(Thisform.cntDatos.cntFechas.cntFechaD.txtDate.Value)
+		If This.Value < Thisform.cntDatos.cntFechas.cntFechaD.txtDate.Value
+			GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconInformation,INFORMA)
+			This.Value = {//}
+			Return .F.
+		Else
+			If  Thisform.cntDatos.cntFechas.cntFechaH.txtDate.Value>Gomonth(Thisform.cntDatos.cntFechas.cntFechaD.txtDate.Value,1) 
+				GoPresentador.Mensaje("'La diferencia entre fecha no puede ser mayor a 1 Mes'.",Mb_Ok+Mb_IconInformation,INFORMA)
+				this.value = {//}
+				Return .F.
+			EndIf 
+		EndIf
+	EndIf 
+
+	Thisform.Validacion()
+EndIf 
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.Parent.cntFechaH.txtDate.Valid()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WB0WM2PL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMax
+[PARENT] repcontrolcuentas.cntDatos.cntFechas
+[START PROPERTIES]
+Caption = "(Max. 1 Mes)"
+Left = 324
+Top = 12
+ForeColor = 0,0,255
+Name = "lblMax"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QA0YNRST
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntTipoMov
+[PARENT] repcontrolcuentas.cntDatos
+[START PROPERTIES]
+Top = 197
+Left = 102
+Width = 216
+Height = 200
+TabIndex = 5
+ZOrderSet = 13
+pccaption = Tipo de Movimiento
+Name = "cntTipoMov"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QA0YNRSU
+[CLASS] ctreeview
+[CLASSLOC] ..\generalint\libs\ctreeview.vcx
+[BASECLASS] olecontrol
+[OBJNAME] TrvTipoComp
+[PARENT] repcontrolcuentas.cntDatos.cntTipoMov
+[START PROPERTIES]
+Top = 10
+Left = 6
+Height = 160
+Width = 204
+ZOrderSet = 0
+Name = "TrvTipoComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE DblClick
+*** ActiveX Control Event ***
+If !DoDefault()
+	Return .F.
+EndIf
+
+Local llSeleccionado
+llSeleccionado = Not This.estaseleccionado(This.SelectedItem.Key)
+
+*-- Actualizar el cursor
+If (This.nivelitem(This.SelectedItem.Key) = 1)
+	*-- Si es Padre, entonces reemplazo a todos los "hijos"
+	Update 'TipoComp' ;
+		Set Chk = Iif(llSeleccionado, 1, 0);
+		Where "P" + Alltrim(Str(TipoComp.IdTipoComp)) == This.SelectedItem.Key
+Else
+	*-- Actualizar solamente el item des/seleccionado
+	Local lnNodo
+	lnNodo = Val(Right(This.SelectedItem.Key, Len(This.SelectedItem.Key) - 1))
+	Replace TipoComp.Chk With Iif(llSeleccionado, 1, 0) For TipoComp.IdTipoCompDet = lnNodo In TipoComp
+EndIf
+
+If llSeleccionado
+	This.SeleccionarAncestros(This.SelectedItem.Key)
+	This.SeleccionarDescendientes(This.SelectedItem.Key)
+Else
+	If !This.TieneHermanosSeleccionados(This.SelectedItem.Key)
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+		This.DesSeleccionarAncestros(This.SelectedItem.Key)
+	Else
+		This.DesSeleccionarDescendientes(This.SelectedItem.Key)
+	EndIf
+EndIf
+
+ThisForm.Marcartodos('TipoComp', 'ThisForm.cntDatos.cntTipoMov.chkTipoMov')
+ENDPROC
+[END METHODS]
+[BINSTART OLE]
+CHECKSUM=11456
+[BINEND OLE]
+[BINSTART OLE2]
+CHECKSUM=55298
+[BINEND OLE2]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QA0YNRSV
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] ChkTipoMov
+[PARENT] repcontrolcuentas.cntDatos.cntTipoMov
+[START PROPERTIES]
+Top = 179
+Left = 41
+Height = 15
+Width = 138
+Caption = "Marcar/Desmarcar Todos"
+TabIndex = 2
+ZOrderSet = 2
+Name = "ChkTipoMov"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnPos, INDICE, lnCant
+If !DoDefault()
+	Return .F.
+EndIf
+Select 'TipoComp'
+lnPos = Iif(Eof(), NULL, Recno())
+
+Update 'TipoComp' ;
+		Set Chk = This.Value
+
+If !IsNull(lnPos) Then
+	Go lnPos
+Else 
+	Go bottom
+EndIf
+
+lnCant = ThisForm.cntDatos.cntTipoMov.trvTipoComp.contaritems()
+
+*-- Pinto o despinto todos los items
+For INDICE = 1 to lnCant
+	If This.Value = 1
+		*--Selecciono
+		ThisForm.cntDatos.cntTipoMov.trvTipoComp.seleccionaritem(ThisForm.cntDatos.cntTipoMov.trvTipoComp.Nodes(INDICE).Key)
+	Else
+		*--Desselecciono
+		ThisForm.cntDatos.cntTipoMov.trvTipoComp.desseleccionaritem(ThisForm.cntDatos.cntTipoMov.trvTipoComp.Nodes(INDICE).Key)
+	EndIf
+Next
+
+Thisform.ArbolMarcado=Iif(This.Value=1,'S','N')
+
+Thisform.validacion
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSGZ
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntAsientos
+[PARENT] repcontrolcuentas.cntDatos
+[START PROPERTIES]
+Top = 132
+Left = 48
+Width = 324
+Height = 49
+TabIndex = 4
+Name = "cntAsientos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSH0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDesde
+[PARENT] repcontrolcuentas.cntDatos.cntAsientos
+[START PROPERTIES]
+Alignment = 1
+Enabled = .F.
+Format = "kz"
+Height = 17
+InputMask = "999999999999999999999999999999999999999999999999999"
+Left = 58
+MaxLength = 50
+TabIndex = 2
+Top = 8
+Width = 254
+esobligatorio = .T.
+Name = "txtDesde"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If !ThisForm.Estacancelando()
+	If !Empty(This.Value)
+		*-- Saco Posibles blancos intermedios
+		This.Value = Strtran(This.Value,' ','')
+		
+		If !Empty(This.Parent.txtHasta.Value)
+			If Val(This.Value) > Val(This.Parent.txtHasta.Value)
+				GoPresentador.Mensaje("'Desde' no puede ser mayor que 'Hasta'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = ''
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+
+
+	*-- Copio los datos en el hasta
+	This.Parent.txtHasta.Value = This.Value
+	
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSH9
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtHasta
+[PARENT] repcontrolcuentas.cntDatos.cntAsientos
+[START PROPERTIES]
+Alignment = 1
+Enabled = .F.
+Format = "kz"
+Height = 17
+InputMask = "999999999999999999999999999999999999999999999999999"
+Left = 58
+MaxLength = 50
+TabIndex = 4
+Top = 29
+Width = 254
+esobligatorio = .T.
+Name = "txtHasta"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !ThisForm.Estacancelando()
+	If !Empty(This.Value)
+		*-- Saco Posibles blancos intermedios
+		This.Value = Strtran(This.Value,' ','')
+		
+		If !Empty(This.Parent.txtDesde.Value)
+			If Val(This.Value) < Val(This.Parent.txtDesde.Value)
+				GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok+Mb_IconExclamation+MB_def2,INFORMA)
+				This.Value = ''
+				Return .F.
+			EndIf
+		EndIf
+	EndIf
+
+	ThisForm.Validacion()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesde
+[PARENT] repcontrolcuentas.cntDatos.cntAsientos
+[START PROPERTIES]
+Caption = "Desde:"
+Left = 14
+Top = 9
+TabIndex = 1
+Name = "lblDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHB
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHasta
+[PARENT] repcontrolcuentas.cntDatos.cntAsientos
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 16
+Top = 30
+TabIndex = 3
+Name = "lblHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHC
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoCuenta
+[PARENT] repcontrolcuentas.cntDatos
+[START PROPERTIES]
+BorderStyle = 0
+Height = 108
+Left = 47
+Top = 48
+Width = 168
+TabIndex = 2
+Name = "optTipoCuenta"
+Option1.Caption = "Cuentas en JDE (Selección)"
+Option1.Height = 17
+Option1.Left = 2
+Option1.Top = 8
+Option1.Width = 167
+Option1.Name = "Option1"
+Option2.Caption = "Cuentas en Asientos (Manual)"
+Option2.Height = 17
+Option2.Left = 2
+Option2.Top = 69
+Option2.Width = 167
+Option2.Name = "Option2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+ 
+If Used('ResultaCta')
+	USE in ResultaCta
+EndIf 
+
+With Thisform.cntDatos.cntJDE
+	.cmdCuentas.Enabled = (this.Value=1)
+	.lblTieneCuentas.Visible= .F.
+EndWith  
+  
+With ThisForm.cntDatos.cntAsientos
+	.txtDesde.Value = ''
+	.txthasta.Value = ''
+	.txtDesde.Enabled = (this.Value=2)
+	.txthasta.Enabled = (this.Value=2)
+EndWith
+
+Thisform.validacion
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHD
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntJDE
+[PARENT] repcontrolcuentas.cntDatos
+[START PROPERTIES]
+Top = 72
+Left = 48
+Width = 324
+Height = 36
+TabIndex = 3
+Name = "cntJDE"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHE
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTieneCuentas
+[PARENT] repcontrolcuentas.cntDatos.cntJDE
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Tiene Cuentas"
+Left = 193
+Top = 11
+Visible = .F.
+ForeColor = 255,0,0
+Name = "lblTieneCuentas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHF
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCuentas
+[PARENT] repcontrolcuentas.cntDatos.cntJDE
+[START PROPERTIES]
+Top = 5
+Left = 129
+Height = 26
+Width = 44
+Picture = ..\generalint\media\b_puntos.jpg
+DownPicture = ..\generalint\media\b_puntos_over.jpg
+DisabledPicture = ..\generalint\media\b_puntos_off.jpg
+MouseIcon = ..\generalint\media\b_puntos.jpg
+TabIndex = 5
+ToolTipText = "Selección de Proveedor"
+ZOrderSet = 22
+esobligatorio = .T.
+Name = "cmdCuentas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf 
+
+If !Thisform.estacancelando()
+	If Used('ResultaCta') 
+		If reccount('ResultaCta') >0
+			Thisform.cntDatos.cntJDE.lblTieneCuentas.Visible= .T.
+	 	Else
+		 	Thisform.cntDatos.cntJDE.lblTieneCuentas.Visible= .F.
+	 	EndIf
+ 	Else
+	 	Thisform.cntDatos.cntJDE.lblTieneCuentas.Visible= .F.
+	Endif
+	Thisform.Validacion()
+EndIf 
+
+
+
+
+ENDPROC
+PROCEDURE Click
+If Not DoDefault()
+	Return .F.
+EndIf
+
+lcAccion = Thisform.acciondefault
+goPresentador.EjecutarFormulario("Do Form Forms\_ConsultaCta with lcAccion", Thisform, .T.)
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0TU0LHSHG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCuenta
+[PARENT] repcontrolcuentas.cntDatos.cntJDE
+[START PROPERTIES]
+Caption = "Cuenta Contable:"
+Left = 38
+Top = 11
+Name = "lblCuenta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QA0YQ4HN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] repcontrolcuentas
+[START PROPERTIES]
+Caption = "pxyTipoCompDet"
+Left = 144
+Top = 0
+TabIndex = 13
+ZOrderSet = 9
+sistema = MNO
+claseent = TipoCompDet
+claseres = ResTipoCompDetLista
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.h¶2’Œ*/[END RESERVED1]
+[EOF]

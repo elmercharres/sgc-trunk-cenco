@@ -1,0 +1,1036 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K2
+[CLASS] cformdatdet
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmEntFinDatDet
+[START PROPERTIES]
+DataSession = 1
+Height = 268
+Width = 396
+DoCreate = .T.
+Caption = "Datos de la Cuenta Bancaria"
+acciondefault = no tiene
+Name = "frmEntFinDatDet"
+Proxyloader1.Left = 324
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 25
+Proxyloader1.claseent = EntFinSucCC
+Proxyloader1.sistema = ACC
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 224
+cmdAceptar.Left = 66
+cmdAceptar.TabIndex = 21
+cmdAceptar.Name = "cmdAceptar"
+cmdRevertir.Top = 224
+cmdRevertir.Left = 150
+cmdRevertir.TabIndex = 22
+cmdRevertir.Name = "cmdRevertir"
+cmdCancelar.Top = 224
+cmdCancelar.Left = 234
+cmdCancelar.TabIndex = 23
+cmdCancelar.Name = "cmdCancelar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE buscardatosctactable
+Lparameters lcCtaCtable
+
+lcCtaCtable = Alltrim(lcCtaCtable)
+
+* Se le pasan dos parametros al Store porque soporta desde hasta - con esto se identifica al dato buscado 
+Thisform.pxyCuentaContable.Invocar( Thisform.resCuentaContable, 'ListarxRango', lcCtaCtable, lcCtaCtable)
+If !Empty(Thisform.pxyCuentaContable.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCuentaContable.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+Select Cuentas
+If Reccount() = 0
+	gopresentador.Mensaje('No se encontrÛ la Cuenta ingresada.',MB_OK+MB_ICONINFORMATION,Informa)
+	ThisForm.txtCuentaContable.Value = ""
+	ThisForm.txtDescripCuentaContable.Value = ""
+Else
+	ThisForm.txtCuentaContable.Value = Cuentas.Cuenta
+	ThisForm.txtDescripCuentaContable.Value = Alltrim(Cuentas.Descrip)
+Endif
+
+ThisForm.LlenarCombos()
+
+ENDPROC
+PROCEDURE llenarcombos
+*-- Desboundeo combos para actualizar los cursores
+ThisForm.DesboundearCombos()
+
+*-- Actualizo el cursor de subcuentas para la cuenta contable elegida
+Thisform.pxySubcuentaContable.Invocar( Thisform.resSubcuentaContable, 'Listar', ThisForm.Datos.IdCuenta)
+If !Empty(Thisform.pxySubcuentaContable.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxySubcuentaContable.Err)
+	Thisform.errwarning()
+	Return .F.
+EndIf
+
+*-- Copio el cursor obtenido una segunda vez, para el combo de subcuentas de control
+ThisForm.PasarTabla("Subcuentas", "SubcuentasControl")
+
+*-- Vuelvo a boundear los cursores
+ThisForm.BoundearCombos()
+
+ENDPROC
+PROCEDURE pasartabla
+Lparameters tcOrigen, tcDestino
+Local laFields
+
+*-- Mueve datos de la tabla Origen a la tabla Destino
+
+Select (tcOrigen)
+
+If !Used(tcDestino)
+	Dimension laFields(1)
+	AFields(laFields)
+	Create Cursor (tcDestino) From Array laFields
+Else
+	Select (tcDestino)
+	Zap
+EndIf
+
+Select (tcOrigen)
+Go Top
+Scan
+	Scatter memvar
+	
+	Select (tcDestino)
+	
+	Append blank
+	Gather memvar
+endscan
+ENDPROC
+PROCEDURE boundearcombos
+*-- Setea rowsource de combos
+With This
+	.cboSubcuentaContable.RowSource = "'(' + Alltrim(Subcuentas.SubCuenta) + ') ' + Subcuentas.Descrip,IdSubcuenta"
+	.cboSubcuentaControl.RowSource = "'(' + Alltrim(SubcuentasControl.SubCuenta) + ') ' + SubcuentasControl.Descrip,IdSubcuenta"
+EndWith
+
+ENDPROC
+PROCEDURE desboundearcombos
+*-- Setea rowsource de combos
+With This
+	.cboSubcuentaContable.RowSource = ""
+	.cboSubcuentaContable.Value = 0
+	.cboSubcuentaControl.RowSource = ""
+	.cboSubcuentaControl.Value = 0
+EndWith
+
+ENDPROC
+PROCEDURE actualizarcombos
+If Not Empty(ThisForm.Datos.IdCuenta)
+	ThisForm.BuscarDatosCtaCtable(ThisForm.Datos.IdCuenta)
+
+	&& Debido al mal manejo que hacen los combos de los
+	&& identificadores numericos (si se asigna el ControlSource)
+	ThisForm.cboSubcuentaContable.Value = Tran(ThisForm.Datos.IdSubcuenta)
+	ThisForm.cboSubcuentaControl.Value = Tran(ThisForm.Datos.IdSubcuentaControl)
+Else
+	ThisForm.txtCuentaContable.Value = ""
+	ThisForm.txtDescripCuentaContable.Value = ""
+	ThisForm.cboSubcuentaContable.Value = 0
+	ThisForm.cboSubcuentaControl.Value = 0
+Endif
+ENDPROC
+PROCEDURE invocarpxyempresa
+*-- Invoca al sistema de Accesos para recuperar la informaciÛn de las Regiones
+
+THISFORM.pxyEmpresa.Invocar( THISFORM.resEmpresa, 'ListarxPaisAplicacion', goApp.IdPais, goApp.NomApp)
+IF !EMPTY(THISFORM.pxyEmpresa.Err.VALUE)
+	THISFORM.ErrWarning("Fallo de invocaciÛn", THISFORM.pxyEmpresa.Err)
+	RETURN .F.
+ENDIF
+
+*-- Setea las propiedades del combo
+THIS.SetearComboEmpresa()
+ENDPROC
+PROCEDURE setearcomboempresa
+THISForm.cboEmpresas.ROWSOURCE = SPACE(0)
+
+IF USED("curComboEmpresas")
+	USE IN curComboEmpresas
+ENDIF
+
+* Crea el cursor a mostrar
+SELECT * FROM Empresas ;
+	WHERE Estado =  "A" ;
+	INTO CURSOR curComboEmpresas readwrite
+
+THISForm.cboEmpresas.ROWSOURCE = "curComboEmpresas.Descrip,IdEmpresa"
+
+*-- Si solo existe una empresa, el combo esta deshabilitado
+IF RECCOUNT("curComboEmpresas") = 1
+	Goto Top
+	THIS.cboEmpresas.ListIndex = 1
+	THIS.cboEmpresas.ENABLED = .F.
+ELSE
+	THIS.cboEmpresas.ListIndex = 0
+	THIS.cboEmpresas.ENABLED = .T.
+ENDIF
+
+ENDPROC
+PROCEDURE cargardatosidb
+Parameters lnIdb
+
+If Not Thisform.invocarproxycc("LeerxIdb", lnIdb)
+	Return .F.
+EndIf
+
+Thisform.seteardatos()
+Return .T.
+
+
+ENDPROC
+PROCEDURE seteardatos
+Local lcAlias
+
+lcAlias = Alias()
+
+Select CC
+Thisform.CC				= CC.CC
+Thisform.Idb			= CC.Idb
+Thisform.txtcc.Value	= CC.Cc
+Thisform.lblcc.caption	= Alltrim(CC.Descrip)
+
+If Used(lcAlias)	
+	Select &lcAlias
+Endif	
+
+
+ENDPROC
+PROCEDURE invocarproxycc
+Lparameters tcMetodo, tnParameter
+
+Local lnIdEmpresa, lnRecCount
+
+If Empty(Thisform.cboEmpresas.Value)
+	gopresentador.Mensaje("Debe seleccionar empresa.", MB_OK + MB_ICONEXCLAMATION, INFORMA)
+	Return .F.
+EndIf
+
+Thisform.pxyCCxIdbClase.Invocar( thisform.ResCCxIdbClase, tcMetodo, tnParameter )
+If !Empty(Thisform.pxyCCxIdbClase.Err.Value)
+	If Thisform.pxyCCxIdbClase.Err.Value = 2
+		gopresentador.Mensaje(Thisform.pxyCCxIdbClase.Err.Msg, MB_OK + MB_ICONEXCLAMATION, INFORMA)
+	Else
+		Thisform.Err.SetFrom( Thisform.pxyCCxIdbClase.Err)
+		Thisform.ErrWarning("Fallo de invocaciÛn", Thisform.pxyCCxIdbClase.Err)
+	EndIf
+	Return .F.
+EndIf
+
+lnIdEmpresa = Val(Transform(Thisform.cboEmpresas.Value))
+
+Delete From CC Where IdEmpresa <> lnIdEmpresa
+Calculate Cnt() To lnRecCount In CC
+Go Top In CC
+
+If lnRecCount = 0
+	gopresentador.Mensaje("El Centro de Costo no pertenece a la Empresa ingresada.", MB_OK + MB_ICONINFORMATION, INFORMA)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE cargardatoscc
+Parameters lnCC
+
+If Not This.InvocarProxyCC("LeerxCCTipo", lnCC)
+	Return .F.
+EndIf
+
+This.seteardatos()
+Return .T.
+
+
+ENDPROC
+PROCEDURE iniciardatos
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If ThisForm.Codacc = 'A'
+	ThisForm.Datos.Estado = Cur_EntFinSuc.Estado
+Endif
+ENDPROC
+PROCEDURE Init
+Lparameters tcCodAcc, tcAlias, tcFuncionCtaBancaria, tnIdCtaBancaria
+
+If Not DoDefault(tcCodAcc, "Cur_EntFinSucCC")
+	Return .F.
+EndIf
+
+*--------------------------------------------------
+*-- Se asigna como dato de la cuenta 
+*--  bancaria la funciÛn que tendr·,
+*--  enviada por par·metro
+*--------------------------------------------------
+If ThisForm.CodAcc # "C"
+	ThisForm.Datos.Funcion = tcFuncionCtaBancaria	
+EndIf
+*--------------------------------------------------
+
+*--------------------------------------------------
+*-- En el alta, se envÌa por par·metro el IdCtaBancaria
+*--  asignado a la nueva cuenta
+*--------------------------------------------------
+If ThisForm.CodAcc = "A"
+	ThisForm.Datos.IdCtaBancaria = tnIdCtaBancaria
+EndIf
+*--------------------------------------------------
+
+
+With Thisform
+
+	*-- Inicializo las prodiedades que se usan para obtener el cc
+	Thisform.cc = 0
+	Thisform.idb = 0
+	Thisform.lblCC.Caption = ""
+	
+	.invocarpxyEmpresa()
+	*-- Porque poniendo el ControlSource por propiedad no anda...
+	.cboEmpresas.ControlSource = .Datos.idEmpresa
+	
+
+	If Not (.CodAcc == 'A')
+		*-- No sÈ por quÈ, pero si no, no muestra la empresa en la modificaciÛn
+		.cboEmpresas.Value = .datos.IdEmpresa 
+		.cboEmpresas.DisplayValue = .datos.descripemp
+		
+		.txtCtaCteBancaria.enabled = .F.
+		.cboEmpresas.enabled = .F.
+	EndIf
+	
+	.cboEstado.Enabled = (Cur_EntFinSuc.Estado == 'A') .And. (tcCodAcc == 'A' .Or. tcCodAcc == 'M')
+	
+	*--------------------------------------------------
+	*- ACTUALIZA COMBOS DE SUBCUENTAS Y cCC
+	*--------------------------------------------------
+	If .CodAcc # "A"
+
+		.cargardatosidb(.datos.IdbAdmin)
+
+		.ActualizarCombos()
+
+		.Refresh()	
+	EndIf
+	*--------------------------------------------------
+
+EndWith
+
+
+ENDPROC
+PROCEDURE haycambios
+************************************************************************
+* Lo piso porque en el Alta me dice siempre que hay cambios por el campo
+* Estado
+* Chequeo contra el combo de empresas porque al Thisform.Datos se pasa
+* en el Aceptar
+************************************************************************
+Local lnSubcuentaContable, lnSubcuentaControl
+
+lnSubcuentaContable = Val(Transform(ThisForm.cboSubcuentaContable.Value))
+lnSubcuentaControl = Val(Transform(ThisForm.cboSubcuentaControl.Value))
+
+If ThisForm.CodAcc == 'A'
+	Return ( ;
+		Not Empty(ThisForm.cboEmpresas.Value) Or ;
+		Not Empty(ThisForm.Datos.CtaCteBancaria) Or ;
+		Not (ThisForm.Datos.Estado == Cur_EntFinSuc.Estado) Or ;		
+		Not Empty(ThisForm.Datos.IdCuenta) Or ;
+		Not Empty(Thisform.txtCC.Value) ;
+	)
+Else
+	Return ( ;
+		Not (ThisForm.Datos.Estado == Cur_EntFinSucCC.Estado) Or ;
+		Not (Alltrim(ThisForm.Datos.IdCuenta) == Alltrim(Cur_EntFinSucCC.IdCuenta)) Or ;
+		Not (lnSubcuentaContable == Cur_EntFinSucCC.IdSubcuenta) Or ;
+		Not (lnSubcuentaControl == Cur_EntFinSucCC.IdSubcuentaControl) Or ;
+		Not (Thisform.Idb == Cur_EntFinSucCC.IdbAdmin) ;
+	)
+EndIf
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+Local lnCountCCEmpresa, lnIdCtaBancaria
+
+With Thisform
+	*---------------------------------------------------------------------------
+	*- Se manejan manualmente los valores de las subcuentas, ya que los combos
+	*   no utilizan bien los identificadores numÈricos
+	*---------------------------------------------------------------------------
+	.datos.IdSubcuenta 		  = Val(Transform(.cboSubcuentaContable.Value))
+	.datos.IdSubcuentaControl = Val(Transform(.cboSubcuentaControl.Value))	
+	*---------------------------------------------------------------------------	
+	
+	&& El combo almacena los identificadores como strings
+	.datos.idempresa = Val(Transform(.cboEmpresas.Value))
+
+	If .CodAcc # 'C'
+
+		*---------------------------------------------------------------------------
+		*VALIDACION: NO PUEDE HABER MAS DE UNA CUENTA ACTIVA POR EMPRESA, BANCO Y SUCURSAL
+		*			SOLO SE REALIZA PARA CUENTAS CON FUNCION "PAGO"
+		*---------------------------------------------------------------------------
+		If ThisForm.Datos.Funcion = "P" And ThisForm.Datos.Estado = "A" && Solamente para cuentas de pagos
+			Select Cur_EntFinSucCC
+			Count All For IdEmpresa = .datos.IdEmpresa And Estado = "A" And ;
+			IdCtaBancaria # ThisForm.Datos.IdCtaBancaria ;
+			To lnCountCCEmpresa
+			
+			If lnCountCCEmpresa > 0
+				goPresentador.Mensaje( "Ya existe una cuenta bancaria activa para la empresa en esta sucursal", Mb_Ok+Mb_IconInformation,Informa)
+				Return .F.
+			EndIf
+		EndIf
+		*----------------------------------------------------------------------------
+
+	Endif
+
+	If .CodAcc == 'A'
+		
+		ThisForm.Datos.IdEntidadFin = Cur_EntFinSuc.IdEntidadFin
+		ThisForm.Datos.IdSucursal   = Cur_EntFinSuc.IdSucursal
+		ThisForm.Datos.idbAdmin = Thisform.idb
+* PREGUNTARLE A DANI POR QUE SE ESCRIBE AL CURSOR Y NO A THISFORM.DATOS ACA!!!!
+*!*			Replace idEntidadFin with EntFin.IdEntidadFin, ;
+*!*				IdSucursal with Cur_EntFinSuc.IdSucursal ;
+*!*			In Cur_EntFinSucCC
+	
+	Else
+
+		If .CodAcc = "M"
+			ThisForm.Datos.idbAdmin = Thisform.idb
+* PREGUNTARLE A DANI POR QUE SE ESCRIBE AL CURSOR Y NO A THISFORM.DATOS ACA!!!!		
+*!*				Replace Estado with ThisForm.datos.Estado In Cur_EntFinSucCC
+		Endif
+
+	EndIf
+
+	If Not DoDefault()
+		Return .F.
+	Endif
+
+Endwith
+
+ENDPROC
+PROCEDURE cmdRevertir.Click
+If Not DoDefault()
+	Return .f.
+EndIf
+
+ThisForm.cboEmpresas.Value  = ThisForm.datos.idempresa
+ThisForm.cargardatosidb( ThisForm.datos.IdbAdmin )
+
+ThisForm.ActualizarCombos()
+ThisForm.Refresh()
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idb
+cc
+*buscardatosctactable 
+*llenarcombos 
+*pasartabla 
+*boundearcombos 
+*desboundearcombos 
+*actualizarcombos 
+*invocarpxyempresa 
+*setearcomboempresa 
+*cargardatosidb 
+*seteardatos 
+*invocarproxycc 
+*cargardatoscc 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K4
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCtaCteBancaria
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+ControlSource = "thisform.datos.CtaCteBancaria"
+Height = 17
+Left = 147
+MaxLength = 30
+TabIndex = 4
+Top = 46
+Width = 175
+esobligatorio = .T.
+Name = "txtCtaCteBancaria"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE KeyPress
+lparameters nkeycode, nshiftaltctrl
+If not InList(nKeyCode,48,49,50,51,52,53,54,55,56,57,45,92,13,127,9) 
+	NoDefault
+EndIf 
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEstado
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "80,0"
+RowSourceType = 1
+RowSource = "Activa,A,Inactiva,I"
+ControlSource = "thisform.datos.estado"
+FirstElement = 1
+ColumnLines = .F.
+Left = 147
+NumberOfElements = 0
+TabIndex = 6
+Top = 69
+Width = 122
+esobligatorio = .T.
+Name = "cboEstado"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PH0W22PL
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "pxyCCxIdbClase"
+Height = 15
+Left = 249
+Top = 190
+Width = 93
+TabIndex = 24
+ZOrderSet = 6
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K7
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "Cuenta N˙mero:"
+Left = 51
+Top = 47
+TabIndex = 3
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX10ZY67
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl6
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "Empresa:"
+Left = 99
+Top = 24
+TabIndex = 1
+ZOrderSet = 8
+Name = "Clbl6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K8
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "Estado:"
+Left = 93
+Top = 70
+TabIndex = 5
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "Cuenta contable:"
+Left = 59
+Top = 96
+TabIndex = 7
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCuentaContable
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+ControlSource = "ThisForm.Datos.IdCuenta"
+Height = 17
+Left = 148
+MaxLength = 4
+TabIndex = 8
+Top = 93
+Width = 39
+esobligatorio = .T.
+Name = "txtCuentaContable"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not Empty(This.Value)
+	ThisForm.BuscarDatosCtaCtable(This.Value)
+Else
+	ThisForm.txtDescripCuentaContable.Value = ""
+	Thisform.desboundearcombos()
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0W81QW
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCuentaContable
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Top = 88
+Left = 192
+TabIndex = 9
+Name = "cmdCuentaContable"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+PRIVATE pcFormDat , ltRet
+
+pcFormDat = ('Forms\_buscaCuentaContable')
+ltRet = goPresentador.EjecutarFormulario([Do Form (pcFormDat) With 'S'], Thisform, .T. )
+
+If !Isnull(ltRet)
+	ThisForm.BuscarDatosCtaCtable(ltRet)
+Endif
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl4
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "Subcuenta contable:"
+Left = 44
+Top = 123
+TabIndex = 11
+Name = "Clbl4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0W81R5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl5
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "Subcuenta control:"
+Left = 52
+Top = 152
+TabIndex = 14
+Name = "Clbl5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSubcuentaContable
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Height = 17
+Left = 148
+TabIndex = 12
+Top = 123
+Width = 231
+esobligatorio = .T.
+Name = "cboSubcuentaContable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0W81R6
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSubcuentaControl
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+ControlSource = ""
+Height = 17
+Left = 148
+TabIndex = 15
+Top = 151
+Width = 231
+esobligatorio = .T.
+Name = "cboSubcuentaControl"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0LT0PH6K0
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "pxyCuentaContable"
+Height = 15
+Left = 288
+Top = 112
+Width = 113
+TabIndex = 13
+claseent = ASCCuentaJDE
+claseres = ResASCCuentaJDELista
+autoinvocalias = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0WR3XM
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtDescripCuentaContable
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+ControlSource = ""
+Enabled = .F.
+Height = 17
+Left = 245
+TabIndex = 10
+Top = 93
+Width = 139
+esobligatorio = .T.
+Name = "txtDescripCuentaContable"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If Not Empty(This.Value)
+	Thisform.pxyCuentaContable.Invocar( Thisform.resCuentaContable, 'ListarxRango', Alltrim(This.Value), Alltrim(This.Value))
+	If !Empty(Thisform.pxyCuentaContable.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyCuentaContable.Err)
+		Thisform.errwarning()
+		Return .F.
+	Endif
+	If Reccount() = 0 and (thisform.codacc = "A" or thisform.codacc = "M")
+		gopresentador.Mensaje('No se encontrÛ la Cuenta ingresada.',MB_OK+MB_ICONINFORMATION,Informa)
+		this.Value = ""
+*		This.Parent.txtDescrip_CuentaContable.Value = "" && QUE DATOS HAY QUE MOSTRAR DE LA CUENTA?
+	Else
+		This.Value = Cuentas.Cuenta
+*		This.Parent.txtDescrip_CuentaContable.Value = Alltrim(Cuentas.Descrip)
+	Endif
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0XRORF
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "pxySubcuentaContable"
+Height = 15
+Left = 264
+Top = 141
+Width = 133
+TabIndex = 16
+claseent = ASCSubcuentaJDE
+claseres = ResASCSubcuentaJDELista
+autoinvocalias = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX10ZY68
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboEmpresas
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "100,0"
+RowSourceType = 2
+Height = 17
+ColumnLines = .F.
+Left = 147
+TabIndex = 2
+Top = 23
+Width = 122
+esobligatorio = .T.
+Name = "cboEmpresas"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+If !DoDefault()
+	Return .f.
+EndIf
+
+thisform.datos.descripemp = curComboEmpresas.descrip
+Thisform.txtCC.Value = 0
+Thisform.lblCC.Caption = ""
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PH0W22PH
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdVerCC
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Top = 174
+Left = 197
+Height = 26
+Width = 44
+Enabled = .T.
+TabIndex = 19
+ZOrderSet = 42
+Name = "cmdVerCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdb, lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa = Val(Transform(Thisform.cboempresas.Value))
+lnIdRegion = 0
+
+If lnIdEmpresa = 0
+	goPresentador.Mensaje('Debe seleccionar empresa.', MB_Ok + MB_IconInformation,Informa)
+	Return .F.
+EndIf
+
+lnIdb = goPresentador.EjecutarFormulario("Do Form Forms\_seleccionccxempreg With " + Str(lnIdEmpresa) + ", " + Str(lnIdRegion), ThisForm, .T.)
+If !(IsNull(lnIdb)) .And. !(Empty(lnIdb))
+	If This.Parent.cargardatosidb(lnIdb)
+		Return .F.
+	Endif
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PH0W22PI
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCC
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 16
+InputMask = "9999"
+Left = 148
+MaxLength = 4
+TabIndex = 18
+Top = 179
+Width = 44
+ZOrderSet = 43
+esobligatorio = .T.
+Name = "txtCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+Local lnIdEmpresa, lnIdRegion
+
+If Empty(This.Value)  
+	Thisform.Idb			= 0
+	Thisform.lblCC.Caption	= ""
+	Return .T.
+Endif
+
+If (This.Value = Thisform.CC)
+	Return .T.
+EndIf
+
+If Not Thisform.cargardatoscc(This.Value)
+	This.Value = Thisform.CC
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PH0W22PJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+AutoSize = .F.
+Caption = "Descripcion CC"
+Height = 15
+Left = 247
+Top = 179
+Width = 137
+TabIndex = 20
+ZOrderSet = 24
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX10ZY6H
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "pxyEmpresa"
+Left = 312
+Top = 24
+TabIndex = 26
+ZOrderSet = 25
+claseent = Empresa
+claseres = ResEmpresaLista
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PH0W22PK
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl21
+[PARENT] frmEntFinDatDet
+[START PROPERTIES]
+Caption = "CC:"
+Height = 15
+Left = 124
+Top = 179
+Width = 20
+TabIndex = 17
+ZOrderSet = 25
+Name = "Clbl21"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hV√úåê.[END RESERVED1]
+[EOF]

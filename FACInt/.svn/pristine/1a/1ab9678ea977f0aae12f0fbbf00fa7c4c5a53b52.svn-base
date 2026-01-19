@@ -1,0 +1,1671 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2S
+[CLASS] cformrpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] form
+[OBJNAME] frmRepImpDocLegFactu
+[START PROPERTIES]
+Height = 358
+Width = 578
+DoCreate = .T.
+Caption = ""
+listaenvio = 0
+acciondefault = NO TIENE
+accionpost = NO TIENE
+Name = "frmRepImpDocLegFactu"
+Proxyloader1.Left = 12
+Proxyloader1.Top = 312
+Proxyloader1.Visible = .F.
+Proxyloader1.TabIndex = 16
+Proxyloader1.ZOrderSet = 61
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.cmdVistaPrevia.Top = 0
+botonerarpt.cmdVistaPrevia.Left = 156
+botonerarpt.cmdVistaPrevia.Visible = .F.
+botonerarpt.cmdVistaPrevia.Name = "cmdVistaPrevia"
+botonerarpt.cmdimprimir.Top = 0
+botonerarpt.cmdimprimir.Left = 187
+botonerarpt.cmdimprimir.Name = "cmdimprimir"
+botonerarpt.controlrpt.seleccionarhoja = .F.
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.cmdGenerarRpd.Name = "cmdGenerarRpd"
+botonerarpt.cmdLimpiar.Top = 36
+botonerarpt.cmdLimpiar.Left = 300
+botonerarpt.cmdLimpiar.Name = "cmdLimpiar"
+botonerarpt.cmdExportar.Name = "cmdExportar"
+botonerarpt.Proxyloader3.Name = "Proxyloader3"
+botonerarpt.Top = 265
+botonerarpt.Left = 12
+botonerarpt.Width = 282
+botonerarpt.Height = 39
+botonerarpt.Visible = .F.
+botonerarpt.TabIndex = 5
+botonerarpt.ZOrderSet = 62
+botonerarpt.Name = "botonerarpt"
+cmdCerrar.Top = 311
+cmdCerrar.Left = 475
+cmdCerrar.TabIndex = 6
+cmdCerrar.Visible = .T.
+cmdCerrar.ZOrderSet = 63
+cmdCerrar.Name = "cmdCerrar"
+Proxyloader2.Left = 12
+Proxyloader2.Top = 324
+Proxyloader2.Visible = .F.
+Proxyloader2.TabIndex = 8
+Proxyloader2.ZOrderSet = 64
+Proxyloader2.claseent = faccomprobater
+Proxyloader2.claseres = ResRPTFactuLista
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Thisform.caption = 'Interfaces del SGC de Entrada y Salida'
+
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*--Deshabilito Botones:
+thisform.deshabilitobotones()
+
+*-- Cargo los datos de los cbo
+IF !Thisform.LlenarCombos()
+	Return .F.
+EndIf
+
+Thisform.txtpath = ""
+ENDPROC
+PROCEDURE botonerarpt.cmdGenerarRpd.Click
+
+
+
+*--Modificado por Diego Piña, para que imprima un rango y no de a una.
+
+If !Thisform.procesar_datos_imprimir()
+	Return .F.
+EndIf
+
+UPDATE facturacab set NroCopia = NroCopia + 1, CopiaDescrip = thisform.traernombrecopia(NroCopia)
+
+ThisForm.Err.Reset
+This.Enabled = .f.
+loRes = Thisform.PrepararDatos() && si todo Ok
+
+If ThisForm.Err.Value = 0
+	This.Parent.ControlRpt.GenerarRpd( loRes)
+	If ThisForm.Err.Value # 0
+		ThisForm.ErrWarning( "No se pudo generar archivo .RPD")
+	EndIf
+EndIf
+
+This.Enabled = .t.
+Return .t.
+
+*!*	*================================================================================
+*!*	*--Traigo los datos de todo lo que se va a imprimir
+*!*	*--------------------------------------------------------------------------------
+*!*	If !Thisform.procesar_datos_imprimir()
+*!*		Return .F.
+*!*	EndIf
+*!*	*================================================================================
+*!*	*--Voy a hacer un backup de todos los cursores a imprimir porque los sobreescribo
+*!*	*--cuando selecciono el actual
+*!*	Select * from FacturaCab into cursor FacturaCabBP
+*!*	Select * from FacturaRef into cursor FacturaRefBP
+*!*	Select * from FacturaFijos into cursor FacturaFijosBP
+*!*	Select * from FacturaVar into cursor FacturaVarBP
+*!*	Select * from Impuestos1 into cursor Impuestos1BP
+*!*	Select * from Impuestos2 into cursor Impuestos2BP
+*!*	Select * from Impuestos3 into cursor Impuestos3BP
+*!*	Select * from TotalFacturas into cursor TotalFacturasBP
+*!*	*-- Por cada Registro de la cabecera voy a mandar a imprimir
+*!*	*--	Esto se hace solo en este caso porque se quiere controlar la impresión
+*!*	Select Distinct IdFact from FacturaCabBP into cursor IdFactImp
+*!*	Select IdFactImp
+*!*	Go Top
+*!*	Scan
+
+*!*		lnIdFact = IdFactImp.IdFact
+*!*		*--De todos los cursores a imprimir selecciono el Registro actual
+*!*		Select * from  FacturaCabBP where IdFact = lnIdFact into cursor FacturaCab
+*!*		Select * from  FacturaRefBP where IdFact = lnIdFact into cursor FacturaRef
+*!*		Select * from  FacturaFijosBP where IdFact = lnIdFact into cursor FacturaFijos
+*!*		Select * from  FacturaVarBP where IdFact = lnIdFact into cursor FacturaVar
+*!*		Select * from  Impuestos1BP where IdFact = lnIdFact into cursor Impuestos1
+*!*		Select * from  Impuestos2BP where IdFact = lnIdFact into cursor Impuestos2
+*!*		Select * from  Impuestos3BP where IdFact = lnIdFact into cursor Impuestos3
+*!*		Select * from  TotalFacturasBP where IdFact = lnIdFact into cursor TotalFacturas
+*!*		ThisForm.Err.Reset
+*!*		This.Enabled = .f.
+*!*		loRes = Thisform.PrepararDatos() && si todo Ok
+*!*		
+
+*!*		If ThisForm.Err.Value = 0
+*!*			This.Parent.ControlRpt.GenerarRpd( loRes)
+*!*			If ThisForm.Err.Value # 0
+*!*				ThisForm.ErrWarning( "No se pudo generar archivo .RPD")
+*!*			EndIf
+*!*		EndIf
+
+
+*!*		*-- me guardo el on error porque por qalgun motivo queda
+*!*		*-- abierta la dbf y tira error sino, despues lo restauro
+*!*		olderr= On('error')
+*!*		On Error wait clear
+*!*		ThisForm.botonerarpt.controlrpt.TerminarOperacion()
+*!*		On Error &olderr.
+*!*	EndScan
+
+
+
+*!*	This.Enabled = .t.
+*!*	Return .t.
+
+ENDPROC
+PROCEDURE botonerarpt.cmdVistaPrevia.Click
+If !Thisform.Validacion()
+	Return .F.
+EndIf
+Thisform.Enabled= .F.
+*-- Método para imprimir 1/ Vista Previa 2
+Thisform.imprime_vprevia(2)
+Thisform.Enabled= .T.
+
+ENDPROC
+PROCEDURE botonerarpt.cmdimprimir.Click
+If !Thisform.Validacion()
+	Return .F.
+EndIf
+If 6 = GoPresentador.Mensaje('Desea realizar impresión de la/s Facturas/s seleccionada/s?',Mb_YesNo+Mb_IconQuestion+MB_def1,'Confimación de Impresión')
+	*--	Freezo la pantalla
+	Thisform.Enabled= .F.
+	*-- Método para imprimir 1/ Vista Previa 2
+	IF Thisform.optParaQuien.Value <> 2
+		If Thisform.imprime_vprevia2(1)
+			GoPresentador.Mensaje("Impresión Completada",Mb_OK+Mb_IconInformation,Informa)
+		EndIf
+	ELSE
+		If Thisform.imprime_vprevia(1)
+			GoPresentador.Mensaje("Impresión Completada",Mb_OK+Mb_IconInformation,Informa)
+		EndIf
+	ENDIF	
+	*-- Habilito la pantalla
+	Thisform.Enabled= .T.
+EndIf
+
+ENDPROC
+PROCEDURE cargarempresas
+Local lnCant
+Thisform.cntEmpReg.cboEmpresa.RowSource=''
+Thisform.cntEmpReg.cboEmpresa.Value=0
+Thisform.cntEmpReg.cboEmpresa.Enabled= .F.
+Thisform.cntEmpReg.cboRegion.RowSource=''
+Thisform.cntEmpReg.cboRegion.Value=0
+Thisform.cntEmpReg.cboRegion.Enabled= .F.
+
+ *--Filtro Empresas, Muestro solo Preimpresas (1) s/n ó Autoimpresas (3) y TipoCompdet del cbo
+*!*	Select Distinct E.Empresa, E.IdEmpresa from TodaslasEmpre E ;
+*!*	 inner join EmpresaLista L on E.IdEmpresa=L.Idempresa;
+*!*	 where (L.IdFmaImpresion=1 or L.IdFmaImpresion=3) and;
+*!*	 L.IdTipoCompDet=Int(Val(thisform.cntEmpReg.cboTipoComp.Value)) into cursor Empresas
+Select Distinct E.Empresa, E.IdEmpresa from TodaslasEmpre E into cursor Empresas
+
+Thisform.cntEmpReg.cboEmpresa.RowSource='Empresas.Empresa, IdEmpresa'
+
+lnCant = Reccount('Empresas')
+DO Case
+	Case lnCant = 0
+		Thisform.cntEmpReg.cboEmpresa.Value=0
+		Thisform.cntEmpReg.cboEmpresa.Enabled= .F.
+	Case lnCant = 1
+		Thisform.cntEmpReg.cboEmpresa.ListIndex=1
+		Thisform.cntEmpReg.cboEmpresa.Enabled= .F.
+	Otherwise
+		Thisform.cntEmpReg.cboEmpresa.Enabled= .T.	
+EndCase
+Thisform.cntEmpReg.cboEmpresa.InteractiveChange()
+Thisform.cntEmpReg.cboRegion.InteractiveChange()
+If !Empty(Thisform.cntEmpReg.cboEmpresa.Value)
+	If Used('Regiones')
+		Thisform.cntEmpReg.cboRegion.RowSource='Regiones.Region, IdRegion'
+		lnCant = Reccount('Regiones')
+		DO Case
+			Case lnCant = 0
+				Thisform.cntEmpReg.cboRegion.Value=0
+				Thisform.cntEmpReg.cboRegion.Enabled= .F.
+			Case lnCant = 1
+				Thisform.cntEmpReg.cboRegion.ListIndex=1
+				Thisform.cntEmpReg.cboRegion.Enabled= .F.
+			Otherwise
+				Thisform.cntEmpReg.cboRegion.Enabled= .T.
+		EndCase
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE deshabilitobotones
+*--Deshabilito botones:
+*------------------------------------------
+thisform.ccmdEnvioComp.Enabled = .F.
+thisform.ccommandbutton1.Enabled = .F.
+thisform.ccommandbutton10.Enabled = .F.
+thisform.ccommandbutton9.Enabled = .F.
+thisform.ccommandbutton24.Enabled = .F.
+thisform.ccommandbutton13.Enabled = .F.
+thisform.ccommandbutton12.Enabled = .F.
+thisform.ccommandbutton17.Enabled = .F.
+thisform.ccommandbutton16.Enabled = .F.
+thisform.ccommandbutton15.Enabled = .F.
+
+ENDPROC
+PROCEDURE limpiar
+ThisForm.cntEmpReg.blanquearempresa()
+ThisForm.cntEmpReg.blanquearregion()
+ThisForm.scanning.blanquear()
+
+ENDPROC
+PROCEDURE llenarcombos
+*--Datos Emp / Reg
+If !Thisform.cntEmpReg.invocarproxy('R')
+	Thisform.err.SetNew(,"No Tiene Permisos para los CC de la Empresa / Región Seleccionada")
+	Thisform.ErrWarning()
+	Return .f.
+EndIf
+
+*--Lo guardo en un cursor
+Select * from empresas into cursor TodaslasEmpre
+
+Thisform.cargarempresas
+
+ENDPROC
+PROCEDURE validacion
+
+Return .T.
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+lcarchivolista
+txtpath
+listaenvio
+*llenarcombos 
+*cargarempresas 
+*validacion 
+*deshabilitobotones 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer1
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 64
+Left = 12
+Width = 351
+Height = 92
+ZOrderSet = 3
+Name = "Ccontainer1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer3
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 183
+Left = 12
+Width = 351
+Height = 76
+ZOrderSet = 4
+Name = "Ccontainer3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _21C0VU70L
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxyFACComprobaterArti"
+Left = 12
+Top = 300
+TabIndex = 27
+ZOrderSet = 7
+claseent = FACComprobaTerArti
+autoinvocmetodo = 
+sistema = FAC
+claseres = Cres
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1XV0MJMUP
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer6
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 23
+Left = 374
+Width = 175
+Height = 279
+ZOrderSet = 8
+Name = "Ccontainer6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxyPrueba"
+Left = 156
+Top = 307
+Visible = .F.
+TabIndex = 27
+ZOrderSet = 9
+claseent = ProcAutom
+autoinvocmetodo = 
+sistema = FAC
+claseres = Cres
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxySAPCompEnvio"
+Left = 288
+Top = 324
+TabIndex = 27
+ZOrderSet = 10
+claseent = SAPCompEnvioProvCAB
+autoinvocmetodo = 
+sistema = FAC
+claseres = Cres
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _216109VN9
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxySAPCompEnvioSoli"
+Left = 288
+Top = 312
+TabIndex = 27
+ZOrderSet = 11
+claseent = SAPCompEnvioCAB
+autoinvocmetodo = 
+sistema = FAC
+claseres = Cres
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2020MLNKU
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCC
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 288
+Top = 264
+Visible = .F.
+TabIndex = 19
+ZOrderSet = 12
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "_pxyCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1TP0KIFKM
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpReg
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 23
+Left = 12
+Width = 351
+Height = 32
+ZOrderSet = 13
+Name = "cntEmpReg"
+LblRegion.Left = 183
+LblRegion.Top = 8
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 5
+LblEmpresa.Top = 8
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 55
+cboEmpresa.Top = 7
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 149
+Proxyloader8.Top = 14
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 223
+cboRegion.Top = 7
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.AddItem
+LPARAMETERS cItem
+ENDPROC
+PROCEDURE cboEmpresa.Valid
+thisform.cntEmpReg.cboRegion.Valid()
+
+IF NOT DODEFAULT()
+	RETURN .f.
+ENDIF
+
+
+ENDPROC
+PROCEDURE cboRegion.AddItem
+LPARAMETERS cItem
+
+
+ENDPROC
+PROCEDURE cboRegion.Valid
+IF THIS.Value <> 0
+	*-- Habilito botones
+	thisform.ccmdEnvioComp.Enabled = .T.
+	thisform.ccommandbutton9.Enabled = .T.
+	thisform.ccommandbutton15.Enabled = .T.
+	thisform.ccommandbutton17.Enabled = .T.
+ELSE
+	*-- Deshabilito botones
+	thisform.ccmdEnvioComp.Enabled = .F.
+	thisform.ccommandbutton9.Enabled = .F.
+	thisform.ccommandbutton15.Enabled = .F.
+	thisform.ccommandbutton17.Enabled = .F.
+ENDIF
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1TP0LGUAE
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] ProxySAPCtaCteCli
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxySAPCtaCteCli"
+Height = 15
+Left = 156
+Top = 319
+Visible = .F.
+Width = 96
+TabIndex = 14
+ZOrderSet = 14
+claseent = SAPCtaCteCli
+autoinvocmetodo = 
+Name = "ProxySAPCtaCteCli"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Caption = "pxySAPCtaCteProv"
+Height = 15
+Left = 156
+Top = 295
+Visible = .F.
+Width = 109
+TabIndex = 14
+ZOrderSet = 15
+claseent = SAPCtaCteProv
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2G110MVDI
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton24
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 113
+Left = 199
+Height = 30
+Width = 141
+Caption = "Solicitudes Exportación"
+ZOrderSet = 36
+Name = "Ccommandbutton24"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+LOCAL lcParam
+LOCAL lnIdEmpresa, lnIdRegion
+
+Wait "Procesando..."  Window NOWAIT NOCLEAR
+
+lnIdEmpresa = Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion = Thisform.cntEmpReg.cboregion.Value
+
+IF lnIdEmpresa > 0 AND lnIdRegion > 0
+	lcParam = right('00' + ALLTRIM(STR(lnIdEmpresa)),2) + RIGHT('00' + ALLTRIM(STR(lnIdRegion)),2) + 'ARG' + 'E'
+
+	Thisform.pxyPrueba.Invocar( ,"ProcesarEnvioSolicitudArti", lcParam)
+	If Not Empty(thisform.pxyPrueba.Err.Value)
+		thisform.Err.SetFrom(thisform.pxyPrueba.Err)
+		thisform.errwarning()
+		Return .F.
+	ENDIF
+
+	goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Envío de comprobantes Exportación correcto!!!",Mb_IconInformation,Informa)
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+WAIT CLEAR
+
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton1
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 75
+Left = 37
+Height = 30
+Width = 141
+Caption = "Solicitudes Jumbo"
+ZOrderSet = 36
+Name = "Ccommandbutton1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+LOCAL lcParam
+LOCAL lnIdEmpresa, lnIdRegion
+
+Wait "Procesando..."  Window NOWAIT NOCLEAR
+
+lnIdEmpresa = Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion = Thisform.cntEmpReg.cboregion.Value
+
+IF lnIdEmpresa > 0 AND lnIdRegion > 0
+	lcParam = right('00' + ALLTRIM(STR(lnIdEmpresa)),2) + RIGHT('00' + ALLTRIM(STR(lnIdRegion)),2) + 'ARG' + 'J'
+
+	Thisform.pxyPrueba.Invocar( ,"ProcesarEnvioSolicitudArti", lcParam)
+	If Not Empty(thisform.pxyPrueba.Err.Value)
+		thisform.Err.SetFrom(thisform.pxyPrueba.Err)
+		thisform.errwarning()
+		Return .F.
+	ENDIF
+
+	goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Envío de comprobantes Jumbo correcto!!!",Mb_IconInformation,Informa)
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+WAIT CLEAR
+
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton9
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 75
+Left = 199
+Height = 30
+Width = 141
+Caption = "Solicitudes SubProdu"
+ZOrderSet = 37
+Name = "Ccommandbutton9"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+LOCAL lcParam
+LOCAL lnIdEmpresa, lnIdRegion
+
+Wait "Procesando..."  Window NOWAIT NOCLEAR
+
+lnIdEmpresa = Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion = Thisform.cntEmpReg.cboregion.Value
+
+IF lnIdEmpresa > 0 AND lnIdRegion > 0
+	lcParam = right('00' + ALLTRIM(STR(lnIdEmpresa)),2) + RIGHT('00' + ALLTRIM(STR(lnIdRegion)),2) + 'ARG' + 'C'
+
+	Thisform.pxyPrueba.Invocar( ,"ProcesarEnvioSolicitudArti", lcParam)
+	If Not Empty(thisform.pxyPrueba.Err.Value)
+		thisform.Err.SetFrom(thisform.pxyPrueba.Err)
+		thisform.errwarning()
+		Return .F.
+	ENDIF
+
+	goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Envío de comprobantes Subproductos correcto!!!",Mb_IconInformation,Informa)
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+WAIT CLEAR
+
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton10
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 113
+Left = 37
+Height = 30
+Width = 141
+Caption = "Comprobantes Prov"
+ZOrderSet = 38
+Name = "Ccommandbutton10"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+LOCAL lcParam
+LOCAL lnIdEmpresa, lnIdRegion
+
+Wait "Procesando..."  Window NOWAIT NOCLEAR
+
+lnIdEmpresa = Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion = Thisform.cntEmpReg.cboregion.Value
+
+IF lnIdEmpresa > 0 AND lnIdRegion > 0
+
+	lcParam = right('00' + ALLTRIM(STR(lnIdEmpresa)),2) + RIGHT('00' + ALLTRIM(STR(lnIdRegion)),2) + 'ARG' + 'C'
+
+	Thisform.pxyPrueba.Invocar( ,"ProcesarEnvioCompProvSAP", lcparam )
+	If Not Empty(thisform.pxyPrueba.Err.Value)
+		thisform.Err.SetFrom(thisform.pxyPrueba.Err)
+		thisform.errwarning()
+		Return .F.
+	ENDIF
+
+	goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Envío de comprobantes Proveedor correcto!!!",Mb_IconInformation,Informa)
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+WAIT clear
+
+Return .T.
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1UQ0Q5ES5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Solicitudes de Terceros - Entrada y Salida de Datos"
+Height = 15
+Left = 12
+Top = 7
+Width = 288
+ZOrderSet = 40
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2S
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Proceso de datos del Repositorio (No Emp \ Reg)"
+Height = 15
+Left = 12
+Top = 164
+Width = 275
+ZOrderSet = 42
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1WC0YQG6H
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl10
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+FontBold = .T.
+Caption = "Envio de Comps (SI Emp \ Reg)"
+Height = 15
+Left = 374
+Top = 7
+Width = 176
+ZOrderSet = 54
+Name = "Clbl10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] scanning
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Scanning
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 140
+Left = 378
+Width = 168
+Height = 29
+ZOrderSet = 55
+Name = "Scanning"
+chkScanning.Top = 6
+chkScanning.Left = 0
+chkScanning.Height = 15
+chkScanning.Width = 18
+chkScanning.Alignment = 1
+chkScanning.Name = "chkScanning"
+lblEtiqueta.Left = 22
+lblEtiqueta.Top = 4
+lblEtiqueta.Name = "lblEtiqueta"
+Proxyloader1.Left = 103
+Proxyloader1.Top = 22
+Proxyloader1.Name = "Proxyloader1"
+TxtIdMov.Left = 78
+TxtIdMov.Top = 5
+TxtIdMov.Name = "TxtIdMov"
+TxtTipoComp.Left = 24
+TxtTipoComp.Top = 5
+TxtTipoComp.Name = "TxtTipoComp"
+TxtCC.Left = 45
+TxtCC.Top = 5
+TxtCC.Name = "TxtCC"
+TxtScanning.Left = 24
+TxtScanning.Top = 5
+TxtScanning.Name = "TxtScanning"
+Proxyloader6.Left = 99
+Proxyloader6.Top = -4
+Proxyloader6.Name = "Proxyloader6"
+cmdVerBoletoPago.Top = 2
+cmdVerBoletoPago.Left = 137
+cmdVerBoletoPago.Visible = .F.
+cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton15
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 37
+Left = 393
+Height = 26
+Width = 133
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Abrir lista de envio"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 24
+Name = "Ccommandbutton15"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lcArchivo, lcContenido
+
+lcArchivo = GETFILE()
+thisform.listaenvio = 1
+
+CREATE CURSOR Lista (IdTipoComp int, Idb int, idmov int, CC int)
+
+lcContenido = FOPEN(lcArchivo )
+IF lcContenido > 0 && Lo abrió
+	DO WHILE NOT FEOF(lcContenido)
+		lcLinea = FGETS(lcContenido)
+		INSERT INTO LISTA Values( VAL(SUBSTR(lcLinea,1,2)), VAL(SUBSTR(lcLinea,3,4)), VAL(SUBSTR(lcLinea,7,8)), VAL(SUBSTR(lcLinea,3,4)) )
+	ENDDO
+	FCLOSE(lcContenido)
+ENDIF
+
+SELECT DISTINCT idb  FROM Lista INTO CURSOR ListaCC ReadWrite
+
+SELECT ListaCC
+SCAN
+	lnCC = ListaCC.Idb
+	
+	Thisform.pxyCC.Invocar( Thisform.ResCC, 'LeerxCCTipo', lnCC ) && Trae los datos impositivos del CC ingresado
+	If !Empty(Thisform.pxyCC.Err.Value)
+		Thisform.Err.SetFrom( Thisform.pxyCC.Err)
+		Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCC.Err)
+		Return .F.
+	ENDIF
+
+	IF Reccount("CC") <> 0
+		Replace Idb WITH CC.idb FOR idb = lnCC IN Lista
+	ELSE
+		goPresentador.Mensaje("CC inexistente en MNC",Mb_IconInformation,Informa)
+		USE IN Lista
+	ENDIF
+ENDSCAN
+
+ThisForm.ctxtCantiodad.Value = STR(RECCOUNT('Lista'))
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl12
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+FontBold = .F.
+FontName = "Tahoma"
+Caption = "Comps. a procesar:"
+Height = 15
+Left = 382
+Top = 79
+Width = 96
+ZOrderSet = 57
+Name = "Clbl12"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl13
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+FontBold = .F.
+FontName = "Tahoma"
+Caption = "Cantidad a enviar:"
+Height = 15
+Left = 382
+Top = 107
+Width = 91
+ZOrderSet = 58
+Name = "Clbl13"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _22L0WMZNH
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton23
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 224
+Left = 43
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Proc. Confirmación"
+Enabled = .F.
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 29
+Name = "Ccommandbutton23"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+Local lcparam
+Local lcXmlBTS
+
+Wait "Procesando..." Window NOWAIT NOCLEAR
+lcparam=''
+
+
+
+Thisform.pxySAPCtaCteCli.Invocar( ,"ProcesarClie")
+If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Clientes a finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+WAIT Clear
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton12
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 190
+Left = 204
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Procesar Proveedor"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 29
+Name = "Ccommandbutton12"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+Wait "Procesando..." Window NOWAIT NOCLEAR
+
+Thisform.pxySAPCtaCteProv.Invocar( , "ProcesarProv")
+If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Proveedor finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+WAIT Clear
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] btnProcesarClientes
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 224
+Left = 204
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Procesar Clientes"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 29
+Name = "btnProcesarClientes"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+Local lcparam
+Local lcXmlBTS
+
+Wait "Procesando..." Window NOWAIT NOCLEAR
+lcparam=''
+
+
+
+Thisform.pxySAPCtaCteCli.Invocar( ,"ProcesarClie")
+If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Clientes a finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+WAIT Clear
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton13
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 190
+Left = 43
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Procesar OP"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 30
+Name = "Ccommandbutton13"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+Wait "Procesando..." Window NOWAIT NOCLEAR
+
+
+Thisform.pxySAPCtaCteProv.Invocar( , "ProcesarOP")
+If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+WAIT CLEAR
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2S
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] ctxtCantEnviar
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Height = 17
+InputMask = "99999999999"
+Left = 479
+Top = 106
+Width = 60
+ZOrderSet = 59
+Name = "ctxtCantEnviar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2020L5GND
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] ctxtCantiodad
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 479
+Top = 78
+Width = 60
+ZOrderSet = 60
+Name = "ctxtCantiodad"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cCmdEnvioComp
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 182
+Left = 393
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Enviar Proveedor"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 33
+Name = "cCmdEnvioComp"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdEmpresa, lnidRegion, lnIdTipoComp, lnIdb, lnIdMov
+
+Wait "Procesando..."  Window NOWAIT NOCLEAR
+
+
+
+lnIdEmpresa	= Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion 	= Thisform.cntEmpReg.cboregion.Value
+			
+IF lnIdEmpresa > 0 AND lnIdRegion  > 0
+
+	**----------------------------------------------------------**
+	IF thisform.listaenvio = 0&& si se preciona el botón Abrir lista de envio los mensajes no deben visualizarse
+		IF thisform.scanning.chkScanning.Value = 1 &&Ingresa scanning
+			IF EMPTY(thisform.scanning.txtScanning.Value)
+				goPresentador.Mensaje("Debe ingresar un scanning para enviar las solicitudes.",Mb_IconInformation,Informa)			
+				RETURN .f.
+			endif
+		ELSE && Ingresa Facturacion a Terceros
+			IF EMPTY(thisform.scanning.txttipoComp.Value) OR EMPTY(thisform.scanning.txtCC.Value) OR EMPTY(thisform.scanning.txtIdMov.Value)
+				goPresentador.Mensaje("Debe ingresar una Facturacion a Terceros para enviar las solicitudes.",Mb_IconInformation,Informa)			
+				RETURN .f.
+			ENDIF
+		ENDIF
+	ENDIF
+	**----------------------------------------------------------**
+
+	*!* SI USA LA OPCION DE SCANNING
+	IF !EMPTY(Thisform.scanning.idmov)
+		lnIdTipoComp	= Thisform.scanning.tipocomp
+		lnIdb			= Thisform.scanning.idb
+		lnIdMov			= Thisform.scanning.idmov
+		
+		CREATE CURSOR Comprobante ( IdTipoComp int, Idb int, IdMov int)
+		INSERT INTO Comprobante VALUES (lnIdTipoComp, lnIdb, lnIdMov)
+
+		loResAux = createobject('CRES')
+		loResAux.SetReqFormats("TS.ATT")
+		loResAux.AddCursor("Comprobante")
+		lcXmlComprobante = loResAux.Save()
+		lcTagComprobante = "Comprobante"
+		loResAux.Reset()
+		loResAux = Null
+		
+	*	Thisform.pxySAPCompEnvio.Invocar( ,"Leer_ReprocesarComp", lnIdEmpresa, lnidRegion, lnIdTipoComp, lnIdb, lnIdMov)
+		Thisform.pxySAPCompEnvio.Invocar( ,"Leer_ReprocesarComp", lnIdEmpresa, lnidRegion, lcXmlComprobante, lcTagComprobante)
+		If Not Empty(thisform.pxySAPCompEnvio.Err.Value)
+			thisform.Err.SetFrom(thisform.pxySAPCompEnvio.Err)
+			thisform.errwarning()
+			WAIT CLEAR
+			Return .F.
+		ENDIF
+		
+		goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Secuencia " + ;
+							RIGHT('00' + ALLTRIM(STR(lnIdTipoComp)),2) + '-' + ;
+							RIGHT('0000' + ALLTRIM(STR(Thisform.scanning.cc)),4) + '-' + ;
+							RIGHT('00000000' + ALLTRIM(STR(lnIdMov)),8) + ;
+							" enviada exitosamente!!!",Mb_IconInformation,Informa)
+
+		thisform.scanning.SetFocus
+		
+		
+	ELSE
+		IF !IsNull(ThisForm.ctxtCantEnviar.Value) AND !Empty(ThisForm.ctxtCantEnviar.Value)
+			*!* SI USA LA OPCION DEL ARCHIVO
+			lnCant 		= VAL(ThisForm.ctxtCantEnviar.Value)
+
+			SELECT TOP (lnCant) * From Lista ORDER BY IdTipocomp, Idb, Idmov INTO CURSOR Comprobante ReadWrite
+			
+			loResAux = createobject('CRES')
+			loResAux.SetReqFormats("TS.ATT")
+			loResAux.AddCursor("Comprobante")
+			lcXmlComprobante = loResAux.Save()
+			lcTagComprobante = "Comprobante"
+			loResAux.Reset()
+			loResAux = Null
+			
+		*!*		SELECT AuxLista
+		*!*		SCAN
+		*!*			lnIdTipoComp	= AuxLista.IdTipoComp
+		*!*			lnIdb			= AuxLista.Idb
+		*!*			lnIdMov			= AuxLista.IdMov
+		*!*			lnCC			= AuxLista.CC
+		*!*			lnCant = ThisForm.ctxtCantEnviar.Value
+		*!*			Thisform.pxySAPCompEnvio.Invocar( ,"Leer_ReprocesarComp", lnIdEmpresa, lnidRegion, lnIdTipoComp, lnIdb, lnIdMov)
+				Thisform.pxySAPCompEnvio.Invocar( ,"Leer_ReprocesarComp", lnIdEmpresa, lnidRegion, lcXmlComprobante, lcTagComprobante)
+				
+				If Not Empty(thisform.pxySAPCompEnvio.Err.Value)
+		*!*			thisform.pxySAPCompEnvio.Err.msg = RIGHT('00' + TRIM(STR(lnIdTipoComp)),2) + '-' + RIGHT('0000' + TRIM(STR(lnCC)),4) + '-' + RIGHT('00000000' + TRIM(STR(lnIdMov)),8) + '--' + thisform.pxySAPCompEnvio.Err.msg
+					thisform.Err.SetFrom(thisform.pxySAPCompEnvio.Err)
+					thisform.errwarning()
+					WAIT CLEAR
+					Return .F.
+				ENDIF
+		*!*			DELETE FROM Lista WHERE IdTipoComp = lnIdTipoComp AND idb = lnIdb AND idmov = lnIdMov
+				SELECT a.idtipocomp, a.idb, a.idmov FROM Lista a ;
+				LEFT JOIN Comprobante b ON a.idtipocomp = b.idtipocomp AND a.idb = b.idb AND a.idmov = b.idmov ;
+				WHERE b.idmov is null INTO CURSOR Lista ReadWrite
+				
+		*!*		ENDSCAN
+
+				SELECT * from Lista INTO CURSOR Lista ReadWrite
+			
+			ThisForm.ctxtCantiodad.Value = _Tally
+			
+			goPresentador.Mensaje("Los comprobantes fueron enviados.",Mb_IconInformation,Informa)
+		ELSE
+			goPresentador.Mensaje("Ingrese la cantidad de comprobantes a enviar.",Mb_IconInformation,Informa)
+		ENDIF
+	ENDIF
+
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+thisform.listaenvio = 0
+
+WAIT CLEAR
+
+Return .T.
+
+
+
+
+
+
+
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OV0Q3Y2R
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton17
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 221
+Left = 393
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Enviar Solicitud"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 34
+Name = "Ccommandbutton17"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+Wait "Procesando..." Window NOWAIT NOCLEAR
+
+
+
+lnIdEmpresa		= Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion 		= Thisform.cntEmpReg.cboregion.Value
+
+IF lnIdEmpresa > 0 AND lnIdRegion  > 0
+
+	**----------------------------------------------------------**
+	IF thisform.listaenvio = 0&& si se preciona el botón Abrir lista de envio los mensajes no deben visualizarse
+		IF thisform.scanning.chkScanning.Value = 1 &&Ingresa scanning
+			IF EMPTY(thisform.scanning.txtScanning.Value)
+				goPresentador.Mensaje("Debe ingresar un scanning para enviar las solicitudes.",Mb_IconInformation,Informa)			
+				RETURN .f.
+			endif
+		ELSE && Ingresa Facturacion a Terceros
+			IF EMPTY(thisform.scanning.txttipoComp.Value) OR EMPTY(thisform.scanning.txtCC.Value) OR EMPTY(thisform.scanning.txtIdMov.Value)
+				goPresentador.Mensaje("Debe ingresar una Facturacion a Terceros para enviar las solicitudes.",Mb_IconInformation,Informa)			
+				RETURN .f.
+			ENDIF
+		ENDIF
+	ENDIF
+	**----------------------------------------------------------**
+
+	*!* SI USA LA OPCION DE SCANNING
+	IF !EMPTY(Thisform.scanning.idmov)
+		lnIdTipoComp	= Thisform.scanning.tipocomp
+		lnIdb			= Thisform.scanning.idb
+		lnIdMov			= Thisform.scanning.idmov
+
+		CREATE CURSOR Solicitudes ( IdTipoComp int, Idb int, IdMov int)
+		INSERT INTO Solicitudes VALUES (lnIdTipoComp, lnIdb, lnIdMov)
+
+		loResAux = createobject('CRES')
+		loResAux.SetReqFormats("TS.ATT")
+		loResAux.AddCursor("Solicitudes")
+		lcXmlSolicitudes = loResAux.Save()
+		lcTagSolicitudes = "Solicitudes"
+		loResAux.Reset()
+		loResAux = Null
+
+		Thisform.pxySAPCompEnvioSoli.Invocar( ,"ListarSolicitud ", lnIdEmpresa, lnIdRegion, 'A', lcXmlSolicitudes, lcTagSolicitudes)
+		If Not Empty(thisform.pxySAPCompEnvioSoli.Err.Value)
+			thisform.Err.SetFrom(thisform.pxySAPCompEnvioSoli.Err)
+			thisform.errwarning()
+			Return .F.
+		ENDIF
+
+		goPresentador.Mensaje("Proceso SAP -> SGC Facturación - La solicitud fue enviada correctamente.",Mb_IconInformation,Informa)
+		
+	ELSE
+		IF !IsNull(ThisForm.ctxtCantEnviar.Value) AND !Empty(ThisForm.ctxtCantEnviar.Value)
+			*!* SI USA LA OPCION DEL ARCHIVO
+			lnCant 		= VAL(ThisForm.ctxtCantEnviar.Value)
+
+			SELECT TOP (lnCant) * From Lista ORDER BY IdTipocomp, Idb, Idmov INTO CURSOR Solicitudes ReadWrite
+			
+			loResAux = createobject('CRES')
+			loResAux.SetReqFormats("TS.ATT")
+			loResAux.AddCursor("Solicitudes")
+			lcXmlSolicitudes = loResAux.Save()
+			lcTagSolicitudes = "Solicitudes"
+			loResAux.Reset()
+			loResAux = Null
+			
+			Thisform.pxySAPCompEnvioSoli.Invocar( ,"ListarSolicitud ", lnIdEmpresa, lnIdRegion, 'A', lcXmlSolicitudes, lcTagSolicitudes)
+
+			If Not Empty(thisform.pxySAPCompEnvioSoli.Err.Value)
+				thisform.Err.SetFrom(thisform.pxySAPCompEnvioSoli.Err)
+				thisform.errwarning()
+				WAIT CLEAR
+				Return .F.
+			ENDIF
+
+			SELECT a.idtipocomp, a.idb, a.idmov FROM Lista a ;
+			LEFT JOIN Solicitudes b ON a.idtipocomp = b.idtipocomp AND a.idb = b.idb AND a.idmov = b.idmov ;
+			WHERE b.idmov is null INTO CURSOR Lista ReadWrite
+				
+			SELECT * from Lista INTO CURSOR Lista ReadWrite
+			
+			ThisForm.ctxtCantiodad.Value = _Tally
+			
+			goPresentador.Mensaje("Los comprobantes fueron enviados.",Mb_IconInformation,Informa)
+		ELSE
+			goPresentador.Mensaje("Ingrese la cantidad de comprobantes a enviar.",Mb_IconInformation,Informa)
+		ENDIF
+	ENDIF
+
+	lcXmlBTS = ''
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+thisform.listaenvio = 0
+
+WAIT CLEAR
+
+Return .T.
+
+	
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _23Y0YNSXC
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton16
+[PARENT] frmRepImpDocLegFactu
+[START PROPERTIES]
+Top = 262
+Left = 393
+Height = 26
+Width = 135
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Enviar Telegrama"
+TabIndex = 7
+Visible = .T.
+ZOrderSet = 34
+Name = "Ccommandbutton16"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+Wait "Procesando..." Window NOWAIT NOCLEAR
+
+lnIdEmpresa		= Thisform.cntEmpReg.cboempresa.Value
+lnIdRegion 		= Thisform.cntEmpReg.cboregion.Value
+
+IF lnIdEmpresa > 0 AND lnIdRegion  > 0
+
+	*!* SI USA LA OPCION DE SCANNING
+	IF !EMPTY(Thisform.scanning.idmov)
+		lnIdTipoComp	= Thisform.scanning.tipocomp
+		lnIdb			= Thisform.scanning.idb
+		lnIdMov			= Thisform.scanning.idmov
+
+		CREATE CURSOR Solicitudes ( IdTipoComp int, Idb int, IdMov int)
+		INSERT INTO Solicitudes VALUES (lnIdTipoComp, lnIdb, lnIdMov)
+
+		loResAux = createobject('CRES')
+		loResAux.SetReqFormats("TS.ATT")
+		loResAux.AddCursor("Solicitudes")
+		lcXmlSolicitudes = loResAux.Save()
+		lcTagSolicitudes = "Solicitudes"
+		loResAux.Reset()
+		loResAux = Null
+
+		Thisform.pxySAPCompEnvioSoli.Invocar( ,"ListarSolicitud ", lnIdEmpresa, lnIdRegion, 'T', lcXmlSolicitudes, lcTagSolicitudes)
+		If Not Empty(thisform.pxySAPCompEnvioSoli.Err.Value)
+			thisform.Err.SetFrom(thisform.pxySAPCompEnvioSoli.Err)
+			thisform.errwarning()
+			Return .F.
+		ENDIF
+
+		goPresentador.Mensaje("Proceso SAP -> SGC Facturación - La solicitud fue enviada correctamente.",Mb_IconInformation,Informa)
+		
+	ELSE
+*!*			IF !IsNull(ThisForm.ctxtCantEnviar.Value) AND !Empty(ThisForm.ctxtCantEnviar.Value)
+*!*				*!* SI USA LA OPCION DEL ARCHIVO
+*!*				lnCant 		= VAL(ThisForm.ctxtCantEnviar.Value)
+
+*!*				SELECT TOP (lnCant) * From Lista ORDER BY IdTipocomp, Idb, Idmov INTO CURSOR Solicitudes ReadWrite
+*!*				
+*!*				loResAux = createobject('CRES')
+*!*				loResAux.SetReqFormats("TS.ATT")
+*!*				loResAux.AddCursor("Solicitudes")
+*!*				lcXmlSolicitudes = loResAux.Save()
+*!*				lcTagSolicitudes = "Solicitudes"
+*!*				loResAux.Reset()
+*!*				loResAux = Null
+*!*				
+*!*				Thisform.pxySAPCompEnvioSoli.Invocar( ,"ListarSolicitud ", lnIdEmpresa, lnIdRegion, 'A', lcXmlSolicitudes, lcTagSolicitudes)
+
+*!*				If Not Empty(thisform.pxySAPCompEnvioSoli.Err.Value)
+*!*					thisform.Err.SetFrom(thisform.pxySAPCompEnvioSoli.Err)
+*!*					thisform.errwarning()
+*!*					WAIT CLEAR
+*!*					Return .F.
+*!*				ENDIF
+
+*!*				SELECT a.idtipocomp, a.idb, a.idmov FROM Lista a ;
+*!*				LEFT JOIN Solicitudes b ON a.idtipocomp = b.idtipocomp AND a.idb = b.idb AND a.idmov = b.idmov ;
+*!*				WHERE b.idmov is null INTO CURSOR Lista ReadWrite
+*!*					
+*!*				SELECT * from Lista INTO CURSOR Lista ReadWrite
+*!*				
+*!*				ThisForm.ctxtCantiodad.Value = _Tally
+*!*				
+*!*				goPresentador.Mensaje("Los comprobantes fueron enviados.",Mb_IconInformation,Informa)
+*!*			ELSE
+*!*				goPresentador.Mensaje("Ingrese la cantidad de comprobantes a enviar.",Mb_IconInformation,Informa)
+*!*			ENDIF
+	ENDIF
+
+	lcXmlBTS = ''
+ELSE
+	goPresentador.Mensaje("Debe seleccionar una empresa y región para enviar las solicitudes.",Mb_IconInformation,Informa)
+ENDIF
+
+WAIT CLEAR
+
+Return .T.
+
+	
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h> 'FnA ..\generalint\libs\strings.hF¡$FnA ..\libs\_facturacion.hN¢'FnA ..\libs\fac_shared.hV£'FnA[END RESERVED1]
+[EOF]

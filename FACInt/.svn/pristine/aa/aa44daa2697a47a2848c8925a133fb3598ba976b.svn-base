@@ -1,0 +1,2196 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Z
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] consgfganadera
+[START PROPERTIES]
+DataSession = 2
+Top = 0
+Left = 2
+Height = 528
+Width = 637
+DoCreate = .T.
+Caption = "Guia fiscal ganadera (diaria)"
+acciondefault = FAC_GFG_Consulta
+formdat =  forms\GFGanaderaDat
+expclave = lnIdb
+entidaddefault = GFG
+accionpost = FAC_GFG_Consulta
+Name = "consgfganadera"
+grdSelec.ColumnCount = 4
+grdSelec.Column1.Width = 129
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = "FhGeneracion"
+grdSelec.Column2.Width = 94
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 3
+grdSelec.Column3.ControlSource = " FhDeclaracion"
+grdSelec.Column3.Width = 106
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 4
+grdSelec.Column4.Width = 174
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Height = 226
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.TabIndex = 4
+grdSelec.Top = 156
+grdSelec.Width = 526
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 564
+Proxyloader1.Top = 36
+Proxyloader1.TabIndex = 7
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 372
+cmdCerrar.Left = 550
+cmdCerrar.TabIndex = 8
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Enabled = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Enabled = .T.
+cntBot.cmdNuevo.accion = Alta
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Enabled = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Enabled = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 192
+cntBot.Left = 547
+cntBot.Width = 81
+cntBot.Height = 67
+cntBot.TabIndex = 5
+cntBot.Name = "cntBot"
+proxyloader.Left = 564
+proxyloader.Top = 12
+proxyloader.TabIndex = 8
+proxyloader.claseent = GFG
+proxyloader.claseres = ResGFGLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 72
+cmdTraer.Left = 552
+cmdTraer.TabIndex = 3
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+LPARAMETERS tcAccion
+If !dodefault(tcAccion)
+   Return .F.
+EndIf
+
+*!*	Empresa Región
+ThisForm.Ccboempresaregion1.invocarproxy()
+
+*!*	Datos por defecto
+Thisform.filtronumero(.T.)
+*!*	Thisform.Idp = 0
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Private lnidb, lnidmov
+lnidb	= gfg.idb
+lnidmov	= gfg.idmov
+Select(ThisForm.Alias)
+
+If Not Eof()
+	PRIVATE pcFormDat,pxExpClave, loFormPadre
+	pcFormDat = (ThisForm.FormDat)
+	pxExpClave= Eval(ThisForm.ExpClave)
+	loFormPadre= thisform
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'C', lnIdb, lnIdMov,'C', loFormPadre], ThisForm, .F. )
+	This.Enabled= .F.
+EndIf
+
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+Private loFormPadre
+loFormPadre= thisform
+
+IF TYPE("goPresentador") != "O"
+	Do Form (ThisForm.FormDat) With 'A'
+ELSE
+	PRIVATE pcFormDat
+	pcFormDat = (ThisForm.FormDat)
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'A',,,'A',loFormPadre], Thisform, .F. )
+		*               comando        , form    , no modal
+
+ENDIF
+
+
+
+ENDPROC
+PROCEDURE filtrocc
+Parameters lhabilita
+
+With Thisform.cntfiltrosbusqueda
+	.lblccadeclarar.Visible = lhabilita
+	.cbocc.Visible = lhabilita
+	.lblfechadesde.Visible = lhabilita
+	.lblfechahasta.Visible = lhabilita
+	.cfechadesde.Visible = lhabilita
+	.cfechahasta.Visible = lhabilita
+	.cfechaDesde.txtDate.esobligatorio = lhabilita
+	.cfechahasta.txtDate.esobligatorio = lhabilita
+	.cbocc.esobligatorio = lhabilita
+Endwith
+
+ENDPROC
+PROCEDURE filtrofhdec
+Parameters lhabilita
+
+With Thisform.cntfiltrosbusqueda
+	.lblfechadesde.Visible = lhabilita
+	.lblfechahasta.Visible = lhabilita
+	.cfechadesde.Visible = lhabilita
+	.cfechahasta.Visible = lhabilita
+	.cfechaDesde.txtDate.esobligatorio = lhabilita
+	.cfechahasta.txtDate.esobligatorio = lhabilita
+Endwith
+
+ENDPROC
+PROCEDURE filtrofhgen
+Parameters lhabilita
+
+With Thisform.cntfiltrosbusqueda
+	.lblfechadesde.Visible = lhabilita
+	.lblfechahasta.Visible = lhabilita
+	.cfechadesde.Visible = lhabilita
+	.cfechahasta.Visible = lhabilita
+	.cfechaDesde.txtDate.esobligatorio = lhabilita
+	.cfechahasta.txtDate.esobligatorio = lhabilita
+Endwith
+
+ENDPROC
+PROCEDURE filtronumero
+Parameters lhabilita
+
+With Thisform.cntfiltrosbusqueda
+	.lblnrogfg.Visible = lhabilita
+	.txtnrocc.Visible = lhabilita
+	.txttipocomp.Visible = lhabilita
+	.txtnrogfg.Visible = lhabilita
+	.txttipoComp.Value=TIPOCOMP_GFG
+	.txtnrocc.esobligatorio = lhabilita
+	.txttipocomp.esobligatorio = lhabilita
+	.txtnrogfg.esobligatorio = lhabilita
+Endwith
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column3.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.Column4.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+Local lnTIPOCOMP_GFG
+
+lnTIPOCOMP_GFG = TIPOCOMP_GFG
+
+With This
+	.RecordSourceType= 1
+	.RecordSource = "GFG"
+	.column1.ControlSource = "'"+Str(lnTIPOCOMP_GFG)+"' + '-' + Padl(GFG.cc,4,'0') + '-' + Padl(GFG.IdMov,8,'0')"
+	.column2.ControlSource = "GFG.FhGeneracion"
+	.column3.ControlSource = "GFG.FhDeclaracion"
+*	.column4.ControlSource = "GFG.DescripCC"
+	.column4.ControlSource = "Padl(GFG.CC,4,'0') + '-' + GFG.DescripCC"
+EndWith
+
+This.Refresh
+ENDPROC
+PROCEDURE habilitabotones
+Thisform.cntbot.cmdconsultar.Enabled= .T.
+Thisform.cmdasociarNroBco1.Enabled= .T.
+
+
+
+ENDPROC
+PROCEDURE habilitabusqueda
+*!*	Habilita los rangos de búsqueda según la opción seleccionada
+Local lnopcion
+
+lnopcion = Thisform.cntfiltrosbusqueda.opttipobusqueda.Value
+
+Do Case
+*!*	Por Número
+	Case lnopcion =  1
+		Thisform.FiltroFhGen(.F.)
+		Thisform.FiltroFhDec(.F.)
+		Thisform.FiltroCC(.F.)
+		Thisform.FiltroNumero(.T.)
+
+*!*	Por Fecha de Generación
+	Case lnopcion =  2
+		Thisform.FiltroFhDec(.F.)
+		Thisform.FiltroCC(.F.)
+		Thisform.FiltroNumero(.F.)
+		Thisform.FiltroFhGen(.T.)
+
+*!*	Por Fecha de Declaración
+	Case lnopcion =  3
+		Thisform.FiltroCC(.F.)
+		Thisform.FiltroNumero(.F.)
+		Thisform.FiltroFhGen(.F.)
+		Thisform.FiltroFhDec(.T.)
+
+*!*	Por Centro de costo a declarar
+	Case lnopcion =  4
+		Thisform.FiltroNumero(.F.)
+		Thisform.FiltroFhGen(.F.)
+		Thisform.FiltroFhDec(.F.)
+		Thisform.FiltroCC(.T.)
+
+Endcase
+
+ENDPROC
+PROCEDURE habilitatraer
+*!*	Habilita el botón Traer si se ingresaron datos válidos para la búsqueda
+Local lnopcion, lhabilita, lncc, lnnumero, ldfechadesde, ldfechahasta, lnarticulo, lnreferencia,;
+	lnproveedor, lndivision, lcnrocc
+
+lnopcion = Thisform.cntfiltrosbusqueda.opttipobusqueda.Value
+lhabilita = .F.
+lncc = Thisform.cntfiltrosbusqueda.cbocc.Value
+ldfechadesde = Thisform.cntfiltrosbusqueda.cfechadesde.txtdate.Value
+ldfechahasta = Thisform.cntfiltrosbusqueda.cfechahasta.txtdate.Value
+lcnrocc = Thisform.cntfiltrosbusqueda.txtnrocc.Value
+lnnumerogfg = Thisform.cntfiltrosbusqueda.txtnrogfg.Value
+
+Do Case
+*!*	Por Número de GFG
+	Case lnopcion =  1
+		If Not Empty(lcnrocc) And Not Empty(lnnumerogfg)
+			lhabilita = .T.
+		Endif
+
+*!*	Por Fecha generación, declaración
+	Case InList(lnopcion,2,3)
+		If Not Empty(ldfechadesde) Or Not Empty(ldfechahasta)
+			lhabilita = .T.
+		Endif
+
+*!*	Por Centro de Costo a declarar
+	Case lnopcion =  4
+		If Not Empty(lncc) And (Not Empty(ldfechadesde) Or Not Empty(ldfechahasta))
+			lhabilita = .T.
+		Endif
+
+	Otherwise
+		lhabilita = .F.
+Endcase
+
+Thisform.cmdtraer.Enabled = lhabilita
+
+ENDPROC
+PROCEDURE invocarproxy
+If Not Thisform.completoobligatorios()
+	Return .F.
+Endif
+
+*!*	Llama a distintos servicios dependiendo de la opción seleccionada
+Local lnopcion, lnnrogfg, lncc, ldfechadesde, ldfechahasta, lnidempresa, lnidregion, lnnrocc
+
+lnopcion = Thisform.cntfiltrosbusqueda.opttipobusqueda.Value
+
+lnIdb = Thisform.cntfiltrosbusqueda.txtnrocc.Value
+lnIdMov = Thisform.cntfiltrosbusqueda.txtnrogfg.Value
+lncc = Alltrim(Thisform.cntfiltrosbusqueda.cbocc.Value)
+lnidempresa = Thisform.ccboempresaregion1.idempresa
+lnidregion = Thisform.ccboempresaregion1.idregion
+ldfechadesde = Thisform.cntfiltrosbusqueda.cfechadesde.txtdate.Value
+If Empty(ldfechadesde)
+	ldfechadesde = Null
+Endif
+ldfechahasta = Thisform.cntfiltrosbusqueda.cfechahasta.txtdate.Value
+If Empty(ldfechahasta)
+	ldfechahasta = Null
+Endif
+
+Do Case
+*!*	Por Número de gfg
+	Case lnopcion =  1
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxCod', lnIdb, lnIdMov)
+
+*!*	Por Fecha Generación
+	Case lnopcion =  2
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxFechaGen', lnIdEmpresa, lnIdRegion, ldfechadesde, ldfechahasta)
+
+*!*	Por Fecha Declaración
+	Case lnopcion =  3
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxFechaDecla', lnIdEmpresa, lnIdRegion, ldfechadesde, ldfechahasta)
+
+*!*	Por Centro de Costo a declarar
+	Case lnopcion =  4
+		Thisform.pxylista.invocar( Thisform.reslista, 'ListarxCCDeclarar', lncc, ldfechadesde, ldfechahasta)
+
+Endcase
+
+If !Empty(Thisform.pxylista.err.Value)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxylista.err)
+	Return .F.
+Endif
+
+Select GFG
+If Reccount() = 0
+	gopresentador.mensaje(sindatos,mb_ok+mb_iconinformation,Informa )
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE invocarproxycc
+*!*	Lista los Centros de Costo pertenecientes a la empresa - región seleccionada
+Parameters lnidempresa, lnidregion, tcmetodo
+
+lnidempresa = Thisform.ccboempresaregion1.idempresa
+lnidregion = Thisform.ccboempresaregion1.idregion
+
+Thisform.pxycc.invocar( Thisform.rescc, tcmetodo ,lnidempresa, lnidregion, 0,'FAC','ARG',Thisform.acciondefault)
+If !Empty(Thisform.pxycc.err.Value)
+	Thisform.err.setfrom( Thisform.pxycc.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxycc.err)
+	Return .F.
+Endif
+
+Select CcLista
+Index On Padl( CC, 4, "0" ) tag Orden
+Set Filter To IdTipo = CC_FRIGORIFICO Or IdTipo = CC_FRIGORIFICOTER
+
+With Thisform.cntFiltrosBusqueda.cboCC
+	.BoundColumn=2
+	.RowSource="Padl(CCLista.CC,4,'0')+'-' + CCLista.Descrip,Idb"
+	.RowSourceType= 6
+	.ListIndex=1
+EndWith
+
+Return .T.
+
+ENDPROC
+PROCEDURE limpiargrillas
+If Used("GFG")
+	Select GFG
+	Delete All
+	Thisform.grdSelec.RecordSource = ""
+	Thisform.grdSelec.refresh
+EndIf
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*habilitabusqueda 
+*filtrofhgen 
+*filtrofhdec 
+*filtrocc 
+*filtronumero 
+*limpiargrillas 
+*habilitatraer 
+*deshabilitabotones 
+*invocarproxycc 
+*habilitabotones 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0LT53K
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Ccboempresaregion1
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 528
+Height = 24
+TabIndex = 1
+Name = "Ccboempresaregion1"
+LblRegion.Name = "LblRegion"
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE empprealcambiar
+Thisform.cntFiltrosBusqueda.cbocc.RowSource=""
+Thisform.habilitatraer
+Thisform.limpiargrillas()
+
+Thisform.cntFiltrosBusqueda.optTipoBusqueda.Enabled = ( Not Isnull(This.IdEmpresa) ) And ( Not Isnull(This.IdRegion ) )
+Thisform.cntFiltrosBusqueda.optTipoBusqueda.Refresh
+
+ENDPROC
+PROCEDURE regprealcambiar
+If Not Thisform.InvocarproxyCC(This.idempresa,This.idregion,"ListarBocasxERC")
+	Return .f.
+EndIf
+
+If Empty(this.idregion)
+	Thisform.cntFiltrosBusqueda.Enabled= .F.
+Else
+	Thisform.cntFiltrosBusqueda.Enabled= .T.
+EndIf
+Thisform.cntFiltrosBusqueda.optTipoBusqueda.Enabled = .T.
+Thisform.cntFiltrosBusqueda.optTipoBusqueda.Refresh
+
+*!*	Thisform.limpiargrillas()
+*!*	Thisform.deshabilitabotones()
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZQR
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntFiltrosBusqueda
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 60
+Left = 12
+Width = 528
+Height = 86
+Enabled = .F.
+TabIndex = 2
+ZOrderSet = 7
+pccaption = Filtros de Búsqueda
+Name = "CntFiltrosBusqueda"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZQS
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoBusqueda
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+ButtonCount = 4
+Enabled = .F.
+Height = 73
+Left = 6
+Top = 6
+Width = 180
+TabIndex = 1
+ZOrderSet = 0
+Name = "optTipoBusqueda"
+Option1.Caption = "Por Número"
+Option1.Height = 17
+Option1.Left = 10
+Option1.Top = 3
+Option1.Width = 151
+Option1.Name = "Option1"
+Option2.Caption = "Por Fecha de Generación"
+Option2.Height = 17
+Option2.Left = 10
+Option2.Top = 20
+Option2.Width = 137
+Option2.Name = "Option2"
+Option3.FontName = "Tahoma"
+Option3.FontSize = 8
+Option3.BackStyle = 0
+Option3.Caption = "Por Fecha de Declaración"
+Option3.Height = 17
+Option3.Left = 10
+Option3.Top = 37
+Option3.Width = 137
+Option3.Name = "Option3"
+Option4.FontName = "Tahoma"
+Option4.FontSize = 8
+Option4.BackStyle = 0
+Option4.Caption = "Por Centro de Costo a declarar"
+Option4.Height = 17
+Option4.Left = 10
+Option4.Top = 54
+Option4.Width = 177
+Option4.Name = "Option4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE Refresh
+If Not DoDefault()
+	Return .F.
+Endif
+This.SetAll( "Enabled", This.Enabled )
+
+ENDPROC
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+Endif
+
+Thisform.HabilitaBusqueda()
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZQT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Left = 190
+Top = 34
+Visible = .F.
+TabIndex = 4
+ZOrderSet = 1
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZQV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaHasta
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Hasta:"
+Left = 382
+Top = 34
+Visible = .F.
+TabIndex = 5
+ZOrderSet = 2
+Name = "lblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZQW
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaDesde
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Top = 34
+Left = 262
+Visible = .F.
+ZOrderSet = 3
+Name = "CFechaDesde"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local ldfechahasta
+ldfechahasta = This.Parent.Parent.cfechahasta.txtdate.Value
+
+If Not Empty(ldfechahasta) And Not Empty(This.Value)
+	If This.Value > ldfechahasta
+		gopresentador.mensaje(FECHADESDEHASTA,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+Endif
+
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZR1
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaHasta
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Top = 34
+Left = 418
+Visible = .F.
+ZOrderSet = 4
+Name = "CFechaHasta"
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local ldfechadesde
+ldfechadesde = This.Parent.Parent.cfechadesde.txtdate.Value
+
+If Not Empty(ldfechadesde) And Not Empty(This.Value)
+	If This.Value < ldFechaDesde
+		gopresentador.mensaje(FECHAHASTADESDE,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+Endif
+
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZR4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRazonsocial
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = ""
+Left = 454
+Top = 8
+Visible = .F.
+TabIndex = 5
+ZOrderSet = 5
+Name = "lblRazonsocial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M7QQV
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboCC
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Height = 17
+Left = 264
+TabIndex = 2
+Top = 13
+Visible = .F.
+Width = 168
+ZOrderSet = 6
+Name = "cboCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE Valid
+Thisform.HabilitaTraer
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M7QQX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroGFG
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "Número GFG:"
+Left = 238
+Top = 34
+Visible = .F.
+TabIndex = 6
+ZOrderSet = 7
+Name = "lblNroGFG"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0MLPWF
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCCaDeclarar
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Caption = "CC a declarar:"
+Left = 189
+Top = 13
+Visible = .F.
+TabIndex = 6
+ZOrderSet = 8
+Name = "lblCCaDeclarar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTipoComp
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Format = "Z"
+Height = 17
+InputMask = ""
+Left = 304
+TabIndex = 2
+Top = 34
+Width = 29
+ZOrderSet = 9
+Name = "txtTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0OS16Y
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroCC
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "ZR"
+Height = 17
+InputMask = "9999"
+Left = 336
+TabIndex = 3
+Top = 34
+Width = 63
+ZOrderSet = 10
+Name = "txtNroCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0M1ZR5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroGFG
+[PARENT] consgfganadera.CntFiltrosBusqueda
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "Z"
+Height = 17
+InputMask = "99999999"
+Left = 407
+TabIndex = 4
+Top = 34
+Visible = .F.
+Width = 100
+ZOrderSet = 11
+Name = "txtNroGFG"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+Thisform.limpiargrillas()
+Thisform.deshabilitabotones()
+ENDPROC
+PROCEDURE Valid
+Thisform.HabilitaTraer
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0P08BX
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] consgfganadera
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 564
+Top = 0
+TabIndex = 11
+ZOrderSet = 30
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdAsociarNroBco1
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 264
+Left = 541
+Height = 26
+Width = 91
+Picture = ..\media\b_asociarnafip.jpg
+DownPicture = ..\media\b_asociarnafip_over.jpg
+DisabledPicture = ..\media\b_asociarnafip_off.jpg
+Enabled = .F.
+MouseIcon = ..\generalint\media\hand.cur
+TabIndex = 7
+accion = Asociar
+Name = "CmdAsociarNroBco1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Private pcParam1,pcParam2
+
+pcParam1 = Gfg.Idb
+pcParam2 = Gfg.IdMov
+
+goPresentador.EjecutarFormulario("Do Form Forms\asocnrogfgdat with 'A',pcParam1,pcParam2", ThisForm, .F.)
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] BtnCtaCteClienteRecibir
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 396
+Left = 12
+Height = 26
+Width = 75
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Cliente"
+TabIndex = 7
+Visible = .F.
+Name = "BtnCtaCteClienteRecibir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteCli")
+*!*	*!*		Use In SAPCtaCteCli
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteCli (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (91, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '05020800003571', 100.84, 10.21, 'S', 'P', '1111122222', '200600011234567890')
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (208, 1876988, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020899981860', '05020899991860', 1200.24, 7.21, 'S', 'P')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	*!*	*!*		Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	*!*		Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '07020800009998', 300.02, 29.21, 'S', 'T')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (91, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983572', '', 3.85, 0.22, 'S', 'P')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004310', '05021700000310', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004311', '05021700000311', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '021700000959', '07021700000959', 5.86, 0.86, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (95, 170, 2, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '009500003575', '05009500003575', 5.85, 0.84, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (101, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteCli" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\XmlSAPCtaCteCli_1_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteCli.Invocar( , "Insertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+* lcXmlBTS = FileToStr("D:\Xml\XmlSAPCtaCteCli_1_BTS.xml")
+lcXmlBTS = FileToStr("D:\Xml\{82960F44-645D-4E98-8533-5DE1C058B6EB}.xml")
+
+* For i = 1 to 10
+For i = 1 to 1
+	Thisform.pxySAPCtaCteCli.Invocar( , "Insertar", lcXmlBTS)
+	If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+		Thisform.ErrWarning()
+		Return .F.
+	Else
+		* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+		Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+	Endif
+EndFor
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] ProxySAPCtaCteCli
+[PARENT] consgfganadera
+[START PROPERTIES]
+Caption = "pxySAPCtaCteCli"
+Height = 15
+Left = 12
+Top = 432
+Width = 96
+TabIndex = 14
+claseent = SAPCtaCteCli
+autoinvocmetodo = 
+Name = "ProxySAPCtaCteCli"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton2
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 396
+Left = 130
+Height = 26
+Width = 75
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Proveedor"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteProv")
+*!*	*!*		Use In SAPCtaCteProv
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteProv (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	* Values (91, 1024, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 50, '009199983571', '', 3.84, 0.21, 'P', 'A', '3333344444', '200600011234567890')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	*!*	Values (91, 1024, 1, ldFhActual, ldFhImpContable, ldFhVto, '', 47, '009199981860', '05009100000116', 6.49, 0.32, 'A', 'A', '3333344444', '200600011234567890')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (91, 1024, 2, ldFhActual, ldFhImpContable, ldFhVto, '', 47, '009199981861', '05009100000117', 9.51, 0.42, 'A', 'A')
+
+*!*	*!*	* Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	* Values (235, 1116, 1, ldFhActual, ldFhImpContable, ldFhVto, '', 44, '023500001860', '16023500000109', 3.84, 0.23, 'P', 'A', '3333344444', '200600011234567890')
+
+*!*	*!*	Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	Values (663, 1116, 1, ldFhActual, ldFhImpContable, ldFhVto, '', 53, '066300001880', '39066300000004', 3.48, 0.32, 'P', 'A', '3333344444', '200600011234567890')
+
+*!*	*!*	* Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	* Values (663, 1116, 1, ldFhActual, ldFhImpContable, ldFhVto, '', 146, '066300000001', '', 3.85, 0.24, 'P', 'A', '3333344444', '200600011234567890')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (663, 1116, 2, ldFhActual, ldFhImpContable, ldFhVto, '', 146, '066300000002', '', 3.86, 0.25, 'P', 'A')
+
+*!*	*!*	*!* Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	*!* Values (217, 1024, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '020800006888', '07021700000927', 5.85, 0.84, 'A', '', '3333344444', '200600011234567890')
+
+*!*	*!*	* Insert Into SAPCtaCteProv (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (101, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteProv" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\XmlSAPCtaCteProv_1_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 1
+*!*	*!*		Thisform.pxySAPCtaCteProv.Invocar( , "Insertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Proveedor finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+* lcXmlBTS = FileToStr("D:\Xml\XmlSAPCtaCteProv_1_BTS.xml")
+lcXmlBTS = FileToStr("D:\Xml\{EDEE3D3C-7308-4E69-93D2-CE387D86872E}.xml")
+
+* For i = 1 to 10
+For i = 1 to 1
+	Thisform.pxySAPCtaCteProv.Invocar( , "Insertar", lcXmlBTS)
+	If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+		Thisform.ErrWarning()
+		Return .F.
+	Else
+		* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Proveedor finalizado exitosamente!!!",Mb_IconInformation,Informa)
+		Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+	Endif
+EndFor
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Proveedor finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] consgfganadera
+[START PROPERTIES]
+Caption = "pxySAPCtaCteProv"
+Height = 15
+Left = 120
+Top = 432
+Width = 109
+TabIndex = 14
+claseent = SAPCtaCteProv
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton3
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 456
+Left = 12
+Height = 26
+Width = 75
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "OP"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteProvOPCab")
+*!*	*!*		Use In SAPCtaCteProvOPCab
+*!*	*!*	Endif
+
+*!*	*!*	If Used("SAPCtaCteProvOPDet")
+*!*	*!*		Use In SAPCtaCteProvOPDet
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteProvOPCab (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* For i = 1 to 5
+*!*	*!*		Insert Into SAPCtaCteProvOPCab (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*		Values (208, 1024, 1, ldFhActual, ldFhImpContable, ldFhVto, '', 119, '020899999998', '', 6.49, 0.32, 'O', 'A', '5555566666', '200600011234567890')
+*!*	*!*	* EndFor
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProvOPCab (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (95, 1297, 1, ldFhActual, ldFhImpContable, ldFhVto, '', 119, '009500004398', '04009100000227', 6.50, 0.33, 'O', 'A')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProvOPCab (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (95, 1298, 2, ldFhActual, ldFhImpContable, ldFhVto, '', 119, '009500004399', '04009100000228', 6.49, 0.32, 'O', 'I')
+
+
+*!*	*!*	Create Cursor SAPCtaCteProvOPDet (CC N(5),;
+*!*	*!*										NroCompOp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12))
+
+*!*	*!*	* For i = 1 to 100
+*!*	*!*		Insert Into SAPCtaCteProvOPDet (CC, NroCompOp, NroSecuenciaSGC, IdTipoCompDet, NroComp);
+*!*	*!*		Values (208, '020899999998', '', 146, '020800000280')
+*!*	*!*	* EndFor
+
+*!*	*!*	* Insert Into SAPCtaCteProvOPDet (CC, NroCompOp, NroSecuenciaSGC, IdTipoCompDet, NroComp);
+*!*	*!*	* Values (95, '009500004397', '', 146, '009500001862')
+
+*!*	*!*	* Insert Into SAPCtaCteProvOPDet (CC, NroCompOp, NroSecuenciaSGC, IdTipoCompDet, NroComp);
+*!*	*!*	* Values (95, '009500004397', '', 47, '009100000117')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProvOPDet (CC, NroCompOp, NroSecuenciaSGC, IdTipoCompDet, NroComp);
+*!*	*!*	*!*	Values (95, '009500004398', '05009500000018', 0, '0')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProvOPDet (CC, NroCompOp, NroSecuenciaSGC, IdTipoCompDet, NroComp);
+*!*	*!*	*!*	Values (95, '009500004398', '07009500000020', 0, '0')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteProvOPDet (CC, NroCompOp, NroSecuenciaSGC, IdTipoCompDet, NroComp);
+*!*	*!*	*!*	Values (95, '009500004399', '', 47, '009500000001')
+
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteProvOPCab" )
+*!*	*!*	loRes.AddCursor( "SAPCtaCteProvOPDet" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\SAPCtaCteProvOP_1_500_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteProv.Invocar( , "OPInsertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+lcXmlBTS = FileToStr("D:\Xml\XmlSAPCtaCteProvOP_1_BTS.xml")
+
+For i = 1 to 10
+	Thisform.pxySAPCtaCteProv.Invocar( , "OPInsertar", lcXmlBTS)
+	If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+		Thisform.ErrWarning()
+		Return .F.
+	Else
+		* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+		Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+	Endif
+EndFor
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1T10QJMCM
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton4
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 456
+Left = 108
+Height = 26
+Width = 108
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "Confirmación OP"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton4"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteProvOPConf")
+*!*	*!*		Use In SAPCtaCteProvOPConf
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteProvOPConf (IdEmpresa N(4),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroConstancia C(20),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteProvOPConf (IdEmpresa, NroComp, NroConstancia);
+*!*	*!*	* Values (1, '009199981860', '01234567890123456789')
+
+*!*	*!*	* Insert Into SAPCtaCteProvOPConf (IdEmpresa, NroComp, NroConstancia);
+*!*	*!*	* Values (1, '009199981861', '98765432109876543210')
+
+*!*	*!*	Insert Into SAPCtaCteProvOPConf (IdEmpresa, NroComp, NroConstancia);
+*!*	*!*	Values (1, '009500004398', '01234567890123456789', '6666677777', '200600011234567890')
+
+*!*	*!*	* Insert Into SAPCtaCteProvOPConf (IdEmpresa, NroComp, NroConstancia);
+*!*	*!*	* Values (1, '009500004399', '98765432109876543210', '6666677777', '200600011234567890')
+
+*!*	*!*	* Insert Into SAPCtaCteProvOPConf (IdEmpresa, NroComp, NroConstancia);
+*!*	*!*	* Values (15, '009512345678', '98765432109876543210')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteProvOPConf" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\SAPCtaCteProvOPConf001.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteProv.Invocar( , "OPConfirmar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Confirmación de OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+lcXmlBTS = FileToStr("D:\Xml\XmlSAPCtaCteProvOPConf_1_BTS.xml")
+
+For i = 1 to 10
+	Thisform.pxySAPCtaCteProv.Invocar( , "OPConfirmar", lcXmlBTS)
+	If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+		Thisform.ErrWarning()
+		Return .F.
+	Else
+		* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Confirmación de OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+		Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+	Endif
+EndFor
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Confirmación de OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton5
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 396
+Left = 240
+Height = 26
+Width = 120
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "XmlControlCliente"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteCli")
+*!*	*!*		Use In SAPCtaCteCli
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteCli (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (91, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '05020800003571', 100.84, 10.21, 'S', 'P', '1111122222', '200600011234567890')
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (208, 1876988, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020899981860', '05020899991860', 1200.24, 7.21, 'S', 'P')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	*!*	*!*		Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	*!*		Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '07020800009998', 300.02, 29.21, 'S', 'T')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (91, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983572', '', 3.85, 0.22, 'S', 'P')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004310', '05021700000310', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004311', '05021700000311', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '021700000959', '07021700000959', 5.86, 0.86, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (95, 170, 2, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '009500003575', '05009500003575', 5.85, 0.84, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (101, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteCli" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\XmlSAPCtaCteCli_1_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteCli.Invocar( , "Insertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+* Modulo Facturacion
+* Cabecera: Fecha (8 DATE ) y IdControl (CHAR (10)) - complentando con 0 (ceros) a la izquierda
+* Detalle: NumeroSAP = ejercicio (CHAR(4) ) +  Sociedad (CHAR(4)) +  Documento (CHAR(10)). Cada uno de estos campos complentando con 0 (cero) a la izquierda
+
+* lcXmlBTS = FileToStr("D:\Xml\XmlSAPControl.xml")
+lcXmlBTS = FileToStr("D:\Xml\{9664D211-0A4B-4C8E-9643-6D21EE5487B4}.xml")
+
+Thisform.pxySAPCtaCteCli.Invocar( , "XmlControlInsertar", lcXmlBTS)
+If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Xml Control Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton6
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 396
+Left = 384
+Height = 26
+Width = 132
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "XmlControlProveedor"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton6"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteCli")
+*!*	*!*		Use In SAPCtaCteCli
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteCli (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (91, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '05020800003571', 100.84, 10.21, 'S', 'P', '1111122222', '200600011234567890')
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (208, 1876988, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020899981860', '05020899991860', 1200.24, 7.21, 'S', 'P')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	*!*	*!*		Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	*!*		Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '07020800009998', 300.02, 29.21, 'S', 'T')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (91, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983572', '', 3.85, 0.22, 'S', 'P')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004310', '05021700000310', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004311', '05021700000311', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '021700000959', '07021700000959', 5.86, 0.86, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (95, 170, 2, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '009500003575', '05009500003575', 5.85, 0.84, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (101, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteCli" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\XmlSAPCtaCteCli_1_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteCli.Invocar( , "Insertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+* Modulo Facturacion
+* Cabecera: Fecha (8 DATE ) y IdControl (CHAR (10)) - complentando con 0 (ceros) a la izquierda
+* Detalle: NumeroSAP = ejercicio (CHAR(4) ) +  Sociedad (CHAR(4)) +  Documento (CHAR(10)). Cada uno de estos campos complentando con 0 (cero) a la izquierda
+
+lcXmlBTS = FileToStr("D:\Xml\XmlSAPControl.xml")
+
+Thisform.pxySAPCtaCteProv.Invocar( , "XmlControlInsertar", lcXmlBTS)
+If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Xml Control Cta. Cte. Proveedor finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0L2U9Y
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton7
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 456
+Left = 240
+Height = 26
+Width = 120
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "XmlControlOP"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton7"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteCli")
+*!*	*!*		Use In SAPCtaCteCli
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteCli (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (91, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '05020800003571', 100.84, 10.21, 'S', 'P', '1111122222', '200600011234567890')
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (208, 1876988, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020899981860', '05020899991860', 1200.24, 7.21, 'S', 'P')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	*!*	*!*		Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	*!*		Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '07020800009998', 300.02, 29.21, 'S', 'T')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (91, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983572', '', 3.85, 0.22, 'S', 'P')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004310', '05021700000310', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004311', '05021700000311', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '021700000959', '07021700000959', 5.86, 0.86, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (95, 170, 2, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '009500003575', '05009500003575', 5.85, 0.84, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (101, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteCli" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\XmlSAPCtaCteCli_1_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteCli.Invocar( , "Insertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+* Modulo Facturacion
+* Cabecera: Fecha (8 DATE ) y IdControl (CHAR (10)) - complentando con 0 (ceros) a la izquierda
+* Detalle: NumeroSAP = ejercicio (CHAR(4) ) +  Sociedad (CHAR(4)) +  Documento (CHAR(10)). Cada uno de estos campos complentando con 0 (cero) a la izquierda
+
+lcXmlBTS = FileToStr("D:\Xml\XmlSAPControl.xml")
+
+Thisform.pxySAPCtaCteProv.Invocar( , "XmlControlOPInsertar", lcXmlBTS)
+If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Xml Control OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1U310F3Z1
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccommandbutton8
+[PARENT] consgfganadera
+[START PROPERTIES]
+Top = 456
+Left = 384
+Height = 26
+Width = 132
+DownPicture = ..\b_ninguna_over.jpg
+DisabledPicture = ..\b_ninguna_off.jpg
+Caption = "XmlControlOP"
+TabIndex = 7
+Visible = .F.
+Name = "Ccommandbutton8"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local ldFecha, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion
+Local loRes As ADODB.RecordSet
+Local lcXml
+
+Local lcXmlBTS
+
+*!*	*!*	ldFecha = Dtot(goApp.getSvrDate('D'))
+
+*!*	*!*	ldFhActual = 		'12/04/2006'
+*!*	*!*	ldFhImpContable = 	'15/04/2006'
+*!*	*!*	ldFhVto = 			'31/12/2006'
+*!*	*!*	ldFhAnulacion = 	''
+
+*!*	*!*	If Used("SAPCtaCteCli")
+*!*	*!*		Use In SAPCtaCteCli
+*!*	*!*	Endif
+
+*!*	*!*	Create Cursor SAPCtaCteCli (CC N(5),;
+*!*	*!*										Codigo N(8),;
+*!*	*!*										SubCodigo N(4),;
+*!*	*!*										FhGeneracion C(10),;
+*!*	*!*										FhImpContable C(10),;
+*!*	*!*										FhVto C(10),;
+*!*	*!*										FhAnulacion C(10),;
+*!*	*!*										IdTipoCompDet N(6),;
+*!*	*!*										NroComp C(12),;
+*!*	*!*										NroSecuenciaSGC C(14),;
+*!*	*!*										MontoSImp N(17,2),;
+*!*	*!*										Impuestos N(17,2),;
+*!*	*!*										Origen C(1),;
+*!*	*!*										Estado C(1),;
+*!*	*!*										IdControl C(10),;
+*!*	*!*										NumeroSAP C(18))
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (91, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado, IdControl, NumeroSAP);
+*!*	*!*	Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '05020800003571', 100.84, 10.21, 'S', 'P', '1111122222', '200600011234567890')
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (208, 1876988, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020899981860', '05020899991860', 1200.24, 7.21, 'S', 'P')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	*!*	For i = 1 to 10
+*!*	*!*	*!*	*!*		Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	*!*		Values (208, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '020800003571', '07020800009998', 300.02, 29.21, 'S', 'T')
+*!*	*!*	*!*	*!*	EndFor
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (91, 170, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983572', '', 3.85, 0.22, 'S', 'P')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004310', '05021700000310', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '021700004311', '05021700000311', 5.85, 0.84, 'A', '')
+
+*!*	*!*	*!*	Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	*!*	Values (217, 1, 701, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '021700000959', '07021700000959', 5.86, 0.86, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (95, 170, 2, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 146, '009500003575', '05009500003575', 5.85, 0.84, 'A', '')
+
+*!*	*!*	* Insert Into SAPCtaCteCli (CC, Codigo, SubCodigo, FhGeneracion, FhImpContable, FhVto, FhAnulacion, IdTipoCompDet, NroComp, NroSecuenciaSGC, MontoSImp, Impuestos, Origen, Estado);
+*!*	*!*	* Values (101, 1876988, 1, ldFhActual, ldFhImpContable, ldFhVto, ldFhAnulacion, 47, '009199983571', '06009199993571', 3.84, 0.21, 'S', 'P')
+
+*!*	*!*	* Set Step On
+*!*	*!*	loRes = Createobject( "cRes" )
+*!*	*!*	loRes.SetReqFormats( "DS.ADO" )
+*!*	*!*	loRes.DefaultTableType = 'R'
+*!*	*!*	loRes.AddCursor( "SAPCtaCteCli" )
+*!*	*!*	lcXml = loRes.Save()
+*!*	*!*	loRes.Reset()
+*!*	*!*	loRes = Null
+
+*!*	*!*	Strtofile(lcXml,"D:\Xml\XmlSAPCtaCteCli_1_BOF.xml")
+
+*!*	*!*	* Set Step On
+*!*	*!*	For i = 1 to 10
+*!*	*!*		Thisform.pxySAPCtaCteCli.Invocar( , "Insertar", lcXml)
+*!*	*!*		If Not Empty( Thisform.pxySAPCtaCteCli.Err.Value )
+*!*	*!*			Thisform.Err.SetFrom( Thisform.pxySAPCtaCteCli.Err )
+*!*	*!*			Thisform.ErrWarning()
+*!*	*!*			Return .F.
+*!*	*!*		Else
+*!*	*!*			* goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Cta. Cte. Cliente finalizado exitosamente!!!",Mb_IconInformation,Informa)
+*!*	*!*			Wait "Comprobante N°: "  + Str(i) Window NOWAIT NOCLEAR
+*!*	*!*		Endif
+*!*	*!*	EndFor
+
+*!*	*!*	lcXml = ''
+
+* Modulo Facturacion
+* Cabecera: Fecha (8 DATE ) y IdControl (CHAR (10)) - complentando con 0 (ceros) a la izquierda
+* Detalle: NumeroSAP = ejercicio (CHAR(4) ) +  Sociedad (CHAR(4)) +  Documento (CHAR(10)). Cada uno de estos campos complentando con 0 (cero) a la izquierda
+
+lcXmlBTS = FileToStr("D:\Xml\XmlSAPControl.xml")
+
+Thisform.pxySAPCtaCteProv.Invocar( , "XmlControlOPConfirmar", lcXmlBTS)
+If Not Empty( Thisform.pxySAPCtaCteProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxySAPCtaCteProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+goPresentador.Mensaje("Proceso SAP -> SGC Facturación - Xml Control Confirmación de OP finalizado exitosamente!!!",Mb_IconInformation,Informa)
+
+lcXmlBTS = ''
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4S1
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consgfganadera.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Nro. GFG"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4S2
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consgfganadera.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4SB
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consgfganadera.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Fecha Gen."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4SC
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consgfganadera.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4SF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consgfganadera.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Fecha Declaración"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4SG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consgfganadera.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4SH
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] consgfganadera.grdSelec.Column4
+[START PROPERTIES]
+Caption = "CC a Declarar"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0PL4SI
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] consgfganadera.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hQ4¨Ú4 ..\generalint\libs\strings.hR1¨Ú4 ..\libs\_facturacion.h&S4¨Ú4 ..\libs\fac_shared.h.T4¨Ú4[END RESERVED1]
+[EOF]

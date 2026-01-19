@@ -1,0 +1,1564 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Class     
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JN0RDOPG
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmoptionsrpt
+[START PROPERTIES]
+Height = 77
+Width = 375
+DoCreate = .T.
+AutoCenter = .T.
+BorderStyle = 2
+Caption = "Generación de Reportes"
+WindowType = 1
+Name = "frmoptionsrpt"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 6
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START PROTECTED]
+fhdesde
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Init
+Lparameters toFormPadre
+
+Local lccolor
+lccolor = "ThisForm.BackColor = RGB(" + gopresentador.pcnColorSobreFondoBlanco + ")"
+&lccolor
+Thisform.Icon			= _Screen.Icon
+
+If Used('Exportar')
+	Use In Exportar
+Endif
+
+This.oformpadre=toFormPadre
+
+Thisform.err.reset
+Thisform.oFormPadre.Err.reset
+
+
+*-- Actualiza los usuarios que acceden al reporte ...
+If !This.actualizar_conectados()
+	Thisform.Err.setNew(-1)
+	Return Null
+Endif
+
+*-- prepara datos (los obtiene y los incluye en el Resource). Es OBLIGATORIO
+this.ores  = Thisform.oFormPadre.PrepararDatos()
+
+*-- elimina los usuarios que acceden al reporte ...
+If !This.eliminar_conectados()
+	Thisform.Err.setNew(-1)
+	Return Null
+EndIf
+
+
+If Thisform.oFormPadre.Err.Value # 0
+	Thisform.Err.setNew(-1)
+	Return Null
+Endif
+
+*-- Pone visibles los botones seteados en la botonera
+Thisform.cmdExportar.Visible =  This.oformpadre.botonerarpt.btn_Exportar
+Thisform.cmdVistaPrevia.Visible =  This.oformpadre.botonerarpt.btn_VistaPrevia
+Thisform.cmdImprimir.Visible =  This.oformpadre.botonerarpt.btn_Imprimir
+
+ENDPROC
+PROCEDURE Unload
+* Comentado para que no se ejecute el metdod Unload de la clase padre (cForm)
+
+ENDPROC
+PROCEDURE actualizar_conectados
+*****************Consulta si se puede Ejecutar el Reporte*****************
+*-- Controla que la cantidad de usuarios que ejecutan el reporte en forma concurrente
+*-- no supere el maximo asignado.
+*-- Invoca al servicio de ACC_BizConectados
+
+*-- Guardo la fecha en la que se comenzo a procesar el reporte
+This.fhdesde = GoApp.GetSvrDate('T')
+
+Thisform.oFormPadre.pxyConectados.Invocar( ,"Actualizar" ,goapp.nomapp ,Thisform.oFormPadre.BotoneraRpt.puntodemenu)
+If !Empty(Thisform.oFormPadre.pxyConectados.Err.Value)
+	If Thisform.oFormPadre.pxyConectados.Err.Value=-5
+		*-- este error debe mostrarse de una forma informativa
+		Thisform.oFormPadre.Err.setNew(Thisform.oFormPadre.pxyConectados.Err)
+		GoPresentador.Mensaje("Todas las instancias de este reporte están siendo utilizadas por otros usuarios. Por favor, reintente más tarde.",Mb_OK+Mb_IconExclamation,Informa)
+	Else
+		Thisform.oFormPadre.Err.SetFrom( Thisform.oFormPadre.pxyConectados.Err)
+		Thisform.oFormPadre.ErrWarning()
+	EndIf
+	Return .F.
+EndIf
+ENDPROC
+PROCEDURE eliminar_conectados
+*****************Borra el Usuario **************************************
+*-- Cuando deja de ejecutar el reporte...
+Local ldFhHasta
+
+Thisform.oFormPadre.pxyConectados.Invocar( ,"Eliminar",goapp.nomapp ,Thisform.oFormPadre.BotoneraRpt.puntodemenu)
+If !Empty(Thisform.oFormPadre.pxyConectados.Err.Value)
+	Thisform.oFormPadre.Err.SetFrom( Thisform.oFormPadre.pxyConectados.Err)
+	Thisform.oFormPadre.ErrWarning()
+	Return .F.
+EndIf	
+
+ldFhHasta = GoApp.GetSvrDate('T')
+
+*-- Validacion agregada porque a veces las fechas vienen en null y el insert da error
+If !IsNull(This.fhdesde)  and !IsNull(ldFhHasta )
+	*-- Graba en ACCdHistConectados (para llevar la Estadistica del uso de Reportes)
+	Thisform.oFormPadre.pxyConectados.Invocar( ,"InsertarHist",goapp.nomapp ,Thisform.oFormPadre.BotoneraRpt.puntodemenu,This.fhdesde,ldFhHasta)
+	If !Empty(Thisform.oFormPadre.pxyConectados.Err.Value)
+		Thisform.oFormPadre.Err.SetFrom( Thisform.oFormPadre.pxyConectados.Err)
+		Thisform.oFormPadre.ErrWarning()
+		Return .F.
+	EndIf
+EndIf
+ENDPROC
+PROCEDURE invocarpreparardatos
+* Prepara el Crystal del reporte para (Vista Previa e Imprimir)
+
+Thisform.oFormPadre.Err.Reset
+
+Thisform.oFormPadre.BotoneraRpt.ControlRpt.IniciarOperacion()
+If Thisform.oFormPadre.Err.Value # 0
+	Thisform.oFormPadre.ErrWarning( "No se pudo iniciar la operación")
+	Return .F.
+EndIf
+
+*-- Si el metodo existe (opcional: parametros para el reporte)
+If PemStatus(Thisform.oFormPadre,"PrepararParametros",5)
+	Thisform.oFormPadre.PrepararParametros()
+	If Thisform.oFormPadre.Err.Value # 0
+		Thisform.oFormPadre.ErrWarning( "No se asignaron correctamente los parámetros")
+		Return .F.	
+	EndIf
+EndIf
+
+*-- Si el metodo existe (opcional: mostrar los filtros del reporte)
+If PemStatus(Thisform.oFormPadre,"PrepararListaFiltros",5)
+	Thisform.oFormPadre.PrepararListaFiltros()
+	If Thisform.oFormPadre.Err.Value # 0
+		Thisform.oFormPadre.ErrWarning( "No se pudo preparar la lista de filtros")
+		Return .F.
+	EndIf
+EndIf
+
+Thisform.oFormPadre.BotoneraRpt.ControlRpt.PrepararReporte( this.ores )
+If Thisform.oFormPadre.Err.Value # 0
+	Thisform.oFormPadre.ErrWarning( "No se pudo preparar el reporte")
+	Return .F.
+EndIf
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+6[END RESERVED2]
+[START RESERVED3]
+oformpadre
+gotcha
+ores
+fhdesde
+*invocarpreparardatos Invocación (interna) al método de preparación de datos (del form)
+*actualizar_conectados Actualiza los usuarios conectados al reporte ..
+*eliminar_conectados borra el usuario conectado al reporte ...
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0K7109SUG
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdGenerarRpd
+[PARENT] frmoptionsrpt
+[START PROPERTIES]
+Top = 54
+Left = 156
+Height = 19
+Width = 63
+FontBold = .F.
+FontName = "Small Fonts"
+FontSize = 7
+Caption = "Generar RPD"
+TabIndex = 5
+ToolTipText = "Generar archivo RPD"
+Visible = .F.
+ForeColor = 255,0,0
+ZOrderSet = 2
+letra = C
+Name = "cmdGenerarRpd"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+This.Enabled = .f.
+ThisForm.oFormPadre.Err.Reset
+
+Thisform.oFormPadre.BotoneraRpt.ControlRpt.GenerarRpd(thisform.ores)
+If ThisForm.oFormPadre.Err.Value # 0
+	ThisForm.oFormPadre.ErrWarning( "No se pudo generar archivo .RPD")
+EndIf
+
+This.Enabled = .t.
+Return .t.
+
+
+ENDPROC
+PROCEDURE Init
+If goApp.EsModoPrg
+	This.Visible = .t.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JN0RDOPG
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdVistaPrevia
+[PARENT] frmoptionsrpt
+[START PROPERTIES]
+Top = 25
+Left = 34
+Picture = ..\media\b_vistaprevia.jpg
+DownPicture = ..\media\b_vistaprevia_over.jpg
+DisabledPicture = ..\media\b_vistaprevia_off.jpg
+Caption = ""
+MouseIcon = ..\media\hand.cur
+TabIndex = 1
+ToolTipText = "Vista Previa"
+ZOrderSet = 3
+letra = C
+Name = "cmdVistaPrevia"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local i
+
+Thisform.oFormPadre.BotoneraRpt.ControlRpt.BotonActual = 'V'
+
+For i=1 to Thisform.oFormPadre.BotoneraRpt.ControlRpt.cantreportes
+*-- Puedo lanzar mas de un reporte (Default :1)
+	
+	Thisform.oFormPadre.Err.Reset
+
+	*-- Numero de reporte en ejecucion (Default :1)
+	Thisform.oFormPadre.BotoneraRpt.ControlRpt.NroRpt = i
+
+	*-- Este metodo de la botonera no hace nada, esta solo para ser subclasado.
+	*-- Se usa en situaciones especiales (Generalmente cuando se lanza mas de un reporte)
+	*-- para agregar funcionalidad adicional.
+	
+	If !Thisform.oFormPadre.BotoneraRpt.PreInvocacion()
+		Return .F.
+	Endif
+
+	Thisform.err.reset
+
+	If ThisForm.InvocarPrepararDatos() && si todo Ok
+		Thisform.oFormPadre.BotoneraRpt.ControlRpt.VistaPrevia()
+		If Thisform.oFormPadre.Err.Value # 0
+			Thisform.oFormPadre.ErrWarning( "No se pudo imprimir, falla en la vista previa")
+			Return .F.
+		Else
+			This.Enabled = .T.
+			If Thisform.oFormPadre.Err.Value # 0
+				Thisform.oFormPadre.ErrWarning( "No se pudo imprimir")
+				Return .F.
+			Endif
+		Endif
+	Endif
+	Thisform.oFormPadre.BotoneraRpt.ControlRpt.TerminarOperacion()
+Next
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12QLVA
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdImprimir
+[PARENT] frmoptionsrpt
+[START PROPERTIES]
+Top = 25
+Left = 188
+Picture = ..\media\b_imprimir.jpg
+DownPicture = ..\media\b_imprimir_over.jpg
+DisabledPicture = ..\media\b_imprimir_off.jpg
+Caption = ""
+MouseIcon = ..\media\hand.cur
+TabIndex = 3
+ToolTipText = "Imprimir"
+ZOrderSet = 4
+letra = C
+pnkeycode = 23
+Name = "cmdImprimir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local i
+
+If Not Thisform.oFormPadre.GotPrinter
+	goPresentador.Mensaje("No se han encontrado impresoras instaladas", MB_OK + MB_ICONEXCLAMATION)
+	Return .F.
+EndIf
+
+Thisform.oFormPadre.BotoneraRpt.ControlRpt.BotonActual = 'I'
+
+For i=1 to Thisform.oFormPadre.BotoneraRpt.ControlRpt.cantreportes
+*-- Puedo lanzar mas de un reporte (Default :1)
+
+
+	Thisform.oFormPadre.Err.Reset
+
+	*-- Numero de reporte en ejecucion (Default :1)
+	Thisform.oFormPadre.BotoneraRpt.ControlRpt.NroRpt = i
+	
+	*-- Este metodo de la botonera no hace nada, esta solo para ser subclasado.
+	*-- Se usa en situaciones especiales (Generalmente cuando se lanza mas de un reporte)
+	*-- para agregar funcionalidad adicional.
+	
+	If !Thisform.oFormPadre.BotoneraRpt.PreInvocacion()
+		Return .F.
+	Endif
+
+
+	Thisform.err.reset
+	
+	If This.Parent.InvocarPrepararDatos() && si todo Ok
+		Thisform.oFormPadre.BotoneraRpt.ControlRpt.Imprimir()
+		This.Enabled = .t.
+		If ThisForm.oFormPadre.Err.Value # 0
+			ThisForm.oFormPadre.ErrWarning( "No se pudo imprimir")
+			Return .f.
+		EndIf
+	EndIf
+	Thisform.oFormPadre.BotoneraRpt.ControlRpt.TerminarOperacion()
+	Thisform.oFormPadre.BotoneraRpt.ControlRpt.eliminarseleccion()
+	
+	*-- Si segundaimp esta en .F. solo permite una impresion
+	*-- con la misma selección de datos
+	This.Enabled = Thisform.oFormPadre.BotoneraRpt.ControlRpt.segundaimp
+Next
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WR11CMAB
+[CLASS] ccmdabm
+[CLASSLOC] cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] ccmdImprimir
+[PARENT] frmoptionsrpt
+[START PROPERTIES]
+Top = 25
+Left = 266
+Picture = ..\media\b_salir.jpg
+DownPicture = ..\media\b_salir_over.jpg
+DisabledPicture = ..\media\b_salir_off.jpg
+Cancel = .T.
+Caption = ""
+MouseIcon = ..\media\hand.cur
+TabIndex = 4
+ToolTipText = "Imprimir"
+ZOrderSet = 4
+letra = C
+pnkeycode = 23
+Name = "ccmdImprimir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Wait Clear
+Thisform.oFormPadre.mousepointer = 0
+thisform.release
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0YE193
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdExportar
+[PARENT] frmoptionsrpt
+[START PROPERTIES]
+Top = 25
+Left = 111
+Picture = ..\media\b_exportar.jpg
+DownPicture = ..\media\b_exportar_over.jpg
+DisabledPicture = ..\media\b_exportar_off.jpg
+TabIndex = 2
+ToolTipText = "Exportar"
+ZOrderSet = 5
+Name = "cmdExportar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local i
+
+Thisform.oFormPadre.BotoneraRpt.ControlRpt.BotonActual = 'E'
+
+For i=1 to Thisform.oFormPadre.BotoneraRpt.ControlRpt.cantreportes
+*-- Puedo lanzar mas de un reporte (Default :1)
+
+	Thisform.oFormPadre.Err.Reset
+	
+	*-- Numero de reporte en ejecucion (Default :1)
+	Thisform.oFormPadre.BotoneraRpt.ControlRpt.NroRpt = i
+
+	*-- Este metodo de la botonera no hace nada, esta solo para ser subclasado.
+	*-- Se usa en situaciones especiales (Generalmente cuando se lanza mas de un reporte)
+	*-- para agregar funcionalidad adicional.
+	
+	If !Thisform.oFormPadre.BotoneraRpt.PreInvocacion()
+		Return .F.
+	Endif
+
+
+	Thisform.err.reset
+
+	If Not Used('Exportar') Then
+
+		
+		If Not Thisform.oFormPadre.Exportar()
+			goPresentador.Mensaje('No se pudo exportar',Mb_OK+Mb_IconExclamation,Informa)
+			Return .F.
+		Else
+			*-- Su hubo error al armar el exporatr
+			If Thisform.oFormPadre.Err.Value <> 0 Then
+				goPresentador.Mensaje(Thisform.oFormPadre.Error.msg,Mb_OK+Mb_IconExclamation,Informa)
+				RETURN .f.
+			Endif
+		EndIf
+	Endif
+
+
+
+	*-- Obtengo el Nombre del Archivo a exportar
+	lcPathRPT = Alltrim(Lower(Thisform.oFormPadre.BotoneraRpt.ControlRpt.Pathrpt))
+	lcNombre = Strtran(Stuff(lcPathRPT, 1, 8, ''),'.rpt','',1,2)
+	*-- Llamo al formulario de Exportar
+	goPresentador.EjecutarFormulario("Do Form Forms\_ExportarRpt with lcNombre", Thisform, .T.)
+Next
+
+
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] frmoptionsrpt
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.hFË|Â8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JN0RPJF9
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] controlrptoptions
+[START PROPERTIES]
+Width = 58
+Height = 22
+BackStyle = 1
+BorderWidth = 4
+Visible = .F.
+BackColor = 255,128,64
+BorderColor = 255,0,0
+pathrpt = 
+res = .NULL.
+report = .NULL.
+crapp = .NULL.
+pathformpreview = generalint\forms\PreviewRpt.scx
+pathrpttemp = 
+p_fecharpt = 
+p_incluirlistafiltros = .F.
+listatemp = 
+p_horarpt = 
+p_usuario = 
+p_terminal = 
+p_modulo = 
+seleccionarhoja = .T.
+cantreportes = 1
+nrorpt = 0
+segundaimp = .T.
+botonactual = N
+Name = "controlrptoptions"
+[END PROPERTIES]
+[START PROTECTED]
+res
+pathrpttemp
+p_incluirlistafiltros
+printtofile
+reportprintfile
+reportprintfileacum
+reportprinttofileprinter
+userselectedprintername
+shellobject
+procesarnivelreporte
+agregarreporteapendientesdeimpresion
+setearimpresora
+obtenermensajeerror
+filesize
+[END PROTECTED]
+[START METHODS]
+PROCEDURE Destroy
+*-- reinvoca por si no fue invocado
+This.TerminarOperacion
+ENDPROC
+PROCEDURE Init
+Sys(2333,1)  && esto es necesario para cargar el ActiveX sin problemas
+DoDefault()
+
+*-- Es para no poner un archivo con constantes porque tendrían que
+*-- incluirlo en todos los proyectos
+Local lcPath
+Dimension laPrinters(1,1)
+
+This.ReportPrintToFilePrinter = "PrintToFile"
+If  Aprinters(laPrinters) = 0 Then
+*	goPresentador.Mensaje("No se han encontrado impresoras instaladas",MB_OK,Informa)
+	Thisform.GotPrinter = .F.
+Else
+	Thisform.GotPrinter = .T.
+	For lnIndex = 1 To Alen(laPrinters,1)
+		If laPrinters(lnIndex,1) == This.ReportPrintToFilePrinter
+			This.ReportPrintFile = laPrinters(lnIndex,2)
+			lcPath = Justpath(laPrinters(lnIndex,2))
+			If Right(lcPath,1) <> "\"
+				lcPath = lcPath + "\"
+			Endif
+			This.ReportPrintFileAcum = lcPath + "sgcall.prn"
+			Exit
+		Endif
+	Endfor
+Endif
+
+ENDPROC
+PROCEDURE agregarfiltro
+* Recibe la descripcion (para el usuario) y el valor de un filtro a incluir
+* en el encabezado del reporte.
+* Tambien habilita la visualización de esa seccion del reporte
+* El parametro Valor puede ser cualquier tipo de dato (se transforma a string);
+* si es un string puede ser multilinea (separado por CR sin incluir el LF)
+
+Lparameters lcDescripc, luValor
+
+*-- si se invoca a este método, entonces mostrar la seccion
+This.p_IncluirListaFiltros = .t.
+
+*-- agregar datos a la lista de filtros
+Insert into ListaFiltros (descripc, valor) values (lcDescripc, Transform(luValor))
+ENDPROC
+PROCEDURE agregarparametro
+Lparameters lcNomParam, luValor
+
+If PemStatus(This,"p_"+lcNomParam,5)
+	Store luValor to ("This.p_"+lcNomParam)
+Else
+	This.AddProperty("p_"+lcNomParam, luValor)
+EndIf
+ENDPROC
+PROCEDURE agregarreporteapendientesdeimpresion
+*****************************************************************
+* Agrega el reporte recién impreso en un archivo al archivo con
+* todos los reportes pendientes de ser enviados a la impresora
+*****************************************************************
+Local lcCmd, llOk, lcOldError, lcErrMsg, lnFileSize, lnFileSizeOld
+
+llOk = .T.
+lcErrMsg = ""
+lcOldError = On( "ERROR" )
+On Error llOk = .F.
+
+If File(This.ReportPrintFile)
+	lnFileSizeOld = This.filesize(This.ReportPrintFileAcum)
+	If lnFileSizeOld > 0
+		lcCmd = "cmd /c copy /b " + This.ReportPrintFileAcum + "+" + This.ReportPrintFile + " " + This.ReportPrintFileAcum
+	Else
+		lcCmd = "cmd /c copy /b " + This.ReportPrintFile + " " + This.ReportPrintFileAcum
+	Endif
+	* El 0 es para que no muestre la ventana de comandos y el .T. es para que
+	* espere que finalice el comando
+	This.ShellObject.Run(lcCmd,0,.T.)
+	
+	lnFileSize = This.filesize(This.ReportPrintFileAcum)
+	If lnFileSize = 0 Or lnFileSize = lnFileSizeOld
+		lcErrMsg = "Se produjo un error al agregar el reporte al archivo de impresión." + ;
+			"Verifique si hay espacio en disco." + CHR(13) + CHR(10) + "Error: " + This.ObtenerMensajeError()
+		llOk = .F.
+	EndIf
+Else
+	lcErrMsg = "No se generó el archivo " + This.ReportPrintFile + ". Verifique que la " + ;
+		"impresora " + this.ReportPrintToFilePrinter + " esté correctamente instalada."
+	llOk = .F.
+EndIf
+
+If Not llOk
+	If Empty(lcErrMsg)
+		lcErrMsg = "Se produjo un error al agregar reporte al archivo de impresión." + ;
+			CHR(13) + CHR(10) + "Error: " + This.ObtenerMensajeError()
+	EndIf
+	Thisform.Err.SetNew(, lcErrMsg )
+EndIf
+
+* Restaurar el error como estaba antes.
+On Error &lcOldError
+
+Return llOk
+
+ENDPROC
+PROCEDURE eliminarseleccion
+*-- Si existe el objeo de Propiedades lo ELIMINO...
+If Not This.Reutilizar1erSetup
+	If PemStatus(Thisform,"PropsReport",5)
+		Thisform.RemoveObject("PropsReport")
+	EndIf
+EndIf
+
+ENDPROC
+PROCEDURE filesize
+Lparameters tcFileName
+Dimension laFileArray(1,5)
+
+ADir(laFileArray, tcFileName)
+Return Iif(Empty(laFileArray(1,2)),0,laFileArray(1,2))
+
+
+ENDPROC
+PROCEDURE generarrpd
+* Genera XML del resource en el mismo path del reporte (c/ extensión .RPD)
+* No es necesario haber llamado a PrepararReporte
+Lparameters loRes
+
+Local lcFile,lcReqFormats
+
+lcFile = ForceExt(This.PathRpt,"rpd")
+lnH = Fopen(lcFile,12)
+If lnH < 0
+	lnH = Fcreate(lcFile)
+EndIf
+If lnH < 0
+	Thisform.Err.SetNew(,"Sin acceso de escritura a "+lcFile)
+	Return .f.
+Endif
+Fclose(lnH)
+lcReqFormats = loRes.ReqFormats
+loRes.ReqFormats = "DS.ADO"
+StrToFile(loRes.Save(),lcFile)
+MessageBox(lcFile,64,"Archivo generado correctamente")
+loRes.ReqFormats = lcReqFormats
+Return .t.
+ENDPROC
+PROCEDURE guardarseleccion
+Lparameters lnPaperorientation, lcDriverName, lnPapersize, lnPapersource, lcPortname, lnPrinterduplex, lcPrintername
+*-- Asgigna al objeto los parametros de la impresora definida
+
+If not PemStatus(Thisform,"PropsReport",5)
+	Thisform.AddObject("PropsReport","Custom")
+EndIf
+With Thisform.PropsReport
+	.AddProperty("paperorientation", lnPaperorientation)
+	.AddProperty("DriverName", lcDriverName)
+	.AddProperty("papersize", lnPapersize)
+	.AddProperty("papersource", lnPapersource)
+	.AddProperty("portname", lcPortname)
+	.AddProperty("printerduplex", lnPrinterduplex)
+	.AddProperty("printername", lcPrintername)
+EndWith
+*This.Reutilizar1erSetup = .t.
+
+
+ENDPROC
+PROCEDURE imprimir
+* Imprime el reporte
+* Normalmente se lo invoca desde la botonera; si se invoca directamente
+* debe hacerse DESPUES de invocar a PrepararReporte
+Local loMouse
+
+If IsNull(This.Res)
+	Thisform.Err.SetNew(, "No se ha invocado a PrepararReporte" )
+	Return .F.
+EndIf
+
+*-- Setea al reporte la impresora donde debe imprimirse
+If Not This.SetearImpresora()
+	Return .F.
+EndIf
+
+loMouse = CreateObject("MouseWait")
+*-- Según pueda seleccionar el número de hojas o no !!!!
+If (This.seleccionarhoja) or goApp.EsPcDesarrollo
+	This.Report.PrintOut(.T.)
+Else
+	This.Report.PrintOut(.F.)
+EndIf
+
+*-- Si se imprimió a archivo, acumula este reporte en el archivo
+*-- pendiente de imprimir
+If This.PrintToFile
+	If Not This.AgregarReporteAPendientesDeImpresion()
+		loMouse = Null
+		This.Report = Null
+		Return .F.
+	EndIf
+Endif
+
+loMouse = Null
+This.Report = Null
+Return .T.
+
+ENDPROC
+PROCEDURE iniciaroperacion
+* Prepara listas, tablas, etc. para una [nueva] preparacion del reporte
+Create Cursor ListaFiltros (Descripc C(30), Valor M)
+This.ListaTemp = ""
+This.p_IncluirListaFiltros = .f.
+This.p_FechaRpt = Date()
+This.p_HoraRpt = Left(Time(),5)
+This.p_Usuario = JustFname(goApp.Usuario)
+This.p_Terminal = Lower(Left(Sys(0),Rat(" # ",Sys(0))-1))
+This.p_Modulo = goApp.NomApp
+
+
+
+ENDPROC
+PROCEDURE iniciarprinttofile
+**************************************************************************
+* Inicializa la impresión de múltiples reportes a archivo, que luego se envian
+* juntos a la impresora
+**************************************************************************
+Local llOk, lcOldError, lcErrMsg
+
+llOk = .T.
+lcOldError = On( "ERROR" )
+On Error llOk = .F.
+
+This.PrintToFile = .T.
+If File(This.ReportPrintFileAcum)
+	Delete File (This.ReportPrintFileAcum)
+EndIf
+This.ShellObject = CreateObject('wscript.shell')
+
+If Not llOk
+	lcErrMsg = "Se produjo un error al inicializar impresión." + ;
+		CHR(13) + CHR(10) + "Error: " + This.ObtenerMensajeError()
+	Thisform.Err.SetNew(, lcErrMsg )
+Else
+	If File(This.ReportPrintFileAcum)
+		lcErrMsg = "Se produjo un error al inicializar impresión. " + ;
+			"Verifique que haya finalizado la impresión anterior, " + ;
+			"reintente en unos segundos."
+		Thisform.Err.SetNew(, lcErrMsg )
+	EndIf
+EndIf
+
+* Restaurar el error como estaba antes.
+On Error &lcOldError
+
+Return llOk
+
+ENDPROC
+PROCEDURE obtenermensajeerror
+Dimension laErrorArray(7)
+Local lcErrDesc, lnIndex, lnCantErrors
+
+lnCantErrors = AError(laErrorArray)
+
+If lnCantErrors > 0
+	lcErrDesc = Iif(IsNull(laErrorArray[1,2]),"",laErrorArray[1,2])
+Else
+	lcErrDesc = "(No hay información adicional del error)"
+EndIf
+
+Return lcErrDesc
+
+ENDPROC
+PROCEDURE prepararreporte
+* Invocado desde el form para inicializar el reporte
+* Utiliza la propiedad PathRpt que ya debe estar asignada
+* Recibe un Resource con los datos a asignar en el reporte
+* Retorna .T. si Ok, .F. si err (info en Thisform.Err)
+Lparameters loRes
+
+Local loCRApp as CRAXDRT.Application
+Local loReport as CRAXDRT.Report
+Local loSubrep as CRAXDRT.Report
+Local loTable as CRAXDRT.DatabaseTable
+Local loSection as CRAXDRT.Section
+Local loRepObj
+Local loErr, ln, lc, loMouse
+
+*-- preparación
+If Thisform.Err.Value # 0
+	Return .f.
+EndIf
+If Empty(This.PathRpt)
+	Thisform.Err.SetNew(,"Falta asignar PathRpt")
+	Return .f.
+EndIf
+loMouse = CreateObject("MouseWait")  && establece mouse de espera
+This.Res = loRes
+
+*-- instancia aplicacion CrystalRuntime
+loErr = CreateObject("Err")
+loCRApp = loErr.Eval([CreateObject("CrystalRuntime.Application")])
+If loErr.Value # 0
+	Thisform.Err.SetNew(, "No puede crearse objeto Crystal Reports")
+EndIf
+	
+*-- copia y abre el reporte	
+If Thisform.Err.Value = 0
+	This.PathRptTemp = goApp.DirTemp+goApp.NomApp+JustFname( This.PathRpt)
+	StrToFile(FileToStr(This.PathRpt),This.PathRptTemp)
+	loReport = loErr.Eval([lvP1.OpenReport("]+This.PathRptTemp+[", 1)],loCRApp)
+	If loErr.Value # 0
+		Thisform.Err.SetNew(, "No puede abrir el reporte",This.PathRpt)
+	EndIf
+EndIf
+	
+*-- procesa (prepara tablas, etc.) para el nivel principal y los subreportes
+If Thisform.Err.Value = 0
+	This.ProcesarNivelReporte( loReport)
+	For each loSection in loReport.Sections
+		For each loRepObj in loSection.ReportObjects
+			If loRepObj.Kind = 5  && subreport
+				loSubrep = loReport.OpenSubreport(loRepObj.SubreportName)
+				This.ProcesarNivelReporte( loSubrep)
+			EndIf
+		Next
+	Next
+EndIf
+
+
+*-- verifica fuente ODBC
+If Thisform.Err.Value = 0 and loReport.Database.Tables.Count > 0
+	loReport.MorePrintEngineErrorMessages = .f.
+	If not loReport.Database.Tables(1).TestConnectivity()
+		Thisform.Err.SetNew(, "No puede conectar el reporte con la fuente de datos", "CrystalReportsVfp")
+	EndIf
+	loReport.MorePrintEngineErrorMessages = .t.
+EndIf
+
+*-- termina
+loMouse = Null    && reestablece mouse previo
+If Thisform.Err.Value # 0
+	Return .f.
+EndIf
+
+This.CRApp = loCRApp
+This.Report = loReport
+Return .t.
+
+
+ENDPROC
+PROCEDURE procesarnivelreporte
+* Invocado desde el form para inicializar el reporte
+* Utiliza la propiedad PathRpt que ya debe estar asignada
+* Recibe un Resource con los datos a asignar en el reporte
+* Retorna .T. si Ok, .F. si err (info en Thisform.Err)
+Lparameters loReport as CRAXDRT.Report
+
+
+Local loTable as CRAXDRT.DatabaseTable
+Local loErr, ln, lc
+Local loParam as CRAXDRT.ParameterFieldDefinition
+
+*-- asigna parametros
+If Thisform.Err.Value = 0
+	For each loParam in loReport.ParameterFields
+		If Left(loParam.Name,2)='{?'
+			lc = Substr(loParam.Name,3,Len(loParam.Name)-3)
+			If PemStatus(This,"p_"+lc,5)
+				loParam.SetCurrentValue( Evaluate("This.p_"+lc))
+			EndIf
+		EndIf
+	Next
+EndIf
+
+	
+*-- recorre tablas asignando conexion y path
+ln = 1
+DO while Thisform.Err.Value = 0 and ln <= loReport.Database.Tables.Count
+	loTable = loReport.Database.Tables(ln)
+	If This.Res.IsTable( loTable.Name) or Lower(loTable.Name) = "listafiltros"
+		Select (loTable.Name)
+		lc = Sys(2015)
+		This.ListaTemp = This.ListaTemp+lc+Chr(13)
+		Copy To (goApp.DirTemp+lc)
+		loTable.SetLogOnInfo("CrystalReportsVfp",goApp.DirTemp)
+		loTable.Location = lc
+	Else
+		Thisform.Err.SetNew(, "Falta una tabla requerida en el reporte", loTable.Name)
+	EndIf
+	ln = ln+1
+EndDo
+
+*-- termina
+Return (Thisform.Err.Value=0)
+
+
+ENDPROC
+PROCEDURE setearimpresora
+*****************************************************************************
+* Setea la impresora que eligió el usuario para realizar la impresión
+*****************************************************************************
+Local llOk, lcOldError, lcErrMsg
+
+llOk = .T.
+lcErrMsg = ""
+lcOldError = On( "ERROR" )
+On Error llOk = .F.
+
+*-- seleccion o asignacion automatica de impresora/tipo de hoja/etc
+If This.Reutilizar1erSetup and PemStatus(Thisform,"PropsReport",5)
+	*-- si ya lo seleccionó previamente, recupera seleccion
+	With Thisform.PropsReport
+		If Not This.PrintToFile
+			This.Report.SelectPrinter(.DriverName, .PrinterName, .portname)
+		Endif
+		This.Report.paperorientation = .paperorientation
+		This.Report.papersize = .papersize			
+		This.Report.papersource = .papersource
+		This.Report.printerduplex = .printerduplex
+	EndWith
+Else
+	*-- si todavia no lo seleccionó, selecciona ahora
+	This.Report.PrinterSetup(_vfp.hWnd)
+	
+	*-- Se guardan los seteos elegidos por el usuario para luego mandar todo
+	*-- a esa impresora
+	This.UserSelectedPrinterName = This.Report.PrinterName
+
+	*-- si va a reutilizarlo, guarda la seleccion
+	If This.Reutilizar1erSetup 	
+		This.GuardarSeleccion(This.Report.Paperorientation, This.Report.DriverName, This.Report.Papersize, This.Report.Papersource, This.Report.Portname, This.Report.Printerduplex, This.Report.Printername)
+	EndIf
+EndIf
+
+*-- Si es modo Print to file, se fuerza la impresora configurada
+*-- para imprimir a archivo
+If This.PrintToFile And llOk
+	This.Report.SelectPrinter(This.Report.DriverName, This.ReportPrintToFilePrinter , This.ReportPrintFile )
+
+	If Not This.ReportPrintToFilePrinter == This.Report.PrinterName
+		lcErrMsg = 'Se produjo un error al inicializar impresora.' + CHR(13) + CHR(10) + ;
+			'No esta instalada la impresora "' + Alltrim(This.ReportPrintToFilePrinter) + '".'
+		llOk = .F.
+	EndIf
+Endif
+
+If Not llOk
+	If Empty(lcErrMsg)
+		lcErrMsg = "Se produjo un error al setear los parametros de la impresora." + ;
+			CHR(13) + CHR(10) + "Error: " + This.ObtenerMensajeError()
+	EndIf
+	Thisform.Err.SetNew(, lcErrMsg )
+EndIf
+
+* Restaurar el error como estaba antes.
+On Error &lcOldError
+
+Return llOk
+
+ENDPROC
+PROCEDURE terminaroperacion
+* Libera objetos, elimina temporarios, etc. despues de completar la emision
+* NOTA: puede ser invocado sin que haya pasado por IniciarOperacion,
+* 		o reinvocado (más de una vez)
+*       o en distintos estados del proceso [verificar todo antes de cerrar]
+Local ln, lc
+
+If Used("ListaFiltros")
+	Use in ListaFiltros
+EndIf
+This.Res = Null
+This.CRApp = Null
+This.Report = Null
+If not Empty(This.PathRptTemp)
+	Delete File (This.PathRptTemp)
+	This.PathRptTemp = ""
+EndIf
+For ln = 1 to Memlines(This.ListaTemp)
+	Delete File (goApp.DirTemp+mline(This.ListaTemp,ln)+".*")
+Next
+This.ListaTemp = ""
+
+ENDPROC
+PROCEDURE terminarprinttofile
+***********************************************************************
+* Termina la impresión usando "Print to file"
+* Manda lo que hay pendiente en el archivo a la impresora
+***********************************************************************
+Local lcCmd, llOk, lcOldError, lcErrMsg
+
+llOk = .T.
+lcErrMsg = ""
+lcOldError = On( "ERROR" )
+On Error llOk = .F.
+
+If File(This.ReportPrintFileAcum)
+	lcCmd = "cmd /c print /D:" + This.UserSelectedPrinterName + " " + This.ReportPrintFileAcum
+	This.ShellObject.Run(lcCmd,0,.T.)
+Else
+	lcErrMsg = "Se produjo un error al mandar datos a la impresora. " + CHR(13) + CHR(10) + ;
+		"El archivo " + Alltrim(This.ReportPrintFileAcum) + " no existe."
+	llOk = .F.
+EndIf
+
+This.ShellObject = Null
+This.PrintToFile = .F.
+
+If Not llOk
+	If Empty(lcErrMsg)
+		lcErrMsg = "Se produjo un error al mandar datos a la impresora." + ;
+			CHR(13) + CHR(10) + "Error: " + This.ObtenerMensajeError()
+	EndIf
+	Thisform.Err.SetNew(, lcErrMsg )
+EndIf
+
+* Restaurar el error como estaba antes.
+On Error &lcOldError
+
+Return llOk
+
+ENDPROC
+PROCEDURE vistaprevia
+* Muestra ventana de vista previa
+* Normalmente se lo invoca desde la botonera; si se invoca directamente
+* debe hacerse DESPUES de invocar a PrepararReporte
+
+Local loForm
+
+If IsNull(This.Res)
+	Thisform.Err.SetNew(,"No se ha invocado a PrepararReporte")
+	Return .f.
+EndIf
+
+Private poReport
+poReport = This.Report
+goPresentador.EjecutarFormulario("do form "+This.PathFormPreview+" with poReport", Thisform, .t.)
+poReport = Null
+This.Report = Null
+Return .t.
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+pathrpt Path relativo del reporte a emitir, por ej. "Reports\ClientesXLoc.Rpt"
+res De uso interno: resource a utilizar
+report Referencia a objeto Report de Crystal
+crapp Ref. a objeto Application de CR
+pathformpreview Path del form para vista preliminar
+pathrpttemp -uso interno- Path donde se copia el RPT temporario para uso del Crystal
+p_fecharpt Parametro general de los reportes
+p_incluirlistafiltros Parámetro genérico del reporte: {?IncluirListaFiltros}
+listatemp Lista de tablas creadas en dir. temp., para borrarlas despues
+p_horarpt Parametro general de los reportes
+p_usuario Parametro general de los reportes
+p_terminal Parametro general de los reportes
+p_modulo Parametro general de los reportes
+seleccionarhoja Permite seleccionar el número de hojas para imprimir ...
+reutilizar1ersetup
+printtofile
+reportprintfile
+reportprintfileacum
+reportprinttofileprinter
+userselectedprintername
+shellobject
+cantreportes
+nrorpt
+segundaimp
+botonactual
+*imprimir Realiza la impresion por pantalla
+*vistaprevia Realiza la emision a pantalla
+*prepararreporte Inicializa la definicion del reporte con los datos del Resource recibido
+*generarrpd (modo desarrollo) generar XML como RPD
+*agregarfiltro Agrega un filtro a la lista para impresión (descripc, valor)
+*agregarparametro Agrega un parametro específico del reporte
+*procesarnivelreporte -uso interno- procesa tablas, etc. para UN nivel de reporte o subreporte
+*iniciaroperacion Prepara listas, tablas, etc. para una [nueva] preparacion del reporte
+*terminaroperacion Libera objetos, elimina temporarios, etc. despues de completar la emision
+*guardarseleccion Guarda la selección de la impresora en el objeto PROPSREPORT
+*eliminarseleccion 
+*agregarreporteapendientesdeimpresion 
+*iniciarprinttofile 
+*terminarprinttofile 
+*setearimpresora 
+*obtenermensajeerror 
+*filesize 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] controlrptoptions
+[START RESERVED1]
+ 	 strings.hV·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JN0V30Z2
+[CLASS] cform
+[CLASSLOC] cforms.vcx
+[BASECLASS] form
+[OBJNAME] cformrptoptions
+[START PROPERTIES]
+DataSession = 2
+Height = 266
+Width = 525
+DoCreate = .T.
+AutoCenter = .T.
+gotprinter = .T.
+Name = "cformrptoptions"
+Proxyloader1.Left = 65
+Proxyloader1.Top = 0
+Proxyloader1.ZOrderSet = 0
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+*-- Hace el Default ...
+If  !DoDefault()
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE exportar
+If goapp.esmodoprg then
+	Messagebox( 'Falta desarrollar el metodo exportar en la botonerarpt!'+Chr(13)+;
+		'por favor recuerde que para generar el cursor exportar debe reutilizar'+Chr(13)+;
+		'los datos cargados en el invocarpreparardatos de la clase a fin de no ejecutar '+Chr(13)+;
+		'multiples veces los stored procedures del reporte',0+48,'oooooOOOOPPPPSSS')
+	Return .F.
+Endif
+
+ENDPROC
+PROCEDURE invocarproxy
+* Si se reemplaza este método (y se deja el ProcesarDatos generico),
+* aqui debe poblarse el resource ThisForm.resDatos
+* mediante la invocacion del proxy respectivo o por otros metodos.
+*
+* Implementacion default (para listas sin filtros)
+
+*-- Si tampoco se reemplazó este método, en el ProxyLoader o en el Resource debe
+*   haberse definido el método a invocar
+If Empty(ThisForm.resDatos.DefaultMethod)
+	This.Err.SetNew(,"Falta especificar el método para auto-invocación")
+EndIf
+
+*-- Realiza la invocacion
+If Empty(ThisForm.Err.Value)
+	ThisForm.pxyDatos.Invocar( ThisForm.resDatos, ThisForm.resDatos.DefaultMethod)	
+	If not Empty(ThisForm.pxyDatos.Err.Value)
+		ThisForm.Err.SetFrom( ThisForm.pxyDatos.Err)
+	EndIf
+EndIf
+
+Return Empty(ThisForm.Err.Value)	
+
+ENDPROC
+PROCEDURE preparardatos
+* Obtiene los datos en el resource a utilizar para el reporte
+* y retorna el objeto resource
+*
+* Implementacion default: invoca a InvocarProxy y retorna resDatos
+If ThisForm.InvocarProxy()
+	IF This.GuardaRes Then
+		STRTOFILE(ThisForm.resDatos.Save(),ADDBS(GETENV("TEMP"))+'rpt_saved.xml')
+	ENDIF
+	Return ThisForm.resDatos
+EndIf
+ENDPROC
+PROCEDURE prepararlistafiltros
+* -HOOK- Completar código para asignar valores a la lista de filtros
+* En caso de error asignar ThisForm.Err y retornar .f.
+* Ejemplo:
+* With ThisForm.BotoneraRpt.ControlRpt
+* 	.AgregarFiltro( "Importe Mínimo", lnMontoMin)
+*	.AgregarFiltro( "Centro de Costos", lcDescripCC)
+* EndWith
+
+ENDPROC
+PROCEDURE prepararparametros
+* -HOOK- Completar código para asignar valores a los parametros del reporte
+* En caso de error asignar ThisForm.Err y retornar .f.
+* Ejemplo:
+* With ThisForm.BotoneraRpt.ControlRpt
+* 	.AgregarParametro( "IncluirDetalle",.t.)
+*	.AgregarParametro( "MostrarPendientes",.f.)
+* EndWith
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+4[END RESERVED2]
+[START RESERVED3]
+guardares
+*preparardatos Invocado por botones de impresion despues de seleccionar los filtros
+*invocarproxy (hook) Poner aqui invocación al Proxy para traer la lista segun los filtros seleccionados
+*prepararparametros -HOOK- completar para asignar parámetros específicos
+*prepararlistafiltros -HOOK- completar para asignar filtros de selección
+*limpiar Debe asignarse codigo para limpiar la seleccion
+*exportar 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+[START RESERVED8]
+strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WX10SPE2
+[CLASS] botonera
+[CLASSLOC] coptionsrpt.vcx
+[BASECLASS] container
+[OBJNAME] botonerarpt
+[PARENT] cformrptoptions
+[START PROPERTIES]
+Top = 226
+Left = 230
+Width = 272
+Height = 31
+ZOrderSet = 1
+Name = "botonerarpt"
+ControlRpt.Name = "ControlRpt"
+pxyConectados.Name = "pxyConectados"
+Cmdcleanup1.Name = "Cmdcleanup1"
+Cmdoptions1.Name = "Cmdoptions1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JN0V30ZW
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] cformrptoptions
+[START PROPERTIES]
+Caption = "pxyDatos"
+Left = 0
+Top = 0
+Width = 56
+TabIndex = 5
+ZOrderSet = 2
+claseent = ???
+claseres = Res???Lista
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0JN0V30ZX
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCerrar
+[PARENT] cformrptoptions
+[START PROPERTIES]
+Top = 227
+Left = 444
+FontBold = .T.
+FontName = "Tahoma"
+FontSize = 9
+Picture = ..\media\b_salir.jpg
+DownPicture = ..\media\b_salir_over.jpg
+DisabledPicture = ..\media\b_salir_off.jpg
+Cancel = .T.
+Caption = ""
+TabIndex = 3
+ToolTipText = "Salir"
+ZOrderSet = 3
+pnkeycode = 31
+Name = "cmdCerrar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.Release
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cformrptoptions
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+ 	 strings.hV·8[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ122A7C
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdgenerar
+[START PROPERTIES]
+Height = 27
+Width = 75
+Picture = ..\media\b_generarreporte.jpg
+DownPicture = ..\media\b_generarreporte_over.jpg
+DisabledPicture = ..\media\b_generarreporte_off.jpg
+Name = "cmdgenerar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+this.opciones = CREATEOBJECT('frmoptionsrpt', ThisForm)
+
+*-- Si hubo algun error al crear el objeto
+If this.opciones.err.value#0
+	this.opciones.release
+	this.opciones = .Null.
+Else
+	this.opciones.Show
+EndIf
+
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED3]
+opciones
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cmdgenerar
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12QLVA
+[CLASS] ccommandbutton
+[CLASSLOC] cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdcleanup
+[START PROPERTIES]
+Height = 27
+Width = 74
+Picture = ..\media\b_limpiardatos.jpg
+DownPicture = ..\media\b_limpiardatos_over.jpg
+DisabledPicture = ..\media\b_limpiardatos_off.jpg
+Name = "cmdcleanup"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+ThisForm.Err.Reset
+This.Enabled = .F.
+If PemStatus(ThisForm,"Limpiar",5)
+	ThisForm.Limpiar()
+EndIf
+This.Enabled = .T.
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] cmdcleanup
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12TTAF
+[CLASS] ccontainer
+[CLASSLOC] cnativas.vcx
+[BASECLASS] container
+[OBJNAME] botonera
+[START PROPERTIES]
+Width = 272
+Height = 34
+BorderWidth = 0
+btn_vistaprevia = .T.
+btn_imprimir = .T.
+btn_exportar = .T.
+Name = "botonera"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+*-- Carga el punto de menu por el que entro ...
+This.PuntodeMenu = gopresentador.pnultimoid
+
+If !DoDefault()
+	Return .F.
+Endif
+ENDPROC
+PROCEDURE enabled_assign
+LPARAMETERS vNewVal
+this.Cmdcleanup1.Enabled=m.vNewVal
+this.cmdoptions1.Enabled =m.vNewVal
+
+ENDPROC
+[END METHODS]
+[START RESERVED1]
+Class[END RESERVED1]
+[START RESERVED2]
+5[END RESERVED2]
+[START RESERVED3]
+executeonlyonce
+puntodemenu Guarda el punto de menu de la pantalla
+btn_vistaprevia en .T. muestra el boton al generar
+btn_imprimir en .T. muestra el boton al presionar generar
+btn_exportar en .T. muestra el boton al generar
+*enabled_assign 
+*preinvocacion 
+[END RESERVED3]
+[START RESERVED6]
+Pixels[END RESERVED6]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WR0L62F8
+[CLASS] controlrptoptions
+[CLASSLOC] coptionsrpt.vcx
+[BASECLASS] container
+[OBJNAME] ControlRpt
+[PARENT] botonera
+[START PROPERTIES]
+Top = 3
+Left = 210
+TabIndex = 3
+ZOrderSet = 0
+Name = "ControlRpt"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WR0MYR2M
+[CLASS] proxyloader
+[CLASSLOC] cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxyConectados
+[PARENT] botonera
+[START PROPERTIES]
+Caption = "pxyConectados"
+Left = 211
+Top = 0
+TabIndex = 4
+ZOrderSet = 1
+claseent = Conectados
+sistema = ACC
+autoinvocmetodo = 
+Name = "pxyConectados"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12VMTD
+[CLASS] cmdcleanup
+[CLASSLOC] coptionsrpt.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdcleanup1
+[PARENT] botonera
+[START PROPERTIES]
+Top = 1
+Left = 132
+Height = 26
+Picture = ..\media\b_limpiardatos.jpg
+DisabledPicture = ..\media\b_limpiardatos_off.jpg
+TabIndex = 2
+ZOrderSet = 2
+Name = "Cmdcleanup1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0WQ12VMTE
+[CLASS] cmdgenerar
+[CLASSLOC] coptionsrpt.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdoptions1
+[PARENT] botonera
+[START PROPERTIES]
+Top = 1
+Left = 56
+Height = 26
+Width = 73
+Enabled = .F.
+TabIndex = 1
+ZOrderSet = 3
+Name = "Cmdoptions1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[OBJNAME] botonera
+[START PROPERTIES]
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[EOF]

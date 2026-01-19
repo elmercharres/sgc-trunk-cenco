@@ -1,0 +1,876 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M60YGTPN
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M60YGTPO
+[CLASS] cfacprovsin
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] form
+[OBJNAME] frmfacprovsinprof
+[START PROPERTIES]
+DataSession = 2
+Height = 475
+Width = 768
+DoCreate = .T.
+Caption = "Datos de  la Factura del Proveedor sin Factura Pro-Forma"
+WindowState = 0
+acciondefault = NO TIENE
+Name = "frmfacprovsinprof"
+cmdAceptar.Top = 445
+cmdAceptar.Left = 305
+cmdAceptar.TabIndex = 60
+cmdAceptar.ZOrderSet = 1
+cmdAceptar.Name = "cmdAceptar"
+PROXYLOADER1.Name = "PROXYLOADER1"
+cmdCancelar.Top = 445
+cmdCancelar.Left = 389
+cmdCancelar.TabIndex = 61
+cmdCancelar.ZOrderSet = 3
+cmdCancelar.Name = "cmdCancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdAgregar.Visible = .F.
+pgfSolapa.Page1.cmdAgregar.ZOrderSet = 2
+pgfSolapa.Page1.cmdAgregar.Name = "cmdAgregar"
+pgfSolapa.Page1.grddetalle.Column1.Header1.Name = "Header1"
+pgfSolapa.Page1.grddetalle.Column1.Text1.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column1.Text1.Name = "Text1"
+pgfSolapa.Page1.grddetalle.Column1.Width = 501
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.Header1.Name = "Header1"
+pgfSolapa.Page1.grddetalle.Column2.Text1.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column2.Text1.Name = "Text1"
+pgfSolapa.Page1.grddetalle.Column2.Width = 148
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.ReadOnly = .F.
+pgfSolapa.Page1.grddetalle.ZOrderSet = 4
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdModificar.Visible = .F.
+pgfSolapa.Page1.cmdModificar.ZOrderSet = 3
+pgfSolapa.Page1.cmdModificar.Name = "cmdModificar"
+pgfSolapa.Page1.cmdEliminar.Visible = .F.
+pgfSolapa.Page1.cmdEliminar.ZOrderSet = 1
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column1.Header1.Name = "Header1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column1.Text1.Name = "Text1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column1.Name = "Column1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column3.Header1.Name = "Header1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column3.Text1.Name = "Text1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column3.Name = "Column3"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column4.Header1.Name = "Header1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column4.Text1.Name = "Text1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column4.Name = "Column4"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column5.Header1.Name = "Header1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column5.Text1.Name = "Text1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column5.Name = "Column5"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column6.Header1.Name = "Header1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column6.Text1.Name = "Text1"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Column6.Name = "Column6"
+pgfSolapa.Page1.Cpartrep1.grdPartesRecepcion.Name = "grdPartesRecepcion"
+pgfSolapa.Page1.Cpartrep1.Cmdeliminar1.Top = 190
+pgfSolapa.Page1.Cpartrep1.Cmdeliminar1.Left = 371
+pgfSolapa.Page1.Cpartrep1.Cmdeliminar1.Name = "Cmdeliminar1"
+pgfSolapa.Page1.Cpartrep1.Lbl_grilla_oblig1.Name = "Lbl_grilla_oblig1"
+pgfSolapa.Page1.Cpartrep1.Scanning1.chkScanning.Alignment = 1
+pgfSolapa.Page1.Cpartrep1.Scanning1.chkScanning.Name = "chkScanning"
+pgfSolapa.Page1.Cpartrep1.Scanning1.lblEtiqueta.Name = "lblEtiqueta"
+pgfSolapa.Page1.Cpartrep1.Scanning1.Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.Page1.Cpartrep1.Scanning1.TxtIdMov.Name = "TxtIdMov"
+pgfSolapa.Page1.Cpartrep1.Scanning1.TxtTipoComp.Name = "TxtTipoComp"
+pgfSolapa.Page1.Cpartrep1.Scanning1.txtCC.Name = "txtCC"
+pgfSolapa.Page1.Cpartrep1.Scanning1.TxtScanning.Left = 112
+pgfSolapa.Page1.Cpartrep1.Scanning1.TxtScanning.Top = 4
+pgfSolapa.Page1.Cpartrep1.Scanning1.TxtScanning.Name = "TxtScanning"
+pgfSolapa.Page1.Cpartrep1.Scanning1.Proxyloader6.Name = "Proxyloader6"
+pgfSolapa.Page1.Cpartrep1.Scanning1.cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+pgfSolapa.Page1.Cpartrep1.Scanning1.Name = "Scanning1"
+pgfSolapa.Page1.Cpartrep1.Proxyloader15.Left = 216
+pgfSolapa.Page1.Cpartrep1.Proxyloader15.Top = 56
+pgfSolapa.Page1.Cpartrep1.Proxyloader15.Name = "Proxyloader15"
+pgfSolapa.Page1.Cpartrep1.ChkTratarComoRem.Alignment = 0
+pgfSolapa.Page1.Cpartrep1.ChkTratarComoRem.Name = "ChkTratarComoRem"
+pgfSolapa.Page1.Cpartrep1.Proxyloader8.Left = 216
+pgfSolapa.Page1.Cpartrep1.Proxyloader8.Top = 80
+pgfSolapa.Page1.Cpartrep1.Proxyloader8.Name = "Proxyloader8"
+pgfSolapa.Page1.Cpartrep1.Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.Page1.Cpartrep1.Proxyloader2.Name = "Proxyloader2"
+pgfSolapa.Page1.Cpartrep1.Top = 8
+pgfSolapa.Page1.Cpartrep1.Left = 10
+pgfSolapa.Page1.Cpartrep1.Width = 451
+pgfSolapa.Page1.Cpartrep1.Height = 220
+pgfSolapa.Page1.Cpartrep1.ZOrderSet = 5
+pgfSolapa.Page1.Cpartrep1.Name = "Cpartrep1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column1.Header1.Name = "Header1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column1.Text1.Name = "Text1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column1.Name = "Column1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column2.Header1.Name = "Header1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column2.Text1.Name = "Text1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column2.Name = "Column2"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Height = 135
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Left = 6
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Top = 18
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Width = 262
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Name = "Cgrid1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdagregar1.Top = 188
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdagregar1.Left = 48
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdagregar1.Name = "Cmdagregar1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.Top = 188
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.Left = 144
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.Picture = ..\media\b_eliminar_l.jpg
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.DownPicture = ..\media\b_eliminar_over_l.jpg
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.DisabledPicture = ..\media\b_eliminar_off_l.jpg
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.pnkeycode = 38
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdeliminar1.Name = "Cmdeliminar1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Cmdpuntos1.Name = "Cmdpuntos1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Proxyloader8.Left = 108
+pgfSolapa.Page1.Cgrdtotalconcepto1.Proxyloader8.Top = 116
+pgfSolapa.Page1.Cgrdtotalconcepto1.Proxyloader8.Name = "Proxyloader8"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Proxyloader1.Left = 48
+pgfSolapa.Page1.Cgrdtotalconcepto1.Proxyloader1.Top = 80
+pgfSolapa.Page1.Cgrdtotalconcepto1.Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.Page1.Cgrdtotalconcepto1.Top = 10
+pgfSolapa.Page1.Cgrdtotalconcepto1.Left = 464
+pgfSolapa.Page1.Cgrdtotalconcepto1.Width = 276
+pgfSolapa.Page1.Cgrdtotalconcepto1.Height = 218
+pgfSolapa.Page1.Cgrdtotalconcepto1.BorderWidth = 0
+pgfSolapa.Page1.Cgrdtotalconcepto1.ZOrderSet = 6
+pgfSolapa.Page1.Cgrdtotalconcepto1.Name = "Cgrdtotalconcepto1"
+pgfSolapa.Page1.Caption = "Partes de RecepciÛn"
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 176
+pgfSolapa.Left = 1
+pgfSolapa.Width = 755
+pgfSolapa.Height = 264
+pgfSolapa.TabIndex = 18
+pgfSolapa.ZOrderSet = 4
+pgfSolapa.Name = "pgfSolapa"
+Cmdsalir1.Top = 445
+Cmdsalir1.Left = 686
+Cmdsalir1.ZOrderSet = 2
+Cmdsalir1.Name = "Cmdsalir1"
+Proxyloader1.Left = 305
+Proxyloader1.Top = 1
+Proxyloader1.TabIndex = 21
+Proxyloader1.ZOrderSet = 8
+Proxyloader1.Name = "Proxyloader1"
+CAB.CshDcabezera.Top = 25
+CAB.CshDcabezera.Left = 6
+CAB.CshDcabezera.Height = 74
+CAB.CshDcabezera.Width = 730
+CAB.CshDcabezera.Name = "CshDcabezera"
+CAB.Proxyloader4.Name = "Proxyloader4"
+CAB.Proxyloader3.Name = "Proxyloader3"
+CAB.Proxyloader6.Name = "Proxyloader6"
+CAB.Proxyloader8.Name = "Proxyloader8"
+CAB.Clbl5.Name = "Clbl5"
+CAB.lblFechaGen.Name = "lblFechaGen"
+CAB.Clbl7.Name = "Clbl7"
+CAB.lblUsuario.Name = "lblUsuario"
+CAB.Clbl9.Name = "Clbl9"
+CAB.lblProveedor.Name = "lblProveedor"
+CAB.Clbl11.Name = "Clbl11"
+CAB.lblDivision.Name = "lblDivision"
+CAB.Clbl13.Name = "Clbl13"
+CAB.lblMoneda.Name = "lblMoneda"
+CAB.Clbl15.Name = "Clbl15"
+CAB.lblCondPago.Name = "lblCondPago"
+CAB.lblCC.Name = "lblCC"
+CAB.Clbl21.Name = "Clbl21"
+CAB.Ccboempresaregion1.LblRegion.Name = "LblRegion"
+CAB.Ccboempresaregion1.LblEmpresa.Name = "LblEmpresa"
+CAB.Ccboempresaregion1.cboEmpresa.Name = "cboEmpresa"
+CAB.Ccboempresaregion1.Proxyloader8.Name = "Proxyloader8"
+CAB.Ccboempresaregion1.cboRegion.Name = "cboRegion"
+CAB.Ccboempresaregion1.Name = "Ccboempresaregion1"
+CAB.Proxyloader5.Name = "Proxyloader5"
+CAB.Proxyloader2.Name = "Proxyloader2"
+CAB.Proxyloader10.Name = "Proxyloader10"
+CAB.Proxyloader9.Name = "Proxyloader9"
+CAB.Proxyloader7.Name = "Proxyloader7"
+CAB.Proxyloader1.Name = "Proxyloader1"
+CAB.Proxyloader12.Name = "Proxyloader12"
+CAB.Proxyloader11.Name = "Proxyloader11"
+CAB._pxyAdministracion.Name = "_pxyAdministracion"
+CAB.Clbl19.Name = "Clbl19"
+CAB.lblFechaImp.Name = "lblFechaImp"
+CAB.lblNroSecT.Name = "lblNroSecT"
+CAB.lblNroSec.Name = "lblNroSec"
+CAB.lblTropita.Name = "lblTropita"
+CAB.lblTropitaNro.Name = "lblTropitaNro"
+CAB.cmdVerCC.Name = "cmdVerCC"
+CAB.txtCC.Name = "txtCC"
+CAB.txtNroOC.Name = "txtNroOC"
+CAB.cFechaImp.txtDate.Name = "txtDate"
+CAB.cFechaImp.Lbloblig1.Name = "Lbloblig1"
+CAB.cFechaImp.cmdPickDate.Name = "cmdPickDate"
+CAB.cFechaImp.Name = "cFechaImp"
+CAB.Top = -3
+CAB.Left = 5
+CAB.Width = 738
+CAB.Height = 111
+CAB.ZOrderSet = 5
+CAB.Name = "CAB"
+FAC.CshDProv.Name = "CshDProv"
+FAC.Proxyloader15.Name = "Proxyloader15"
+FAC.lblNCAI.Name = "lblNCAI"
+FAC.cboNroCai.Name = "cboNroCai"
+FAC.Clbl4.Name = "Clbl4"
+FAC.lblTipoComp.Name = "lblTipoComp"
+FAC.lblPaginas.Name = "lblPaginas"
+FAC.Clbl22.Name = "Clbl22"
+FAC.lblNroComp.Name = "lblNroComp"
+FAC.cboTipoComp.Name = "cboTipoComp"
+FAC.txtPaginas.Name = "txtPaginas"
+FAC.cFechaCai.txtDate.Name = "txtDate"
+FAC.cFechaCai.Lbloblig1.Name = "Lbloblig1"
+FAC.cFechaCai.cmdPickDate.Name = "cmdPickDate"
+FAC.cFechaCai.Name = "cFechaCai"
+FAC.txtNroComp.Format = "k"
+FAC.txtNroComp.Name = "txtNroComp"
+FAC.cFechaComp.txtDate.ControlSource = ""
+FAC.cFechaComp.txtDate.Name = "txtDate"
+FAC.cFechaComp.Lbloblig1.Name = "Lbloblig1"
+FAC.cFechaComp.cmdPickDate.Name = "cmdPickDate"
+FAC.cFechaComp.Name = "cFechaComp"
+FAC.cboTipoCai.Name = "cboTipoCai"
+FAC.lblFechaComp.Name = "lblFechaComp"
+FAC.Cmdconfirmar1.Name = "Cmdconfirmar1"
+FAC.Proxyloader4.Name = "Proxyloader4"
+FAC.Proxyloader7.Name = "Proxyloader7"
+FAC.Proxyloader11.Name = "Proxyloader11"
+FAC.Top = 101
+FAC.Left = 6
+FAC.Width = 739
+FAC.Height = 69
+FAC.ZOrderSet = 7
+FAC.Name = "FAC"
+Proxyloader2.ZOrderSet = 6
+Proxyloader2.Name = "Proxyloader2"
+Lbl_grilla_oblig1.Left = 24
+Lbl_grilla_oblig1.Top = 444
+Lbl_grilla_oblig1.TabIndex = 62
+Lbl_grilla_oblig1.ZOrderSet = 10
+Lbl_grilla_oblig1.Name = "Lbl_grilla_oblig1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE CAB.Ccboempresaregion1.emppostalcambiar
+
+DoDefault()
+
+Thisform.pgfSolapa.page1.cpartrep1.habilitarpr(.F.)
+
+ENDPROC
+PROCEDURE FAC.Cmdconfirmar1.Click
+
+** Diego PiÒa 28/09/2007 - Se llama al metodo agregarimp para que sugiera los impuestos variables del proveedor.
+**						 - Se ingresa ac· cuando el PR es un remito.
+
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+
+This.Parent.Parent.agregaimp()
+
+ENDPROC
+PROCEDURE FAC.cFechaComp.DragOver
+LPARAMETERS oSource, nXCoord, nYCoord, nState
+
+
+
+
+
+
+
+
+ENDPROC
+PROCEDURE FAC.cFechaComp.txtDate.Valid
+IF This.Value > Fechacontable.Fecha
+	Gopresentador.mensaje("La fecha del comprobante del proveedor "+ DTOC(This.Value) +" es mayor a la fecha de imputaciÛn contable " + DTOC(Fechacontable.Fecha) , MB_Ok + MB_IconExclamation, Informa )
+	This.Value = CTOD("//")
+	RETURN .F.
+ENDIF
+ENDPROC
+PROCEDURE FAC.cFechaComp.valid
+Lparameters tdFecha
+
+
+
+
+ENDPROC
+PROCEDURE KeyPress
+Lparameters nKeyCode, nShiftAltCtrl
+
+If Not DoDefault(nKeyCode, nShiftAltCtrl)
+	Return .F.
+Endif
+
+Local loActiveCtrl
+Do Case
+*!*	Pablo van Diest
+*!*	Alternar entre el objeto de PR y el combo de Tipo de Comprobantes.
+	Case nKeyCode = 25 And ( Vartype( Thisform.ActiveControl ) == "O" )
+		loActiveCtrl = Thisform.ActiveControl
+		Do Case
+			Case Upper( loActiveCtrl.Parent.Name ) = Upper( Thisform.pgfSolapa.page1.cpartrep1.scanning1.Name )
+				Thisform.FAC.cboTipoComp.SetFocus
+			Case Upper( loActiveCtrl.Parent.Name ) = Upper( Thisform.FAC.Name )
+				Thisform.pgfSolapa.page1.cpartrep1.scanning1.txtCC.SetFocus
+		Endcase
+	Case nKeyCode = 36 And ( Vartype( Thisform.ActiveControl ) == "O" )
+*!*	Pablo van Diest / 18-07-2002
+*!*	Alternar entre las grillas de PR y Datos Valorizados.
+		loActiveCtrl = Thisform.ActiveControl
+		Do Case
+			Case Upper( loActiveCtrl.Parent.Name ) = Upper( Thisform.pgfSolapa.page1.cpartrep1.Name )
+				Thisform.pgfSolapa.page1.cgrdtotalconcepto1.SetFocus
+			Case Upper( loActiveCtrl.Parent.Name ) = Upper( Thisform.pgfSolapa.page1.cgrdtotalconcepto1.Name )
+				Thisform.pgfSolapa.page1.cpartrep1.SetFocus
+		Endcase
+Endcase
+
+ENDPROC
+PROCEDURE Lbl_grilla_oblig1.Init
+*anula cod clase
+ENDPROC
+PROCEDURE agregaimp
+LOCAL nRecno
+
+
+** Alejandro Valente 20/10/2006 Traigo los impuestos por defecto del proveedor
+** Diego PiÒa 28/09/2007 Se toma el dato del proveedor de la propiedad de la clase CAB
+Thisform.pxyImpuestoProv.invocar( Thisform.ResImpuestoProv, "Leer",This.CAB.Idp)
+If !Empty(Thisform.pxyImpuestoProv.err.Value)
+	Thisform.err.setfrom( Thisform.pxyImpuestoProv.err)
+	Thisform.errwarning("Fallo de invocaciÛn", Thisform.pxyImpuestoProv.err)
+	Return .F.
+ENDIF
+
+IF USED('ImpuestoProv') AND USED('Impuestos') AND USED('TotalConcepto')
+	SELECT TotalConcepto
+	nRecno = RECNO()
+	SELECT ImpuestoProv
+	SCAN
+		Select Impuestos
+		LOCATE FOR IdImpTipo = ImpuestoProv.IdImpTipo AND Seleccion = 0
+		IF FOUND()
+			Replace Seleccion WITH 2 IN Impuestos
+			SELECT TotalConcepto
+			LOCATE FOR IdConcepto = Impuestos.IdImpTipo AND FijoVar = 'V' AND Tipo = 'I'
+			IF NOT FOUND()
+				Insert into TotalConcepto( ;
+							FijoVar, Tipo, Orden, NomCampo, Elimina, IdConcepto, Descrip, Importe) ;
+					Values ( 'V', 'I', 100, Space(0), 'S', Impuestos.IdImpTipo, Impuestos.Impuesto, 0.00)
+			ENDIF
+		ENDIF
+	ENDSCAN
+	SELECT TotalConcepto
+	GO nRecno
+EndIf
+
+this.pgfSolapa.Page1.Cgrdtotalconcepto1.cgrid1.Refresh
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+** Alejandro Valente 25/10/2006
+** Valido que tenga n˙mero de cai si tiene fecha
+IF NOT EMPTY(Thisform.fac.cfechaCai.txtDate.Value)
+	IF Thisform.fac.cboNroCai.DisplayValue = '0' OR EMPTY(Thisform.fac.cboNroCai.DisplayValue)
+		goPresentador.Mensaje( "El n˙mero de Cai no puede ser 0.", MB_Ok + MB_IconExclamation, Informa )
+		Return .F.
+	ENDIF
+** Valido que la fecha del comprobante no sea mayor a la fecha de Cai
+	IF Thisform.fac.cfechaComp.txtDate.Value > Thisform.fac.cfechaCai.txtDate.Value
+		goPresentador.Mensaje( "La fecha del comprobante no puede ser mayor a la fecha de Cai.", MB_Ok + MB_IconExclamation, Informa )
+		Return .F.
+	ENDIF
+ENDIF
+
+DODEFAULT()
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column2.Text1.GotFocus
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*!* Leo
+*!* 13/06/2008
+*!* Por pedido de Cuentas a Pagar se valida que la PercepciÛn IIBB Buenos Aires
+*!* se encuentre dentro del 3.2% del Costo Facturado Sin Impuestos
+*!* Diego PiÒa (03/10/2008): Se modifica el % a 5.25
+IF USED("TotalConcepto")
+	IF TotalConcepto.IdConcepto = 17
+		Thisform.importepercepiibbbsas = TotalConcepto.Importe
+	 	IF TotalConcepto.IdConcepto <> 17 && PercepIIBBBsAs
+	 		Thisform.mostrarmsjvalidapercepiibbbsas = .T.
+	 	EndIf
+	ENDIF
+
+
+*!* Leo
+*!* 30/07/2008
+*!* Por pedido de Cuentas a Pagar se valida que la PercepciÛn IIBB Cerveza
+*!* se encuentre dentro del 4.5% del Costo Facturado Sin Impuestos
+*!* Diego PiÒa (03/10/2008): Se modifica el % a 5.5
+	IF TotalConcepto.IdConcepto = 20
+		Thisform.importepercepiibbcerveza = TotalConcepto.Importe
+	 	IF TotalConcepto.IdConcepto <> 20 && PercepIIBBCerveza
+	 		Thisform.mostrarmsjvalidapercepiibbcerveza = .T.
+	 	EndIf
+	ENDIF
+
+ENDIF
+
+
+
+
+
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cgrdtotalconcepto1.Cgrid1.Column2.Text1.LostFocus
+IF !DODEFAULT()
+	RETURN .F.
+ENDIF
+
+*!* Leo
+*!* 13/06/2008
+*!* Por pedido de Cuentas a Pagar se valida que la PercepciÛn IIBB Buenos Aires
+*!* se encuentre dentro del 4.25% del Costo Facturado Sin Impuestos
+*!* Diego PiÒa (03/10/2008): Se modifica el % a 5.25
+LOCAL liImportePercepIIBBBsAs, liImportePercepIIBBCerveza
+
+IF USED("TotalConcepto")
+	IF TotalConcepto.IdConcepto = 17 && PercepIIBBBsAs
+
+			liImportePercepIIBBBsAs = This.Value
+				
+			SELECT Importe FROM TotalConcepto WHERE IdConcepto = 10 INTO CURSOR ImporteCFactSImp READWRITE && CFactSImp
+*!*			SELECT Importe FROM TotalConcepto WHERE IdConcepto = 17 INTO CURSOR NewImportePercepIIBBBsAs READWRITE && PercepIIBBBsAs
+
+*!*			IF NewImportePercepIIBBBsAs.Importe > ROUND(ImporteCFactSImp.Importe * 0.0425,2)
+			
+			IF liImportePercepIIBBBsAs > ROUND(ImporteCFactSImp.Importe * 0.0525,2)
+
+			*!* Por ahora es solamente un warning
+*!*				Replace TotalConcepto.Importe WITH IIF(USED("ImportePercepIIBBBsAs"),ImportePercepIIBBBsAs.Importe,0.00) ;
+*!*							FOR TotalConcepto.IdConcepto = 17
+
+				IF Thisform.mostrarmsjvalidapercepiibbbsas OR (liImportePercepIIBBBsAs <> Thisform.importepercepiibbbsas)			
+					IF liImportePercepIIBBBsAs <> Thisform.importepercepiibbbsas
+						Thisform.importepercepiibbbsas = liImportePercepIIBBBsAs
+					ENDIF
+					
+					gopresentador.mensaje('El Valor de la PercepciÛn IIBB Bs. As. supera el 5.25% del Costo Facturado Sin Impuestos',mb_ok+mb_iconinformation,Informa)
+
+					Thisform.mostrarmsjvalidapercepiibbbsas = .F.
+				ENDIF
+					
+			ENDIF
+
+			USE IN ImporteCFactSImp
+*!*				USE IN NewImportePercepIIBBBsAs
+		
+	ENDIF
+
+
+*!* Leo
+*!* 30/07/2008
+*!* Por pedido de Cuentas a Pagar se valida que la PercepciÛn IIBB Cerveza
+*!* se encuentre dentro del 4.5% del Costo Facturado Sin Impuestos
+*!* Diego PiÒa (03/10/2008): Se modifica el % a 5.5
+	IF TotalConcepto.IdConcepto = 20 && PercepIIBBCerveza
+
+			liImportePercepIIBBCerveza = This.Value
+				
+			SELECT Importe FROM TotalConcepto WHERE IdConcepto = 10 INTO CURSOR ImporteCFactSImp READWRITE && CFactSImp
+		
+			IF liImportePercepIIBBCerveza > ROUND(ImporteCFactSImp.Importe * 0.055,2)
+
+				IF Thisform.mostrarmsjvalidapercepiibbcerveza OR (liImportePercepIIBBCerveza <> Thisform.importepercepiibbcerveza)			
+					IF liImportePercepIIBBCerveza <> Thisform.importepercepiibbcerveza
+						Thisform.importepercepiibbcerveza = liImportePercepIIBBCerveza
+					ENDIF
+					
+					gopresentador.mensaje('El Valor de la PercepciÛn IIBB Cerveza supera el 5.5% del Costo Facturado Sin Impuestos',mb_ok+mb_iconinformation,Informa)
+
+					Thisform.mostrarmsjvalidapercepiibbcerveza = .F.
+				ENDIF
+					
+			ENDIF
+
+			USE IN ImporteCFactSImp
+		
+	ENDIF
+ENDIF
+
+
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cpartrep1.Cmdeliminar1.Click
+If !DoDefault()
+	Return .F
+EndIf
+
+This.Parent.Scanning1.txtCC.SetFocus
+
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cpartrep1.Scanning1.TxtIdMov.LostFocus
+thisform.pgfSolapa.page1.cpartrep1.scanning1.txtCC.SetFocus()
+thisform.pgfSolapa.page1.cpartrep1.scanning1.txtCC.Valid()
+
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cpartrep1.Scanning1.TxtIdMov.Valid
+
+If This.Enabled= .T. and !Empty(This.value)
+	If !DoDefault()
+		Return .F.
+	EndIf
+Endif
+Thisform.fac.cboNroCai.Refresh()
+Return .T.
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cpartrep1.Scanning1.postvalidar
+
+IF !DoDefault()
+	RETURN .F.
+ENdIF
+
+** Diego PiÒa 28/09/2007 - Se llama al metodo agregarimp para que sugiera los impuestos variables del proveedor.
+this.Parent.Parent.Parent.Parent.agregaimp()
+
+******************************************
+*!* DIEGO PI—A 28/09/2007
+*!* SE PASA TODO LO SIGUIENTE AL METODO AGRGARIMP PARA PODER SER LLAMADO DEL BOTON CONFIRMAR.
+******************************************
+
+	*!*	LOCAL nRecno
+	*!*	** Alejandro Valente 20/10/2006 Traigo los impuestos por defecto del proveedor
+	*!*	Thisform.pxyImpuestoProv.invocar( Thisform.ResImpuestoProv, "Leer",Recepcion.Idp)
+	*!*	If !Empty(Thisform.pxyImpuestoProv.err.Value)
+	*!*		Thisform.err.setfrom( Thisform.pxyImpuestoProv.err)
+	*!*		Thisform.errwarning("Fallo de invocaciÛn", Thisform.pxyImpuestoProv.err)
+	*!*		Return .F.
+	*!*	ENDIF
+	*!*	IF USED('ImpuestoProv') AND USED('Impuestos') AND USED('TotalConcepto')
+	*!*		SELECT TotalConcepto
+	*!*		nRecno = RECNO()
+	*!*		SELECT ImpuestoProv
+	*!*		SCAN
+	*!*			Select Impuestos
+	*!*			LOCATE FOR IdImpTipo = ImpuestoProv.IdImpTipo AND Seleccion = 0
+	*!*			IF FOUND()
+	*!*				Replace Seleccion WITH 2 IN Impuestos
+	*!*				SELECT TotalConcepto
+	*!*				LOCATE FOR IdConcepto = Impuestos.IdImpTipo AND FijoVar = 'V' AND Tipo = 'I'
+	*!*				IF NOT FOUND()
+	*!*					Insert into TotalConcepto( ;
+	*!*								FijoVar, Tipo, Orden, NomCampo, Elimina, IdConcepto, Descrip, Importe) ;
+	*!*						Values ( 'V', 'I', 100, Space(0), 'S', Impuestos.IdImpTipo, Impuestos.Impuesto, 0.00)
+	*!*				ENDIF
+	*!*			ENDIF
+	*!*		ENDSCAN
+	*!*		SELECT TotalConcepto
+	*!*		GO nRecno
+	*!*	EndIf
+	
+******************************************
+*!* DIEGO PI—A 28/09/2007
+*!* FIN PASAJE A METODO AGREGARIMP
+******************************************
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cpartrep1.Scanning1.txtCC.Valid
+if not dodefault()
+	return .f.
+endif
+ENDPROC
+PROCEDURE pgfSolapa.Page1.Cpartrep1.Scanning1.validar
+*!* Validar que el Proveedor no sea Responsable No Inscripto.
+*!* Pedido por Impuestos a partir de la eliminaciÛn de la figura de Responsable Inscripto a partir del 01/07/2004.
+local liidcategiva,liIdMotivBloq
+
+liIdMotivBloq=1
+
+if not dodefault()
+	return .f.
+endif
+
+*declaro el Motivo de Bloqueo como ApÛcrifo
+liIdMotivBloq= 1
+
+if recepcion.fechacomp > {^2004/07/31}
+	*!* Se obtiene la categoria de IVA del Proveedor.
+	*!* IdCategIVA = CAT_IVA_RNI. Iva Responsable no Inscripto
+	liidcategiva = thisform.pxyprovcategiva.invocar( , "TraerCategIVA", recepcion.idp)
+	if not empty(thisform.pxyprovcategiva.err.value) then
+		thisform.err.setfrom(thisform.pxyprovcategiva.err)
+		return .f.
+	endif
+
+	*Consulto el estado del proveedor, si esta bloqueado o no.
+	lcBloq=thisform.pxyprovsbloqueado.invocar(, "Validar", recepcion.idp,liIdMotivBloq)
+	if not empty(thisform.pxyprovsbloqueado.err.value) then
+		thisform.err.setfrom(thisform.pxyprovsbloqueado.err)
+		return .f.
+	ENDIF
+		
+
+
+	IF lcBloq = 'S' &&Valido si el proveedor ingresado es ApÛcrifo.
+		gopresentador.mensaje( "El proveedor que desea utilizar se encuentra bloqueado por ser apÛcrifo." + CHR(13) + CHR(10) +;
+		"Para desbloquearlo o consultar sobre su situacion, comunicarse con el ·rea de impuestos.", mb_ok + mb_iconexclamation, informa )
+		thisform.pgfSolapa.page1.cpartrep1.scanning1.txtCC.Value = 0
+		thisform.pgfSolapa.page1.cpartrep1.scanning1.txtIdMov.Value = 0
+		thisform.pgfSolapa.page1.cpartrep1.scanning1.txtIdMov.Enabled = .F.
+		RETURN .F.
+	ENDIF
+
+	if VAL(ALLTRIM(liidcategiva))  = cat_iva_rni
+		gopresentador.mensaje( "El proveedor se encuentra como Responsable No Inscripto en IVA.", mb_ok + mb_iconexclamation, informa )
+		return .f.
+	endif
+endif
+
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.Column1.Text1.When
+Return .f.
+
+
+ENDPROC
+PROCEDURE validacionesadiccionales
+
+*!*	If !DoDefault()
+*!*		Return .F.
+*!*	EndIf
+
+
+*!*	If !Empty(this.Value)
+*!*		If This.value > Thisform.cntNdNc.cntFecImpCon.txtDate.Value
+*!*			This.Value ={}
+*!*			goPresentador.Mensaje( "La fecha del Comprobante no puede ser mayor a la fecha de imputaciÛn.", MB_Ok + MB_IconExclamation, Informa )
+*!*		   	Return .F.	
+*!*		Endif
+*!*	Endif
+*!*	ThisForm.HabilitarCampos("FecComp")
+
+
+*!*	Thisform.pxyFechaContable.invocar( Thisform.ResFechaContable, "Leer",CCadm.Idb, lnIdTipoComp)
+*!*	If !Empty(Thisform.pxyFechaContable.err.Value)
+*!*		Thisform.err.setfrom( Thisform.pxyFechaContable.err)
+*!*		Thisform.errwarning("Fallo de invocaciÛn", Thisform.pxyFechaContable.err)
+*!*		Return .F.
+*!*	Endif
+
+*!*	If Not Used("FechaContable")
+*!*		gopresentador.mensaje("No se pudo obtener la fecha contable",mb_ok+mb_iconinformation,Informa )
+*!*		Thisform.cntNdNc.cntFecImpCon.txtDate.Value={}
+*!*		Return .F.
+*!*	EndIf
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+mostrarmsjvalidapercepiibbbsas
+importepercepiibbbsas
+mostrarmsjvalidapercepiibbcerveza
+importepercepiibbcerveza
+*agregaimp 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _19U0O1F83
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmfacprovsinprof
+[START PROPERTIES]
+Caption = "pxyProvCategIVA"
+Height = 15
+Left = 312
+Top = 420
+Width = 102
+TabIndex = 58
+ZOrderSet = 9
+claseent = ProvDivImp
+autoinvocmetodo = 
+sistema = MNP
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M60YGTPN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader13
+[PARENT] frmfacprovsinprof
+[START PROPERTIES]
+Caption = "pxyFacConceptos"
+Height = 15
+Left = 348
+Top = 384
+Width = 101
+TabIndex = 58
+ZOrderSet = 9
+claseres = ResFacConceptosLista
+claseent = FacConceptos
+autoinvocmetodo = 
+Name = "Proxyloader13"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PY0VTCOU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] frmfacprovsinprof
+[START PROPERTIES]
+Caption = "Alternar Grilla PR/Datos Val. (Alt+J)"
+Left = 468
+Top = 420
+ZOrderSet = 11
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0M60YGTPN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblAlternar
+[PARENT] frmfacprovsinprof
+[START PROPERTIES]
+Caption = "Alternar PR/Prov (Alt+P)"
+Left = 10
+Top = 423
+ZOrderSet = 11
+Name = "lblAlternar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1XB0YIDL9
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmfacprovsinprof
+[START PROPERTIES]
+Caption = "pxyImpuestoProv"
+Height = 15
+Left = 480
+Top = 444
+Width = 104
+TabIndex = 58
+ZOrderSet = 9
+claseres = ResImpuestoProvLista
+claseent = ImpuestoProv
+autoinvocmetodo = 
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2QL0ZZ9T6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmfacprovsinprof
+[START PROPERTIES]
+Caption = "pxyprovsbloqueado"
+Left = 252
+Top = 456
+claseent = ProvsBloqueados
+autoinvocmetodo = 
+sistema = MNP
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OE0YZ0F5
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmfacprovsinprof.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 9
+Left = 464
+Height = 219
+Width = 276
+ZOrderSet = 0
+pccaption = Datos Valorizados
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OE0YMQAX
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig1
+[PARENT] frmfacprovsinprof.pgfSolapa.Page1.Cgrdtotalconcepto1
+[START PROPERTIES]
+Left = 4
+Top = 157
+Name = "Lbl_grilla_oblig1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h‹:ç2; ..\generalint\libs\strings.h›8ç2; ..\libs\_facturacion.h&ﬁ:ç2; ..\libs\fac_shared.h.ﬂ;ç2;[END RESERVED1]
+[EOF]

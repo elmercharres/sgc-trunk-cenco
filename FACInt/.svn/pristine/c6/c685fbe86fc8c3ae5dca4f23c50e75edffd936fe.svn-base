@@ -1,0 +1,739 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAH
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] genersmercado
+[START PROPERTIES]
+DataSession = 2
+Height = 290
+Width = 426
+DoCreate = .T.
+Caption = "Generación Archivo para AFIP"
+acciondefault = no tiene
+Name = "genersmercado"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 209
+cmdAceptar.Left = 264
+cmdAceptar.Picture = ..\generalint\media\b_aceptar.jpg
+cmdAceptar.DownPicture = ..\generalint\media\b_aceptar_over.jpg
+cmdAceptar.DisabledPicture = ..\generalint\media\b_aceptar_off.jpg
+cmdAceptar.Enabled = .F.
+cmdAceptar.TabIndex = 4
+cmdAceptar.Visible = .F.
+cmdAceptar.ZOrderSet = 1
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 204
+cmdCancelar.Left = 252
+cmdCancelar.Enabled = .F.
+cmdCancelar.TabIndex = 6
+cmdCancelar.Visible = .F.
+cmdCancelar.ZOrderSet = 2
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.TabIndex = 7
+Proxyloader1.ZOrderSet = 3
+Proxyloader1.claseent = FacProv
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 40
+pgfSolapa.Left = 6
+pgfSolapa.Width = 414
+pgfSolapa.Height = 200
+pgfSolapa.TabIndex = 1
+pgfSolapa.ZOrderSet = 7
+pgfSolapa.pccaption = Generación Archivo para AFIP
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lccodacc, luclave, lnidparam, lnultimafhgen
+Local lnidempresa, lnidregion
+
+Thisform.fechahoy = goapp.getsvrdate('D')
+
+If !DoDefault(lccodacc, luclave)
+	Return .F.
+Endif
+
+*!*	Blanquea Empresa y Región
+With Thisform.pgfsolapa.page1.ccboempresaregion1
+	.idempresa=0
+	.idempresaant=0
+	.idregion=0
+	.idregion=0
+Endwith
+
+*!*	Empresa Región
+Thisform.pgfsolapa.page1.ccboempresaregion1.invocarproxy()
+
+ENDPROC
+PROCEDURE creartxt
+Parameters lcNombreArchivo
+Local lcDenomProv, lccuitprov, lcIVA, lnIdCategIva
+*!*	Crea el archivo txt
+Local ldir, larchivo, lnca, lnidempresa, lnidregion, lncc, lcCuitSM, lcdescripempSM
+Local lncoddependafip, lccuit, lcdescripemp, ldfecha, lctipopres, lnnroreg
+Local lncantreg2,lncantreg3
+
+lnidempresa = Thisform.pgfSolapa.page1.ccboempresaregion1.idempresa
+lnidregion	=Thisform.pgfSolapa.page1.ccboempresaregion1.idregion
+
+*!*	Datos de la Empresa
+Thisform.pxyempresa.invocar( Thisform.resempresa, "LeerSenasa" ,lnidempresa)
+If !Empty(Thisform.pxyempresa.err.Value)
+	Thisform.err.setfrom( Thisform.pxyempresa.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyempresa.err)
+	Return .F.
+Endif
+
+*--------------------------------------------
+* CREACION DEL ARCHIVO TXT					-
+*--------------------------------------------
+larchivo		= lcnombrearchivo
+lnca			= Fcreate(larchivo)
+
+If lnca = -1
+	gopresentador.mensaje(errortxt,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+lncoddependafip	= empresa.coddependafip
+lccuit			= Strtran(empresa.cuit,'-','')
+lcdescripemp	= empresa.Descrip
+ldfecha			= Thisform.fechahoy
+lctipopres		= Thisform.pgfSolapa.page1.cboTipoPres.Value
+
+*********************
+*!*	Cabecera		*
+*********************
+*!*	Fputs(lnca, ;
+*!*		TIPO_FORM_SMERCADO +;
+*!*		PADL(lccuit,11,' ') +;
+*!*		TIPO_REGISTRO1 +;
+*!*		RIGHT(Allt(Str(Year(ldfecha))),2)+Alltr(Padl(Month(ldfecha),2,'0')) +;
+*!*		PADR(lcdescripemp,30,' ') +;
+*!*		PADL(lncoddependafip,3,'0') +;
+*!*		lctipopres +;
+*!*		Space(177))
+
+Fputs(lnca, ;
+	TIPO_FORM_SMERCADO +;
+	PADL(lccuit,11,' ') +;
+	TIPO_REGISTRO1 +;
+	RIGHT(Allt(Str(Year(ThisForm.pgfSolapa.Page1.CFechaDesde.txtDate.Value))),2)+Alltr(Padl(Month(ThisForm.pgfSolapa.Page1.CFechaDesde.txtDate.Value),2,'0')) +;
+	PADR(lcdescripemp,30,' ') +;
+	PADL(lncoddependafip,3,'0') +;
+	lctipopres +;
+	Space(177))
+
+**********************************************************************
+*!*	Detalle Tipo 2	por proveedor del total kilos de carne comprados *
+**********************************************************************
+lncantreg2	= 0
+lncantreg3	= 0
+lnnroreg1 	= 0
+lnnroreg2	= 0
+
+Select ProdCarnes
+Index On SubProducto Tag Ppal
+Go top
+Scan
+	*!*	Datos del IVA del Proveedor
+	Thisform.pxyProvDivImp.invocar( Thisform.resProvDivImp, "Leer" ,ProdCarnes.Idp)
+	If !Empty(Thisform.pxyProvDivImp.err.Value)
+		Thisform.err.setfrom( Thisform.pxyProvDivImp.err)
+		Thisform.errwarning("Fallo de invocación", Thisform.pxyProvDivImp.err)
+		Fclose(lnca)
+		Return .F.
+	Endif
+	
+	lnIdCategIva = ProvDivImp.IdCategIva
+
+	DO Case
+		Case lnIdCategIva = 2	&& Iva Exento
+			lcIVA	= 	3
+
+		Case InList(lnIdCategIva,3,7)	&& Iva No Responsable, Monotributista
+			lcIVA	= 	4
+
+		Case InList(lnIdCategIva,4,6)	&& Iva Responsable Inscripto, Agente de retención
+			lcIVA	= 	1
+
+		Case InList(lnIdCategIva,5,8)	&& Responsable no inscripto, no categorizado
+			lcIVA	= 	2
+
+		Otherwise
+			lcIVA	= 	0
+	EndCase
+
+	*!*	Datos del CUIT y Razon social del proveedor
+	Thisform.pxyProvDivImp.invocar( Thisform.resProvDivImp, "LeerDatosLegales" ,ProdCarnes.Idp)
+	If !Empty(Thisform.pxyProvDivImp.err.Value)
+		Thisform.err.setfrom( Thisform.pxyProvDivImp.err)
+		Thisform.errwarning("Fallo de invocación", Thisform.pxyProvDivImp.err)
+		Fclose(lnca)
+		Return .F.
+	Endif
+
+	lcDenomProv	= ProvDivImp.RazonSocial
+	lccuitprov 	= Alltrim(Strtran(ProvDivImp.CUIT,'-',''))
+
+	If ProdCarnes.SubProducto = 'N'
+		lnnroreg1 		= lnnroreg1 + 1
+		Fputs(lnca, ;
+			TIPO_FORM_SMERCADO +;
+			PADL(lccuit,11,' ') +;
+			TIPO_REGISTRO2 +;
+			PADL(Allt(Str(lnnroreg1)),5,'0') +;
+			lctipopres +;
+			PADL(lcDenomProv,30,' ') +;
+			PADL(lccuitprov,11,'0') +;
+			PADL(lcIVA,1,'0') +;
+			STRT(Strt(Str(ProdCarnes.cantidad,12),'.',''),' ','0') +;
+			STRT(Strt(Str(ProdCarnes.CfactSimp,18),'.',''),' ','0') +;
+			Space(137))
+
+		lncantreg2 = lncantreg2 + 1
+	Else
+		*********************************
+		*!*	Detalle Tipo 3 subproductos *
+		*********************************
+		lnnroreg2 		= lnnroreg2 + 1
+
+		Fputs(lnca, ;
+			TIPO_FORM_SMERCADO +;
+			PADL(lccuit,11,' ') +;
+			TIPO_REGISTRO3 +;
+			PADL(Allt(Str(lnnroreg2)),5,'0') +;
+			lctipopres +;
+			PADL(lcDenomProv,30,' ') +;
+			PADL(lccuitprov,11,'0') +;
+			PADL(lcIVA,1,'0') +;
+			STRT(Strt(Str(ProdCarnes.cantidad,12),'.',''),' ','0') +;
+			STRT(Strt(Str(ProdCarnes.CfactSimp,18),'.',''),' ','0') +;
+			Space(137))
+			lncantreg3 = lncantreg3 + 1
+	EndIf
+Endscan
+
+*********************************
+*!*	Detalle Tipo 4 (Totales)	*
+*********************************
+Fputs(lnca, ;
+	TIPO_FORM_SMERCADO +;
+	PADL(lccuit,11,' ') +;
+	TIPO_REGISTRO4 +;
+	PADL(Allt(Str(lncantreg2)),18,'0') +;
+	PADL(Allt(Str(lncantreg3)),18,'0') +;
+	RIGHT(Allt(Str(Year(ThisForm.pgfSolapa.Page1.CFechaDesde.txtDate.Value))),2)+Alltr(Padl(Month(ThisForm.pgfSolapa.Page1.CFechaDesde.txtDate.Value),2,'0')) +;
+	Space(175))
+
+If lnca > 0
+	Fclose(lnca)
+Endif
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE habilitagenerar
+Local lnIdEmpresa, ldFechaDesde, ldFechaHasta, lcTipoPres
+lnIdEmpresa		= Thisform.pgfSolapa.page1.ccboempresaregion1.idempresa
+ldFechaDesde	= Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Value
+ldFechaHasta	= Thisform.pgfSolapa.page1.cfechaHasta.txtDate.Value
+lcTipoPres		= Thisform.pgfSolapa.page1.cboTipoPres.Value
+
+If !Empty(lnIdEmpresa) And !Empty(ldFechaDesde) And !Empty(ldFechaHasta) ;
+	And !Empty(lcTipoPres)
+	Thisform.cmdGenerar.Enabled=.T.
+Else
+	Thisform.cmdGenerar.Enabled=.F.
+EndIf
+
+
+
+ENDPROC
+PROCEDURE invocarproxyconceptos
+Parameters lcMetodo, lnIdOrden
+
+Thisform.pxyImpItem.Invocar(Thisform.ResImpItem, lcMetodo, lnIdOrden)
+If Not Empty( Thisform.pxyImpItem.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyImpItem.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+*!*	If Reccount('') = 0
+*!*		goPresentador.Mensaje( SINDATOS, MB_Ok + MB_IconExclamation, Informa )
+*!*		Return .F.
+*!*	Endif
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyfacprov
+Parameters lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag
+
+Thisform.pxyFacProv.Invocar(Thisform.resFacProv, lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag)
+If Not Empty( Thisform.pxyFacProv.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyFacProv.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyndncemp
+Parameters lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag
+
+Thisform.pxyNdNcEmp.Invocar(Thisform.resNdNcEmp, lcMetodo, lnIdEmpresa, lnIdOrden, lcPeriodo, lcXml, lcxmltag)
+If Not Empty( Thisform.pxyNdNcEmp.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyNdNcEmp.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyrecepcion
+Parameters tcMetodo, tdFechaDesde, tdFechaHasta, tnIdEmpresa
+Thisform.pxyRecepcion.invocar( Thisform.resRecepcion, tcMetodo, tdFechaDesde, tdFechaHasta, tnIdEmpresa)
+If !Empty(Thisform.pxyRecepcion.err.Value)
+	Thisform.err.setfrom( Thisform.pxyRecepcion.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyRecepcion.err)
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE validarfechas
+Parameters ldfecha
+Local ldfechadesde,ldfechahasta
+
+ldfechadesde = Thisform.pgfSolapa.page1.cfechadesde.txtdate.Value
+ldfechahasta = Thisform.pgfSolapa.page1.cfechahasta.txtdate.Value
+
+*!*	Valida que la fecha corresponda al año en curso
+*!* 08/01/2003
+*!* Se saca esta validación porque no se puede procesar lo correspondiente a
+*!* Diciembre de 2002
+*!*	If Year(ldfecha) <> Year(Thisform.fechahoy)
+*!*		gopresentador.mensaje(fechaencurso,mb_ok+mb_iconinformation,Informa )
+*!*		Return .F.
+*!*	EndIf
+*!* 08/01/2003
+
+*!*	Compara las dos fechas ingresadas
+If Not Empty(ldfechadesde) And Not Empty(ldfechahasta)
+*!*	Valida que la fechas sean del mismo mes
+	If Month(ldfechadesde) <> Month(ldfechahasta)
+		gopresentador.mensaje(FHMISMOMES,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+
+	If ldfechadesde > ldfechahasta
+		gopresentador.mensaje(fechadesdehasta,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+	If ldfechahasta < ldfechadesde
+		gopresentador.mensaje(fechahastadesde,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+resaux
+fechahoy Fecha actual del server
+*habilitagenerar 
+*invocarproxyfacprov 
+*invocarproxyndncemp 
+*invocarproxyconceptos 
+*creartxt 
+*invocarproxyrecepcion 
+*validarfechas 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] genersmercado
+[START PROPERTIES]
+Caption = "pxyRecepcion"
+Left = 72
+Top = 0
+TabIndex = 8
+ZOrderSet = 4
+claseent = Recepcion
+autoinvocmetodo = 
+sistema = SGL
+claseres = ResRecepcionLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0N8IXZ
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] genersmercado
+[START PROPERTIES]
+Top = 252
+Left = 346
+TabIndex = 3
+ZOrderSet = 6
+Name = "Cmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PV0PLLTT
+[CLASS] ccommandbutton
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdGenerar
+[PARENT] genersmercado
+[START PROPERTIES]
+Top = 252
+Left = 264
+Picture = ..\media\b_generar.jpg
+DownPicture = ..\media\b_generar_over.jpg
+DisabledPicture = ..\media\b_generar_off.jpg
+Enabled = .F.
+TabIndex = 2
+Name = "cmdGenerar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdEmpresa, ldFechaDesde, ldFechaHasta, lcArchivo
+
+ldFechaDesde	= Thisform.pgfSolapa.page1.cfechaDesde.txtDate.Value
+ldFechaHasta	= Thisform.pgfSolapa.page1.cfechaHasta.txtDate.Value
+lnIdEmpresa		= Thisform.pgfSolapa.page1.ccboempresaregion1.idempresa
+
+If !Thisform.InvocarproxyRecepcion("ListarProdCarnes",ldFechaDesde, ldFechaHasta, lnIdEmpresa)
+	Return .F.
+EndIf
+
+lcArchivo = goPresentador.EjecutarFormulario("Do Form Forms\seleccionarchivo With 'SMERCADO.dat'", ThisForm, .T.)
+If not IsNull(lcArchivo) and not Empty(lcArchivo)
+	If Not Thisform.CrearTxt(lcArchivo)
+		Return .F.
+	Else
+		Thisform.Release()
+	EndIf
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] genersmercado
+[START PROPERTIES]
+Caption = "pxyEmpresa"
+Left = 72
+Top = 12
+TabIndex = 27
+ZOrderSet = 10
+claseent = Empresa
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] genersmercado
+[START PROPERTIES]
+Caption = "pxyProvDivImp"
+Left = 156
+Top = 0
+TabIndex = 27
+ZOrderSet = 10
+claseent = ProvDivImp
+autoinvocmetodo = 
+sistema = MNP
+claseres = ResProvDivImpLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OS0VZVAG
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CCBOEMPRESAREGION1
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 36
+Left = 105
+Width = 265
+Height = 48
+BorderWidth = 0
+TabIndex = 1
+Name = "CCBOEMPRESAREGION1"
+LblRegion.Left = 15
+LblRegion.Top = 28
+LblRegion.Visible = .F.
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 7
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 56
+cboEmpresa.Top = 4
+cboEmpresa.Width = 161
+cboEmpresa.esobligatorio = .T.
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 56
+cboRegion.Top = 27
+cboRegion.Visible = .F.
+cboRegion.Width = 161
+cboRegion.esobligatorio = .T.
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE emppostalcambiar
+Thisform.habilitagenerar()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0YNEAM
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fecha desde:"
+Left = 92
+Top = 65
+TabIndex = 5
+ZOrderSet = 14
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0YNEAN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaHasta
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fecha hasta:"
+Left = 94
+Top = 88
+TabIndex = 6
+ZOrderSet = 15
+Name = "lblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0YNEAO
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaDesde
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 64
+Left = 161
+TabIndex = 2
+ZOrderSet = 16
+Name = "CFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Value)
+	If !Thisform.validarfechas(This.Value)
+		Return .F.
+	EndIf
+Endif
+
+Thisform.habilitagenerar()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PW0YNEAP
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaHasta
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 88
+Left = 161
+TabIndex = 3
+ZOrderSet = 17
+Name = "CFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Value)
+	If !Thisform.validarfechas(This.Value)
+		Return .F.
+	EndIf
+Endif
+
+Thisform.habilitagenerar()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PX0W4W27
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoPres
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Height = 17
+Left = 161
+TabIndex = 4
+Top = 113
+Width = 99
+ZOrderSet = 13
+esobligatorio = .T.
+Name = "cboTipoPres"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Local lntipopres_rectificativa, lntipopres_original
+
+lntipopres_original = tipopres_original
+lntipopres_rectificativa = tipopres_rectificativa
+
+*!*	Combo Tipo presentación
+With This
+	.RowSourceType	= 1 && Value
+	.ColumnCount	= 2
+	.BoundColumn	= 2
+	.RowSource		= "Original,&lnTIPOPRES_ORIGINAL,Rectificativa,&lnTIPOPRES_RECTIFICATIVA"
+	.ListIndex		= 1
+	.ColumnLines	= .F.
+	.ColumnWidths	="80,0"
+Endwith
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PX0W4W26
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] genersmercado.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Tipo de Presentación:"
+Left = 53
+Top = 113
+TabIndex = 7
+ZOrderSet = 6
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hvÝ”R„- ..\generalint\libs\strings.h~Þ§R„- ..\libs\_facturacion.h†ß”R„-[END RESERVED1]
+[EOF]

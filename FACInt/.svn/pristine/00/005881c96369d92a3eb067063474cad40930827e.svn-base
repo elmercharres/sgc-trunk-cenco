@@ -1,0 +1,865 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG4
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 0
+Left = 0
+Width = 0
+Height = 0
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG5
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+DataSession = 2
+Top = 10
+Left = 8
+Height = 364
+Width = 598
+DoCreate = .T.
+Caption = "Comprobantes OFF-Line"
+WindowType = 1
+acciondefault = NO TIENE
+Name = "frmConsCtaCteProvDatOff"
+Proxyloader1.Left = 288
+Proxyloader1.Top = 0
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tdFecha,todatosgrilla
+
+lcnrocomp = Padl( todatosgrilla.idtipocompint, 2, "0" )	;
+	+ "-" +	Padl( todatosgrilla.cc, 4, "0" )			;
+	+ "-" + Padl( todatosgrilla.idmovint, 8, "0" )
+
+Thisform.Caption = "Detalle del comprobante Nro.: " + lcnrocomp
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+*!* Modificado por Leo el 08/08/2003 para obtener comprobantes asociados indirectamente.
+*!* No se controla por fecha ya que lo realiza la pantalla previa.
+If Not Thisform.invocarproxydocsasociados( todatosgrilla.idnro, todatosgrilla.idnroraiz, ;
+		todatosgrilla.idtipocompint, todatosgrilla.idbcompint, todatosgrilla.idmovint )
+	Return .F.
+Endif
+
+*!* Modificado por Leo el 08/08/2003
+*!* No se controla por fecha ya que lo realiza la pantalla previa.
+If Not Thisform.invocarproxydocscancelados( todatosgrilla.idnro)
+	Return .F.
+Endif
+
+*!* Modificado por Leo el 08/08/2003
+*!* No se controla por fecha ya que lo realiza la pantalla previa.
+If Not Thisform.invocarproxydocsreemplazados( todatosgrilla.idnro)
+	Return .F.
+Endif
+
+If Not Thisform.invocarproxyndnc( todatosgrilla.idtipocompint, todatosgrilla.idbcompint, todatosgrilla.idmovint )
+	Return .F.
+Endif
+
+*!* Modificado por Leo el 18/06/2004 para incorporar las observaciones de las recepciones seleccionadas o asociadas al BP
+Do Case
+Case todatosgrilla.idtipocompint = tipocomp_pr && Partes de Recepcion
+	If Not Thisform.invocarproxyrecep( todatosgrilla.idbcompint, todatosgrilla.idmovint )
+		Return .F.
+	Endif
+	Thisform.cntobs.cboxobs.ControlSource = "RecepProv.Obs"
+Case todatosgrilla.idtipocompint = tipocomp_boletopago && Boletos de Pago
+	If Used('CtaCteReemplazados')
+		Select CtaCteReemplazados
+		Go Top
+		Locate For CtaCteReemplazados.idtipocompint = tipocomp_pr
+		If Found()
+			If Not Thisform.invocarproxyrecep( CtaCteReemplazados.idbcompint, CtaCteReemplazados.idmovint )
+				Return .F.
+			Endif
+			Thisform.cntobs.cboxobs.ControlSource = ""
+			If Not Empty(RecepProv.Obs)
+				Thisform.cntobs.cboxobs.Value = Padl(CtaCteReemplazados.idtipocompint,2,'0') + '-' ;
+					+ Padl(CtaCteReemplazados.cc,4,'0') + '-' ;
+					+ Padl(CtaCteReemplazados.idmovint,8,'0') + ': ' + RecepProv.Obs
+			Endif
+		Endif
+	Endif
+Otherwise && Notas
+	If Not Thisform.invocarproxyndnc( todatosgrilla.idtipocompint, todatosgrilla.idbcompint, todatosgrilla.idmovint )
+		Return .F.
+	Endif
+	Thisform.cntobs.cboxobs.ControlSource = "Nota.Descrip"
+Endcase
+
+
+With Thisform.cntobs.cboxobs
+	.DisabledBackColor = Rgb(255,255,255)
+	.DisabledForeColor = Rgb(192,192,192)
+Endwith
+
+
+
+ENDPROC
+PROCEDURE invocarproxydocsasociados
+*-----------------------------------------------------------------
+* Invoca el proxy de Documentos Asociados
+*-----------------------------------------------------------------
+Lparameters tnIdNro, tnidNroRaiz, tnIdTipoComp, tnIdb, tnIdMov
+
+Thisform.pxyDocAsoc.invocar( Thisform.resDocAsoc, 'ListarAsoc', tnIdNro, tnIdNroRaiz, tnIdTipoComp, tnIdb, tnIdMov)
+If Not Empty( Thisform.pxyDocAsoc.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyDocAsoc.Err )
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+Goto top
+
+Thisform.CntDocAsoc.GrdDocAsoc.bind('CtaCteAsociados')
+
+ENDPROC
+PROCEDURE invocarproxydocscancelados
+*-----------------------------------------------------------------
+* Invoca el proxy de Documentos Cancelados
+*-----------------------------------------------------------------
+Lparameters tnIdNro
+
+Thisform.pxyDocCancel.invocar( Thisform.resDocCancel, 'ListarCancel', tnIdNro)
+If Not Empty(Thisform.pxyDocCancel.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyDocCancel.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Reccount('CtaCteCancelados') > 0
+	Replace RegDescrip With "Nacional" For Empty( Alltrim( RegDescrip ) )
+Endif
+Goto top
+
+Thisform.CntDocCancel.GrdDocCancel.bind('CtaCteCancelados')
+
+ENDPROC
+PROCEDURE invocarproxydocsreemplazados
+*-----------------------------------------------------------------
+* Invoca el proxy de Documentos reemplazados.
+*-----------------------------------------------------------------
+Lparameters tnIdNro
+
+Thisform.pxyDocReem.invocar( Thisform.resDocReem, "ListarReem", tnIdNro)
+If Not Empty( Thisform.pxyDocReem.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyDocReem.Err )
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+Goto top
+Thisform.cntDocReem.grdReem.Bind( "CtaCteReemplazados" )
+
+ENDPROC
+PROCEDURE invocarproxyndnc
+Lparameters tnIdTipoCompInt, tnIdbCompInt, tnIdMovInt
+
+Thisform.pxyNDNC.invocar( Thisform.ResNDNC, 'Leer', tnIdTipoCompInt, tnIdbCompInt, tnIdMovInt )
+If Not Empty( Thisform.pxyNDNC.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyNDNC.Err )
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+ENDPROC
+PROCEDURE invocarproxyrecep
+Lparameters tnIdbCompInt, tnIdMovInt
+
+Thisform.pxyrecep.invocar( Thisform.Resrecep, 'Leer', tnIdbCompInt, tnIdMovInt )
+If Not Empty( Thisform.pxyrecep.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyrecep.Err )
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+dfechahasta
+alias Specifies the alias used for each table or view associated with a Cursor object.
+*invocarproxydocsasociados 
+*invocarproxydocsreemplazados 
+*invocarproxydocscancelados 
+*invocarproxyndnc 
+*invocarproxyrecep 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG6
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntDocCancel
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Top = 168
+Left = 12
+Width = 276
+Height = 137
+pccaption = Cancelatorios
+Name = "CntDocCancel"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG7
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] GrdDocCancel
+[PARENT] frmConsCtaCteProvDatOff.CntDocCancel
+[START PROPERTIES]
+ColumnCount = 2
+Height = 113
+Left = 5
+Panel = 1
+ReadOnly = .T.
+Top = 15
+Width = 264
+Name = "GrdDocCancel"
+Column1.Width = 71
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.Width = 250
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column2.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+If !DoDefault(lcAlias)
+	Return .f.
+EndIf
+
+*!* Modificado por Leo el 11/08/2003 para mostrar referencias en las grillas.
+With This
+	If not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource =  lcAlias + ".RegDescrip"
+		.Column2.ControlSource = "alltrim(CtaCteCancelados.Descrip) + '  ' + Padl(CtaCteCancelados.IdTipoCompInt,2,'0') + '-' + Padl(CtaCteCancelados.CC,4,'0') + '-' + padl(CtaCteCancelados.IdMovInt,8,'0')"
+		.Column1.Header1.Caption = 'RegiÛn'
+		.Column2.Header1.Caption = 'Tipo/Numero'
+
+		ThisForm.Creferencia2.nombretabla = .F.
+		ThisForm.Creferencia2.seteargrilla (this)	
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P3
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCtaCteProvDatOff.CntDocCancel.GrdDocCancel.Column1
+[START PROPERTIES]
+Caption = "RegiÛn"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCtaCteProvDatOff.CntDocCancel.GrdDocCancel.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P5
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCtaCteProvDatOff.CntDocCancel.GrdDocCancel.Column2
+[START PROPERTIES]
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P6
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCtaCteProvDatOff.CntDocCancel.GrdDocCancel.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG8
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntDocReem
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Top = 12
+Left = 312
+Width = 276
+Height = 137
+pccaption = Reemplazados
+Name = "CntDocReem"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG9
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] GrdReem
+[PARENT] frmConsCtaCteProvDatOff.CntDocReem
+[START PROPERTIES]
+ColumnCount = 2
+Height = 113
+Left = 5
+Panel = 1
+ReadOnly = .T.
+Top = 15
+Width = 264
+Name = "GrdReem"
+Column1.Width = 140
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.Width = 103
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE AfterRowColChange
+Lparameters nColIndex
+
+If Not DoDefault(nColIndex)
+	Return .F.
+Endif
+
+If CtaCteReemplazados.idTipoCompInt = tipocomp_pr
+	If Not Thisform.invocarproxyrecep( CtaCteReemplazados.idbcompint, CtaCteReemplazados.idmovint )
+		Return .F.
+	Endif
+	Thisform.cntobs.cboxobs.ControlSource = ""
+	If Not Empty(RecepProv.Obs)
+		Thisform.cntobs.cboxobs.Value = Padl(CtaCteReemplazados.idTipoCompInt,2,'0') + '-' ;
+			+ Padl(CtaCteReemplazados.cc,4,'0') + '-' ;
+			+ Padl(CtaCteReemplazados.idmovint,8,'0') + ': ' + RecepProv.Obs
+		Thisform.cntobs.cboxobs.Refresh ()
+	Endif
+Endif
+
+
+ENDPROC
+PROCEDURE Column1.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column2.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+If !DoDefault(lcAlias)
+	Return .f.
+EndIf
+
+With This
+	If not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource =  lcAlias + ".Descrip"
+		.Column2.ControlSource = "Padl(CtaCteReemplazados.IdTipoCompInt,2,'0') + '-' + Padl(CtaCteReemplazados.CC,4,'0') + '-' + padl(CtaCteReemplazados.IdMovInt,8,'0')"
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P7
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCtaCteProvDatOff.CntDocReem.GrdReem.Column1
+[START PROPERTIES]
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P8
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCtaCteProvDatOff.CntDocReem.GrdReem.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48P9
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCtaCteProvDatOff.CntDocReem.GrdReem.Column2
+[START PROPERTIES]
+Caption = "Nro. Secuencia"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PA
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCtaCteProvDatOff.CntDocReem.GrdReem.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSGA
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntDocAsoc
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 276
+Height = 137
+pccaption = Asociados
+Name = "CntDocAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSGB
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] GrdDocAsoc
+[PARENT] frmConsCtaCteProvDatOff.CntDocAsoc
+[START PROPERTIES]
+ColumnCount = 2
+Height = 113
+Left = 5
+Panel = 1
+ReadOnly = .T.
+RecordSource = "CtaCteAsociados"
+RecordSourceType = 1
+Top = 15
+Width = 264
+Name = "GrdDocAsoc"
+Column1.ControlSource = "Descrip"
+Column1.Width = 139
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.ControlSource = "idmovint"
+Column2.Width = 104
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+This.parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column2.Resize
+This.parent.resizecolumnas()
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+If !DoDefault(lcAlias)
+	Return .f.
+EndIf
+
+*!* Modificado por Leo el 11/08/2003 para mostrar referencias en las grillas.
+With This
+	If not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource =  lcAlias + ".Descrip"
+		.Column2.ControlSource = "Padl(CtaCteAsociados.IdTipoCompInt,2,'0') + '-' + Padl(CtaCteAsociados.CC,4,'0') + '-' + padl(CtaCteAsociados.IdMovInt,8,'0')"
+		.Column1.Header1.Caption = 'Tipo'
+*		.Column1.Header1.FontBold = .T.
+		.Column2.Header1.Caption = 'Nro. Secuencia'	
+
+		ThisForm.Creferencia2.nombretabla = .F.
+		ThisForm.Creferencia2.seteargrilla (this)
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+
+
+
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PD
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCtaCteProvDatOff.CntDocAsoc.GrdDocAsoc.Column1
+[START PROPERTIES]
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PE
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCtaCteProvDatOff.CntDocAsoc.GrdDocAsoc.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCtaCteProvDatOff.CntDocAsoc.GrdDocAsoc.Column2
+[START PROPERTIES]
+Caption = "Nro. Secuencia"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCtaCteProvDatOff.CntDocAsoc.GrdDocAsoc.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSGC
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] CntObs
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Top = 168
+Left = 312
+Width = 276
+Height = 137
+pccaption = Observaciones
+Name = "CntObs"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OY0Y3YL4
+[CLASS] ceditbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] editbox
+[OBJNAME] CboxObs
+[PARENT] frmConsCtaCteProvDatOff.CntObs
+[START PROPERTIES]
+Enabled = .T.
+Height = 112
+Left = 5
+ReadOnly = .T.
+Top = 16
+Width = 265
+DisabledBackColor = 255,255,255
+DisabledForeColor = 192,192,192
+Name = "CboxObs"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PH
+[CLASS] ccmdsalir
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdsalir1
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Top = 312
+Left = 504
+Name = "Ccmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _10U0VO5MB
+[CLASS] creferencia
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Creferencia2
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Top = 318
+Left = 12
+Width = 240
+Height = 36
+autoajustar = .F.
+letracolor1 = I
+letracolor2 = A
+Name = "Creferencia2"
+shpColor1.Name = "shpColor1"
+lblColor1.Caption = "Asociado Indirectamente"
+lblColor1.Name = "lblColor1"
+shpColor2.Top = 12
+shpColor2.Left = 156
+shpColor2.Name = "shpColor2"
+lblColor2.Caption = "OP Anulada"
+lblColor2.Left = 171
+lblColor2.Top = 12
+lblColor2.Name = "lblColor2"
+shpColor3.Top = 12
+shpColor3.Left = 312
+shpColor3.Name = "shpColor3"
+lblColor3.Left = 327
+lblColor3.Top = 12
+lblColor3.Name = "lblColor3"
+shpColor4.Top = 24
+shpColor4.Left = 312
+shpColor4.Name = "shpColor4"
+lblColor4.Left = 327
+lblColor4.Top = 24
+lblColor4.Name = "lblColor4"
+shpColor5.Top = 12
+shpColor5.Left = 420
+shpColor5.Name = "shpColor5"
+lblColor5.Left = 435
+lblColor5.Top = 12
+lblColor5.Name = "lblColor5"
+shpColor6.Top = 24
+shpColor6.Left = 420
+shpColor6.Name = "shpColor6"
+lblColor6.Left = 435
+lblColor6.Top = 24
+lblColor6.Name = "lblColor6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Caption = "pxyNDNC"
+Left = 480
+Top = 156
+TabIndex = 6
+ZOrderSet = 9
+claseent = Nota
+autoinvocmetodo = 
+sistema = FAC
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _19I106W6H
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Caption = "pxyRecep"
+Left = 384
+Top = 156
+TabIndex = 6
+ZOrderSet = 9
+claseent = recepprov
+autoinvocmetodo = 
+sistema = SGL
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0RQSG4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyDocAsoc
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Caption = "pxyDocAsoc"
+Left = 192
+Top = 0
+TabIndex = 12
+ZOrderSet = 10
+claseres = ResCtaCteAsocLista
+claseent = CtaCteOff
+autoinvocmetodo = 
+sistema = FAC
+Name = "_pxyDocAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PI
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyDocCancel
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Caption = "pxyDocCancel"
+Left = 216
+Top = 156
+TabIndex = 12
+ZOrderSet = 10
+claseres = ResCtaCteCancelLista
+claseent = CtaCteOff
+autoinvocmetodo = 
+sistema = FAC
+Name = "_pxyDocCancel"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OW0Z48PJ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyDocReem
+[PARENT] frmConsCtaCteProvDatOff
+[START PROPERTIES]
+Caption = "pxyDocReem"
+Left = 420
+Top = 0
+TabIndex = 12
+ZOrderSet = 10
+claseres = ResCtaCteReemLista
+claseent = CtaCteOff
+autoinvocmetodo = 
+sistema = FAC
+Name = "_pxyDocReem"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h>Aeù0 ..\generalint\libs\strings.hFBqwQ/ ..\libs\_facturacion.hNCéxﬁ0[END RESERVED1]
+[EOF]

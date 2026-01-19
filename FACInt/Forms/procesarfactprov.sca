@@ -1,0 +1,853 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3N5
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] procesarfactprov
+[START PROPERTIES]
+DataSession = 2
+Top = 8
+Left = 4
+Height = 437
+Width = 618
+DoCreate = .T.
+Caption = "Consulta de Boletos de Pago Pendientes de Confirmación"
+WindowState = 0
+acciondefault = No Tiene
+expclave = IdMovP
+Name = "procesarfactprov"
+grdSelec.ColumnCount = 9
+grdSelec.Column1.ColumnOrder = 2
+grdSelec.Column1.Width = 103
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ColumnOrder = 3
+grdSelec.Column2.Width = 62
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 5
+grdSelec.Column3.Width = 100
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 6
+grdSelec.Column4.Width = 73
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 7
+grdSelec.Column5.Width = 106
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ColumnOrder = 8
+grdSelec.Column6.Width = 102
+grdSelec.Column6.ReadOnly = .T.
+grdSelec.Column6.Name = "Column7"
+grdSelec.Column7.ColumnOrder = 9
+grdSelec.Column7.Width = 105
+grdSelec.Column7.ReadOnly = .T.
+grdSelec.Column7.Name = "Column8"
+grdSelec.Column8.ColumnOrder = 1
+grdSelec.Column8.Width = 110
+grdSelec.Column8.ReadOnly = .T.
+grdSelec.Column8.Name = "Column6"
+grdSelec.Column9.ColumnOrder = 4
+grdSelec.Column9.ReadOnly = .T.
+grdSelec.Column9.Name = "Column10"
+grdSelec.Height = 226
+grdSelec.Left = 3
+grdSelec.Panel = 1
+grdSelec.ReadOnly = .T.
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 8
+grdSelec.Top = 132
+grdSelec.Width = 605
+grdSelec.ZOrderSet = 4
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 528
+Proxyloader1.Top = 72
+Proxyloader1.TabIndex = 4
+Proxyloader1.ZOrderSet = 0
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 395
+cmdCerrar.Left = 532
+cmdCerrar.Width = 75
+cmdCerrar.TabIndex = 3
+cmdCerrar.ZOrderSet = 1
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 60
+cntBot.cmdModif.Left = 3
+cntBot.cmdModif.Visible = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 24
+cntBot.cmdNuevo.Left = 3
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 0
+cntBot.cmdSeleccionar.Left = 3
+cntBot.cmdSeleccionar.Visible = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 84
+cntBot.cmdEliminar.Left = 3
+cntBot.cmdEliminar.Visible = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 144
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Visible = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 220
+cntBot.Left = 529
+cntBot.Enabled = .F.
+cntBot.TabIndex = 7
+cntBot.ZOrderSet = 2
+cntBot.Name = "cntBot"
+proxyloader.Left = 528
+proxyloader.Top = 87
+proxyloader.TabIndex = 9
+proxyloader.ZOrderSet = 3
+proxyloader.claseent = FacProv
+proxyloader.claseres = ResfacprovLista
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 88
+cmdTraer.Left = 312
+cmdTraer.TabIndex = 5
+cmdTraer.ZOrderSet = 7
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+LPARAMETERS tcAccion
+
+if !dodefault(tcAccion)
+   Return .F.
+EndIf
+
+thisform.liempresa = 0
+thisform.liregion = 0
+
+ThisForm.cntBot.cmdConsultar.Enabled = .F.
+
+ThisForm.cmdTraer.Enabled = .F.
+
+If Not thisform.cfiltroprocesar1.iniciar()
+	Return .F.
+Endif
+
+
+ENDPROC
+PROCEDURE cmdTraer.Click
+DODEFAULT()
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+
+Select(ThisForm.Alias)
+
+If Not Eof()
+	IF TYPE("goPresentador") != "O"
+		Local lnIdb, lnIdMovP
+		lnIdb	 	= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovP	= Evaluate(ThisForm.Alias + ".IdMovP")
+
+		Do Form (ThisForm.FormDat) With 'C', lnIdb, lnIdMovP
+	ELSE
+		PRIVATE pcFormDat, lnIdb, lnIdMovP
+		pcFormDat = (ThisForm.FormDat)
+		lnIdb 		= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovp	= Evaluate(ThisForm.Alias + ".IdMovP")
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovP], Thisform, .F. )
+			*               comando                    , form    , no modal
+
+	ENDIF
+
+EndIf
+
+ENDPROC
+PROCEDURE grdSelec.AfterRowColChange
+LPARAMETERS nColIndex
+
+If !DoDefault(nColIndex)
+	Return .f.
+EndIf
+
+
+ENDPROC
+PROCEDURE grdSelec.bind
+LParameters lcAlias
+
+If ThisForm.Cfiltroprocesar1.optTipoBusqueda.Value = 1 then
+	lcAlias = 'FacFacturas'
+Else
+	lcAlias = 'FacturasProc'
+EndIf
+
+With This
+	If Not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = "Padl(CC,4,'0')+'-'+Padl(IdMovP,8,'0')"
+		.column2.ControlSource = lcAlias + ".FhGeneracion"
+		.column3.ControlSource = "Padl(CodigoProv,4,'0') + ' ' + RazonSocial"
+		.column4.ControlSource = "Padl(Division,1,'0') + ' ' + Denominacion"
+		.column5.ControlSource = lcAlias + ".Descripcd"
+		.column6.ControlSource = lcAlias + ".NroOc"
+		.column7.ControlSource = lcAlias + ".NroComp"
+		.column8.ControlSource = "Padl(CC,4,'0') + ' ' + DescripCC"
+		*!*	.column9.ControlSource = lcAlias + ".Seleccion"
+		.column10.ControlSource = lcAlias + ".FhVtoBoleto" 		
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+
+ENDPROC
+PROCEDURE invocarproxy
+If Thisform.cfiltroprocesar1.cboCC.Value=0		&& Todos
+	Thisform.cfiltroprocesar1.cboCC.esobligatorio=.F.
+EndIf
+
+* Valida los controles que son obligatorios
+If Not ThisForm.ValidarControles(ThisForm)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,INFORMA)
+	Return .F.
+EndIf
+
+Thisform.cfiltroprocesar1.cboCC.esobligatorio=.T.
+
+Thisform.cfiltroprocesar1.invocarproxy()
+
+If ThisForm.Cfiltroprocesar1.optTipoBusqueda.Value = 2 then
+	If Reccount('FacturasProc') > 0 then
+		ThisForm.CmdactualizarBP.Enabled = .T.
+	EndIf
+Else
+	ThisForm.CmdactualizarBP.Enabled = .F.
+EndIf
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+liempresa
+liregion
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1100P3FIO
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdactualizarBP
+[PARENT] procesarfactprov
+[START PROPERTIES]
+Top = 364
+Left = 485
+Height = 26
+Width = 122
+Picture = ..\media\b_actualizarbp_c.jpg
+DownPicture = ..\media\b_actualizarbp_over_c.jpg
+DisabledPicture = ..\media\b_actualizarbp_off_c.jpg
+Enabled = .F.
+TabIndex = 2
+ZOrderSet = 5
+Name = "CmdactualizarBP"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnIdEmpresa, lnIdRegion
+
+lnIdEmpresa	= Thisform.cfiltroprocesar1.ccboEmpresaRegion1.idempresa
+lnIdRegion	= Thisform.cfiltroprocesar1.ccboEmpresaRegion1.idregion
+
+ThisForm.Err.Reset()
+
+Select FacturasProc
+Go top
+
+If Not Eof()
+	If Reccount('FacturasProc')=1 then
+		llConf = goPresentador.Mensaje("¿Confirma que desea ACTUALIZAR este elemento?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	Else
+		llConf = goPresentador.Mensaje("¿Confirma que desea ACTUALIZAR estos elementos?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	EndIf
+	If llConf = 6 then
+		Thisform.pxyProcAutom.Invocar( ,"ProcesarBPPendientes", Str(lnIdEmpresa,2,0) + Str(lnIdRegion,2,0) + goApp.IdPais + 'G')
+		If Not Empty(Thisform.pxyProcAutom.Err.Value)
+			Thisform.Err.SetFrom( Thisform.pxyProcAutom.Err)
+			Thisform.Errwarning()
+			This.Enabled = .F.
+			ThisForm.grdSelec.RecordSource = ""
+			thisform.err.reset
+		ELSE
+			goPresentador.Mensaje("La actualización se ha realizado con éxito", MB_OK+MB_IconInformation,Informa)
+			*--------------------------------------------------------------------
+			* Setea la Propiedad OcultarMensaje en True(.T.) para que si no encuentra ningun
+			* registro no muestre ningún mensaje .
+			*--------------------------------------------------------------------
+			Thisform.cfiltroprocesar1.ocultarmensaje=.T.
+			ThisForm.Requery
+			Thisform.LockScreen =.F.
+		EndIf
+	EndIf
+EndIf
+
+ThisForm.Enablebuttons()
+
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdactualizarBP_old
+[PARENT] procesarfactprov
+[START PROPERTIES]
+Top = 396
+Left = 360
+Height = 26
+Width = 122
+Picture = ..\media\b_actualizarbp_c.jpg
+DownPicture = ..\media\b_actualizarbp_over_c.jpg
+DisabledPicture = ..\media\b_actualizarbp_off_c.jpg
+Enabled = .F.
+TabIndex = 2
+Visible = .F.
+ZOrderSet = 5
+Name = "CmdactualizarBP_old"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnidb, lnidmov, lnidbaj, lnidmovaj, lcts
+Local lcContinua
+
+ThisForm.Err.Reset()
+lcContinua = .T.
+
+Select FacturasProc
+Go top
+
+If Not Eof()
+	If Reccount('FacturasProc')=1 then
+		llConf = goPresentador.Mensaje("¿Confirma que desea ACTUALIZAR este elemento?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	Else
+		llConf = goPresentador.Mensaje("¿Confirma que desea ACTUALIZAR estos elementos?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+	EndIf
+	If llConf = 6 then
+		thisform.progressbar1.value = 0
+		thisform.progressbar1.max = Reccount('FacturasProc')
+		thisform.progressbar1.Refresh
+		thisform.progressbar1.Visible = .T.
+		Scan
+		
+			lnidb 	= FacturasProc.idb
+			lnidmov	= FacturasProc.idmovp
+			lnidbaj	= FacturasProc.idbaj
+			lnidmovaj = FacturasProc.idmovaj
+			lcts	= FacturasProc.ts
+
+			ThisForm.pxyFacProvS.Invocar( , "Actualizar", lnidb, lnidmov, lnidbaj, lnidmovaj, lcts, goapp.idpais)
+			If Not Empty(ThisForm.pxyFacProvS.Err.Value)
+				ThisForm.Err.SetFrom( ThisForm.pxyFacProvS.Err)
+				Thisform.Errwarning()
+				This.Enabled = .F.
+				ThisForm.grdSelec.RecordSource = ""
+				thisform.err.reset
+				Return .F.
+				lcContinua = .F.
+			EndIf
+
+			thisform.progressbar1.value = thisform.progressbar1.value + 1
+			thisform.progressbar1.Refresh
+			Doevents
+		EndScan
+
+		If lcContinua then
+			goPresentador.Mensaje("La actualización se ha realizado con éxito", MB_OK+MB_IconInformation,Informa)
+			thisform.progressbar1.Visible = .F.
+			thisform.progressbar1.value = 0
+			thisform.progressbar1.Refresh
+			Thisform.LockScreen =.T.
+			*--------------------------------------------------------------------
+			* Setea la Propiedad OcultarMensaje en True(.T.) para que si no encuentra ningun
+			* registro no muestre ningún mensaje .
+			*--------------------------------------------------------------------
+			Thisform.cfiltroprocesar1.ocultarmensaje=.T.
+			ThisForm.Requery
+			Thisform.LockScreen =.F.
+		EndIf
+	EndIf
+EndIf
+
+ThisForm.Enablebuttons()
+
+Return ThisForm.pxyLista.Err.Value = 0
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1100P3FIN
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] procesarfactprov
+[START PROPERTIES]
+Caption = "pxyProcAutom"
+Height = 15
+Left = 204
+Top = 408
+Width = 86
+TabIndex = 6
+ZOrderSet = 6
+claseent = ProcAutom
+autoinvocmetodo = 
+claseres = ResfacprovLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] procesarfactprov
+[START PROPERTIES]
+Caption = "pxyFacProvs"
+Height = 15
+Left = 12
+Top = 408
+Width = 74
+TabIndex = 6
+ZOrderSet = 6
+claseent = FacProvS
+autoinvocmetodo = 
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OO0POJTM
+[CLASS] cfiltroprocesar
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cfiltroprocesar1
+[PARENT] procesarfactprov
+[START PROPERTIES]
+Top = 3
+Left = 13
+TabIndex = 1
+ZOrderSet = 6
+Name = "Cfiltroprocesar1"
+Ccboempresaregion1.LblRegion.Left = 183
+Ccboempresaregion1.LblRegion.Top = 9
+Ccboempresaregion1.LblRegion.Name = "LblRegion"
+Ccboempresaregion1.LblEmpresa.Left = 5
+Ccboempresaregion1.LblEmpresa.Top = 9
+Ccboempresaregion1.LblEmpresa.Name = "LblEmpresa"
+Ccboempresaregion1.cboEmpresa.Left = 55
+Ccboempresaregion1.cboEmpresa.Top = 8
+Ccboempresaregion1.cboEmpresa.Name = "cboEmpresa"
+Ccboempresaregion1.Proxyloader8.Name = "Proxyloader8"
+Ccboempresaregion1.cboRegion.Left = 223
+Ccboempresaregion1.cboRegion.Top = 8
+Ccboempresaregion1.cboRegion.Name = "cboRegion"
+Ccboempresaregion1.Top = 13
+Ccboempresaregion1.Left = 26
+Ccboempresaregion1.Width = 535
+Ccboempresaregion1.Height = 33
+Ccboempresaregion1.TabIndex = 1
+Ccboempresaregion1.Name = "Ccboempresaregion1"
+optTipoBusqueda.Option1.Value = 0
+optTipoBusqueda.Option1.Left = 5
+optTipoBusqueda.Option1.Top = 11
+optTipoBusqueda.Option1.Name = "Option1"
+optTipoBusqueda.Option2.Value = 1
+optTipoBusqueda.Option2.Left = 5
+optTipoBusqueda.Option2.Top = 30
+optTipoBusqueda.Option2.Name = "Option2"
+optTipoBusqueda.Height = 52
+optTipoBusqueda.Left = 26
+optTipoBusqueda.Top = 59
+optTipoBusqueda.Width = 261
+optTipoBusqueda.TabIndex = 3
+optTipoBusqueda.Name = "optTipoBusqueda"
+cboCC.Enabled = .F.
+cboCC.Left = 400
+cboCC.TabIndex = 2
+cboCC.Top = 21
+cboCC.Name = "cboCC"
+LblCC.Left = 378
+LblCC.Top = 22
+LblCC.TabIndex = 5
+LblCC.Name = "LblCC"
+Proxyloader2.TabIndex = 4
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboCC.InteractiveChange
+
+DoDefault()
+
+ThisForm.CmdactualizarBP.Enabled = .F.
+
+
+ENDPROC
+PROCEDURE optTipoBusqueda.InteractiveChange
+
+ThisForm.grdSelec.Init
+
+If Used('FacFacturas')
+	Delete From FacFacturas
+EndIf
+
+If Used('FacturasProc')
+	Delete From FacturasProc
+EndIf
+
+ThisForm.CmdactualizarBP.Enabled = .F.
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ0Z4Q2N
+[CLASS] progressbar
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Progressbar1
+[PARENT] procesarfactprov
+[START PROPERTIES]
+Top = 367
+Left = 3
+Width = 478
+Height = 20
+Visible = .F.
+TabIndex = 10
+mostrarporcentaje = .T.
+Name = "Progressbar1"
+txtFrente.Name = "txtFrente"
+lblPorcentaje.Name = "lblPorcentaje"
+lblCantidad.Name = "lblCantidad"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Boleto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Fh Gener."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Proveedor"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NT
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NY
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "División"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NZ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O0
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo Comp. Prov."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O1
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column7
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Comp. Prov."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column8
+[START PROPERTIES]
+Alignment = 2
+Caption = "Centro de Costo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ0R2D66
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column6
+[START PROPERTIES]
+Alignment = 2
+Caption = "OC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MZ0R2D67
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OL11JP8V
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] procesarfactprov.grdSelec.Column10
+[START PROPERTIES]
+Caption = "Fh Vto."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OL11JP95
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] procesarfactprov.grdSelec.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hFgüL/ ..\generalint\libs\strings.hNh	M/ ..\libs\_facturacion.hViüL/[END RESERVED1]
+[EOF]

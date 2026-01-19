@@ -1,0 +1,1228 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3N5
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmConsCuotasPendientes
+[START PROPERTIES]
+DataSession = 2
+Top = 2
+Left = 2
+Height = 409
+Width = 652
+DoCreate = .T.
+Caption = "ND Confirmación Cuotas en ON "
+ocultarmensaje = .F.
+acciondefault = NO TIENE
+alias = CuotasPendientes
+expclave = 
+defaultaccion = 
+Name = "frmConsCuotasPendientes"
+grdSelec.ColumnCount = 11
+grdSelec.Column1.ColumnOrder = 2
+grdSelec.Column1.Width = 60
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.Alignment = 2
+grdSelec.Column2.ColumnOrder = 5
+grdSelec.Column2.Width = 60
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ColumnOrder = 7
+grdSelec.Column3.Width = 100
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ColumnOrder = 6
+grdSelec.Column4.Width = 60
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ColumnOrder = 8
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.Alignment = 2
+grdSelec.Column6.ColumnOrder = 9
+grdSelec.Column6.Width = 120
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.ColumnOrder = 10
+grdSelec.Column7.Width = 200
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.ColumnOrder = 11
+grdSelec.Column8.Width = 60
+grdSelec.Column8.Name = "Column8"
+grdSelec.Column9.ColumnOrder = 3
+grdSelec.Column9.Width = 125
+grdSelec.Column9.ReadOnly = .T.
+grdSelec.Column9.Name = "Column9"
+grdSelec.Column10.ColumnOrder = 4
+grdSelec.Column10.Width = 125
+grdSelec.Column10.ReadOnly = .T.
+grdSelec.Column10.Name = "Column10"
+grdSelec.Column11.ColumnOrder = 1
+grdSelec.Column11.Width = 19
+grdSelec.Column11.Sparse = .F.
+grdSelec.Column11.Name = "Column11"
+grdSelec.Height = 180
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 7
+grdSelec.Top = 156
+grdSelec.Width = 636
+grdSelec.ZOrderSet = 6
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 12
+Proxyloader1.Top = 108
+Proxyloader1.TabIndex = 2
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 347
+cmdCerrar.Left = 576
+cmdCerrar.Height = 26
+cmdCerrar.Width = 75
+cmdCerrar.TabIndex = 10
+cmdCerrar.ZOrderSet = 2
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Top = 60
+cntBot.cmdModif.Left = 3
+cntBot.cmdModif.Visible = .F.
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.Top = 24
+cntBot.cmdNuevo.Left = 3
+cntBot.cmdNuevo.Visible = .F.
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Top = 0
+cntBot.cmdSeleccionar.Left = 3
+cntBot.cmdSeleccionar.Visible = .F.
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Top = 84
+cntBot.cmdEliminar.Left = 3
+cntBot.cmdEliminar.Visible = .F.
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Top = 144
+cntBot.cmdConsultar.Left = 3
+cntBot.cmdConsultar.Visible = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 204
+cntBot.Left = 493
+cntBot.Visible = .F.
+cntBot.ZOrderSet = 3
+cntBot.Name = "cntBot"
+proxyloader.Left = 12
+proxyloader.Top = 120
+proxyloader.TabIndex = 8
+proxyloader.ZOrderSet = 4
+proxyloader.claseent = ONCabe
+proxyloader.claseres = ResCuotasPendientesLista
+proxyloader.sistema = COM
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 124
+cmdTraer.Left = 576
+cmdTraer.TabIndex = 5
+cmdTraer.ZOrderSet = 5
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion, tcNacionalRegional
+
+If Pcount() < 2 Or Empty( tcNacionalRegional )
+	tcNacionalRegional = "R"
+Endif
+Thisform.NacionalRegional = tcNacionalRegional
+
+Thisform.Caption = Thisform.Caption + Iif( Thisform.NacionalRegional=="R", "Regional", "Nacional" )
+
+If Not DoDefault( tcAccion )
+	Return .F.
+ENDIF
+
+thisform.permisoAnul = (thisform.pxyacceso.invocar( , "AccederOP", "FAC_Nota_Anulacion" ) = "S")
+
+With Thisform
+*!*	Llenar los combos de Empresa/region
+	If Not .ctnFiltroEmpProv.ctnEmpresaRegion.InvocarProxy( Thisform.NacionalRegional )
+		Return .F.
+	Endif
+
+	*--Cargo Sectores
+	.invocar_sector
+	*--Cargo Secciones
+	.invocar_seccion
+	
+	.ctnFiltroEmpProv.ctnEmpresaRegion.cboSector.Valid
+
+*!*	Inicializar el bound de la grilla en blanco
+	.grdSelec.Bind(Null)
+Endwith
+
+ENDPROC
+PROCEDURE cambiar_estado
+Lparameters tcEstado
+
+Local loRes, lcXml
+
+*-- Armo XML con la cuotas seleccionadas
+Select IdOn, IdCuota, Ts from ( thisform.alias );
+where chk = 1 into cursor CuotasXML
+
+loRes = CreateObject('CRes')
+loRes.Reset
+loRes.AddCursor('CuotasXML')
+loRes.ReqFormats = 'TS.ATT'
+lcXml   = loRes.Save('CuotasXML')
+loRes = Null
+
+*!*	StrToFile(lcXml,'C:\Cuotas.XML')
+
+USE in CuotasXML
+
+*-- Cambio el estado de las cuotas
+Thisform.pxyLista.Invocar(, "CambiarEstadoXML",lcXml,'CuotasXML',tcEstado)
+If Not Empty( Thisform.pxyLista.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+goPresentador.Mensaje("El proceso se ha realizado con éxito",MB_OK+MB_IconInformation,Informa)
+
+*-- Refresco los datos
+Thisform.cmdTraer.Click
+*-- le mando 'N' es decir habilitar todos los chks y deshabilitar los botones
+**Thisform.Habilitar('N')	
+Thisform.cmdconfirmar.Enabled = .f.
+Thisform.cmdanular.Enabled = .f.
+
+
+
+
+
+ENDPROC
+PROCEDURE cambiarimporte
+*-------------------------------------------------------------------
+* Pedir confirmación al cambiar el importe y si el usuario decide
+* cancelar el cambio, colocar el valor anterior.
+*-------------------------------------------------------------------
+Lparameters tnImpActual
+
+Local lnIdOn, lnIdCuota, lcTs, lnImporte
+
+IF tnimpactual <= 0.00
+	goPresentador.Mensaje( 'No se pueden procesar cuotas con importes menores o iguales a cero.',mb_ok+mb_iconexclamation , Informa )
+	THisform.grdSelec.column3.text1.Value =  Thisform.imp_anterior
+	Return .F.
+endif
+
+If Thisform.imp_anterior <> tnImpActual
+	Local lcMSG
+	lcMSG = "¿Desea cambiar el importe de "
+	lcMSG = lcMSG + Alltrim( Str( Thisform.imp_anterior, 15, 2 ) )
+	lcMSG = lcMSG + " a " + Alltrim( Str( tnImpActual, 15, 2 ) )
+	lcMSG = lcMSG + "?"
+
+	If goPresentador.Mensaje( lcMSG, MB_YesNo + MB_IconQuestion, Informa ) = 6
+
+		Select ( Thisform.Alias )
+				
+		lnIdOn = Evaluate(ThisForm.Alias + ".IdON")
+		lnIdCuota = Evaluate(ThisForm.Alias + ".IdCuota")
+		lcTs = Evaluate(ThisForm.Alias + ".Ts")
+		lnImporte = Evaluate(ThisForm.Alias + ".Importe")
+
+		*-- Cambio el estado de las cuotas
+		Thisform.pxyLista.Invocar(, "ModifImporte", lnIdOn, lnIdCuota, lcTs, lnImporte, Thisform.imp_anterior)
+		If Not Empty( Thisform.pxyLista.Err.Value )
+			Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+			Thisform.ErrWarning()
+			Return .F.
+		EndIf
+	Else
+		*-- Rollback
+		THisform.grdSelec.column3.text1.Value =  Thisform.imp_anterior
+		Return .F.
+	Endif
+Endif
+
+
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+
+Select(ThisForm.Alias)
+
+If Not Eof()
+	IF TYPE("goPresentador") != "O"
+		Local lnIdb, lnIdMovP
+		lnIdb	 	= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovP	= Evaluate(ThisForm.Alias + ".IdMovP")
+
+		Do Form (ThisForm.FormDat) With 'C', lnIdb, lnIdMovP
+	ELSE
+		PRIVATE pcFormDat, lnIdb, lnIdMovP
+		pcFormDat = (ThisForm.FormDat)
+		lnIdb 		= Evaluate(ThisForm.Alias + ".Idb")
+		lnIdMovp	= Evaluate(ThisForm.Alias + ".IdMovP")
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'C', lnIdb, lnIdMovP], Thisform, .F. )
+			*               comando                    , form    , no modal
+
+	ENDIF
+
+EndIf
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column3.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column4.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column5.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column6.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column7.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column8.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	If Not Isnull( lcAlias )
+		.RecordSourceType		= 1
+		.RecordSource			= lcAlias
+		.column1.ControlSource	= lcAlias + ".FhCuota"
+		.column2.ControlSource	= lcAlias + ".IdCuota"
+		.column3.ControlSource	= lcAlias + ".Importe"
+		.column4.ControlSource	= lcAlias + ".Nro"
+		.column5.ControlSource	= lcAlias + ".DescMoneda"
+		.column6.ControlSource	= lcAlias + ".DescMotivo"
+		.column7.ControlSource	= lcAlias + ".DescTipoON"
+		.column8.ControlSource	= lcAlias + ".CuentaObjeto"
+		.column9.ControlSource = "Padl(CodigoProv,4,'0') + ' ' + RazonSocial"
+		.column10.ControlSource = "Padl(Division,1,'0') + ' ' + Denominacion"
+		.column11.ControlSource	= lcAlias + ".Chk"
+
+		.column1.text1.Style	= 1
+		.column2.text1.Style	= 1
+		.column3.text1.Style	= 0
+		.column4.text1.Style	= 1
+		.column5.text1.Style	= 1
+		.column6.text1.Style	= 1
+		.column7.text1.Style	= 1
+		.column8.text1.Style	= 1
+		.column9.text1.Style	= 1
+		.column10.text1.Style	= 1
+
+		.column3.Format			= "999999999999.99"
+		.column3.InputMask		= "999999999999.99"
+
+*!*	*!*		Setear el Color de frente del renglon en rojo si es editable.
+*!*			.SetAll( "DynamicForeColor", "Iif( ConfPrevEmi='S', rgb(255,000,000), rgb(000,000,000) )", "Column" )
+
+*!*		Setear el Control Habilitado c/foco, si es editable y Deshabilitado s/foco si no lo es.
+*!*			.column3.DynamicCurrentControl = text1
+		
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+*!*	"FhCuota D, IdCuota I, Importe Y, "						;
+*!*	"Nro I, IdTipoOn I, IdMoneda I, Desc_Moneda C(50), "	;
+*!*	"idMotivo I, Desc_Motivo C(50), Desc_TipoON C(50), "	;
+*!*	"IdCuenta I, IdON I, Estado C(1), TS C(24)"
+
+ENDPROC
+PROCEDURE invocar_seccion
+*-- cargo el 2do cursor
+
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',2, 'FAC_Consulta', goApp.IdPais)
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Secciones'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector I, Seccion I, Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+	
+
+*-- A la descripcion le concateno el codigo
+Select Secciones
+Scan
+	Replace Descrip With str(Seccion,1)+' - '+Alltrim(Descrip)
+EndScan
+
+
+
+ENDPROC
+PROCEDURE invocar_sector
+Thisform.ctnFiltroEmpProv.ctnEmpresaRegion.cboSector.RowSource = ''
+
+*-- Cargo el 1er cursor de la estructura
+lcXML = ThisForm.pxyEstructura.Invocar('TS.ATT','ListarxAcc',1, 'FAC_Consulta', goApp.IdPais)	
+If !Empty(ThisForm.pxyEstructura.Err.Value)
+	ThisForm.Err.SetFrom(ThisForm.pxyEstructura.Err)
+	ThisForm.ErrWarning()
+	Return .F.
+EndIf
+
+lcAlias = 'Sectores'
+
+With CreateObject('CRes')
+	.SetTableDef( 0, , , lcAlias, "Sector I, Seccion I, Descrip C(30)")
+	.Load(lcXML)
+	If !Empty(.Err.Value)
+		ThisForm.Err.SetFrom(.Err)
+		ThisForm.Errwarning()
+		Return .F.
+	EndIf
+	.Reset()
+EndWith
+
+
+*-- A la descripcion le concateno el codigo
+Select Sectores
+Scan
+	Replace Descrip With str(Sector,1)+'-'+Alltrim(Descrip)
+EndScan
+Append Blank
+Replace Descrip With  '[Todos]', Sector with 0
+
+
+With Thisform.ctnFiltroEmpProv.ctnEmpresaRegion.cboSector
+	.RowSource = 'Sectores.Descrip, Sector'
+	.Value = 0
+EndWith
+
+
+
+ENDPROC
+PROCEDURE invocarproxy
+Local lnIdProveedor, lnIdDivision, lnSector , lnSeccion
+
+
+* Valida los controles que son obligatorios
+If Not Thisform.ValidarControles(Thisform)
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+lnIdProveedor=Thisform.ctnFiltroEmpProv.cntproveedor.idproveedor
+lnIdDivision=Thisform.ctnFiltroEmpProv.cntproveedor.iddivision
+lnSector  = Thisform.ctnFiltroEmpProv.ctnEmpresaRegion.cboSector.Value
+lnSeccion = Thisform.ctnFiltroEmpProv.ctnEmpresaRegion.cboSeccion.Value
+
+If Type("lnIdDivision")="L"
+	lnIdDivision = 0
+Endif
+If Type("lnIdProveedor")="L"
+	lnIdProveedor = 0
+Endif
+
+*!*	Llamar al servicio que trae los datos
+*With Thisform.ctnFiltroEmpProv.cntProveedor1
+With Thisform.ctnFiltroEmpProv
+	Thisform.pxyLista.Invocar( Thisform.resLista, "ListarConfImp",;
+		.IdEmpresa, .IdRegion, lnIdProveedor, lnIdDivision,lnSector,lnSeccion)
+	If Not Empty( Thisform.pxyLista.Err.Value )
+		Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+		Thisform.ErrWarning()
+		Return .F.
+	Endif
+Endwith
+
+If Reccount( Thisform.Alias	) = 0
+	If Not Thisform.OcultarMensaje
+		goPresentador.Mensaje( SINDATOS, MB_ok + MB_IconExclamation, Informa )
+	Endif
+	Thisform.OcultarMensaje = .F.
+	thisform.chkmarcar.Enabled = .F.
+	thisform.chkmarcar.Value = 0
+	Return .F.
+Endif
+
+thisform.chkmarcar.Enabled = .t.
+thisform.chkmarcar.Value = 0
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE requery
+If Not Thisform.InvocarProxy()
+	Thisform.grdSelec.RecordSource = ''
+	Thisform.grdSelec.Refresh
+	Return .F.
+Endif
+
+*!*	Refrescar los datos en pantalla
+Thisform.grdSelec.Bind( Thisform.Alias )
+Thisform.grdSelec.SetFocus
+Thisform.grdSelec.AfterRowColChange
+Thisform.grdSelec.Refresh
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE validar_importes
+*-- Validó que no haya importes menores o iguales a cero
+Select CuotasPendientes
+Locate for Importe <= 0
+If Found()
+	goPresentador.Mensaje( 'No se pueden procesar cuotas con importes menores o iguales a cero.',mb_ok+mb_iconexclamation , Informa )
+	Return .F.
+EndIf
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+liempresa
+liregion
+nacionalregional
+ocultarmensaje
+imp_anterior
+permisoanul
+*cambiarimporte 
+*validar_importes 
+*invocar_sector 
+*invocar_seccion 
+*cambiar_estado 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ0P8TV3
+[CLASS] cfiltroempprov
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnFiltroEmpProv
+[PARENT] frmConsCuotasPendientes
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 636
+Height = 108
+TabIndex = 1
+Name = "ctnFiltroEmpProv"
+ctnEmpresaRegion.LblRegion.Left = 413
+ctnEmpresaRegion.LblRegion.Top = 13
+ctnEmpresaRegion.LblRegion.TabIndex = 3
+ctnEmpresaRegion.LblRegion.Name = "LblRegion"
+ctnEmpresaRegion.LblEmpresa.Left = 20
+ctnEmpresaRegion.LblEmpresa.Top = 13
+ctnEmpresaRegion.LblEmpresa.TabIndex = 1
+ctnEmpresaRegion.LblEmpresa.Name = "LblEmpresa"
+ctnEmpresaRegion.cboEmpresa.Height = 17
+ctnEmpresaRegion.cboEmpresa.Left = 72
+ctnEmpresaRegion.cboEmpresa.TabIndex = 2
+ctnEmpresaRegion.cboEmpresa.Top = 12
+ctnEmpresaRegion.cboEmpresa.Width = 120
+ctnEmpresaRegion.cboEmpresa.Name = "cboEmpresa"
+ctnEmpresaRegion.Proxyloader8.TabIndex = 9
+ctnEmpresaRegion.Proxyloader8.Name = "Proxyloader8"
+ctnEmpresaRegion.cboRegion.Height = 17
+ctnEmpresaRegion.cboRegion.Left = 456
+ctnEmpresaRegion.cboRegion.TabIndex = 4
+ctnEmpresaRegion.cboRegion.Top = 12
+ctnEmpresaRegion.cboRegion.Width = 120
+ctnEmpresaRegion.cboRegion.Name = "cboRegion"
+ctnEmpresaRegion.Top = 12
+ctnEmpresaRegion.Left = 24
+ctnEmpresaRegion.Width = 588
+ctnEmpresaRegion.Height = 84
+ctnEmpresaRegion.Name = "ctnEmpresaRegion"
+cntproveedor.Clbl3.Left = 1
+cntproveedor.Clbl3.Top = 6
+cntproveedor.Clbl3.Name = "Clbl3"
+cntproveedor.lblDivision.Name = "lblDivision"
+cntproveedor.txtProv.Left = 60
+cntproveedor.txtProv.Top = 5
+cntproveedor.txtProv.Name = "txtProv"
+cntproveedor.CmdBuscarProv.Top = 1
+cntproveedor.CmdBuscarProv.Left = 134
+cntproveedor.CmdBuscarProv.Name = "CmdBuscarProv"
+cntproveedor.cboDivision.Height = 17
+cntproveedor.cboDivision.Left = 445
+cntproveedor.cboDivision.Top = 6
+cntproveedor.cboDivision.Width = 119
+cntproveedor.cboDivision.Name = "cboDivision"
+cntproveedor.Proxyloader2.Name = "Proxyloader2"
+cntproveedor.Proxyloader1.Name = "Proxyloader1"
+cntproveedor.Ccuit1.lblCuit.Name = "lblCuit"
+cntproveedor.Ccuit1.txtCuit.Name = "txtCuit"
+cntproveedor.Ccuit1.pxyLoaderInfoCuit.Name = "pxyLoaderInfoCuit"
+cntproveedor.Ccuit1.Name = "Ccuit1"
+cntproveedor.LblDescProv.Name = "LblDescProv"
+cntproveedor.Proxyloader3.Name = "Proxyloader3"
+cntproveedor.Proxyloader4.Name = "Proxyloader4"
+cntproveedor.Proxyloader5.Name = "Proxyloader5"
+cntproveedor.Top = 43
+cntproveedor.Left = 36
+cntproveedor.Width = 571
+cntproveedor.Height = 30
+cntproveedor.Name = "cntproveedor"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11L0RJGB3
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSector
+[PARENT] frmConsCuotasPendientes.ctnFiltroEmpProv.ctnEmpresaRegion
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Height = 17
+Left = 72
+TabIndex = 6
+Top = 60
+Width = 120
+Name = "cboSector"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+
+Thisform.ctnFiltroEmpProv.ctnEmpresaRegion.cboSeccion.RowSource = ''
+
+
+*-- Si no eligio Todos en Sector
+If This.Value <> 0
+	Select * from Secciones WHERE Sector = This.Value into cursor CboSecciones Readwrite
+Else
+	Select * from Secciones into cursor CboSecciones Readwrite
+EndIf
+
+Append Blank
+Replace Descrip With  '[Todos]', Seccion with 0
+
+With Thisform.ctnFiltroEmpProv.ctnEmpresaRegion.cboSeccion
+	.RowSource = 'CboSecciones.Descrip, Seccion'
+	.Value = 0
+	.Enabled= .T.
+EndWith
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11L0RJGB4
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboSeccion
+[PARENT] frmConsCuotasPendientes.ctnFiltroEmpProv.ctnEmpresaRegion
+[START PROPERTIES]
+BoundColumn = 2
+RowSourceType = 2
+Value = 0
+Height = 17
+Left = 456
+TabIndex = 8
+Top = 60
+Width = 120
+Name = "cboSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11L0RJGB5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSector
+[PARENT] frmConsCuotasPendientes.ctnFiltroEmpProv.ctnEmpresaRegion
+[START PROPERTIES]
+Caption = "Sector:"
+Left = 28
+Top = 60
+TabIndex = 5
+Name = "lblSector"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11L0RJGB6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSeccion
+[PARENT] frmConsCuotasPendientes.ctnFiltroEmpProv.ctnEmpresaRegion
+[START PROPERTIES]
+Caption = "Sección:"
+Left = 412
+Top = 60
+TabIndex = 7
+Name = "lblSeccion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11O0QJGDJ
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdConfirmar
+[PARENT] frmConsCuotasPendientes
+[START PROPERTIES]
+Top = 348
+Left = 413
+Width = 75
+Picture = ..\media\b_confirmar.jpg
+DownPicture = ..\media\b_confirmar_over.jpg
+DisabledPicture = ..\media\b_confirmar_off.jpg
+Enabled = .F.
+TabIndex = 5
+ZOrderSet = 7
+pnkeycode = 30
+Name = "CmdConfirmar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+llConf = goPresentador.Mensaje("¿Confirma el Importe de las Cuotas de ON seleccionadas?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+If llConf = 6 then
+	If Thisform.cambiar_estado('P')
+		Return .F.
+	EndIf
+endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LAWA5
+[CLASS] cmdanular
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdanular
+[PARENT] frmConsCuotasPendientes
+[START PROPERTIES]
+Top = 348
+Left = 496
+Width = 75
+Picture = ..\media\b_anular_a.jpg
+DownPicture = ..\media\b_anular_over_a.jpg
+DisabledPicture = ..\media\b_anular_off_a.jpg
+Enabled = .F.
+TabIndex = 5
+ZOrderSet = 7
+pnkeycode = 30
+Name = "Cmdanular"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+llConf = goPresentador.Mensaje("¿Confirma anular las Cuotas de ON seleccionadas?", MB_YesNo+MB_IconQuestion+MB_DEF2,Informa)
+If llConf = 6 then
+	If Thisform.cambiar_estado('X')
+		Return .F.
+	EndIf
+ENDIF
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11L0RBWB0
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] frmConsCuotasPendientes
+[START PROPERTIES]
+Caption = "pxyEstructura"
+Left = 96
+Top = 96
+TabIndex = 11
+claseent = Estructura
+autoinvocmetodo = 
+sistema = MNA
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1260MRKUW
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] ChkMarcar
+[PARENT] frmConsCuotasPendientes
+[START PROPERTIES]
+Top = 348
+Left = 17
+Alignment = 0
+Caption = "Marcar / Desmarcar Todas"
+Enabled = .F.
+Name = "ChkMarcar"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+If NOT Dodefault()
+	Return .F.
+Endif
+
+If This.Value = 1
+	Update CuotasPendientes Set Chk = 1
+	*thisform.habilitar("A")
+	Thisform.cmdconfirmar.Enabled = .T.
+	Thisform.cmdanular.Enabled = .T.
+Else
+	Update CuotasPendientes Set Chk = 0
+	*thisform.habilitar("N")
+	Thisform.cmdconfirmar.Enabled = .f.
+	Thisform.cmdanular.Enabled = .f.
+Endif
+Go TOP
+
+
+ThisForm.grdSelec.Refresh
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column1
+[START PROPERTIES]
+Caption = "Fecha"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column2
+[START PROPERTIES]
+Caption = "Cuota"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column3
+[START PROPERTIES]
+Caption = "Importe"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NT
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column3
+[START PROPERTIES]
+Tag = "0"
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+SelectOnEntry = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+*!*	Retornar si acepta cambiar el importe
+Return Thisform.CambiarImporte(this.Value)
+
+ENDPROC
+PROCEDURE When
+*!*	Guardar el importe original por si cancela la modificacion.
+Thisform.imp_anterior = This.Value
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NY
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column4
+[START PROPERTIES]
+Caption = "Número"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3NZ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O0
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column5
+[START PROPERTIES]
+Caption = "Moneda"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MG0LY3O1
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OL11JP8V
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column6
+[START PROPERTIES]
+Caption = "Motivo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OL11JP95
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column6
+[START PROPERTIES]
+Alignment = 2
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ0XONKO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column7
+[START PROPERTIES]
+Caption = "Tipo ON"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ0XONKP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ0XONKQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column8
+[START PROPERTIES]
+Caption = "Cuenta"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OZ0XONKR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column8
+[START PROPERTIES]
+Alignment = 3
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RH11CHYZ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column9
+[START PROPERTIES]
+Alignment = 2
+Caption = "Proveedor"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RH11CHZ0
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RH12UA28
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column10
+[START PROPERTIES]
+Alignment = 2
+Caption = "División"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RH12UA29
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11O0OW7JU
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column11
+[START PROPERTIES]
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _11O0OZBDG
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] frmConsCuotasPendientes.grdSelec.Column11
+[START PROPERTIES]
+Top = 23
+Left = 47
+Alignment = 0
+Caption = ""
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+Local LnCantidad,lnRegistro
+
+Select ( Thisform.Alias )
+lnRegistro = Recno()
+LnCantidad = 0
+lntot = RECCOUNT()
+Count to LnCantidad FOR chk = 1
+
+*-- Habilito/ deshabilito botones si hay chks marcados
+
+Thisform.cmdconfirmar.Enabled = (LnCantidad > 0)
+Thisform.cmdanular.Enabled = (LnCantidad > 0) and thisform.permisoAnul
+*Thisform.cmdanular.Enabled = (LnCantidad > 0)
+thisform.chkmarcar.Value = IIF(lncantidad = lntot, 1, 0)
+
+Go lnRegistro
+thisform.grdSelec.Refresh
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.háHct8 ..\generalint\libs\strings.hâkdt8 ..\libs\_facturacion.h&ãJct8[END RESERVED1]
+[EOF]

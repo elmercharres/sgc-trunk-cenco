@@ -1,0 +1,1846 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I6Y
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I6Z
+[CLASS] cformabmfilt
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmConsFacTerceros
+[START PROPERTIES]
+Top = -1
+Left = 1
+Height = 470
+Width = 782
+DoCreate = .T.
+Caption = "Comprobantes a Terceros"
+WindowState = 0
+acciondefault = FAC_FacComprobater_Consulta
+formdat = forms\factutercerosabmviejos
+accionpost = FAC_FacComprobater_Consulta
+entidaddefault = FACComprobaTer
+alias = dCompTerceros
+expclave = dCompTerceros.IdFact
+Name = "frmConsFacTerceros"
+grdSelec.ColumnCount = 9
+grdSelec.Column1.ControlSource = ""
+grdSelec.Column1.Width = 128
+grdSelec.Column1.ReadOnly = .T.
+grdSelec.Column1.Name = "Column1"
+grdSelec.Column2.ControlSource = ""
+grdSelec.Column2.Width = 106
+grdSelec.Column2.ReadOnly = .T.
+grdSelec.Column2.Name = "Column2"
+grdSelec.Column3.ControlSource = ""
+grdSelec.Column3.Width = 97
+grdSelec.Column3.ReadOnly = .T.
+grdSelec.Column3.Name = "Column3"
+grdSelec.Column4.ControlSource = ""
+grdSelec.Column4.Width = 123
+grdSelec.Column4.ReadOnly = .T.
+grdSelec.Column4.Name = "Column4"
+grdSelec.Column5.ControlSource = ""
+grdSelec.Column5.Width = 68
+grdSelec.Column5.ReadOnly = .T.
+grdSelec.Column5.Name = "Column5"
+grdSelec.Column6.ControlSource = ""
+grdSelec.Column6.Width = 230
+grdSelec.Column6.ReadOnly = .T.
+grdSelec.Column6.Name = "Column6"
+grdSelec.Column7.ColumnOrder = 9
+grdSelec.Column7.ControlSource = ""
+grdSelec.Column7.Width = 96
+grdSelec.Column7.ReadOnly = .T.
+grdSelec.Column7.Name = "Column7"
+grdSelec.Column8.Width = 89
+grdSelec.Column8.Name = "Column8"
+grdSelec.Column9.ColumnOrder = 7
+grdSelec.Column9.Width = 243
+grdSelec.Column9.Name = "Column9"
+grdSelec.Height = 312
+grdSelec.Left = 12
+grdSelec.Panel = 1
+grdSelec.RecordSource = "dCompTerceros"
+grdSelec.ScrollBars = 3
+grdSelec.TabIndex = 14
+grdSelec.Top = 144
+grdSelec.Width = 676
+grdSelec.ZOrderSet = 1
+grdSelec.Name = "grdSelec"
+Proxyloader1.Left = 708
+Proxyloader1.Top = 24
+Proxyloader1.TabIndex = 10
+Proxyloader1.ZOrderSet = 2
+Proxyloader1.Name = "Proxyloader1"
+cmdCerrar.Top = 432
+cmdCerrar.Left = 702
+cmdCerrar.TabIndex = 15
+cmdCerrar.ZOrderSet = 3
+cmdCerrar.Name = "cmdCerrar"
+cntBot.cmdModif.Name = "cmdModif"
+cntBot.cmdNuevo.accion = Alta
+cntBot.cmdNuevo.Name = "cmdNuevo"
+cntBot.cmdSeleccionar.Name = "cmdSeleccionar"
+cntBot.cmdEliminar.Name = "cmdEliminar"
+cntBot.cmdConsultar.Enabled = .F.
+cntBot.cmdConsultar.Name = "cmdConsultar"
+cntBot.Top = 153
+cntBot.Left = 699
+cntBot.TabIndex = 13
+cntBot.ZOrderSet = 4
+cntBot.Name = "cntBot"
+proxyloader.Left = 708
+proxyloader.Top = 0
+proxyloader.TabIndex = 2
+proxyloader.ZOrderSet = 5
+proxyloader.claseres = ResCompTerLista
+proxyloader.claseent = FACComprobaTer
+proxyloader.Name = "proxyloader"
+cmdTraer.Top = 100
+cmdTraer.Left = 702
+cmdTraer.TabIndex = 12
+cmdTraer.ZOrderSet = 6
+cmdTraer.Name = "cmdTraer"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters tcAccion , tcCual
+
+If Not DoDefault(tcAccion)
+	Return .F.
+Endif
+Thisform.xCual = tcCual
+
+If Not Thisform.cntFiltros.cntEmpresaRegion.InvocarProxy("R")
+	Return .F.
+Endif
+*If Not Thisform.InvocarProxyTipoCompDet()
+
+If Not Thisform.cntFiltros.cntNumeroLegal.cntTipoComp_Det.InvocarProxy()
+	Return .F.
+EndIf
+Thisform.cntFiltros.cntNumeroSecuencia.Scanning.iniciar( "Comprobante", 0 )
+
+ENDPROC
+PROCEDURE actualizargrilla
+*-------------------------------------------------------------------
+* Actualizar la grilla de datos
+*-------------------------------------------------------------------
+*Thisform.cntBot.CmdConsultar.Enabled = ( Reccount( Thisform.Alias ) > 0 )
+
+With Thisform.grdSelec
+	.Bind( Thisform.Alias )
+	.Refresh
+	.AfterRowColChange
+Endwith
+
+Return .T.
+
+ENDPROC
+PROCEDURE cntBot.cmdConsultar.Click
+Private tnIdEmpresa, tnIdRegion
+tnIdEmpresa	= Thisform.cntfiltros.cntEmpresaRegion.idempresa
+tnIdRegion	= Thisform.cntfiltros.cntEmpresaRegion.idregion
+
+Select(Thisform.Alias)
+If Not Eof(Thisform.Alias)
+	If Type("goPresentador") != "O"
+		Local lnIdTipoComp, lnIdb, lnIdMov
+		lnIdTipoComp = Eval(Thisform.Alias + ".IdTipoComp")
+		lnIdb 	= Eval(Thisform.Alias + ".Idb")
+		lnIdMov = Eval(Thisform.Alias + ".IdFact")
+		
+		Do Form (Thisform.FormDat) With 'C', lnIdTipoComp, lnIdb, lnIdMov, tnIdEmpresa, tnIdRegion
+	Else
+		Private pcFormDat, pcTipoCons, pnIdTipoComp, pnIdb, pnIdMov , pcCual
+		pcFormDat = (Thisform.FormDat)
+		pnIdTipoComp = Eval(Thisform.Alias + ".IdTipoComp")
+		pnIdb 	= Eval(Thisform.Alias + ".Idb")
+		pnIdMov = Eval(Thisform.Alias + ".IdFact")
+		pcCual = Thisform.xcual
+		goPresentador.EjecutarFormulario;
+			([Do Form (pcFormDat) With 'C', pnIdTipoComp, pnIdb, pnIdMov , pcCual ], Thisform, .F. )
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE cntBot.cmdNuevo.Click
+Private tnIdEmpresa, tnIdRegion
+tnIdEmpresa	= Thisform.cntfiltros.cntEmpresaRegion.idempresa
+tnIdRegion	= Thisform.cntfiltros.cntEmpresaRegion.idregion
+
+IF TYPE("goPresentador") != "O"
+	pcCual = Thisform.xcual
+	Do Form (ThisForm.FormDat) With 'A',,,,pcCual
+ELSE
+	PRIVATE pcFormDat , pcCual
+	pcFormDat = (ThisForm.FormDat)
+	pcCual = Thisform.xcual
+	
+	goPresentador.EjecutarFormulario;
+		([Do Form (pcFormDat) With 'A',,,,pcCual], ThisForm, .F. )
+		*               comando        , form    , no modal
+
+EndIf
+
+ENDPROC
+PROCEDURE grdSelec.Column1.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column2.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column3.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column4.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column5.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column6.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.Column7.Resize
+This.Parent.ResizeColumnas()
+
+ENDPROC
+PROCEDURE grdSelec.bind
+Lparameters lcAlias
+
+If Not DoDefault(lcAlias)
+	Return .F.
+Endif
+
+With This
+	If Not Isnull( lcAlias )
+		.RecordSourceType		= 1
+		.RecordSource			= lcAlias
+		.ReadOnly				= .T.
+		.column1.ControlSource	= "Str(" + .RecordSource + ".IdTipoComp) + '-' + Padl(" + .RecordSource + ".cc,4,'0') + '-' + Padl(" + .RecordSource + ".IdFact,8,'0')"
+		.column2.ControlSource	= .RecordSource + ".DescripTCD"
+		.column3.ControlSource	= "Padl(" + .RecordSource + ".Prefijo,4,'0') +  '-' + Padl(" + .RecordSource + ".NroFactura,8,'0')"
+		.column4.ControlSource	= "Allt(Str(" + .RecordSource + ".CC))+'-'+"+.Recordsource + ".DescripCC"
+		.column5.ControlSource	= .RecordSource + ".FhGeneracion"
+		.column6.ControlSource	= .RecordSource + ".Nombre"
+		.column7.ControlSource	= .RecordSource + ".Total"
+		*--lcCopia = thisform.traernombrecopia(.RecordSource + ".NroCopia")
+		.column8.ControlSource  = .RecordSource + ".NroCopia"
+		.column9.ControlSource  = "Padl(" + .RecordSource + ".NumeroSucursal,3,'0') +  '-' + AllTrim(" + .RecordSource + ".DescripSucursal)"
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+This.Refresh
+
+
+ENDPROC
+PROCEDURE habilitabotones
+Thisform.cntbot.cmdConsultar.Enabled=.T.
+ENDPROC
+PROCEDURE invocarproxy
+*-------------------------------------------------------------------
+* Invocar al servicio correspondiente segun la opcion seleccionada
+*-------------------------------------------------------------------
+Local lnOpcion, llValidarFechas, lnEmpresa, lnRegion		,;
+	ldFechaDesde, ldFechaHasta, lnCC, lnIdCompDet, lnNroDoc	,;
+	lnIdTipoComp, lnIdb, lnIdMov, lnIdCliente , lcCual
+
+
+lcCual = Thisform.xcual
+Thisform.VaciarGrilla()
+
+*!*	Valida los controles que son obligatorios
+If Not Thisform.ValidarControles(Thisform)
+	goPresentador.Mensaje( FALTANDATOSOBLIG, Mb_IconExclamation, Informa )
+	Return .F.
+Endif
+
+With Thisform.cntFiltros
+*!*	Cargar los datos de la Empresa/Region
+	lnEmpresa		= .cntEmpresaRegion.IdEmpresa
+	lnRegion 		= .cntEmpresaRegion.IdRegion
+
+	llValidarFechas	= .T.
+	lnOpcion		= .optTipoBusqueda.Value
+
+*!*	Cargar el rango correspondiente de fechas en las variables.
+	Do Case
+		Case lnOpcion = 3
+*!*			Rango de fechas de Generacion
+			ldFechaDesde = Thisform.cntFiltros.cntFechaGeneracion.cFechaDesde.txtDate.Value
+			ldFechaHasta = Thisform.cntFiltros.cntFechaGeneracion.cFechaHasta.txtDate.Value
+		Case lnOpcion = 4
+*!*			Rango de fechas de Centro de Costo
+			ldFechaDesde = Thisform.cntFiltros.cntCentroCosto.cFechaDesde.txtDate.Value
+			ldFechaHasta = Thisform.cntFiltros.cntCentroCosto.cFechaHasta.txtDate.Value
+		Case lnOpcion = 5
+*!*			Rango de fechas de Clientes
+			ldFechaDesde = Thisform.cntFiltros.cntCliente.cFechaDesde.txtDate.Value
+			ldFechaHasta = Thisform.cntFiltros.cntCliente.cFechaHasta.txtDate.Value
+		Otherwise
+			llValidarFechas = .F.
+	Endcase
+Endwith
+
+*!*	Validar que las fechas ingresadas sean coherentes.
+If llValidarFechas
+	If Not Thisform.ValidarFechas( ldFechaDesde, ldFechaHasta )
+		Return .F.
+	Endif
+Endif
+
+lnIdCompDet		= Null
+lnNroDoc  		= Null
+lnCC			= Null
+lnIdTipoComp	= Null
+lnIdb			= Null
+lnIdMov			= Null
+lnIdCliente 	= Null
+
+Do Case
+	Case lnOpcion = 1
+*!*		Busca por Nro Secuencia
+		lnIdTipoComp	= Thisform.cntFiltros.cntNumeroSecuencia.scanning.TipoComp
+		lnIdb			= Thisform.cntFiltros.cntNumeroSecuencia.scanning.idB
+		lnIdMov			= Thisform.cntFiltros.cntNumeroSecuencia.scanning.IdMov
+		
+		Thisform.pxyLista.Invocar( Thisform.resLista, 'ListarxCodViejo', ;
+			lnEmpresa, lnRegion, lnIdTipoComp, lnIdb, lnIdMov , lcCual  )
+	Case lnOpcion = 2
+*!*		Busca por Nro Legal
+		lnIdCompDet	= Thisform.cntFiltros.cntNumeroLegal.cntTipoComp_Det.IdTipoCompDet
+		lnIdb		= Thisform.cntFiltros.cntNumeroLegal.TxtIdb.Value
+		lnNroDoc	= Thisform.cntFiltros.cntNumeroLegal.TxtIdMov.Value
+		Thisform.pxyLista.Invocar( Thisform.resLista, 'ListarxNroLegalViejo',;
+			lnEmpresa, lnRegion, lnIdCompDet, lnIdb ,lnNroDoc , lcCual  )
+	Case lnOpcion = 3
+*!*		Busca por Fecha Generacion
+		Thisform.pxyLista.Invocar( Thisform.resLista, 'ListarxFechaGenViejo', ;
+			lnEmpresa, lnRegion, ldFechaDesde, ldFechaHasta , lcCual  )
+	Case lnOpcion = 4
+*!*		Busca por Centro de Costo
+		lnCC = Alltrim(Thisform.cntFiltros.cntCentroCosto.cboCC.Value)
+		lnCC = Iif( Empty( Val(lnCC) ), Null, lnCC )
+		Thisform.pxyLista.Invocar( Thisform.resLista, 'ListarxCCFhGenViejo', ;
+			lnEmpresa, lnRegion, lnCC, ldFechaDesde, ldFechaHasta , lcCual )
+	Case lnOpcion = 5
+*!*		Busca por Rango de Clientes
+		lnIdCliente = Thisform.cntFiltros.cntCliente.TxtCliente.Value
+		Thisform.pxyLista.Invocar( Thisform.resLista, 'ListarxClienteFhGenViejo', ;
+			lnEmpresa, lnRegion, lnIdCliente, ldFechaDesde, ldFechaHasta , lcCual )
+Endcase
+
+If Not Empty( Thisform.pxyLista.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyLista.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Thisform.cntFiltros.cntNumeroSecuencia.scanning.Blanquear()
+If Reccount( Thisform.Alias ) = 0
+	goPresentador.Mensaje( "No se encontraron datos para la consulta realizada", Mb_IconExclamation, Informa )
+	Thisform.PonerFoco()
+	Return .F.
+Else
+	Select (Thisform.Alias)
+	Index On Str(IdTipoComp) + Str(CC) + Str(IdFact) tag Ppal
+Endif
+Thisform.ActualizarGrilla()
+
+Go Top
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+*-------------------------------------------------------------------
+* Invocar al servicio de MNL que trae los centros de costo.
+*-------------------------------------------------------------------
+Local lnIdEmpresa, lnIdRegion
+
+With Thisform.cntFiltros.cntEmpresaRegion
+	lnIdEmpresa = .IdEmpresa
+	lnIdRegion  = .IdRegion
+Endwith
+Thisform.SetearComboCC( Null )
+
+Thisform.pxyCC.Invocar( Thisform.resCC, 'ListarBocasXERC', lnIdEmpresa, lnIdRegion, , goApp.NomApp, goApp.IdPais, THISFORM.ACCiondefault  )
+If Not Empty( Thisform.pxyCC.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyCC.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Used( "TempLista" )
+	Select CC, idb, Descrip	;
+		From TempLista		;
+		Into Cursor CC Readwrite
+
+	If Reccount( "CC" ) > 0
+		Insert Into CC(Descrip) Values( "Todos" )
+		Select CC
+		Index On Padl( CC, 4, "0" ) Tag Principal
+	Endif
+	Thisform.SetearComboCC( "CC" )
+Endif
+
+ENDPROC
+PROCEDURE invocarproxytipocomp
+
+*!*	If Reccount('TipoCompCtaCte') = 0
+*!*		gopresentador.Mensaje(SINDATOS,MB_OK+MB_ICONINFORMATION,INFORMA )
+*!*		Return .F.
+*!*	EndIf
+
+*!*	Thisform.cntOtrosFiltros.cboTipoComp.RowSourceType = 2 && Alias
+*!*	Thisform.cntOtrosFiltros.cboTipoComp.BoundColumn = 2
+*!*	Thisform.cntOtrosFiltros.cboTipoComp.RowSource = "TipoCompCtaCte.Descrip, IdTipoComp"
+*!*	Thisform.cntOtrosFiltros.cboTipoComp.ListIndex = 1
+
+
+*!*	*!*	Combo Detalle Comprobante
+*!*	ThisForm.pxyTipoCompDet.Invocar(ThisForm.ResTipoCompDet, 'ListarDocCtaCte')
+*!*	If !Empty(Thisform.pxyTipoCompDet.Err.Value)
+*!*		Thisform.Err.SetFrom( Thisform.pxyTipoCompDet.Err)
+*!*		Thisform.ErrWarning("Fallo de invocación", Thisform.pxyTipoCompDet.Err)
+*!*		Return .F.
+*!*	EndIf
+
+*!*	If Reccount('TipoCompDet') = 0
+*!*		gopresentador.Mensaje(SINDATOS,MB_OK+MB_ICONINFORMATION,INFORMA )
+*!*		Return .F.
+*!*	EndIf
+
+
+*!*	*!*	Reemplaza el campo descrip según el caso
+*!*	*!*	Select TipoCompDet
+*!*	*!*	Replace descrip With Alltrim(descrip) + ' - Recepción' For IdTipoComp = 15 all
+*!*	*!*	Replace descrip With Alltrim(descrip) + ' - Factura' For IdTipoComp = 16 all
+*!*	*!*	Replace descrip With Alltrim(descrip) + ' - Empresa' For IdTipoComp = 38 all
+*!*	*!*	Replace descrip With Alltrim(descrip) + ' - Proveedor' For IdTipoComp = 39 all
+
+*!*	thisform.CargarDocDet
+
+*!*	Thisform.cntOtrosFiltros.cboTipoCompDet.RowSourceType = 2 && Alias
+*!*	Thisform.cntOtrosFiltros.cboTipoCompDet.BoundColumn = 2
+*!*	Thisform.cntOtrosFiltros.cboTipoCompDet.RowSource = "TempTipoCompDet.Descrip, IdTipoCompDet"
+*!*	Thisform.cntOtrosFiltros.cboTipoCompDet.ListIndex = 1
+
+
+ENDPROC
+PROCEDURE invocarproxytipocompdet
+*!*	*-------------------------------------------------------------------
+*!*	* Invocar al proxy que trae los tipos de comprobantes
+*!*	*-------------------------------------------------------------------
+*!*	Thisform.SetearComboTipoCompDet( Null )
+
+*!*	*!*	Thisform.pxyTipoCompDet.Invocar( Thisform.ResTipoCompDet, 'ListarFacSgl' )
+*!*	*!*	If Not Empty( Thisform.pxyTipoCompDet.Err.Value )
+*!*	*!*		Thisform.Err.SetFrom( Thisform.pxyTipoCompDet.Err )
+*!*	*!*		Thisform.ErrWarning()
+*!*	*!*		Return .F.
+*!*	*!*	Endif
+
+*!*	*!*	Combo Tipo Comprobante
+*!*	Thisform.pxyTipoCompDet.invocar(Thisform.resTipoCompDet, 'ListarDocCtaCte')
+*!*	If !Empty(Thisform.pxyTipoCompDet.err.Value)
+*!*		Thisform.err.setfrom( Thisform.pxyTipoCompDet.err)
+*!*		Thisform.errwarning("Fallo de invocación", Thisform.pxyTipoCompDet.err)
+*!*		Return .F.
+*!*	Endif
+
+*!*	If Reccount('TipoCompDet') = 0
+*!*		gopresentador.mensaje(sindatos,mb_ok+Mb_IconExclamation,Informa )
+*!*		Return .F.
+*!*	Endif
+
+*!*	*!*	Select *
+*!*	*!*		From tipocompdet
+*!*	*!*		Into Cursor tipocompdetasoc
+*!*	*!*		Readwrite
+
+*!*	*!*	Insert Into tipocompdetasoc (Descrip) Values ('Ninguno')
+*!*	*!*	Select tipocompdetasoc
+*!*	*!*	Index On categoria+Descrip Tag catdes
+
+*!*	*!*	Set Filter To idtipocomp = tipocompnotas_pf In tipocompdet
+*!*	*!*	Set Filter To idtipocomp = tipocompnotas_cremp In tipocompdet
+*!*	*!*	Set Filter To (idtipocomp = tipocompnotas_crprov Or idtipocomp = tipocompnotas_dbprov) In tipocompdet
+
+*!*	Thisform.SetearComboTipoCompDet( Alias() )
+
+ENDPROC
+PROCEDURE ponerfoco
+*-------------------------------------------------------------------
+* Colocar el foco en el objeto correpondiente al seleccionado
+*-------------------------------------------------------------------
+
+Local lnSeleccion
+lnSeleccion = Thisform.cntFiltros.optTipoBusqueda.Value
+
+Do Case
+	Case lnSeleccion = 1
+*		1 - Nro de Secuencia
+*		Thisform.cntFiltros.cntNumeroSecuencia.scanning.txtTipoComp.SetFocus
+		Thisform.cntFiltros.cntNumeroSecuencia.scanning.Habilitar(.T.)
+		Thisform.cntFiltros.cntNumeroSecuencia.scanning.setearFoco()
+	Case lnSeleccion = 2
+*		2 - Nro Legal
+		Thisform.cntFiltros.cntNumeroLegal.cntTipoComp_Det.cboTipoComp.SetFocus
+*		.cboComprobante.SetFocus
+	Case lnSeleccion = 3
+*		3 - Fecha de Generacion
+		Thisform.cntFiltros.cntFechaGeneracion.cFechaDesde.txtDate.SetFocus
+	Case lnSeleccion = 4
+*		4 - Centro de costo
+		Thisform.cntFiltros.cntCentroCosto.cboCC.SetFocus
+	Case lnSeleccion = 5
+*		5 - Cliente
+		Thisform.cntFiltros.cntcliente.txtCliente.SetFocus
+Endcase
+
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE setearcombocc
+*-------------------------------------------------------------------
+* Setear el Combo de Centros de Costo
+*-------------------------------------------------------------------
+Lparameters tcAlias
+
+With Thisform.cntFiltros.cntCentroCosto.cboCC
+	If Not Isnull( tcAlias )
+		.BoundColumn	= 2
+		.RowSource		= "Padl("+tcAlias+".CC,4,'0')+'-' +"+tcAlias+".Descrip,Idb"
+		.RowSourceType	= 6
+		.ListIndex		= 1
+	Else
+		.RowSourceType	= 0
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE setearcombotipocomp
+*-------------------------------------------------------------------
+* Setear el Combo de Tipos de Comprobantes (tipoComp)
+*-------------------------------------------------------------------
+
+Return .T.
+
+ENDPROC
+PROCEDURE setearcombotipocompdet
+*-------------------------------------------------------------------
+* Setear el Combo de los tipos de comprobante
+*-------------------------------------------------------------------
+Lparameters tcAlias
+
+With Thisform.cntFiltros.cntNumeroLegal.cBoComprobante
+	If Not Isnull( tcAlias )
+		.RowSourceType	= 2
+		.BoundColumn	= 2
+		.RowSource		= tcAlias + ".Descrip, TcdFac"
+		.ListIndex		= 1
+	Else
+		.RowSourceType	= 0
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE traernombrecopia
+Lparameters lnNroCopia
+
+Do Case lnNroCopia
+   Case lnNroCopia = 1
+   		Return "Original"
+   Case lnNroCopia = 2
+  		Return "Duplicado"
+   Case lnNroCopia = 3
+   		Return "Triplicado"
+   Case lnNroCopia = 4
+   		Return "Cuadruplicado"
+   Case lnNroCopia = 5
+  		Return "Quintuplicado"
+   Case lnNroCopia = 6
+   		Return "Sextuplicado"
+   Case lnNroCopia = 7
+   		Return "Septuplicado"
+   Case lnNroCopia = 8
+   		Return "Octuplicado"
+   Case lnNroCopia = 9
+   		Return "XXXXXX"
+   Case lnNroCopia = 10
+   		Return "XXXXXX"
+   Case lnNroCopia = 11
+   		Return "XXXXXX"
+   Case lnNroCopia = 12
+   		Return "XXXXXX"
+   Case lnNroCopia = 13
+   		Return "XXXXXX"
+   Case lnNroCopia = 14
+   		Return "XXXXXX"
+   Case lnNroCopia = 15
+   		Return "XXXXXX"
+   Case lnNroCopia = 16
+   		Return "XXXXXX"
+   Case lnNroCopia = 17
+   		Return "XXXXXX"
+   Case lnNroCopia = 18
+   		Return "XXXXXX"
+   Case lnNroCopia = 19
+   		Return "XXXXXX"
+   Case lnNroCopia = 20
+   		Return "XXXXXX"
+Endcase
+ENDPROC
+PROCEDURE vaciargrilla
+Local lcAliasGRD
+lcAliasGRD = Thisform.Alias
+
+If Not Empty( lcAliasGRD ) And Used( lcAliasGRD )
+	If Reccount( lcAliasGRD ) > 0
+		Thisform.grdSelec.Bind( Null )
+
+		Select dCompTerceros
+		Zap
+
+		Thisform.grdSelec.Bind( lcAliasGRD )
+	Endif
+Endif
+
+ENDPROC
+PROCEDURE validarfechas
+*-------------------------------------------------------------------
+* Validar que las fechas sean coherentes.
+*-------------------------------------------------------------------
+Lparameters tdFechaDesde, tdFechaHasta
+
+Local lcMSG
+lcMSG = ""
+
+Do Case
+	Case Empty( tdFechaDesde )
+		lcMSG = "Debe indicar la fecha 'Desde'"
+	Case Empty( tdFechaHasta )
+		lcMSG = "Debe indicar la fecha 'Hasta'"
+	Case tdFechaDesde > tdFechaHasta
+		lcMSG = "La fecha 'Desde' no puede ser mayor a la fecha 'Hasta'"
+	Case Month( tdFechaHasta ) - Month( tdFechaDesde ) > 6
+		lcMSG = "El rango de fechas no puede ser mayor a 6 meses"
+Endcase
+
+If Not Empty( lcMSG )
+	goPresentador.Mensaje( lcMSG, MB_IconExclamation, Informa )
+Endif
+
+Return Empty( lcMSG )
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+xcual
+*invocarproxycc 
+*invocarproxytipocompdet 
+*vaciargrilla 
+*setearcombocc 
+*setearcombotipocompdet 
+*actualizargrilla 
+*validarfechas 
+*ponerfoco 
+*invocarproxytipocomp 
+*setearcombotipocomp 
+*habilitabotones 
+*traernombrecopia 
+*validarcliente 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD02T
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFiltros
+[PARENT] frmConsFacTerceros
+[START PROPERTIES]
+Top = 0
+Left = 0
+Width = 696
+Height = 144
+BorderWidth = 0
+TabIndex = 1
+ZOrderSet = 0
+Name = "cntFiltros"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+With This
+	.cntNumeroSecuencia.Top			= 36
+	.cntNumeroSecuencia.Left		= 180
+	.cntNumeroSecuencia.BackStyle	= 0
+	.cntNumeroLegal.Top				= 36
+	.cntNumeroLegal.Left			= 180
+	.cntNumeroLegal.BackStyle		= 0
+	.cntFechaGeneracion.Top			= 36
+	.cntFechaGeneracion.Left		= 180
+	.cntFechaGeneracion.BackStyle	= 0
+	.cntCentroCosto.Top				= 36
+	.cntCentroCosto.Left			= 180
+	.cntCentroCosto.BackStyle		= 0
+	.cntCliente.Top					= 36
+	.cntCliente.Left				= 180
+	.cntCliente.BackStyle			= 0
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD02W
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNumeroSecuencia
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+Top = 36
+Left = 180
+Width = 510
+Height = 101
+BackStyle = 1
+TabIndex = 3
+ZOrderSet = 0
+Name = "cntNumeroSecuencia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I6Y
+[CLASS] scanning
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Scanning
+[PARENT] frmConsFacTerceros.cntFiltros.cntNumeroSecuencia
+[START PROPERTIES]
+Top = 36
+Left = 120
+Name = "Scanning"
+chkScanning.Name = "chkScanning"
+lblEtiqueta.Name = "lblEtiqueta"
+Proxyloader1.Name = "Proxyloader1"
+TxtIdMov.Name = "TxtIdMov"
+TxtTipoComp.Name = "TxtTipoComp"
+txtCC.Name = "txtCC"
+TxtScanning.Name = "TxtScanning"
+Proxyloader6.Name = "Proxyloader6"
+cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I6Y
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpresaRegion
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+Top = 5
+Left = 168
+Width = 360
+Height = 24
+TabIndex = 1
+ZOrderSet = 1
+Name = "cntEmpresaRegion"
+LblRegion.Left = 181
+LblRegion.Top = 5
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 5
+LblEmpresa.Top = 5
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 55
+cboEmpresa.Top = 4
+cboEmpresa.Width = 116
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 339
+Proxyloader8.Top = 6
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 221
+cboRegion.Top = 4
+cboRegion.Width = 116
+cboRegion.ItemTips = .F.
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE emppostalcambiar
+*Thisform.InvocarCC()
+*Thisform.HabilitaOpciones()
+This.Parent.optTipoBusqueda.Enabled = ( Not Isnull(This.IdEmpresa) ) And ( Not Isnull(This.IdRegion ) )
+This.Parent.optTipoBusqueda.Refresh
+
+
+ENDPROC
+PROCEDURE regpostalcambiar
+Thisform.InvocarProxyCC()
+With This.Parent.optTipoBusqueda
+	.Enabled = .T.
+	.Refresh
+	.Valid
+EndWith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD02V
+[CLASS] coptiongroup
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] optiongroup
+[OBJNAME] optTipoBusqueda
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+ButtonCount = 5
+Enabled = .F.
+Height = 101
+Left = 14
+Top = 36
+Width = 160
+TabIndex = 2
+ZOrderSet = 2
+pccaption = Filtros de Búsqueda
+Name = "optTipoBusqueda"
+Option1.Caption = "Por Número Secuencia"
+Option1.Height = 17
+Option1.Left = 5
+Option1.Top = 5
+Option1.Width = 143
+Option1.Name = "Option1"
+Option2.Caption = "Por Número Legal"
+Option2.Height = 17
+Option2.Left = 5
+Option2.Top = 24
+Option2.Width = 131
+Option2.Name = "Option2"
+Option3.FontName = "Tahoma"
+Option3.FontSize = 8
+Option3.BackStyle = 0
+Option3.Caption = "Por Fecha Generación"
+Option3.Height = 17
+Option3.Left = 5
+Option3.Top = 43
+Option3.Width = 131
+Option3.Name = "Option3"
+Option4.FontName = "Tahoma"
+Option4.FontSize = 8
+Option4.BackStyle = 0
+Option4.Caption = "Por Centro de Costo"
+Option4.Height = 17
+Option4.Left = 5
+Option4.Top = 62
+Option4.Width = 131
+Option4.Name = "Option4"
+Option5.FontName = "Tahoma"
+Option5.FontSize = 8
+Option5.BackStyle = 0
+Option5.Caption = "Por Cliente"
+Option5.Height = 17
+Option5.Left = 5
+Option5.Top = 81
+Option5.Width = 83
+Option5.Name = "Option5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Refresh
+If Not DoDefault()
+	Return .F.
+Endif
+This.SetAll( "Enabled", This.Enabled )
+
+ENDPROC
+PROCEDURE Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+Thisform.VaciarGrilla()
+
+*!*	Mostrar el contanedor que correponde
+This.Parent.cntNumeroSecuencia.Visible	= ( This.Value = 1 )
+With This.Parent.cntNumeroLegal
+	.Visible										= ( This.Value = 2 )
+	.cntTipoComp_Det.cboTipoComp.EsObligatorio		= .Visible
+	.cntTipoComp_Det.cboTipoCompDet.EsObligatorio	= .Visible
+	.txtIdb.EsObligatorio							= .Visible
+	.txtIdMov.EsObligatorio							= .Visible
+Endwith
+With This.Parent.cntFechaGeneracion
+	.Visible							= ( This.Value = 3 )
+	.cFechaDesde.txtDate.EsObligatorio	= .Visible
+	.cFechaHasta.txtDate.EsObligatorio	= .Visible
+Endwith
+With This.Parent.cntCentroCosto
+	.Visible							= ( This.Value = 4 )
+*!*	Como el valor de TODOS es 0 (cero), no se puede validar como obligatorio
+	.cboCC.EsObligatorio				= .F.
+	.cFechaDesde.txtDate.EsObligatorio	= .Visible
+	.cFechaHasta.txtDate.EsObligatorio	= .Visible
+Endwith
+With This.Parent.cntCliente
+	.Visible							= ( This.Value = 5 )
+	.txtCliente.EsObligatorio			= .Visible
+	.cFechaDesde.txtDate.EsObligatorio	= .Visible
+	.cFechaHasta.txtDate.EsObligatorio	= .Visible
+Endwith
+
+Do Case
+	Case This.Value = 1
+*		1 - Nro de Secuencia
+		This.Parent.cntNumeroSecuencia.scanning.blanquear()
+	Case This.Value = 2
+*		2 - Nro Legal
+		This.Parent.cntNumeroLegal.txtIdb.Value		= 0
+		This.Parent.cntNumeroLegal.txtIdMov.Value	= 0
+	Case This.Value = 3
+*		3 - Fecha de Generacion
+		This.Parent.cntFechaGeneracion.cFechaDesde.txtDate.Value = Ctod("")
+		This.Parent.cntFechaGeneracion.cFechaHasta.txtDate.Value = Ctod("")
+	Case This.Value = 4
+*		4 - Centro de costo
+		This.Parent.cntCentroCosto.cFechaDesde.txtDate.Value = Ctod("")
+		This.Parent.cntCentroCosto.cFechaHasta.txtDate.Value = Ctod("")
+	Case This.Value = 5
+*		5 - Cliente
+		This.Parent.cntCliente.cFechaDesde.txtDate.Value = Ctod("")
+		This.Parent.cntCliente.cFechaHasta.txtDate.Value = Ctod("")
+Endcase
+Thisform.PonerFoco()
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03E
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntNumeroLegal
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+Top = 48
+Left = 192
+Width = 510
+Height = 101
+BackStyle = 1
+Visible = .F.
+TabIndex = 4
+ZOrderSet = 3
+Name = "cntNumeroLegal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03G
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroLegal
+[PARENT] frmConsFacTerceros.cntFiltros.cntNumeroLegal
+[START PROPERTIES]
+Caption = "Nro. Legal:"
+Height = 15
+Left = 152
+Top = 58
+Width = 55
+Name = "LblNroLegal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03H
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtIdb
+[PARENT] frmConsFacTerceros.cntFiltros.cntNumeroLegal
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+InputMask = "9999"
+Left = 210
+TabIndex = 2
+Top = 57
+Width = 33
+esobligatorio = .T.
+Name = "TxtIdb"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03I
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtIdMov
+[PARENT] frmConsFacTerceros.cntFiltros.cntNumeroLegal
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+InputMask = "99999999"
+Left = 249
+TabIndex = 3
+Top = 57
+Width = 105
+esobligatorio = .T.
+Name = "TxtIdMov"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB15SE4L
+[CLASS] ctipocomp_det
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntTipoComp_Det
+[PARENT] frmConsFacTerceros.cntFiltros.cntNumeroLegal
+[START PROPERTIES]
+Top = 12
+Left = 96
+Width = 264
+Height = 48
+TabIndex = 1
+Name = "cntTipoComp_Det"
+lblTipoCompDet.Name = "lblTipoCompDet"
+LblTipoComp.Name = "LblTipoComp"
+cboTipoComp.Name = "cboTipoComp"
+CboTipoCompDet.Name = "CboTipoCompDet"
+_pxyTipoCompDetClass.Name = "_pxyTipoCompDetClass"
+_pxyTipoCompClass.Name = "_pxyTipoCompClass"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE compdetpostcambiar
+With This.Parent
+	.txtIdb.Enabled		= .T.
+	.txtIdMov.Enabled	= .T.
+Endwith
+
+ENDPROC
+PROCEDURE invocarproxy
+If Not DoDefault()
+	Return .F.
+Endif
+
+Select ( This.CursorTipoComp )
+Goto Top
+Set Filter To Not Inlist( idTipoComp, TIPOCOMP_AJUSTEREC ) In ( This.CursorTipoComp )
+Goto Top
+
+ENDPROC
+PROCEDURE tipocompprecambiar
+With This.Parent
+	.txtIdb.Enabled		= .F.
+	.txtIdMov.Enabled	= .F.
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTM
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaGeneracion
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+Top = 60
+Left = 204
+Width = 510
+Height = 101
+BackStyle = 1
+Visible = .F.
+TabIndex = 5
+ZOrderSet = 4
+Name = "cntFechaGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFechaHasta
+[PARENT] frmConsFacTerceros.cntFiltros.cntFechaGeneracion
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Height = 15
+Left = 145
+Top = 57
+Width = 66
+Name = "LblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTO
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFechaDesde
+[PARENT] frmConsFacTerceros.cntFiltros.cntFechaGeneracion
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Height = 15
+Left = 143
+Top = 33
+Width = 68
+Name = "LblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTW
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaDesde
+[PARENT] frmConsFacTerceros.cntFiltros.cntFechaGeneracion
+[START PROPERTIES]
+Top = 31
+Left = 215
+TabIndex = 1
+Name = "cFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTX
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaHasta
+[PARENT] frmConsFacTerceros.cntFiltros.cntFechaGeneracion
+[START PROPERTIES]
+Top = 55
+Left = 215
+TabIndex = 2
+Name = "cFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTY
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntCentroCosto
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+Top = 72
+Left = 216
+Width = 510
+Height = 101
+BackStyle = 1
+Visible = .F.
+TabIndex = 6
+ZOrderSet = 5
+Name = "cntCentroCosto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZTZ
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaDesde
+[PARENT] frmConsFacTerceros.cntFiltros.cntCentroCosto
+[START PROPERTIES]
+Top = 39
+Left = 199
+TabIndex = 2
+Name = "cFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZU0
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaHasta
+[PARENT] frmConsFacTerceros.cntFiltros.cntCentroCosto
+[START PROPERTIES]
+Top = 61
+Left = 199
+TabIndex = 3
+Name = "cFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZU1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFechaHasta
+[PARENT] frmConsFacTerceros.cntFiltros.cntCentroCosto
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Height = 15
+Left = 128
+Top = 63
+Width = 66
+Name = "LblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZU2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] frmConsFacTerceros.cntFiltros.cntCentroCosto
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Height = 15
+Left = 126
+Top = 41
+Width = 68
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZU3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lLblCC
+[PARENT] frmConsFacTerceros.cntFiltros.cntCentroCosto
+[START PROPERTIES]
+Caption = "CC:"
+Height = 15
+Left = 174
+Top = 18
+Width = 20
+Name = "lLblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0LCZU4
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboCC
+[PARENT] frmConsFacTerceros.cntFiltros.cntCentroCosto
+[START PROPERTIES]
+Height = 17
+Left = 199
+TabIndex = 1
+Top = 17
+Width = 228
+esobligatorio = .T.
+Name = "CboCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD035
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntCliente
+[PARENT] frmConsFacTerceros.cntFiltros
+[START PROPERTIES]
+Top = 84
+Left = 228
+Width = 510
+Height = 101
+BackStyle = 1
+Visible = .F.
+TabIndex = 7
+ZOrderSet = 6
+Name = "cntCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD036
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtCliente
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "9999999"
+Left = 209
+Top = 21
+Width = 76
+esobligatorio = .T.
+Name = "TxtCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD037
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCliente
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Caption = "Cliente:"
+Height = 15
+Left = 163
+Top = 22
+Width = 39
+Name = "lblCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD038
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaDesde
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Top = 43
+Left = 209
+TabIndex = 3
+Name = "cFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD039
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Height = 15
+Left = 134
+Top = 45
+Width = 68
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03A
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaHasta
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Height = 15
+Left = 136
+Top = 67
+Width = 66
+Name = "lblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03B
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cFechaHasta
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Top = 65
+Left = 209
+TabIndex = 4
+Name = "cFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03C
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNomCliente
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Caption = ""
+Height = 15
+Left = 336
+Top = 20
+Width = 2
+Name = "LblNomCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PB0KD03D
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdBusCli
+[PARENT] frmConsFacTerceros.cntFiltros.cntCliente
+[START PROPERTIES]
+Top = 16
+Left = 293
+TabIndex = 2
+ZOrderSet = 6
+Name = "CmdBusCli"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnAux
+
+
+If Type("goPresentador") != "O"
+	Do Form Forms\buscacliente  To lnAux
+Else
+	lnAux = goPresentador.EjecutarFormulario("Do Form Forms\buscacliente ", Thisform, .T.)
+Endif
+
+If !Empty(lnAux) And !Isnull(lnAux)
+	If Not Thisform.validarcliente(lnAux)
+		Return .F.
+	Else
+		This.Parent.TxtCliente.Value = lnAux
+	Endif
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1N8144Z40
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyTipoCompDetFac
+[PARENT] frmConsFacTerceros
+[START PROPERTIES]
+Caption = "pxyTipoCompDetFac"
+Left = 708
+Top = 36
+TabIndex = 33
+ZOrderSet = 6
+claseent = TipoCompDet
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResTipoCompDetLista
+Name = "_pxyTipoCompDetFac"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0Y2W3F
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCC
+[PARENT] frmConsFacTerceros
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 708
+Top = 12
+TabIndex = 11
+ZOrderSet = 8
+claseent = CC
+sistema = MNL
+claseres = ResCCLista
+autoinvocmetodo = 
+Name = "_pxyCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I70
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Secuencia"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I71
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I72
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo Comprobante"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I73
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I74
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Nro. Legal"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I78
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I79
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Centro Costo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7A
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7B
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Fecha Gen."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7C
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7D
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column6
+[START PROPERTIES]
+Alignment = 2
+Caption = "Cliente"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7E
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7F
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column7
+[START PROPERTIES]
+Alignment = 2
+Caption = "Importe Total"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0L6I7G
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE GotFocus
+Thisform.HabilitaBotones()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1M5108N0T
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column8
+[START PROPERTIES]
+Caption = "Copia Impresa"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1M5108N0U
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1N812ODKK
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmConsFacTerceros.grdSelec.Column9
+[START PROPERTIES]
+Alignment = 2
+Caption = "Sucursal"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1N812ODKL
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmConsFacTerceros.grdSelec.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hñˆQ5 ..\generalint\libs\strings.hòTˆQ5 ..\libs\_facturacion.h&óˆQ5 ..\libs\fac_shared.h.ô	ˆQ5[END RESERVED1]
+[EOF]

@@ -1,0 +1,3038 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS5
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] FactuIntercoDat
+[START PROPERTIES]
+DataSession = 2
+Height = 473
+Width = 769
+DoCreate = .T.
+BorderStyle = 3
+Caption = "Datos de Comprobantes Intercompany"
+WindowState = 0
+iva = 0
+acciondefault = no tiene
+Name = "FactuIntercoDat"
+cmdAceptar.Top = 438
+cmdAceptar.Left = 303
+cmdAceptar.TabIndex = 28
+cmdAceptar.ZOrderSet = 1
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 438
+cmdCancelar.Left = 391
+cmdCancelar.TabIndex = 29
+cmdCancelar.ZOrderSet = 2
+cmdCancelar.Name = "cmdCancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.PageCount = 3
+pgfSolapa.Page1.cmdAgregar.Top = 257
+pgfSolapa.Page1.cmdAgregar.Left = 586
+pgfSolapa.Page1.cmdAgregar.Enabled = .F.
+pgfSolapa.Page1.cmdAgregar.ZOrderSet = 2
+pgfSolapa.Page1.cmdAgregar.Name = "cmdAgregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 16
+pgfSolapa.Page1.grddetalle.Column1.ColumnOrder = 2
+pgfSolapa.Page1.grddetalle.Column1.Width = 58
+pgfSolapa.Page1.grddetalle.Column1.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.ColumnOrder = 3
+pgfSolapa.Page1.grddetalle.Column2.Width = 35
+pgfSolapa.Page1.grddetalle.Column2.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Column3.ColumnOrder = 4
+pgfSolapa.Page1.grddetalle.Column3.Width = 160
+pgfSolapa.Page1.grddetalle.Column3.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column3.Name = "Column3"
+pgfSolapa.Page1.grddetalle.Column4.ColumnOrder = 5
+pgfSolapa.Page1.grddetalle.Column4.Width = 80
+pgfSolapa.Page1.grddetalle.Column4.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column4.Name = "Column4"
+pgfSolapa.Page1.grddetalle.Column5.ColumnOrder = 6
+pgfSolapa.Page1.grddetalle.Column5.Width = 80
+pgfSolapa.Page1.grddetalle.Column5.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column5.Name = "Column5"
+pgfSolapa.Page1.grddetalle.Column6.ColumnOrder = 7
+pgfSolapa.Page1.grddetalle.Column6.Width = 25
+pgfSolapa.Page1.grddetalle.Column6.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column6.Name = "Column6"
+pgfSolapa.Page1.grddetalle.Column7.ColumnOrder = 12
+pgfSolapa.Page1.grddetalle.Column7.Width = 79
+pgfSolapa.Page1.grddetalle.Column7.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column7.Name = "Column7"
+pgfSolapa.Page1.grddetalle.Column8.ColumnOrder = 13
+pgfSolapa.Page1.grddetalle.Column8.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column8.Name = "Column8"
+pgfSolapa.Page1.grddetalle.Column9.ColumnOrder = 14
+pgfSolapa.Page1.grddetalle.Column9.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column9.Name = "Column9"
+pgfSolapa.Page1.grddetalle.Column10.ColumnOrder = 15
+pgfSolapa.Page1.grddetalle.Column10.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column10.Name = "Column10"
+pgfSolapa.Page1.grddetalle.Column11.ColumnOrder = 16
+pgfSolapa.Page1.grddetalle.Column11.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column11.Name = "Column11"
+pgfSolapa.Page1.grddetalle.Column12.ColumnOrder = 8
+pgfSolapa.Page1.grddetalle.Column12.DynamicCurrentControl = 'IIf(CurArti.Confirma=1,"TxtNoEditable","Text1")'
+pgfSolapa.Page1.grddetalle.Column12.Name = "Column12"
+pgfSolapa.Page1.grddetalle.Column13.ColumnOrder = 9
+pgfSolapa.Page1.grddetalle.Column13.Width = 50
+pgfSolapa.Page1.grddetalle.Column13.DynamicCurrentControl = "IIF(CurArti.Pesable == 'S', 'Text2', 'Text1' )"
+pgfSolapa.Page1.grddetalle.Column13.InputMask = "999999.999"
+pgfSolapa.Page1.grddetalle.Column13.Name = "Column13"
+pgfSolapa.Page1.grddetalle.Column14.ColumnOrder = 11
+pgfSolapa.Page1.grddetalle.Column14.Width = 85
+pgfSolapa.Page1.grddetalle.Column14.ReadOnly = .T.
+pgfSolapa.Page1.grddetalle.Column14.Name = "Column14"
+pgfSolapa.Page1.grddetalle.Column15.ColumnOrder = 1
+pgfSolapa.Page1.grddetalle.Column15.CurrentControl = "Ccheckbox1"
+pgfSolapa.Page1.grddetalle.Column15.Width = 15
+pgfSolapa.Page1.grddetalle.Column15.Sparse = .F.
+pgfSolapa.Page1.grddetalle.Column15.Name = "Column15"
+pgfSolapa.Page1.grddetalle.Column16.ColumnOrder = 10
+pgfSolapa.Page1.grddetalle.Column16.Width = 45
+pgfSolapa.Page1.grddetalle.Column16.Name = "Column17"
+pgfSolapa.Page1.grddetalle.Height = 215
+pgfSolapa.Page1.grddetalle.Left = 11
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.ScrollBars = 3
+pgfSolapa.Page1.grddetalle.Top = 30
+pgfSolapa.Page1.grddetalle.Width = 742
+pgfSolapa.Page1.grddetalle.ZOrderSet = 3
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdModificar.Top = 283
+pgfSolapa.Page1.cmdModificar.Left = 214
+pgfSolapa.Page1.cmdModificar.Visible = .F.
+pgfSolapa.Page1.cmdModificar.ZOrderSet = 0
+pgfSolapa.Page1.cmdModificar.Name = "cmdModificar"
+pgfSolapa.Page1.cmdEliminar.Top = 257
+pgfSolapa.Page1.cmdEliminar.Left = 670
+pgfSolapa.Page1.cmdEliminar.Enabled = .F.
+pgfSolapa.Page1.cmdEliminar.ZOrderSet = 4
+pgfSolapa.Page1.cmdEliminar.Name = "cmdEliminar"
+pgfSolapa.Page1.FontSize = 8
+pgfSolapa.Page1.Caption = "Detalle"
+pgfSolapa.Page1.Enabled = .F.
+pgfSolapa.Page1.PageOrder = 2
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Page2.FontSize = 8
+pgfSolapa.Page2.Caption = "Datos Principales"
+pgfSolapa.Page2.PageOrder = 1
+pgfSolapa.Page2.Name = "Page2"
+pgfSolapa.Page3.FontSize = 8
+pgfSolapa.Page3.Caption = "Valorización y Observaciones"
+pgfSolapa.Page3.Enabled = .F.
+pgfSolapa.Page3.PageOrder = 3
+pgfSolapa.Page3.Name = "Page3"
+pgfSolapa.ActivePage = 1
+pgfSolapa.Top = 101
+pgfSolapa.Left = 0
+pgfSolapa.Width = 766
+pgfSolapa.Height = 330
+pgfSolapa.TabIndex = 6
+pgfSolapa.ZOrderSet = 3
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 624
+Proxyloader1.Top = 0
+Proxyloader1.TabIndex = 8
+Proxyloader1.ZOrderSet = 5
+Proxyloader1.claseent = FACComprobaTer
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, lnIdTipoComp, lnIdb, lnIdMov
+
+Thisform.TipoComp	= lnIdTipoComp
+Thisform.Idb		= lnIdb
+Thisform.IdMov		= lnIdMov
+
+If Not DoDefault(lcCodAcc, lnIdTipoComp)
+	Return .F.
+Endif
+
+*!*	Setea el color del shape de los datos del cliente
+Thisform.pgfSolapa.page2.shpCliente.BorderColor=Thisform.pgfSolapa.page2.cntDatosCC.BorderColor
+
+ThisForm.pgfSolapa.Page3.cntValorizacion.cntTotalConcepto.muestracomisioninterco = .T.
+
+With Thisform
+	.cntEmpresaRegion.idempresa	= Comprobater.idempresa
+	.cntEmpresaRegion.idregion	= Comprobater.idregion
+	.cntEmpresaRegion.InvocarProxy("R")
+	.InvocarTipoCompDet()
+	If Not .CargarDatosConsulta()
+		Return .F.
+	Endif
+EndWith
+ENDPROC
+PROCEDURE actualizar_valorizacion
+*-------------------------------------------------------------------
+* Actualiza los importes en la grilla de valorizacion.
+*-------------------------------------------------------------------
+Local lcAliasGRD, lcConcFijo
+lcAliasGRD = Thisform.pgfSolapa.page1.grddetalle.RecordSource
+lcConcFijo = Thisform.pgfSolapa.page3.cntValorizacion.cntTotalConcepto.cgrid1.RecordSource
+
+If Used( lcAliasGRD )
+	Select Sum( PrecioUnidad ) As PrecioUnidad	,;
+		sum( Unidades ) As Unidades				,;
+		sum( Total ) As Total					;
+		From ( lcAliasGRD )						;
+		where Not Deleted()						;
+		into Cursor "cur_Totales_tmp"
+	If Thisform.CodAcc <> "C"
+		Select ( lcConcFijo )
+		Update ( lcConcFijo ) Set			;
+			Importe = cur_Totales_tmp.Total	;
+			where NomCampo = 'CFactsimpImp'
+		Goto Top
+	Endif
+	With Thisform.pgfSolapa.page3.cntValorizacion.cntTotalConcepto
+		.cgrid1.Column2.text1.LostFocus
+		.ValidarTotal()
+		.cgrid1.Refresh
+	Endwith
+Endif
+
+If Thisform.CodAcc <> "C"
+	Thisform.Calcular_IVA()
+EndIf
+
+If Used( "cur_Totales_tmp" )
+*!*	Refrescar los totales
+	With Thisform.pgfSolapa.page3.cntTotales
+		If Empty( .txtCosto.ControlSource )
+			.txtCosto.ControlSource			= "cur_Totales_tmp.PrecioUnidad"
+			.txtUnidades.ControlSource		= "cur_Totales_tmp.Unidades"
+			.txtMontoTotal.ControlSource	= "cur_Totales_tmp.Total"
+		Endif
+		.Refresh
+	Endwith
+Endif
+
+ENDPROC
+PROCEDURE asignardetallearticulos
+Local llRetorno, lnCant
+Local loRes As ADODB.RecordSet
+
+* Generar un XML con los Id de los Articulos
+Select Distinct Id From ComproTerArti Into Cursor Articulos
+
+loRes = Createobject( "cRes" )
+loRes.SetReqFormats( "TS.ATT" )
+loRes.AddCursor( "Articulos" )
+lcXml = loRes.Save()
+loRes.Reset()
+loRes = Null
+
+If Used( "Articulos" )
+	Use In Articulos
+Endif
+* Fin Generar XML
+
+Thisform.pxyArticulos.Invocar( Thisform.ResArticulos, "ListarDesXML", lcXml, "Articulos")
+If Not Empty( Thisform.pxyArticulos.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyArticulos.Err )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Select A.Scanning As ScanningU				,;
+	A.Id									,;
+	A.UxB							 		,;
+	A.Cantidad As Unidades					,;
+	F.CPrecioImp As CostoPrecio	 			,;
+	F.CPrecioImp As Total					,;
+	X.idArticulo							,;
+	X.Referencia As Ref						,;
+	X.Descripcion As Descrip				,;
+	X.Packaging								,;
+	X.TipoVariedad1 As Tipo1				,;
+	X.Variedad1 As Var1						,;
+	X.TipoVariedad2 As Tipo2				,;
+	X.Variedad2 As Var2						,;
+	X.Pesable								,;
+	Space(6) As DescPesable					,;
+	X.IdArticuloProv						;
+	From ComproTerArti A					;
+	inner Join MNAAtributoBusqueda X		;
+	ON A.Id = X.Id							;
+	inner Join ComproTerArtiFijo F			;
+	ON A.Id = F.Id And A.Scanning = F.Scanning And A.UxB = F.UxB ;
+	into Cursor "TempCurArti"
+llRetorno = Used( "TempCurArti" )
+
+*!*		sum(F.CPrecioImp) As CostoPrecio	 	,;
+*!*		sum(F.CPrecioImp) As Total				,;
+
+*!*		inner Join ComproTerArtiVar C			;
+*!*		on A.Id = C.Id							;
+*!*		And A.Scanning = C.Scanning				;
+*!*		And A.UxB = C.UxB						;
+*!*		Group By A.Scanning, A.Id, A.UxB		,;
+*!*		A.Cantidad, A.idArticulo, Referencia	,;
+*!*		Descripcion, Packaging, TipoVariedad1	,;
+*!*		Variedad1, TipoVariedad2, Variedad2		,;
+*!*		Pesable, IdArticuloProv					;
+
+If llRetorno
+	Select "CurArti"
+	Append From Dbf( "TempCurArti" )
+	Replace All PrecioUnidad	With Round( Total / Unidades, 4 )	,;
+		DescPesable		With Iif( Pesable == "S", "Kilos", "Unid." )
+	Use In "TempCurArti"
+	Select "CurArti"
+	Goto Top
+Endif
+
+Return llRetorno
+
+
+ENDPROC
+PROCEDURE calcular_iva
+*-------------------------------------------------------------------
+* Calcular el I.V.A. sobre el "Costo de Fact. sin impuestos" con
+* el valor default establecido en la tabla ...
+*-------------------------------------------------------------------
+Local lcAlias, lnRecno, lnIVA, lnCosto
+lcAlias = Alias()
+lnRecno = Recno( lcAlias )
+lnIVA	= 0
+
+*-------------------------------------------------------------------
+*!*	Busca el valor iva por default
+*-------------------------------------------------------------------
+If Empty( Thisform.IVA )
+	With Thisform
+		.IVA = .pxyObtenerIVA.invocar( , "ObtenerIVA")
+		If Not Empty( .pxyObtenerIVA.Err.Value )
+			.Err.SetFrom( .pxyObtenerIVA.Err )
+			.ErrWarning()
+			Return .F.
+		Endif
+	Endwith
+Endif
+
+lnIVA = Val( Thisform.IVA )
+
+Select "TotalConcepto"
+Goto Top
+lnCosto = TotalConcepto.Importe
+Locate For Upper( TotalConcepto.NomCampo ) = Upper( "IvaImp" )
+If Found()
+	Replace TotalConcepto.Importe With Round( lnCosto * lnIVA / 100, REDONDEO_TOTAL )
+	Thisform.pgfSolapa.page3.cntValorizacion.cntTotalConcepto.cgrid1.column2.text1.LostFocus()
+*!*		Goto Bottom
+*!*		Goto Top
+Endif
+
+If Not Empty( lcAlias )
+	Select ( lcAlias )
+	If Not Empty( lnRecno ) And lnRecno < Reccount( lcAlias )
+		Goto lnRecno
+	Endif
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE cargardatoscc
+Parameters lnCC
+
+If lnCC <> 0
+	If Not This.InvocarProxyCC(lnCC, "LeerxCCTipo")
+		Return .F.
+	Endif
+
+*!*	Verificar si el CC tiene Stock Fisico Deposito Gondola
+	If Not Thisform.InvocarProxyStockFisicoxCC( CC.IdB )
+		Return .F.
+	Endif
+
+	lnIdEmpresa = Thisform.cntEmpresaRegion.idEmpresa
+	lnIdRegion  = Thisform.cntEmpresaRegion.idRegion
+
+	If (CC.idEmpresa <> lnIdEmpresa) Or (CC.idRegion <> lnIdRegion)
+		goPresentador.Mensaje(CCNOPER,MB_OK+MB_ICONINFORMATION,Informa)
+		Thisform.lblCC.Caption=""
+		Thisform.LimpiarDatos()
+		Return .F.
+	Endif
+
+	If Not This.SetearDatosCC()
+		Return .F.
+	Endif
+Else
+	Thisform.lblCC.Caption=""
+	Thisform.CboTipoComp.Enabled = .F.
+Endif
+Thisform.SetearConceptos( lnCC )
+Return .T.
+
+ENDPROC
+PROCEDURE cargardatoscompasoc
+Local lnIdTipoCompDoc, lnNroCompAsoc
+If !Thisform.InvocarProxyTipoCompAsoc()
+	Return .F.
+EndIf
+
+lnIdTipoCompDoc = 0
+lnNroCompAsoc = ""
+
+If Used('Comprobater')
+*!*	Trae datos del cc asociado
+	If Not This.InvocarProxyCCAsoc(Comprobater.IdbDoc, "LeerxIdb")
+		Return .F.
+	Endif
+	lnIdTipoCompDoc = Comprobater.IdTipoCompDoc
+	lnNroCompAsoc = Padl(Alltrim(Str(CCAsoc.cc)),4,'0') + '-' + Padl(Alltrim(Str(Comprobater.IdMovDoc)),8,'0')
+EndIf
+
+If Used('TipoComp')
+	Select TipoComp
+	Locate for IdTipoComp = lnIdTipoCompDoc
+	If Found()
+		Thisform.pgfSolapa.page2.cntdatosDocAsoc.txtTipoCompAsoc.Value = TipoComp.Descrip
+	EndIf
+Endif
+Thisform.pgfSolapa.page2.cntdatosDocAsoc.txtNroCompAsoc.Value = lnNroCompAsoc
+
+Return .T.
+ENDPROC
+PROCEDURE cargardatosconsulta
+Local lcAlias
+lcAlias = Alias()
+Thisform.IdTipoCompDet = Comprobater.IdTipoCompDet
+
+If Thisform.InvocarProxyCC(Thisform.idb) then
+	Thisform.txtCC.Value = CC.CC
+	If Used("CC")
+		Use In CC
+	Endif
+	Thisform.rescc.Reset
+Else
+	Return .F.
+Endif
+Thisform.SetearConceptos()
+If Not Thisform.CargarDatosCC(Thisform.txtCC.Value)
+	Return .F.
+Endif
+
+With Thisform
+	.LblNroLegal.Caption		= Padl(Comprobater.Prefijo,4,'0') +  '-' + Padl(Comprobater.NroFactura,8,'0')
+	.LblNroSecuencia.Caption	= Alltrim(Str(Comprobater.IdTipoComp) + '-' + Padl(CC.CC,4,'0') + '-' + Padl(Comprobater.IdFact,8,'0'))
+	.LblFhGeneracion.Caption	= Dtoc(Comprobater.FhGeneracion)
+	.LblFhImpContable.Caption	= Dtoc(Comprobater.FhImpContable)
+	.lblResponsable.Caption		= Thisform.invocarproxyusuario(Alltrim(Comprobater.Responsable))
+Endwith
+Thisform.SetearDatosCliente()
+
+*!*	Busca datos del comprobante asociado
+If !Thisform.cargardatoscompasoc()
+	Return .F.
+EndIf
+
+*!*	Busca Tipo de Comprobante
+Select TipoCompDet
+Locate For IdTipoCompDet = Thisform.IdTipoCompDet
+Thisform.CboTipoComp.Value = TipoCompDet.descrip
+
+*!*	Desboundea la grilla de Articulos
+Thisform.pgfSolapa.Page1.grdDetalle.Bind( Null )
+
+*!*	Carga las descripción de la categoria frente al IVA
+If Thisform.InvocarProxyCategIVA()
+	Thisform.pgfSolapa.page2.cntDatosCC.txtCatIVA.Value = CategIVA.Descrip
+Endif
+
+If Not Thisform.CrearCursorGrilla()
+	goPresentador.Mensaje( "No se puede crear el cursor CURARTI asociado a la grilla.", MB_IconExclamation, Informa )
+	Return .F.
+Endif
+
+If Not Thisform.AsignarDetalleArticulos()
+	goPresentador.Mensaje( "No se puede crear el cursor CURARTI asociado a la grilla.", MB_IconExclamation, Informa )
+	Return .F.
+Endif
+
+*!*	Boundea la grilla de Articulos
+Thisform.pgfSolapa.Page1.grdDetalle.Bind( "CurArti" )
+
+*!*	Actualiza los totales de la ultima solapa.
+Thisform.Actualizar_Valorizacion()
+
+ENDPROC
+PROCEDURE cargargrillaarticulos
+*-------------------------------------------------------------------
+* Asociar la grilla de articulos al cursor vacio en el Alta
+*-------------------------------------------------------------------
+If not Thisform.CrearCursorGrilla()
+	goPresentador.Mensaje( "No se puede crear el cursor CURARTI asociado a la grilla.", MB_IconExclamation, Informa )
+	Return .f.
+EndIf
+
+
+With Thisform.pgfSolapa.Page1.grdDetalle
+*!*	Boundear la grilla al cursor CURARTI
+	.Bind( "CurArti" )
+	.Refresh
+Endwith
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+Thisform.cmdSalir.Click
+ENDPROC
+PROCEDURE crearcursorgrilla
+*-------------------------------------------------------------------
+* Crear el cursor CURARTI asociado a la grilla de articulos
+*-------------------------------------------------------------------
+Create Cursor curArti (			;
+	Seleccion		I			,;
+	Id				I			,;
+	Ref				C(3)		,;
+	Descrip			C(30)		,;
+	ScanningU		C(20)		,;
+	ScanningB		C(20)		,;
+	IdArticulo 		C(8)		,;
+	Uxb				I			,;
+	Packaging		C(8)		,;
+	Tipo1			c(30)		,;
+	Var1			c(30)		,;
+	Tipo2			c(30)		,;
+	Var2			c(30)		,;
+	IdStockD		I			,;
+	Pesable			C(1)		,;
+	DescPesable		C(6)		,;
+	Confirma		I			,;
+	PrecioUnidad	Y			,;
+	CostoPrecio		Y			,;
+	Descuento		N(6,2)		,;
+	Unidades 		Y			,;
+	Kilos 			Y			,;
+	CantStock		N(15,3)		,;
+	Total			Y )
+
+Index On IdArticulo + Ref Tag Ppal
+
+Return Used( "curArti" )
+
+ENDPROC
+PROCEDURE habilitarborrar
+Local lcAlias, lnRecno, lnTotal
+
+With Thisform.pgfSolapa.page1
+	lcAlias = .grdDetalle.RecordSource
+	Select ( lcAlias )
+	lnRecno = Recno( lcAlias )
+	Count For &lcAlias..Seleccion = 1 To lnTotal
+	.cmdEliminar.Enabled = lnTotal > 0
+
+	If lnRecno <= Reccount( lcAlias )
+		Goto lnRecno In ( lcAlias )
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE insertararticulos
+Lparameters tnId, tcAlias
+
+Local lnRef,lcDescrip,lcScanningU,lcScanningB,lnUxB,lcPackaging,lcTipo1,lcVar1,lcTipo2,lcVar2,lnCantStock
+Local lnPrecioUnidad,lnUnidades,lnTotal,lnSeleccion,lnDescuento,lnConfirma,lcIdArticulo
+Local lnIdEmpresa, lnIdRegion,lnCostoPrecio, lcRetorno, lcAlias, lcPesable
+
+lcRetorno = ""
+lcAlias = Alias()
+
+lnIdEmpresa		= Thisform.cntEmpresaRegion.idEmpresa
+lnIdRegion		= Thisform.cntEmpresaRegion.idRegion
+lnRef			= Evaluate(tcAlias + ".Referencia")
+lcDescrip 		= Evaluate(tcAlias + ".Descripcion")
+lcScanningU 	= Evaluate(tcAlias + ".Scanning")
+lcScanningB		= ""
+lnUxB			= Evaluate(tcAlias + ".Uxb")
+lcPackaging		= Evaluate(tcAlias + ".Packaging")
+lcTipo1			= Evaluate(tcAlias + ".TipoVariedad1")
+lcVar1			= Evaluate(tcAlias + ".Variedad1")
+lcTipo2			= Evaluate(tcAlias + ".TipoVariedad2")
+lcVar2			= Evaluate(tcAlias + ".Variedad2")
+lnPrecioUnidad	= 0
+lnUnidades		= Evaluate(tcAlias + ".Unidades")
+lnCantStock		= Evaluate(tcAlias + ".CantStock")
+lnTotal			= 0
+lnSeleccion		= 0
+lnDescuento		= 0
+lnConfirma		= 0
+lnCostoPrecio 	= 0
+lcIdArticulo	= Evaluate(tcAlias + ".IdArticulo")
+lcPesable		= Evaluate(tcAlias + ".Pesable")
+lcDescPesable	= Iif( lcPesable == "S", "Kilos", "Unid." )
+
+Select CurArti
+Locate For CurArti.ScanningU = lcScanningU And CurArti.UxB = lnUxB
+If Found( "CurArti" )
+	lcRetorno = "El artículo ya ha sido ingresado"
+Else
+*** Costear el articulo
+	Thisform.invocarCotCosto(tnId, lnIdEmpresa, lnIdRegion, @lnPrecioUnidad, @lnCostoPrecio)
+	Insert Into CurArti( Id, Ref, Descrip, ScanningU, ScanningB					,;
+		UxB, Packaging, Tipo1, Var1, Tipo2, Var2, PrecioUnidad					,;
+		CostoPrecio, Unidades, Total, Seleccion, Descuento						,;
+		Confirma, IdArticulo, Pesable, DescPesable, CantStock )					;
+		Values( tnId, lnRef, lcDescrip, lcScanningU, lcScanningB				,;
+		lnUxB, lcPackaging, lcTipo1, lcVar1, lcTipo2, lcVar2, lnPrecioUnidad	,;
+		lnCostoPrecio, lnUnidades, lnTotal, lnSeleccion, lnDescuento			,;
+		lnConfirma, lcIdArticulo, lcPesable, lcDescPesable, lnCantStock )
+Endif
+*Thisform.Actualizar_valorizacion()
+
+If Not Empty( lcAlias )
+	Select ( lcAlias )
+Endif
+
+Return lcRetorno
+
+ENDPROC
+PROCEDURE invocarcotcosto
+Lparameters lnId, lnIdEmpresa, lnIdRegion,lnPrecioUnidad,lnCostoPrecio
+
+Thisform.pxyCotCosto.Invocar( thisform.ResCotCosto, "TraerPVxCanalVenta", lnId, lnIdEmpresa, lnIdRegion )
+If !Empty(Thisform.pxyCotCosto.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCotCosto.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCotCosto.Err)
+	Return .F.
+EndIf
+
+lnPrecioUnidad = CotPcioVta.PrecioVenta
+lnCostoPrecio  = CotPcioVta.CostoPrecio
+
+ENDPROC
+PROCEDURE invocarleer
+* Realiza invocacion para reg. existente
+
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "LeerCompleto", This.Tipocomp, This.Idb, This.IdMov )
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+Else
+	ThisForm.AliasDet = ThisForm.resEntidad.GetAlias(1)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE invocarnuevo
+* Realiza invocacion para reg. nuevo
+
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "NuevoCompleto")
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+Else
+	ThisForm.AliasDet = ThisForm.resEntidad.GetAlias(1)
+*	ThisForm.pgfSolapa.Page1.grdDetalle.Bind(ThisForm.AliasDet)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE invocarproxycategiva
+*-------------------------------------------------------------------
+* Servicio de MNP que trae la descripcion de la Cat. de IVA
+*-------------------------------------------------------------------
+Thisform.pxyCategIVA.Invocar( Thisform.resCategIVA, "Leer", CAT_IVA_DAIH )
+If Not Empty( Thisform.pxyCategIVA.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyCategIVA.Err )
+	Thisform.ErrWarning( "Fallo de invocación", Thisform.pxyCategIVA.Err )
+	Return .F.
+Endif
+
+If Reccount( "CategIVA" ) = 0
+	goPresentador.Mensaje( "No se encontro la categoria frente al IVA.", MB_ICONEXCLAMATION, Informa )
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+*-------------------------------------------------------------------
+* Este metodo es llamado en el siguiente orden en la consulta:
+* 1. Thisform.CargarDatosConsulta()
+* 2. Thisform.CargarDatosCC()
+* 3. Thisform.SetearDatosCC()
+*-------------------------------------------------------------------
+Parameters tnCC, tcMetodo
+
+Local lnIdEmpresa, lnIdRegion
+
+If Empty(tcMetodo)
+	tcMetodo = "Leer"
+Endif
+
+Thisform.pxyCC.Invocar( Thisform.ResCC, tcMetodo, tnCC )
+If !Empty(Thisform.pxyCC.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCC.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCC.Err)
+	Return .F.
+Endif
+
+If Reccount("CC") = 0
+	If tcMetodo = "ListarDatosImp" then
+		goPresentador.Mensaje("No hay datos impositivos cargados para el CC seleccionado",MB_OK+MB_ICONINFORMATION,Informa)
+	Else
+		goPresentador.Mensaje(CCNOPER,MB_OK+MB_ICONINFORMATION,Informa)
+	Endif
+	Return .F.
+Endif
+
+Select CC
+Goto Top
+If tcMetodo = "ListarDatosImp" then
+	If Not Empty( Evaluate( Thisform.Alias + ".idTipoCompDet" ) )
+		Locate For idTipoCompDet = Evaluate( Thisform.Alias + ".idTipoCompDet" )
+		If Not Found()
+			goPresentador.Mensaje( "No se encuentra el CAI del CC correspondiente al tipo de comprobante del documento.", MB_OK + MB_ICONEXCLAMATION, Informa )
+			Return .F.
+		Endif
+	Endif
+Endif
+
+*!*	Debido a que este metodo se llama 3 veces reutilizando el mismo cursor CC
+*!*	Llamar a los datos del Tipo de CC unicamente la ultima vez
+Return Iif( tcMetodo = "ListarDatosImp", Thisform.InvocarProxyCCTipo( CC.IdB ), .T. )
+
+ENDPROC
+PROCEDURE invocarproxyccasoc
+Parameters tnIdbAsoc, tcMetodo
+
+If Empty(tcMetodo)
+	tcMetodo = "Leer"
+Endif
+
+Thisform.pxyCCAsoc.Invocar( Thisform.ResCCAsoc, tcMetodo, tnIdbAsoc )
+If !Empty(Thisform.pxyCC.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyCC.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyCC.Err)
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycctipo
+*-------------------------------------------------------------------
+* Invocar el servicio que trae el Tipo de CC desde un IDB
+*-------------------------------------------------------------------
+Lparameters tnIdB As Integer
+
+Thisform.pxyCCTipo.Invocar( Thisform.resCCTipo, "LeerXIdB", tnIdB )
+If Not Empty( Thisform.pxyCCTipo.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyCCTipo.Err, Thisform.pxyCCTipo.Err.Value )
+	Thisform.ErrWarning( "Fallo de invocación", Thisform.pxyCCTipo.Err )
+	Return .F.
+Endif
+
+If Used( "CCTipo" ) And Reccount( "CCTipo" ) = 0
+	goPresentador.Mensaje( "No se encuentra el tipo de CC de la Boca.", MB_ICONEXCLAMATION, INFORMA )
+	Return .F.
+EndIf
+Select CCTipo
+Goto Top
+Update CC Set CC.IdTipo = CCTipo.IdTipo Where CC.IdB = tnIdB
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxystockfisicoxcc
+*-------------------------------------------------------------------
+* Invocar el servicio que trae si el CC tiene Stock Fisico Deposito Gondola
+*-------------------------------------------------------------------
+Lparameters tnIdb
+
+Thisform.pxyStockFisicoXCC.Invocar( Thisform.resStockFisicoXCC, "ListarxCC", tnIdb )
+If Not Empty( Thisform.pxyStockFisicoXCC.err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyStockFisicoXCC.err, Thisform.pxyStockFisicoXCC.err.Value )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If ( Reccount( "StockFisicoXCC" ) = 0 ) Or ( StockFisicoXCC.IdStock <> 1 )
+	goPresentador.Mensaje( "El Centro de Costo no administra "	;
+		+ "Stock Físico Depósito Góndola.", MB_ICONEXCLAMATION, Informa )
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxytipocompasoc
+Parameters tcMetodo
+
+If Empty(tcMetodo) Or IsNull(tcMetodo)
+	tcMetodo = 'Listar'
+EndIf
+
+Thisform.PxyTipoCompAsoc.Invocar(Thisform.ResTipoCompAsoc, tcMetodo)
+If !Empty(Thisform.pxyTipoCompAsoc.err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyTipoCompAsoc.err )
+	Thisform.ErrWarning()
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxyusuario
+Lparameters tcUsuario
+
+Thisform.pxyUsuario.Invocar( thisform.ResUsuario, "LeerXUsuarioNT", tcUsuario )
+If !Empty(Thisform.pxyUsuario.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyUsuario.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyUsuario.Err)
+	Return ''
+EndIf
+
+Return Usuario.ApeyNom
+
+
+ENDPROC
+PROCEDURE invocartipocompdet
+ThisForm.pxyTipoCompDetFac.Invocar(ThisForm.ResTipoCompDetFac, 'ListarDocCtaCte')
+If !Empty(Thisform.pxyTipoCompDetFac.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyTipoCompDetFac.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyTipoCompDetFac.Err)
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE limpiardatos
+With Thisform
+	.idB			= 0
+	.idTipoCom		= .F.
+	.idTipoCompDet	= .F.
+	.pgfSolapa.page1.grdDetalle.Bind( Null )
+	With .pgfSolapa.Page2
+*** Cliente
+		.cntCliente.txtNroCliente.Value=0
+		.cntCliente.borrardatos()
+	Endwith
+
+*** CC
+	.txtCC.Value = 0
+	.idTipoCom = 0
+	.CboTipoComp.Value = ""
+	.lbldescFactura.Caption = ""
+	.lblCC.Caption = ""
+	.LimpiarDatosCC()
+
+*** CC Asociado
+	.LimpiarDatosCCAsoc()
+
+*** Observaciones
+	.pgfSolapa.Page3.EdtObservaciones.Value = ""
+	.pgfSolapa.ActivePage = 1
+
+*** Grilla de Conceptos fijos y variables
+	Thisform.SetearConceptos()
+Endwith
+
+ENDPROC
+PROCEDURE limpiardatoscc
+With Thisform.pgfSolapa.Page2.cntDatosCC
+	.TxtDomicilioLegal.Value = ""
+	.TxtIngBrutos.Value = 0
+	.TxtImpInternos.Value = 0
+	.TxtCatIVA.Value = ""
+	.TxtDomicilioComercial.Value =""
+	.cntFHIniActividades.txtDate.Value = {}
+	.TxtNroCai.Value = 0
+	.cntFhVtoCAI.txtDate.Value = {}
+EndWith
+
+ENDPROC
+PROCEDURE limpiardatosccasoc
+With Thisform.pgfSolapa.Page2.cntDatosDocAsoc
+	.txtNroCompAsoc.Value = ""
+	.txtTipoCompAsoc.Value = ""
+Endwith
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.bind
+Lparameters tcAlias
+
+With This
+	If Not Isnull( tcAlias )
+		.RecordSourceType		= 1
+		.RecordSource			= tcAlias
+		.ReadOnly				= .T.
+
+		.Column1.ControlSource	= tcAlias + ".IdArticulo"
+		.Column2.ControlSource	= tcAlias + ".Ref"
+		.Column3.ControlSource	= tcAlias + ".Descrip"
+		.Column4.ControlSource	= tcAlias + ".ScanningU"
+		.Column5.ControlSource	= tcAlias + ".ScanningB"
+		.Column6.ControlSource	= tcAlias + ".UxB"
+		.Column7.ControlSource	= tcAlias + ".Packaging"
+		.Column8.ControlSource	= tcAlias + ".Tipo1"
+		.Column9.ControlSource	= tcAlias + ".Var1"
+		.Column10.ControlSource	= tcAlias + ".Tipo2"
+		.Column11.ControlSource	= tcAlias + ".Var2"
+		.Column12.ControlSource	= tcAlias + ".PrecioUnidad"
+		.Column13.ControlSource	= tcAlias + ".Unidades"
+		.Column14.ControlSource	= tcAlias + ".Total"
+		.Column15.ControlSource	= tcAlias + ".Seleccion"
+		.Column17.ControlSource	= tcAlias + ".DescPesable"
+
+		For iCount = 1 To .ColumnCount
+			.Columns( iCount ).ReadOnly		= .T.
+			.Columns( iCount ).Text1.Style	= 1
+		Next
+	Else
+		.RecordSource = ""
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE setearconceptos
+*-------------------------------------------------------------------
+* Iniciar la clase de Conceptos Fijos y Variables.
+*-------------------------------------------------------------------
+Lparameters tcCC As Integer
+
+With Thisform.pgfSolapa.page3.cntValorizacion.cntTotalConcepto
+	If Empty( tcCC )
+		.LimpiarCursores()
+	Else
+		If Used( "ComproTerTotalFijo" ) And Used( "ComproTerTotalVar" )
+			.Iniciar( Thisform.CodAcc, "ComproTerTotalFijo", "ComproTerTotalVar", tcCC )
+		Endif
+	Endif
+Endwith
+
+ENDPROC
+PROCEDURE seteardatoscc
+Lparameters tlDatosCargados
+Local lcAlias
+
+If Not tlDatosCargados
+	If Not This.InvocarProxyCC(CC.IdB, "ListarDatosImp")
+		Return .F.
+	Endif
+Endif
+
+lcAlias = Alias()
+
+*!*	Pararse sobre el registro correcto utilizando la propiedad thisform.IdTipoCompDet
+Select CC
+If Not Empty( Thisform.IdTipoCompDet )
+ 	Locate For IdTipoCompDet = Thisform.IdTipoCompDet
+ 	If Found()
+		Thisform.lblCC.Caption = CC.Descrip
+		With Thisform.pgfSolapa.Page2.cntDatosCC
+			.TxtDomicilioLegal.Value 	 		= Alltrim(CC.Calle) + " " + Alltrim(CC.Nro) + " P. " + Alltrim(CC.Piso)+ " Of. " + Alltrim(CC.Oficina) + " Dpto. " + Alltrim(CC.Dpto)
+			.TxtIngBrutos.Value 		 		= CC.IIBB
+			.TxtImpInternos.Value 		 		= CC.IIII
+			.cntFhVtoCAI.txtDate.Value			= CC.FhHasta
+			.cntFHIniActividades.txtDate.Value	= CC.FhInicioActividades
+			.TxtDomicilioComercial.Value 		= Alltrim(CC.CalleBoca) + " " + Alltrim(CC.NroBoca) + " P. " + Alltrim(CC.PisoBoca)+ " Of. " + Alltrim(CC.OficinaBoca)
+			.TxtNroCai.Value 			 		= CC.Cai
+			Note: Traer categ. de IVA
+			.TxtCatIVA.Value 					= ""
+		Endwith
+ 	Endif
+Endif
+
+If Used(lcAlias)
+	Select &lcAlias
+Endif
+
+ENDPROC
+PROCEDURE seteardatoscliente
+Local lcDomicilio
+
+lcDomicilio = Alltrim(Comprobater.Calle) + ' ' + Alltrim(Comprobater.Nro) + ' ' + Alltrim(Comprobater.Piso) + ' ' + Alltrim(Comprobater.Dto)
+
+With ThisForm.pgfSolapa.Page2.cntCliente
+	.InvocarProxy( Comprobater.IdCliente )
+	.CargarDatos()
+	.txtNombre.Value 		= Comprobater.Nombre
+	.txtNroDocumento.Value 	= Comprobater.NroDocumento
+	.txtDomicilio.Value 	= lcDomicilio
+EndWith
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+idtipocom
+idtipocompdet
+pd
+tipocomp
+idb
+idmov
+iva
+*cargardatoscc 
+*seteardatoscc 
+*validarcliente 
+*invocarproxycc 
+*invocarproxycliente 
+*limpiardatos 
+*habilitartotales 
+*cargargrillaarticulos 
+*invocartipocompdet 
+*validaracceso 
+*insertararticulos 
+*invocarcotcosto 
+*cargardatosconsulta 
+*seteardatoscliente 
+*invocarproxyusuario 
+*habilitarborrar 
+*crearcursorgrilla Crear el cursor CURARTI que esta boundeado a la grilla de articulos
+*asignardetallearticulos 
+*limpiardatoscc 
+*invocarproxycategiva Invocar al servicio de MNP que trae la descripcion de la categoria de IVA
+*setearconceptos 
+*actualizar_valorizacion Actualiza la Grilla de valorizacion de la solapa final
+*invocarproxycctipo 
+*invocarproxystockfisicoxcc 
+*calcular_iva 
+*cargardatoscompasoc 
+*invocarproxytipocompasoc 
+*invocarproxyccasoc 
+*limpiardatosccasoc 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] cCabecera
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Top = 12
+Left = 1
+Height = 83
+Width = 766
+ZOrderSet = 0
+pccaption = Datos del Comprobante
+Name = "cCabecera"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R00WKFPB
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyStockFisicoXCC
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyStockFisicoXCC"
+Left = 540
+Top = 108
+TabIndex = 7
+ZOrderSet = 6
+claseent = StockFisico
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResStockFisicoXCCLista
+Name = "_pxyStockFisicoXCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCCTipo
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyCCTipo"
+Left = 468
+Top = 108
+TabIndex = 7
+ZOrderSet = 6
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResListaCCTipo
+Name = "_pxyCCTipo"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S30MS1WC
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyTipoCompAsoc"
+Left = 48
+Top = 432
+TabIndex = 11
+ZOrderSet = 8
+claseent = TipoComp
+sistema = MNO
+autoinvocmetodo = 
+claseres = ResTipoCompLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60R86CA
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyTipoCompDetFac
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyTipoCompDetFac"
+Left = 624
+Top = 36
+TabIndex = 20
+ZOrderSet = 6
+claseent = TipoCompDet
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResTipoCompDetLista
+Name = "_pxyTipoCompDetFac"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCC
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 624
+Top = 48
+TabIndex = 7
+ZOrderSet = 6
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "_pxyCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpresaRegion
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Top = 18
+Left = 33
+Width = 422
+Height = 24
+BorderWidth = 0
+TabIndex = 1
+ZOrderSet = 6
+Name = "cntEmpresaRegion"
+LblRegion.Left = 227
+LblRegion.Top = 5
+LblRegion.Name = "LblRegion"
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Enabled = .F.
+cboEmpresa.Height = 17
+cboEmpresa.Left = 55
+cboEmpresa.Top = 4
+cboEmpresa.Width = 128
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 267
+cboRegion.Top = 4
+cboRegion.Width = 128
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S30OS1OP
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyCCAsoc"
+Left = 696
+Top = 48
+TabIndex = 7
+ZOrderSet = 6
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCAsocLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDesFhImpContable
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "Fecha Imp. Contable:"
+Left = 193
+Top = 72
+TabIndex = 23
+Name = "LblDesFhImpContable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSH
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdVerCC
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Top = 20
+Left = 569
+Height = 25
+Width = 44
+Enabled = .F.
+TabIndex = 3
+ZOrderSet = 42
+Name = "cmdVerCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSI
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCC
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+ControlSource = ""
+Enabled = .F.
+Height = 16
+InputMask = "9999"
+Left = 519
+TabIndex = 2
+Top = 24
+Width = 41
+ZOrderSet = 43
+esobligatorio = .T.
+Name = "txtCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSM
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescTipoComp
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "Tipo de Comp.:"
+Left = 9
+Top = 48
+TabIndex = 14
+Name = "LblDescTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSN
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblFhGeneracion
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Left = 84
+Top = 72
+TabIndex = 22
+Name = "LblFhGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSO
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescFactura
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Left = 225
+Top = 48
+TabIndex = 19
+Name = "LblDescFactura"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RI0L3WRY
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyObtenerIva
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyObtenerIva"
+Left = 660
+Top = 108
+TabIndex = 2
+ZOrderSet = 19
+claseres = ResParametrosImpLista
+claseent = ParametrosImp
+autoinvocmetodo = 
+Name = "_pxyObtenerIva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescNroSecuencia
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "Nro. Secuencia:"
+Left = 438
+Top = 48
+TabIndex = 17
+Name = "LblDescNroSecuencia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSQ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescResponsable
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "Responsable:"
+Left = 449
+Top = 72
+TabIndex = 25
+Name = "LblDescResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl7
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "Fecha Gen.:"
+Left = 23
+Top = 72
+TabIndex = 21
+Name = "Clbl7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSS
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescNroLegal
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "Nro. Legal:"
+Left = 244
+Top = 48
+TabIndex = 15
+Name = "LblDescNroLegal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSK
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCC
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Height = 15
+Left = 615
+Top = 26
+Width = 2
+TabIndex = 12
+ZOrderSet = 24
+Name = "lblCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl21
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "CC:"
+Height = 15
+Left = 496
+Top = 24
+Width = 20
+TabIndex = 11
+ZOrderSet = 25
+Name = "Clbl21"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroLegal
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Left = 300
+Top = 48
+TabIndex = 16
+Name = "LblNroLegal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroSecuencia
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Left = 519
+Top = 48
+TabIndex = 18
+Name = "LblNroSecuencia"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblResponsable
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Left = 519
+Top = 72
+TabIndex = 26
+Name = "LblResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCliente
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyCliente"
+Left = 624
+Top = 60
+TabIndex = 9
+claseres = ResClienteLista
+sistema = MNC
+autoinvocmetodo = 
+claseent = Cliente
+Name = "_pxyCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O00Y883B
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFhImpContable
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = ""
+Left = 300
+Top = 72
+TabIndex = 24
+Name = "lblFhImpContable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O012EWGS
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdSalir
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Top = 438
+Left = 692
+TabIndex = 30
+Name = "cmdSalir"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+*!*	Blanquea Empresa y Región
+With Thisform.cntempresaRegion
+	.idempresa=null
+	.idempresaant=null
+	.idregion=null
+	.idregion=null
+EndWith
+
+If !DoDefault()
+	Return .F.
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O312398N
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyRelCatIVA
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyRelCatIVA"
+Left = 624
+Top = 24
+TabIndex = 13
+sistema = MNL
+autoinvocmetodo = 
+claseent = RelCatIVA
+claseres = ResRelCatIVALista
+Name = "_pxyRelCatIVA"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40NBFRE
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboTipoComp
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+RowSourceType = 1
+Enabled = .F.
+Height = 17
+Left = 88
+TabIndex = 4
+Top = 46
+Width = 128
+esobligatorio = .T.
+Name = "CboTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0L5IP0
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyCotCosto
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyCotCosto"
+Height = 15
+Left = 624
+Top = 84
+Width = 74
+TabIndex = 31
+sistema = MNA
+claseent = CotCosto
+autoinvocmetodo = 
+claseres = ResCotCostoLista
+Name = "_pxyCotCosto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyUsuario
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyUsuario"
+Left = 624
+Top = 72
+TabIndex = 9
+sistema = ACC
+autoinvocmetodo = 
+claseent = Usuario
+Name = "_pxyUsuario"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyarticulos
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyarticulos"
+Left = 624
+Top = 96
+TabIndex = 14
+claseent = AtributoBusqueda
+autoinvocmetodo = 
+sistema = MNA
+claseres = ResArticulosLista
+Name = "_pxyarticulos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QU0PO81E
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _CategIVA
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyCategIVA"
+Left = 324
+Top = 108
+TabIndex = 14
+claseent = CategIVA
+autoinvocmetodo = 
+sistema = MNP
+Name = "_CategIVA"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyStock
+[PARENT] FactuIntercoDat
+[START PROPERTIES]
+Caption = "pxyStock"
+Left = 408
+Top = 108
+sistema = SGL
+autoinvocmetodo = 
+claseent = Stock
+Name = "_pxyStock"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpArticulos
+[PARENT] FactuIntercoDat.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 14
+Left = 5
+Height = 274
+Width = 753
+ZOrderSet = 1
+pccaption = Artículos
+Name = "shpArticulos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] lbl_grilla_oblig
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] label
+[OBJNAME] Lbl_grilla_oblig1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1
+[START PROPERTIES]
+Left = 11
+Top = 259
+ZOrderSet = 5
+Name = "Lbl_grilla_oblig1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60R86CA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Alignment = 2
+Caption = "Artículo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSJ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Alignment = 2
+Caption = "Ref."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSH
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+Alignment = 2
+Caption = "Descrip."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSI
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSM
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Scanning (U)"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSN
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSO
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Scanning (B)"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSP
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSQ
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column6
+[START PROPERTIES]
+Alignment = 2
+Caption = "UxB"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSR
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column7
+[START PROPERTIES]
+Alignment = 2
+Caption = "Packaging"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSU
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSV
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column8
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSW
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column8
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NZ115Q9Y
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column9
+[START PROPERTIES]
+Alignment = 2
+Caption = "Var. 1"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O00Y883B
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column9
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSK
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column10
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSL
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column10
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O012EWGS
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column11
+[START PROPERTIES]
+Alignment = 2
+Caption = "Var. 2"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O312398N
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column11
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40NBFRE
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column12
+[START PROPERTIES]
+Alignment = 2
+Caption = "Precio Unit."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OB0L5IP0
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column12
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNoEditable
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column12
+[START PROPERTIES]
+BackStyle = 0
+Enabled = .F.
+Height = 17
+Left = 371
+Top = 1
+Width = 74
+DisabledBackColor = 255,255,255
+DisabledForeColor = 0,0,0
+Name = "TxtNoEditable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSE
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column13
+[START PROPERTIES]
+Alignment = 2
+Caption = "Cant."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSJ
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column13
+[START PROPERTIES]
+BorderStyle = 0
+InputMask = "999999999999"
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QI0M0IDX
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text2
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column13
+[START PROPERTIES]
+BorderStyle = 0
+Height = 23
+InputMask = "999999.999"
+Left = 28
+Margin = 0
+Top = 20
+Width = 100
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSF
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column14
+[START PROPERTIES]
+Alignment = 2
+Caption = "Total"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSG
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column14
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSH
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column15
+[START PROPERTIES]
+Alignment = 2
+Caption = ""
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSI
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column15
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSM
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] Ccheckbox1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column15
+[START PROPERTIES]
+Top = 69
+Left = 365
+Caption = ""
+Name = "Ccheckbox1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnRecno
+lnRecno = Recno( Alias() )
+Thisform.HabilitarBorrar()
+Goto lnRecno
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QG0X2R14
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column17
+[START PROPERTIES]
+Alignment = 2
+Caption = "Tipo"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QG0X2R15
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] FactuIntercoDat.pgfSolapa.Page1.grddetalle.Column17
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatosCC
+[PARENT] FactuIntercoDat.pgfSolapa.Page2
+[START PROPERTIES]
+Top = 10
+Left = 6
+Width = 750
+Height = 103
+pccaption = Datos del CC
+Name = "cntDatosCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtDomicilioComercial
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 125
+Top = 31
+Width = 206
+ZOrderSet = 16
+Name = "TxtDomicilioComercial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescDomiComercial
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Domiciilio comercial:"
+Left = 29
+Top = 31
+ZOrderSet = 2
+Name = "LblDescDomiComercial"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S30OS1OP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescNroCai
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Número de CAI:"
+Left = 45
+Top = 79
+ZOrderSet = 3
+Name = "LblDescNroCai"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDesInicioActividades
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Inicio de actividades:"
+Left = 21
+Top = 55
+ZOrderSet = 4
+Name = "LblDesInicioActividades"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescDomLegal
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Domicilio legal:"
+Left = 53
+Top = 7
+ZOrderSet = 5
+Name = "LblDescDomLegal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60R86CA
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescIngBrutos
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Ingresos Brutos:"
+Left = 378
+Top = 7
+ZOrderSet = 6
+Name = "LblDescIngBrutos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFhVtoCAI
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Top = 79
+Left = 461
+TabIndex = 3
+ZOrderSet = 7
+Name = "cntFhVtoCAI"
+txtDate.Enabled = .F.
+txtDate.esobligatorio = .F.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If Not DoDefault()
+	Return .F.
+Endif
+This.Deshabilitar()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+Replace ComprobaTer.FhVtoCAIEmp With This.Value
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0R00WKFPB
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFHIniActividades
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Top = 55
+Left = 125
+TabIndex = 3
+ZOrderSet = 8
+Name = "cntFHIniActividades"
+txtDate.Enabled = .F.
+txtDate.esobligatorio = .F.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If Not DoDefault()
+	Return .F.
+Endif
+This.Deshabilitar()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+replace ComprobaTer.FhIniacTemp with this.Value
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S30MS1WC
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescImpInternos
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Impuestos internos:"
+Left = 362
+Top = 31
+ZOrderSet = 9
+Name = "LblDescImpInternos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSG
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescCategoriaIva
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Categoría frente al IVA:"
+Left = 343
+Top = 55
+ZOrderSet = 10
+Name = "LblDescCategoriaIva"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblDescFHVtoCai
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Caption = "Fecha de vencimiento CAI:"
+Left = 329
+Top = 79
+ZOrderSet = 11
+Name = "LblDescFHVtoCai"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSI
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtDomicilioLegal
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 125
+Top = 7
+Width = 206
+ZOrderSet = 12
+Name = "TxtDomicilioLegal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSM
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtIngBrutos
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+ControlSource = "ComprobaTer.IngBrutosEmp"
+Enabled = .F.
+Height = 17
+Left = 461
+Top = 7
+Width = 108
+ZOrderSet = 13
+Name = "TxtIngBrutos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSN
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtImpInternos
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+ControlSource = "ComprobaTer.ImpInternosEmp"
+Enabled = .F.
+Height = 17
+Left = 461
+Top = 31
+Width = 108
+ZOrderSet = 14
+Name = "TxtImpInternos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YSO
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNroCai
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+ControlSource = "ComprobaTer.NroCaiEmp"
+Enabled = .F.
+Height = 17
+Left = 125
+Top = 79
+Width = 127
+ZOrderSet = 17
+Name = "TxtNroCai"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RI0L3WRY
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtCatIVA
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosCC
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 461
+Top = 55
+Width = 277
+ZOrderSet = 15
+Name = "TxtCatIVA"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S70NBUP3
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] shpCliente
+[PARENT] FactuIntercoDat.pgfSolapa.Page2
+[START PROPERTIES]
+Top = 122
+Left = 6
+Height = 105
+Width = 750
+ZOrderSet = 1
+pccaption = Datos del Cliente
+Name = "shpCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YT4
+[CLASS] ccliente
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntCliente
+[PARENT] FactuIntercoDat.pgfSolapa.Page2
+[START PROPERTIES]
+Top = 126
+Left = 11
+Width = 750
+Height = 111
+datoscompletos = .T.
+mostrararea = Azul
+Name = "cntCliente"
+Azul.Top = 0
+Azul.Left = 0
+Azul.Height = 105
+Azul.Width = 750
+Azul.Name = "Azul"
+Amarillo.Name = "Amarillo"
+Rojo.Top = 0
+Rojo.Name = "Rojo"
+lblNroCliente.Name = "lblNroCliente"
+txtNroCliente.ControlSource = "ComprobaTer.IdCliente"
+txtNroCliente.Enabled = .F.
+txtNroCliente.Format = "Z"
+txtNroCliente.esobligatorio = .T.
+txtNroCliente.Name = "txtNroCliente"
+cmdBuscaCliente.Enabled = .F.
+cmdBuscaCliente.Name = "cmdBuscaCliente"
+txtDocDescrip.Name = "txtDocDescrip"
+txtNroDocumento.ControlSource = "ComprobaTer.NroDocumento"
+txtNroDocumento.Name = "txtNroDocumento"
+txtPcia.Name = "txtPcia"
+txtTelefono.Name = "txtTelefono"
+txtDomDescrip.Name = "txtDomDescrip"
+txtTipodePersona.Name = "txtTipodePersona"
+lblDocumento.Name = "lblDocumento"
+txtDomicilio.Name = "txtDomicilio"
+lblTelefono.Name = "lblTelefono"
+lblDomicilio.Name = "lblDomicilio"
+lblTipodePersona.Name = "lblTipodePersona"
+txtLocalidad.Name = "txtLocalidad"
+Clbl1.Name = "Clbl1"
+txtFechNac.Name = "txtFechNac"
+Clbl2.Name = "Clbl2"
+txtNacionalidad.Name = "txtNacionalidad"
+Clbl3.Name = "Clbl3"
+txtSexo.Name = "txtSexo"
+Clbl4.Name = "Clbl4"
+txtCP.Name = "txtCP"
+Clbl5.Name = "Clbl5"
+Clbl6.Name = "Clbl6"
+lblNombre.Name = "lblNombre"
+txtNombre.ControlSource = "ComprobaTer.Nombre"
+txtNombre.Name = "txtNombre"
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE alcambiar
+Local lnIdTipoCompDet
+
+If Not Thisform.SetearDatosCC( .T. )
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE cargardatos
+If Not DoDefault()
+	Return .F.
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S20Z0TK2
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatosDocAsoc
+[PARENT] FactuIntercoDat.pgfSolapa.Page2
+[START PROPERTIES]
+Top = 239
+Left = 6
+Width = 750
+Height = 59
+pccaption = Datos del comprobante asociado
+Name = "cntDatosDocAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S20Z0TK3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblTipoCompAsoc
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosDocAsoc
+[START PROPERTIES]
+Caption = "Tipo de Comprobante:"
+Left = 15
+Top = 12
+ZOrderSet = 5
+Name = "LblTipoCompAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S20Z0TK4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] LblNroCompAsoc
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosDocAsoc
+[START PROPERTIES]
+Caption = "Número:"
+Left = 81
+Top = 36
+ZOrderSet = 6
+Name = "LblNroCompAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S20Z0TK5
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtTipoCompAsoc
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosDocAsoc
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 125
+Top = 12
+Width = 206
+ZOrderSet = 12
+Name = "TxtTipoCompAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0S20Z0TK6
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtNroCompAsoc
+[PARENT] FactuIntercoDat.pgfSolapa.Page2.cntDatosDocAsoc
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 125
+Top = 36
+Width = 108
+ZOrderSet = 13
+Name = "TxtNroCompAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RZ0O4P5H
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer1
+[PARENT] FactuIntercoDat.pgfSolapa.Page3
+[START PROPERTIES]
+Top = 15
+Left = 311
+Width = 432
+Height = 252
+pccaption = Observaciones
+Name = "Ccontainer1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntValorizacion
+[PARENT] FactuIntercoDat.pgfSolapa.Page3
+[START PROPERTIES]
+Top = 15
+Left = 11
+Width = 288
+Height = 252
+TabIndex = 1
+pccaption = Valorización
+Name = "cntValorizacion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS5
+[CLASS] cgrdtotalconcepto
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntTotalConcepto
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntValorizacion
+[START PROPERTIES]
+Top = 24
+Left = 12
+BorderWidth = 0
+calcular_total = .T.
+Name = "cntTotalConcepto"
+Cgrid1.Column1.Header1.Name = "Header1"
+Cgrid1.Column1.Text1.Name = "Text1"
+Cgrid1.Column1.Name = "Column1"
+Cgrid1.Column2.Header1.Name = "Header1"
+Cgrid1.Column2.Text1.Name = "Text1"
+Cgrid1.Column2.DynamicCurrentControl = "IIF( TotalConcepto.SoloLectura, 'Text2', 'Text1' )"
+Cgrid1.Column2.Name = "Column2"
+Cgrid1.Name = "Cgrid1"
+Cmdagregar1.Top = 179
+Cmdagregar1.Left = 44
+Cmdagregar1.Name = "Cmdagregar1"
+Cmdeliminar1.Top = 179
+Cmdeliminar1.Left = 140
+Cmdeliminar1.Name = "Cmdeliminar1"
+Proxyloader8.Name = "Proxyloader8"
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE crearcursorpantalla
+If Not DoDefault()
+	Return .F.
+Endif
+
+*!*	Habilitar solo los imp. internos de los Conc. Fijos
+Select "TotalConcepto"
+Replace All TotalConcepto.SoloLectura With .F.
+Update TotalConcepto		;
+	Set SoloLectura = .T.	;
+	where Not Inlist( NomCampo, "ImpIntImp" )
+Goto Top In "TotalConcepto"
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YS4
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text2
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntValorizacion.cntTotalConcepto.Cgrid1.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Height = 23
+Left = 40
+Top = 22
+Width = 100
+Style = 1
+Name = "Text2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0V6DJ3
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntTotales
+[PARENT] FactuIntercoDat.pgfSolapa.Page3
+[START PROPERTIES]
+Top = 15
+Left = 311
+Width = 432
+Height = 120
+Visible = .F.
+pccaption = Totales
+Name = "cntTotales"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0VS8Y9
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtCosto
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntTotales
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+InputMask = "999999999999.99"
+Left = 168
+Top = 24
+Width = 120
+ZOrderSet = 12
+Name = "txtCosto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0VQWBO
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblMontoTotal
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntTotales
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = "Precio total sin impuestos"
+Height = 15
+Left = 12
+Top = 72
+Width = 144
+ZOrderSet = 2
+Name = "lblMontoTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0VQWBP
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblUnidades
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntTotales
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = "Unidades"
+Height = 15
+Left = 12
+Top = 48
+Width = 144
+ZOrderSet = 3
+Name = "lblUnidades"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0VS8YA
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtUnidades
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntTotales
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Enabled = .F.
+Height = 17
+InputMask = "999999999999.99"
+Left = 168
+Top = 48
+Width = 120
+ZOrderSet = 16
+Name = "txtUnidades"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0VS8YB
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtMontoTotal
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntTotales
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+ControlSource = "ComprobaTer.NroCaiEmp"
+Enabled = .F.
+Height = 17
+InputMask = "999999999999.99"
+Left = 168
+Top = 72
+Width = 122
+ZOrderSet = 17
+Name = "txtMontoTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QX0VQ6U9
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCosto
+[PARENT] FactuIntercoDat.pgfSolapa.Page3.cntTotales
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = "Precio Unitario sin impuestos"
+Height = 15
+Left = 12
+Top = 24
+Width = 144
+ZOrderSet = 5
+Name = "lblCosto"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0T0YT5
+[CLASS] ceditbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] editbox
+[OBJNAME] EdtObservaciones
+[PARENT] FactuIntercoDat.pgfSolapa.Page3
+[START PROPERTIES]
+Enabled = .F.
+Height = 204
+Left = 335
+TabIndex = 2
+Top = 39
+Width = 384
+ControlSource = "ComprobaTer.Observaciones"
+Name = "EdtObservaciones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hŽ¬mgD- ..\generalint\libs\strings.h–­hD- ..\libs\_facturacion.hž®gs-[END RESERVED1]
+[EOF]

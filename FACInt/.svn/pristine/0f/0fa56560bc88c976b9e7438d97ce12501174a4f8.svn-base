@@ -1,0 +1,1087 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0Z36ZR
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.CheckSession()
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0Z36ZS
+[CLASS] cformdathdr
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmFacProvConProf
+[START PROPERTIES]
+DataSession = 2
+Height = 439
+Width = 763
+DoCreate = .T.
+BorderStyle = 3
+Caption = "Datos de la Factura del Proveedor con Factura Pro-Forma"
+WindowState = 0
+acciondefault = NO TIENE
+Name = "frmFacProvConProf"
+cmdaceptar.Top = 410
+cmdaceptar.Left = 240
+cmdaceptar.TabIndex = 7
+cmdaceptar.ZOrderSet = 1
+cmdaceptar.Name = "cmdaceptar"
+cmdcancelar.Top = 410
+cmdcancelar.Left = 336
+cmdcancelar.TabIndex = 8
+cmdcancelar.ZOrderSet = 2
+cmdcancelar.Name = "cmdcancelar"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.cmdagregar.Top = 169
+pgfSolapa.Page1.cmdagregar.Left = 503
+pgfSolapa.Page1.cmdagregar.TabIndex = 2
+pgfSolapa.Page1.cmdagregar.Visible = .F.
+pgfSolapa.Page1.cmdagregar.ZOrderSet = 2
+pgfSolapa.Page1.cmdagregar.Name = "cmdagregar"
+pgfSolapa.Page1.grddetalle.ColumnCount = 2
+pgfSolapa.Page1.grddetalle.Column1.ColumnOrder = 1
+pgfSolapa.Page1.grddetalle.Column1.Width = 153
+pgfSolapa.Page1.grddetalle.Column1.Name = "Column1"
+pgfSolapa.Page1.grddetalle.Column2.ColumnOrder = 2
+pgfSolapa.Page1.grddetalle.Column2.Width = 93
+pgfSolapa.Page1.grddetalle.Column2.Name = "Column2"
+pgfSolapa.Page1.grddetalle.Height = 63
+pgfSolapa.Page1.grddetalle.Left = 504
+pgfSolapa.Page1.grddetalle.Panel = 1
+pgfSolapa.Page1.grddetalle.TabIndex = 6
+pgfSolapa.Page1.grddetalle.Top = 53
+pgfSolapa.Page1.grddetalle.Width = 191
+pgfSolapa.Page1.grddetalle.ZOrderSet = 3
+pgfSolapa.Page1.grddetalle.Name = "grddetalle"
+pgfSolapa.Page1.cmdmodificar.Top = 169
+pgfSolapa.Page1.cmdmodificar.Left = 587
+pgfSolapa.Page1.cmdmodificar.TabIndex = 3
+pgfSolapa.Page1.cmdmodificar.Visible = .F.
+pgfSolapa.Page1.cmdmodificar.ZOrderSet = 4
+pgfSolapa.Page1.cmdmodificar.Name = "cmdmodificar"
+pgfSolapa.Page1.cmdeliminar.Top = 169
+pgfSolapa.Page1.cmdeliminar.Left = 671
+pgfSolapa.Page1.cmdeliminar.TabIndex = 4
+pgfSolapa.Page1.cmdeliminar.Visible = .F.
+pgfSolapa.Page1.cmdeliminar.ZOrderSet = 5
+pgfSolapa.Page1.cmdeliminar.Name = "cmdeliminar"
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 190
+pgfSolapa.Left = 12
+pgfSolapa.Width = 746
+pgfSolapa.Height = 240
+pgfSolapa.TabIndex = 5
+pgfSolapa.Visible = .T.
+pgfSolapa.ZOrderSet = 3
+pgfSolapa.Name = "pgfSolapa"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 406
+Proxyloader1.TabIndex = 6
+Proxyloader1.ZOrderSet = 5
+Proxyloader1.claseent = FacProvC
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave
+Local LnAcceso
+
+If not DoDefault(lcCodAcc, luClave)
+	Return .F.
+EndIf
+
+This.CAB.iniciarcabecera(lcCodAcc, "CON")
+
+If Not This.FAC.Iniciar(lcCodAcc, "CON")
+	Return .F.
+EndIf
+
+If Not This.pgfSolapa.page1.cpartrep1.Iniciar(lcCodAcc, "CON", Thisform.Aliasdet)
+	Return .F.
+EndIf
+
+Thisform.Scanning1.Iniciar("Factura Proforma", TIPOCOMP_FACPF)
+This.Scanning1.txtCC.SetFocus()
+
+lnAcceso = thisform.pxyAcceso.invocar( , "AccederOP", "FAC_FacPF_FecImpCont" )
+If not IsNull(lnacceso)
+	If lnAcceso = 'S'
+*		thisform.cAB.cFechaImp.txtDate.Enabled = .T.
+	Else
+		thisform.cAB.cFechaImp.txtDate.Enabled = .F.
+	Endif	
+Endif		
+ENDPROC
+PROCEDURE aceptar
+
+If not Thisform.cab.calcularfhvtoboleto()
+	Return .F.
+EndIf
+
+If Not Thisform.FAC.Confirmado
+	gopresentador.mensaje("Los datos del comprobante del proveedor no están confirmados", mb_iconinformation, Informa)
+	Return .F.
+Endif
+
+Thisform.completarcursorcabecera()
+
+If Not DoDefault()
+	Return .F.
+EndIf
+
+
+ENDPROC
+PROCEDURE buscarfacturaasociada
+*-------------------------------------------------------------------
+* Verificar con que esta asociao del PR
+*-------------------------------------------------------------------
+Lparameters tnIdb, tnIdMov
+
+*!*	Busca la facura asociada al la Factura Pro-Forma
+Thisform.pxyFacturaAsoc.Invocar( Thisform.resFacturaAsoc, "LeerFacturaAsoc", tnIdb, tnIdMov )
+If Not Empty( Thisform.pxyFacturaAsoc.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyFacturaAsoc.Err, Thisform.pxyFacturaAsoc.Err.Value )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+If Reccount( "FacturaAsociada" ) > 0
+	goPresentador.Mensaje( "La Factura Proforma ingresada"		;
+		+ " ya se encuentra asociada al Boleto de Pago Nro: "	;
+		+ Padl(IdB,4,'0') + '-' + Padl(IdMovP,8,'0') )
+Endif
+Return .T.
+
+ENDPROC
+PROCEDURE cmdaceptar.Click
+If Thisform.codacc == 'C' Then
+	Thisform.Release
+	Return .T.
+Else
+	IF THISFORM.Aceptar()
+		Thisform.Limpiarentidad()
+		Thisform.invocarnuevo()
+		Thisform.limpiardatos(.T.)
+		Return .T.
+	ENDIF
+	Return .F.
+Endif
+
+
+ENDPROC
+PROCEDURE cmdcancelar.Click
+IF Thisform.Cancelar()
+	Thisform.Limpiarentidad()
+	Thisform.invocarnuevo()
+	ThisForm.LimpiarDatos(.T.)
+	Return .T.
+ENDIF
+
+Return .F.
+
+
+ENDPROC
+PROCEDURE completarcursorcabecera
+Local lcontinua,calias,nNum
+
+Local lnIdEmpresa, lnIdRegion, lnNroComp, lnIdTipoCompDet
+Local ldFhVtoBoleto, ldFhVtoCai, lnCai, ldFhComprobante, ldFhImpContable, lnPaginas
+Local lnIdb,lnIdP,lnDivision,lnIdOC, lcTS, lnIdMoneda, lnValorConv, ldFechaMax, lcEsFaena
+
+lnIdEmpresa 	= Thisform.CAB.Ccboempresaregion1.idempresa
+lnIdRegion		= Thisform.CAB.Ccboempresaregion1.idregion
+lnNroComp		= Thisform.FAC.txtNroComp.Value
+lnIdTipoCompDet	= Thisform.FAC.cboTipoComp.Value
+ldFhComprobante = Thisform.FAC.cfechacomp.txtdate.Value
+ldFhImpContable = Null
+lnNroTropita	= Iif(Empty(Thisform.cab.NroTropita), Null, Thisform.cab.NroTropita)
+ldFhVtoBoleto	= Thisform.CAB.fechavtoboleto
+ldFhVtoCai		= Iif(Empty(Thisform.FAC.cFechaCai.txtdate.Value),Null,Thisform.FAC.cFechaCai.txtdate.Value)
+If Used('NumerosCai')
+	lnCai		= NumerosCai.NumeroCai
+Else
+	lnCai		= Val(Thisform.fac.cbonroCai.DisplayValue)
+EndIf
+lnPaginas		= Thisform.FAC.txtPaginas.Value
+lnIdb			= Thisform.CAB.idb
+lnIdP			= Thisform.CAB.idp
+lnDivision		= Thisform.CAB.division
+lnIdOC			= Thisform.CAB.idoc
+lnIdbFP			= Thisform.Scanning1.idb
+lnIdMovFP		= Thisform.Scanning1.IdMov
+lnIdMoneda		= FacPF.IdMonedaComp
+lnValorConv		= FacPF.ValorConv
+lcTS			= FacPF.TS
+lcEsFaena		= FacPF.EsFaena
+ldFechaMax		= Thisform.pgfSolapa.page1.cpartrep1.Obtenerfhmaxima()
+
+Select (Thisform.Alias)
+Replace idempresa 		With lnIdEmpresa
+Replace	idregion  		With lnIdRegion
+Replace	idb				With lnIdb
+Replace	idp				With lnIdP
+Replace	division		With lnDivision
+Replace	idoc			With lnIdOC
+Replace	FhVtoBoleto		With ldFhVtoBoleto
+Replace	FhImpContable	With ldFhImpContable
+Replace NroTropita		With lnNroTropita
+Replace IdTipoCompDet	With lnIdTipoCompDet
+Replace NroComp			With lnNroComp
+Replace FhComprobante	With ldFhComprobante
+Replace Paginas			With lnPaginas
+Replace Cai				With lnCai
+Replace	FhVtoCai		With ldFhVtoCai
+Replace IdbFP			With lnIdbFP
+Replace idMovFP			With lnIdMovFP
+Replace IdMonedaComp	With lnIdMoneda
+Replace ValorConv		With lnValorConv
+Replace TS				With lcTS
+Replace FhUltRecepcion	With ldFechaMax
+Replace EsFaena			With lcEsFaena
+
+
+ENDPROC
+PROCEDURE invocarnuevo
+* Realiza invocacion para reg. nuevo
+
+ThisForm.pxyEntidad.Invocar( ThisForm.resEntidad, "NuevoCompleto")
+If not Empty(ThisForm.pxyEntidad.Err.Value)
+	ThisForm.Err.SetFrom( ThisForm.pxyEntidad.Err)
+Else
+	ThisForm.AliasDet = ThisForm.resEntidad.GetAlias(1)
+EndIf
+
+Return ThisForm.Err.Value=0   && devuelve T si Ok
+
+ENDPROC
+PROCEDURE invocarproxyfacpf
+*-------------------------------------------------------------------
+* Busca factura pro-forma asociada con el parte
+*-------------------------------------------------------------------
+Parameters tnIdbPr, tnIdMovPr
+
+Thisform.pxyFacPFParte.invocar( Thisform.resFacPFParte, 'ListarxPr', tnIdbPr, tnIdMovPr )
+If Not Empty( Thisform.pxyFacPFParte.Err.Value )
+	Thisform.Err.SetFrom( Thisform.pxyFacPFParte.Err, Thisform.pxyFacPFParte.Err.Value )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyfacprov
+*-------------------------------------------------------------------
+* Busca factura pro-forma asociada con el parte
+*-------------------------------------------------------------------
+Parameters tnIdbPr, tnIdMovPr
+
+Thisform.pxyFacProvParte.invocar( Thisform.resFacProvParte, 'ListarxPr', tnIdbPr, tnIdMovPr )
+If Not Empty( Thisform.pxyFacProvParte.Err.Value )
+	Thisform.Err.setfrom( Thisform.pxyFacProvParte.Err, Thisform.pxyFacProvParte.Err.value )
+	Thisform.ErrWarning()
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyproforma
+Parameters lnIdb, lnIdMov
+
+Thisform.pxyFacPf.Invocar( Thisform.resFacPf, 'LeerCompleto', lnIdb, lnIdMov )
+If Not Empty(Thisform.pxyFacPf.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyFacPf.Err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyFacPf.Err)
+	Return .F.
+Endif
+
+If Reccount('FacPf') = 0
+	goPresentador.Mensaje("La Proforma ingresada no existe",Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+lcEstado = FacPF.Estado
+If lcEstado = "A"
+*!*	Pablo / 20-07-2002
+*!*	Indicar a que esta asociado el Parte de Recepcion (PR).
+	Thisform.BuscarFacturaAsociada( lnIdb, lnIdMov )
+	Return .F.
+Endif
+
+If lcEstado = "I"
+	goPresentador.Mensaje("La Proforma se encuentra anulada",Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+*!*	With Thisform.Scanning1
+*!*		.Blanquear()
+*!*		.Habilitar(.T.)
+*!*	Endwith
+
+Return .T.
+
+
+ENDPROC
+PROCEDURE limpiardatos
+Lparameters tlPonerFoco
+
+* Limpiar los Cursores
+This.CAB.Limpiarcursores()
+This.FAC.Limpiarcursores()
+This.pgfSolapa.page1.cpartrep1.Limpiarcursores()
+This.pgfSolapa.page1.cgrdtotalconcepto1.Limpiarcursores()
+
+Thisform.CAB.iniciarcabecera("A","CON")
+
+If Not This.FAC.Iniciar("A", "CON")
+	Return .F.
+Endif
+
+* Seteos Iniciales de la Clase de Ingreso de Partes
+With This.pgfSolapa.page1.cpartrep1
+	If Not .Iniciar("A", "CON", "FACProvPR")
+		Return .F.
+	Endif
+Endwith
+
+Thisform.Scanning1.Blanquear()
+Thisform.Scanning1.Habilitar(.T.)
+
+
+If tlPonerFoco
+	Thisform.Scanning1.SetearFoco()
+Endif
+
+ENDPROC
+PROCEDURE limpiarentidad
+
+Thisform.ResEntidad.Reset
+
+If Used("FacProvS")
+	USE In FacProvS
+EndIf
+
+If Used("FacProvPR")
+	USE In FacProvPR
+EndIf
+
+If Used("FacprovtotalprovFijo")
+	USE In FacprovtotalprovFijo
+EndIf
+
+If Used("FacprovtotalprovVar")
+	USE In FacprovtotalprovVar
+EndIf
+
+ENDPROC
+PROCEDURE pgfSolapa.Page1.grddetalle.bind
+Lparameters lcAlias
+
+With This
+	If Not IsNull(lcAlias)
+		.RecordSourceType = 1
+		.RecordSource = lcAlias
+		.column1.ControlSource = lcAlias + ".DescripConcepto"
+		.column2.ControlSource = lcAlias + ".Importe"
+	Else
+		.RecordSource = ""
+	EndIf
+EndWith	
+
+ENDPROC
+PROCEDURE update
+Local lcXml,lcNumeros,lcMensaje,lnTipoComp,llEsElBP
+Local arch, lchora
+
+lcMensaje = ""
+
+lcXml = Thisform.resEntidad.Save(Thisform.Alias, "*")
+
+lcNumeros = Thisform.pxyEntidad.Invocar( , Iif(Thisform.EsAlta,"Insertar","Modificar"), lcXml, Goapp.IdPais)
+
+If Not Empty(Thisform.pxyEntidad.Err.Value)
+	If Thisform.pxyEntidad.Err.Value >= 100
+		goPresentador.Mensaje( Thisform.pxyEntidad.Err.Msg + " - (Ref:"	;
+			+ Alltrim( Str( Thisform.pxyEntidad.Err.value ) ) + ")" )
+	Else
+		Thisform.Err.SetFrom( Thisform.pxyEntidad.Err )
+	Endif
+	Return .F.
+Endif
+
+*!*	*!*	lcNumeros contiene los numeros de los descuentos generados automaticamente con formato XML.
+*!*	If Not Empty( lcNumeros )
+*!*		With Createobject( "cRES" )
+*!*	*!*		Definir el RES y cargar el XML
+*!*			.DefaultTableType = "C"
+*!*			.SetReqFormats( "DS.ADO" )
+*!*			.Load( lcNumeros )
+*!*		Endwith
+
+*!*		If Used( "NotasDebitoXML" ) And Reccount( "NotasDebitoXML" ) > 0
+*!*			Select "NotasDebitoXML"
+*!*			Goto Top
+*!*			lcMensaje = "El Boleto de Pago se grabó con el número de secuencia: "
+*!*			Scan
+*!*				llEsElBP = ( Recno( "NotasDebitoXML" ) = 1)
+*!*				lnTipoComp = Iif( llEsElBP, TIPOCOMP_BOLETOPAGO, TIPOCOMPNOTAS_PF )
+*!*				lcMensaje = lcMensaje + Iif( llEsElBP, "", "- ")	;
+*!*					+ Padl( lnTipoComp, 2, "0" ) + "-"				;
+*!*					+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+*!*					+ Padl( IdMov, 8, "0" )							;
+*!*					+ Iif( llEsElBP, Chr( 13 ), "" )
+
+*!*				Do Case
+*!*					Case IdTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDBP
+*!*						lcMensaje = lcMensaje + " como débito por ajuste."
+*!*					Case IdTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDC
+*!*						lcMensaje = lcMensaje + " como débito por descuento de caja."
+*!*					Case IdTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDD
+*!*						lcMensaje = lcMensaje + " como débito por descarga."
+*!*					Case IdTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDOC
+*!*						lcMensaje = lcMensaje + " como débito por descuento de OC."
+*!*					Otherwise
+*!*	*!*					Si hay mas de un registro, se incorpora este texto al mensaje.
+*!*						If ( Reccount( "NotasDebitoXML" ) > 1 ) And llEsElBP
+*!*							lcMensaje = lcMensaje + "Se generaron las siguientes ND proformas:"
+*!*						Endif
+*!*				Endcase
+
+*!*	*!*			Siempre al final del texto lleva un ENTER
+*!*				lcMensaje = lcMensaje + Chr( 13 )
+*!*			Endscan
+*!*			Use In "NotasDebitoXML"
+*!*		Endif
+*!*	Endif
+
+If Not Empty( lcNumeros )
+
+	lcXmlStruct = "idtipocomp I, idb I, idnota I, prefijo I, nronota I, idtipocompdet I"
+	
+	myres = CREATEOBJECT("cRes")
+	myres.settabledef( 0, , ,"Notas", lcXmlStruct)
+	myres.DefaultTableType = 'C'
+	myres.ReqFormats = "TS.ATT"
+	myres.Load(lcNumeros)
+
+	If Used( "Notas" ) And Reccount( "Notas" ) > 0
+		Select "Notas"
+		Goto Top
+		lcMensaje = "El Boleto de Pago se grabó con el número de secuencia: "
+		lcMensaje = lcMensaje + Chr( 13 )
+		Locate for Notas.IdTipoComp = TIPOCOMP_BOLETOPAGO
+		If Found()
+			lcMensaje = lcMensaje ;
+				+ Padl( Notas.IdTipoComp, 2, "0" ) + "-"				;
+				+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+				+ Padl( Notas.IdNota, 8, "0" )	+  Chr( 13 )
+		EndIf
+
+*!* 	Si hay mas de un registro, se incorpora este texto al mensaje.
+		If ( Reccount( "Notas" ) > 1 )
+			lcMensaje = lcMensaje + Chr( 13 )
+			lcMensaje = lcMensaje + "Se generaron las siguientes ND:" +  Chr( 13 )
+			lcMensaje = lcMensaje + "  Nro. Secuencia   	    Nro. Legal          Tipo Nota" +  Chr( 13 )
+			lcMensaje = lcMensaje + "  -----------------------    -------------------  ----------------" +  Chr( 13 )
+		Endif
+
+		Go top
+		Scan for Notas.IdTipoComp <> TIPOCOMP_BOLETOPAGO
+			
+			If Notas.IdTipoComp <> TIPOCOMPNOTAS_PF then
+				lcMensaje = lcMensaje + "- "	;
+					+ Padl( Notas.IdTipoComp, 2, "0" ) + "-"				;
+					+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+					+ Padl( Notas.IdNota, 8, "0" ) + Space(4) ;
+					+ Padl( Notas.Prefijo, 4, "0" ) + "-"			;
+					+ Padl( Notas.NroNota, 8, "0" )
+			Else
+				lcMensaje = lcMensaje + "- "	;
+					+ Padl( Notas.IdTipoComp, 2, "0" ) + "-"				;
+					+ Padl( Thisform.CAB.CC, 4, "0" ) + "-"			;
+					+ Padl( Notas.IdNota, 8, "0" ) + Space(29)
+			EndIf
+
+			Do Case
+				Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDBP
+					lcMensaje = lcMensaje + "  ND Ajuste."
+				Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDC
+					lcMensaje = lcMensaje + "  ND Descuento Caja."
+				Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDD
+					lcMensaje = lcMensaje + "  ND Descarga."
+				Case Notas.idTipoCompDet = TIPOCOMPDET_NOTAS_PF_NDOC
+					lcMensaje = lcMensaje + "  ND Descuento OC."
+			Endcase
+*!*			Siempre al final del texto lleva un ENTER
+			lcMensaje = lcMensaje + Chr( 13 )
+		EndScan
+		
+		If Used("Notas")
+			Use In Notas
+		EndIf
+	Endif
+Endif
+
+If Not Empty( lcMensaje )
+	goPresentador.Mensaje( lcMensaje, MB_oK + MB_IconInformation, Informa )
+Endif
+
+Return .T.
+
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*invocarproxyproforma 
+*completarcursorcabecera 
+*limpiardatos 
+*limpiarentidad 
+*buscarfacturaasociada 
+*invocarproxyfacprov 
+*invocarproxyfacpf 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OE124RL1
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] frmFacProvConProf
+[START PROPERTIES]
+Top = 410
+Left = 636
+TabIndex = 9
+ZOrderSet = 0
+Name = "Cmdsalir1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0ZRCNA
+[CLASS] ccabecerafacpf
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CAB
+[PARENT] frmFacProvConProf
+[START PROPERTIES]
+Top = 5
+Left = 7
+Width = 745
+Height = 111
+TabIndex = 1
+ZOrderSet = 6
+Name = "CAB"
+CshDcabezera.Top = 5
+CshDcabezera.Left = 6
+CshDcabezera.Height = 94
+CshDcabezera.Width = 734
+CshDcabezera.Name = "CshDcabezera"
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader3.TabIndex = 7
+Proxyloader3.Name = "Proxyloader3"
+Proxyloader6.Name = "Proxyloader6"
+Proxyloader8.Name = "Proxyloader8"
+Clbl5.Caption = "F. Generación:"
+Clbl5.TabIndex = 4
+Clbl5.Name = "Clbl5"
+lblFechaGen.TabIndex = 6
+lblFechaGen.Name = "lblFechaGen"
+Clbl7.TabIndex = 9
+Clbl7.Name = "Clbl7"
+lblUsuario.TabIndex = 10
+lblUsuario.Name = "lblUsuario"
+Clbl9.TabIndex = 17
+Clbl9.Name = "Clbl9"
+lblProveedor.TabIndex = 18
+lblProveedor.Name = "lblProveedor"
+Clbl11.TabIndex = 19
+Clbl11.Name = "Clbl11"
+lblDivision.TabIndex = 20
+lblDivision.Name = "lblDivision"
+Clbl13.TabIndex = 21
+Clbl13.Name = "Clbl13"
+lblMoneda.TabIndex = 22
+lblMoneda.Name = "lblMoneda"
+Clbl15.TabIndex = 26
+Clbl15.Name = "Clbl15"
+lblCondPago.AutoSize = .F.
+lblCondPago.Height = 15
+lblCondPago.Left = 228
+lblCondPago.Top = 82
+lblCondPago.Width = 90
+lblCondPago.TabIndex = 27
+lblCondPago.Name = "lblCondPago"
+lblCC.TabIndex = 15
+lblCC.Name = "lblCC"
+Clbl21.TabIndex = 14
+Clbl21.Name = "Clbl21"
+Ccboempresaregion1.LblRegion.Name = "LblRegion"
+Ccboempresaregion1.LblEmpresa.Name = "LblEmpresa"
+Ccboempresaregion1.cboEmpresa.Name = "cboEmpresa"
+Ccboempresaregion1.Proxyloader8.Name = "Proxyloader8"
+Ccboempresaregion1.cboRegion.Name = "cboRegion"
+Ccboempresaregion1.TabIndex = 1
+Ccboempresaregion1.Name = "Ccboempresaregion1"
+Proxyloader5.TabIndex = 24
+Proxyloader5.Name = "Proxyloader5"
+Proxyloader2.TabIndex = 23
+Proxyloader2.Name = "Proxyloader2"
+_pxyAdministracion.Name = "_pxyAdministracion"
+Proxyloader1.TabIndex = 25
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader7.Name = "Proxyloader7"
+Clbl19.TabIndex = 16
+Clbl19.Name = "Clbl19"
+Proxyloader9.Name = "Proxyloader9"
+lblNroSecT.TabIndex = 8
+lblNroSecT.Name = "lblNroSecT"
+lblFechaImp.TabIndex = 12
+lblFechaImp.Name = "lblFechaImp"
+lblTropita.Name = "lblTropita"
+lblNroSec.TabIndex = 5
+lblNroSec.Name = "lblNroSec"
+lblTropitaNro.Name = "lblTropitaNro"
+cmdVerCC.TabIndex = 13
+cmdVerCC.Name = "cmdVerCC"
+txtCC.TabIndex = 2
+txtCC.Name = "txtCC"
+txtNroOC.TabIndex = 3
+txtNroOC.Name = "txtNroOC"
+cFechaImp.txtDate.Name = "txtDate"
+cFechaImp.Lbloblig1.Name = "Lbloblig1"
+cFechaImp.cmdPickDate.Name = "cmdPickDate"
+cFechaImp.TabIndex = 11
+cFechaImp.Name = "cFechaImp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ126UC5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] frmFacProvConProf.CAB
+[START PROPERTIES]
+Caption = "pxyFacPF"
+TabIndex = 28
+ZOrderSet = 31
+claseent = FacPf
+autoinvocmetodo = 
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0ZRCMZ
+[CLASS] cfacturacabecera
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] FAC
+[PARENT] frmFacProvConProf
+[START PROPERTIES]
+Top = 111
+Left = 12
+TabIndex = 4
+ZOrderSet = 7
+Name = "FAC"
+CshDProv.Top = 9
+CshDProv.Left = 1
+CshDProv.Height = 57
+CshDProv.Width = 734
+CshDProv.Name = "CshDProv"
+Proxyloader15.Name = "Proxyloader15"
+lblNCAI.Name = "lblNCAI"
+cboNroCai.Name = "cboNroCai"
+Clbl4.Name = "Clbl4"
+lblTipoComp.Name = "lblTipoComp"
+lblPaginas.Name = "lblPaginas"
+Clbl22.Name = "Clbl22"
+lblNroComp.Name = "lblNroComp"
+cboTipoComp.Name = "cboTipoComp"
+txtPaginas.Name = "txtPaginas"
+cFechaCai.txtDate.Name = "txtDate"
+cFechaCai.Lbloblig1.Name = "Lbloblig1"
+cFechaCai.cmdPickDate.Name = "cmdPickDate"
+cFechaCai.Name = "cFechaCai"
+txtNroComp.Name = "txtNroComp"
+cFechaComp.txtDate.Name = "txtDate"
+cFechaComp.Lbloblig1.Name = "Lbloblig1"
+cFechaComp.cmdPickDate.Name = "cmdPickDate"
+cFechaComp.Name = "cFechaComp"
+cboTipoCai.Name = "cboTipoCai"
+lblFechaComp.Name = "lblFechaComp"
+Cmdconfirmar1.Name = "Cmdconfirmar1"
+Proxyloader4.Name = "Proxyloader4"
+Proxyloader7.Name = "Proxyloader7"
+Proxyloader11.Name = "Proxyloader11"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboTipoComp.InteractiveChange
+If !DoDefault()
+	Return .F.
+EndIf
+If This.Value = TIPOCOMPDET_RECIBO_FC_B Or This.Value = TICKET_FACTURA_A ;
+	Or This.Value = TICKET_FACTURA_B Or This.Value = TICKET_FACTURA_C
+	If Reccount("ProvDivImpCAI") = 0
+		This.Parent.habiltardatos(.F.)
+	EndIf
+EndIf
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OE10D6OP
+[CLASS] scanning
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Scanning1
+[PARENT] frmFacProvConProf
+[START PROPERTIES]
+Top = 16
+Left = 16
+TabIndex = 3
+ZOrderSet = 8
+Name = "Scanning1"
+chkScanning.TabIndex = 1
+chkScanning.Name = "chkScanning"
+lblEtiqueta.TabIndex = 7
+lblEtiqueta.Name = "lblEtiqueta"
+Proxyloader1.TabIndex = 3
+Proxyloader1.Name = "Proxyloader1"
+TxtIdMov.TabIndex = 6
+TxtIdMov.Name = "TxtIdMov"
+txtTipoComp.TabIndex = 4
+txtTipoComp.Name = "txtTipoComp"
+txtCC.TabIndex = 5
+txtCC.Name = "txtCC"
+TxtScanning.TabIndex = 2
+TxtScanning.Name = "TxtScanning"
+cmdVerBoletoPago.Top = -2
+cmdVerBoletoPago.Left = 224
+cmdVerBoletoPago.TabIndex = 8
+cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE postvalidar
+
+*!*	Local lnIdOc, lnIdEmpresa, lnIdRegion
+
+*!*	lnIdEmpresa = Facpf.IdEmpresa
+*!*	lnIdRegion  = Facpf.IdRegion
+*!*	lnIdOc 		= Facpf.IdOc
+
+*!*	If Not Thisform.CAB.cargardatosleer(lnIdEmpresa, lnIdRegion, This.Idb, lnIdOc)
+*!*		Return .F.
+*!*	Endif
+
+This.Habilitar(.F.)
+
+Thisform.pgfSolapa.page1.cpartrep1.agregarpr("FACPFPR")
+Thisform.FAC.Habilitarinicio(.T.)
+
+Thisform.pgfSolapa.page1.cgrdtotalconcepto1.iniciar("C","TraerTotalVal","TraerTotalValVar",This.Idb,.F.)
+
+
+
+ENDPROC
+PROCEDURE validar
+Local lnIdOc, lnIdEmpresa, lnIdRegion
+
+If Not Thisform.Invocarproxyproforma(This.Idb, This.IdMov)
+	Return .F.
+Endif
+
+lnIdEmpresa = Facpf.IdEmpresa
+lnIdRegion  = Facpf.IdRegion
+lnIdOc 		= Facpf.IdOc
+
+If Not Thisform.CAB.cargardatosleer(lnIdEmpresa, lnIdRegion, This.Idb, lnIdOc)
+	Return .F.
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OM0P35Y6
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmFacProvConProf
+[START PROPERTIES]
+Caption = "pxyEstadosComp"
+Left = 582
+Top = 61
+autoinvocalias = 
+claseent = EstadosComp
+claseres = ResEstadosCompLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0PZ0TJS6F
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] _pxyFacturaAsoc
+[PARENT] frmFacProvConProf
+[START PROPERTIES]
+Caption = "pxyFacturaAsoc"
+Left = 12
+Top = 168
+claseent = FacProvC
+claseres = ResFacturaAsocLista
+autoinvocmetodo = 
+Name = "_pxyFacturaAsoc"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0Z36ZR
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 10
+Left = 8
+Height = 185
+Width = 454
+ZOrderSet = 0
+pccaption = Partes de Recepción
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OE0ZQB9F
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape2
+[PARENT] frmFacProvConProf.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 10
+Left = 471
+Height = 185
+Width = 270
+ZOrderSet = 1
+pccaption = Datos Valorizados
+Name = "Cshape2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NR0X5CUM
+[CLASS] cpartrep
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cpartrep1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 12
+Left = 11
+Width = 451
+Height = 180
+BorderWidth = 0
+TabIndex = 5
+ZOrderSet = 6
+Name = "Cpartrep1"
+grdPartesRecepcion.Column1.Header1.Name = "Header1"
+grdPartesRecepcion.Column1.Text1.Name = "Text1"
+grdPartesRecepcion.Column1.Width = 84
+grdPartesRecepcion.Column1.Name = "Column1"
+grdPartesRecepcion.Column3.Header1.Name = "Header1"
+grdPartesRecepcion.Column3.Text1.Name = "Text1"
+grdPartesRecepcion.Column3.Width = 91
+grdPartesRecepcion.Column3.Name = "Column3"
+grdPartesRecepcion.Column4.Header1.Name = "Header1"
+grdPartesRecepcion.Column4.Text1.Name = "Text1"
+grdPartesRecepcion.Column4.Width = 125
+grdPartesRecepcion.Column4.Name = "Column4"
+grdPartesRecepcion.Column5.Header1.Name = "Header1"
+grdPartesRecepcion.Column5.Text1.Name = "Text1"
+grdPartesRecepcion.Column5.Width = 117
+grdPartesRecepcion.Column5.Name = "Column5"
+grdPartesRecepcion.Column6.Header1.Name = "Header1"
+grdPartesRecepcion.Column6.Text1.Name = "Text1"
+grdPartesRecepcion.Column6.Width = 99
+grdPartesRecepcion.Column6.Name = "Column6"
+grdPartesRecepcion.Height = 169
+grdPartesRecepcion.Left = 6
+grdPartesRecepcion.Panel = 1
+grdPartesRecepcion.Top = 7
+grdPartesRecepcion.Width = 438
+grdPartesRecepcion.Name = "grdPartesRecepcion"
+Cmdeliminar1.Top = 167
+Cmdeliminar1.Left = 372
+Cmdeliminar1.Name = "Cmdeliminar1"
+Lbl_grilla_oblig1.Left = 52
+Lbl_grilla_oblig1.Top = 72
+Lbl_grilla_oblig1.Visible = .F.
+Lbl_grilla_oblig1.Name = "Lbl_grilla_oblig1"
+Scanning1.chkScanning.Name = "chkScanning"
+Scanning1.lblEtiqueta.Name = "lblEtiqueta"
+Scanning1.Proxyloader1.Caption = "pxyIdBxCCNulo"
+Scanning1.Proxyloader1.Name = "Proxyloader1"
+Scanning1.TxtIdMov.Name = "TxtIdMov"
+Scanning1.TxtTipoComp.Name = "TxtTipoComp"
+Scanning1.TxtCC.Name = "TxtCC"
+Scanning1.TxtScanning.Name = "TxtScanning"
+Scanning1.cmdVerBoletoPago.Name = "cmdVerBoletoPago"
+Scanning1.Name = "Scanning1"
+Proxyloader15.Name = "Proxyloader15"
+Proxyloader8.Name = "Proxyloader8"
+Proxyloader1.Name = "Proxyloader1"
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NJ0Z36ZR
+[CLASS] cgrdtotalconcepto
+[CLASSLOC] ..\libs\cfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] Cgrdtotalconcepto1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 13
+Left = 479
+Width = 271
+Height = 182
+BorderWidth = 0
+TabIndex = 1
+ZOrderSet = 7
+Name = "Cgrdtotalconcepto1"
+Cgrid1.Column1.Header1.Name = "Header1"
+Cgrid1.Column1.Text1.Name = "Text1"
+Cgrid1.Column1.Width = 160
+Cgrid1.Column1.Resizable = .F.
+Cgrid1.Column1.Name = "Column1"
+Cgrid1.Column2.Header1.Name = "Header1"
+Cgrid1.Column2.Text1.Name = "Text1"
+Cgrid1.Column2.Width = 75
+Cgrid1.Column2.Resizable = .F.
+Cgrid1.Column2.Name = "Column2"
+Cgrid1.Height = 168
+Cgrid1.Left = 0
+Cgrid1.Panel = 1
+Cgrid1.Top = 7
+Cgrid1.Width = 259
+Cgrid1.Name = "Cgrid1"
+Cmdagregar1.Visible = .F.
+Cmdagregar1.Name = "Cmdagregar1"
+Cmdeliminar1.Visible = .F.
+Cmdeliminar1.Name = "Cmdeliminar1"
+Proxyloader8.Name = "Proxyloader8"
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NR11HDN8
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+Caption = "Concepto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NR11HDN9
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1.grddetalle.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NR11HDNA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+Caption = "Importe"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NR11HDNB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmFacProvConProf.pgfSolapa.Page1.grddetalle.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hÆ<mgD- ..\generalint\libs\strings.hÎ=hD- ..\libs\_facturacion.hÖ>®†m-[END RESERVED1]
+[EOF]

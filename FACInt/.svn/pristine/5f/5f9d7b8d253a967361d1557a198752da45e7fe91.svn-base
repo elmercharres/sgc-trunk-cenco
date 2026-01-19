@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='windows-1252'?>
+<Root>
+<Tables Format='DS.ADO'>
+<Comprobantes>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocomp' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='idtipocompdet' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='prefijo' rs:number='3' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='4' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrodesde' rs:number='4' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrohasta' rs:number='5' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='nrocaiemp' rs:number='6' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='20' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocomp='5' idtipocompdet='47' prefijo='589' nrodesde='5' nrohasta='6' nrocaiemp='22020147954866' />
+<z:row idtipocomp='7' idtipocompdet='146' prefijo='208' nrodesde='1' nrohasta='3' nrocaiemp='654654' />
+<z:row idtipocomp='7' idtipocompdet='146' prefijo='589' nrodesde='2' nrohasta='12' nrocaiemp='565656577776565' />
+<z:row idtipocomp='7' idtipocompdet='147' prefijo='589' nrodesde='1' nrohasta='1' nrocaiemp='' />
+<z:row idtipocomp='8' idtipocompdet='149' prefijo='589' nrodesde='0' nrohasta='311' nrocaiemp='565656577776565' />
+</rs:data>
+</xml>
+</Comprobantes>
+</Tables>
+<Tables Format='DS.ADO'>
+<TipoCompDet>
+<xml xmlns:s='uuid:BDC6E3F0-6DA3-11d1-A2A3-00AA00C14882'
+	xmlns:dt='uuid:C2F41010-65B3-11d1-A29F-00AA00C14882'
+	xmlns:rs='urn:schemas-microsoft-com:rowset'
+	xmlns:z='#RowsetSchema'>
+<s:Schema id='RowsetSchema'>
+	<s:ElementType Name='row' content='eltOnly'>
+		<s:AttributeType name='idtipocompdet' rs:number='1' rs:writeunknown='true'>
+		<s:datatype dt:type='int' dt:maxLength='4' rs:precision='10' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:AttributeType name='descrip' rs:number='2' rs:writeunknown='true'>
+		<s:datatype dt:type='string' dt:maxLength='100' rs:fixedlength='true' rs:maybenull='false'/></s:AttributeType>
+		<s:extends type='rs:rowbase' />
+	</s:ElementType>
+</s:Schema>
+<rs:data>
+<z:row idtipocompdet='47' descrip='Factura A' />
+<z:row idtipocompdet='146' descrip='Nota de credito A (Empresa)' />
+<z:row idtipocompdet='147' descrip='Nota de credito B (Empresa)' />
+<z:row idtipocompdet='149' descrip='Nota de debito A (Empresa)' />
+</rs:data>
+</xml>
+</TipoCompDet>
+</Tables>
+</Root>

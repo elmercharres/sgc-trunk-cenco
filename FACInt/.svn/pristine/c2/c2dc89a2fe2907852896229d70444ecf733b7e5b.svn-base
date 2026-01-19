@@ -1,0 +1,2030 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\pagstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+thisform.checksession()
+
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGS
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmEmisionCheques
+[START PROPERTIES]
+DataSession = 2
+Top = 0
+Left = 0
+Height = 280
+Width = 579
+DoCreate = .T.
+Caption = "Emisión de Cheques Automáticos"
+alias = ChequesAEmitir
+acciondefault = NO TIENE
+Name = "frmEmisionCheques"
+Proxyloader1.Left = 12
+Proxyloader1.Top = 12
+Proxyloader1.TabIndex = 1
+Proxyloader1.ZOrderSet = 1
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE generarcheques
+*--------------------------------------------------------------------
+* Recorrer todos los registros de la tabla resultante de la consulta
+*--------------------------------------------------------------------
+Local lnActual, lnTotal, lnNroMedioPago, lcMsgUser, llOk, lcEmitirInsFin, lcTipoEmision
+Local lnIdEntidadFin, lnIdSucursal, lnIdMedioPago, lcDescripEmpresa
+Local lnFileHandle, lcFilePath 
+Local llPrimerCheque, llOkPrinter
+
+Local	lnCantChequesHoja, ;	&& Cantidad de cheques impresos en la hoja actual
+		laInfoMeses(12,2), ;	&& Nombre de los meses en palabras, y cantidad de días de cada uno
+		laUnidad(9), ;			&& Nombre en palabras de las unidades
+		laDecena1(10), ;		&& Nombre en palabras de la primera decena (once, doce, etc.)
+		laDecena(9), ;			&& Nombre en palabras de las demás decenas
+		laCentena(9)			&& Nombre en palabras de las centenas
+
+*---------------------------------------------
+*-- Inicialización
+*---------------------------------------------
+llOk = .T.
+llPrimerCheque = .T.
+
+With Thisform
+	.CargarMeses(@laInfoMeses)	&& Carga la info de los meses en la matriz
+	.CargarNombreNumeros(@laUnidad, @laDecena1, @laDecena, @laCentena) && Carga la info de los nombres de los números
+
+	Select ( .Alias )
+	lnActual		= 0
+	lnTotal			= Reccount( .Alias )
+	lnNroMedioPago	= .txtNroCheque.Value
+	lcMsgUser		= "Generando la impresión de los cheques disponibles."
+	lcEmitirInsFin	= Iif( .chkEntregaEnInsFin.Value, "S", "N" )
+	lcTipoEmision	= TipoCheque.TipoEmision
+
+	lnIdEntidadFin = .ctnentfinsuc.identidadfin
+	lnIdSucursal = .ctnentfinsuc.idsucursal
+	lnIdMedioPago = .cboTipoCheque.Value
+	lcDescripEmpresa = .ctnEmpresaRegion.descripempresa
+	
+	.pxyFormato.invocar( .ResFormato, "ListarFormatoCheque", lnIdEntidadFin, lnIdSucursal, lnIdMedioPago )
+	If Not Empty( .pxyFormato.Err.Value )
+		.Err.SetFrom( .pxyFormato.Err )
+		.ErrWarning()
+		.Err.Reset
+		Return .F.
+	EndIf
+
+	If Reccount('FormatoCheque') = 0
+		goPresentador.Mensaje( "No estan cargados los formatos del cheque.", MB_Ok + MB_ICONEXCLAMATION, Informa )
+		Return .F.
+	EndIf
+
+	* Se resta uno porque despues se suma antes de comparar
+	lnCantChequesHoja = .txtprimerCheque.Value - 1
+	If lnCantChequesHoja < 0 .Or. lnCantChequesHoja => FormatoCheque.CantidadDeChequesPorHoja
+		goPresentador.Mensaje( "El número de cheque de la primera hoja debe ser entre 1 y la cantidad de cheques que hay por hoja.", MB_Ok + MB_ICONEXCLAMATION, Informa )
+		Return .F.
+	EndIf
+	
+	*---------------------------------------------
+	*-- Armo el cursor "Cheque", que tiene:
+	*-- Nombre del dato
+	*-- Fila del dato
+	*-- Columna del dato
+	*-- Dato
+	*---------------------------------------------
+	.CrearCursorCheque()
+	*---------------------------------------------
+
+	*-- Lleno el cursor con los datos según el Formato
+	.PasarFormatoACursorCheque()
+
+	Select ( .Alias )
+	
+	*-- Crea el archivo temporal donde se guarda la impresión
+	lcFilePath = home()
+	lcFilePath = Iif(Right(lcFilePath ,1) == '\', lcFilePath , lcFilePath  + '\') + '_tmpImpresionCheques.dat'
+	lnFileHandle = Fcreate(lcFilePath)
+	If lnFileHandle < 0
+		This.Err.SetNew(, "Error al crear el archivo temporal " + lcFilePath + ". Borrelo manualmente y reintento por favor.")
+		.ErrWarning()
+		.Err.Reset
+		Return .F.
+	Endif
+
+	* Setea 8 lineas por pulgada 
+	Fwrite(lnFileHandle,Chr(27) + Chr(48))
+
+	Scan
+		lnActual = lnActual + 1
+
+		*---------------------------------------------
+		*-- Marca el cheque como Emitido en la base de datos
+		*-- Para eso, invoca al servicio bizOP.EmitirMedioPago
+		*---------------------------------------------
+		If Not .MarcarChequeEmitido(lcTipoEmision, lnNroMedioPago, lcEmitirInsFin)
+			llOk = .F.
+			.ErrWarning()
+			.Err.Reset
+			Exit
+		Endif
+
+		*---------------------------------------------
+		*-- Cargar en la matriz de Textos del cheque 
+		*-- con todo lo que hay que imprimir
+		*---------------------------------------------
+		This.CargarDatosCheque(@laInfoMeses, lcDescripEmpresa, @laUnidad, @laDecena1, @laDecena, @laCentena)
+		*---------------------------------------------
+
+		*-----------------------------------------------------------
+		*-- Imprime el cheque
+		*-- Devuelve un flag indicando si se imprimio correctamente
+		*-- Luego, calculo las variables para el próximo cheque
+		*-----------------------------------------------------------
+		If Not .Imprimir_Cheque( lnNroMedioPago, lnFileHandle, llPrimerCheque )
+			llOk = .F.
+			.ErrWarning()
+			.Err.Reset
+			Exit
+		Endif
+		llPrimerCheque = .F.
+		
+		*-----------------------------------------------------------
+		*-- Luego, calculo las variables para el próximo cheque
+		*-----------------------------------------------------------
+		If llOk
+			lnCantChequesHoja = lnCantChequesHoja + 1
+			If (FormatoCheque.SaltoHojaSoloAlFinal = "N") And lnCantChequesHoja = FormatoCheque.CantidadDeChequesPorHoja
+				This.ImprimirCRLF(FormatoCheque.Salto, lnFileHandle)
+				lnCantChequesHoja = 0
+			EndIf
+		Endif
+		*-----------------------------------------------------------
+
+*!*		Mostrar la ventana con la barra de progreso
+		If Not Wexist( "MyProgressBar" )
+			Do Form Forms\MyProgressBar With lnActual, lnTotal, lcMsgUser
+		Else
+			Activate Window MyProgressBar Same
+			MyProgressBar.Update( lnActual, lnTotal )
+			Doevents()
+		Endif
+
+		lnNroMedioPago = lnNroMedioPago + 1
+	Endscan
+ 
+*!*	Si la ventana esta activa, cerrarla pasandole como parametros dos ceros.
+	Doevents()
+	If Wexist( "MyProgressBar" )
+		Activate Window MyProgressBar Same
+		MyProgressBar.Update( 0, 0 )
+	Endif
+
+	*-- Cierra el archivo temporal de impresión
+	Fclose(lnFileHandle)
+
+
+	*-- Manda el archivo a la impresora
+	lcFilePath = '"' + lcFilePath + '"'
+	llOkPrinter = .T.
+	lcOldError = On( "ERROR" )
+	On Error llOkPrinter = .F.
+	Copy File &lcFilePath to PRN
+	If Not llOkPrinter
+		goPresentador.Mensaje( "La impresora no está correctamente configurada. Verifique que se encuentre asociada al LPT1.", MB_Ok + MB_IconExclamation, Informa )
+	Endif
+	On Error &lcOldError
+
+
+	If llOk And llOkPrinter
+		goPresentador.Mensaje( "Se imprimieron todos los cheques disponibles.", MB_Ok + MB_IconInformation, Informa )
+	Endif
+Endwith
+
+Return ( llOk And llOkPrinter)
+
+ENDPROC
+PROCEDURE aceptar
+*--------------------------------------------------------------------
+* Puesto por compatibilidad ya que el boton "Aceptar" llama a este
+* metodo.
+*--------------------------------------------------------------------
+Local lnIdEmpresa, lnIdRegion, lnIdEntidadFin, lnIdSucursal, lnIdMedioPago	,;
+	lcResponsable, lnCCDesde, lnCCHasta, lnIdPagoDesde, lnIdPagoHasta		,;
+	ldFechaPago
+
+With Thisform
+	If Not .Valid()
+		Return .F.
+	Endif
+
+	lnIdEmpresa		= .ctnEmpresaRegion.idEmpresa
+	lnIdRegion		= .ctnEmpresaRegion.idRegion
+	lnIdEntidadFin	= .ctnentfinsuc.IdEntidadFin
+	lnIdSucursal	= .ctnentfinsuc.IdSucursal
+	lnIdMedioPago	= TipoCheque.IdMedioPago
+	lcResponsable	= Iif( TipoCheque.TipoEmision = "PP", Null, goApp.Usuario )
+	lnCCDesde		= .TxtDesdeCC.Value
+	lnCCHasta		= .TxtHastaCC.Value
+	lnIdPagoDesde	= .TxtDesdeIdMov.Value
+	lnIdPagoHasta	= .TxtHastaIdMov.Value
+	ldFechaPago		= .cntFechaPago.txtDate.value
+
+	IF .Reimpresion
+		.pxyOP.invocar( .resOP, "ListarMedioPagoAReimprimir", lnIdEmpresa, lnIdRegion	,;
+			lnIdEntidadFin, lnIdSucursal, lnIdMedioPago, lcResponsable, ldFechaPago	,;
+			lnCCDesde, lnCCHasta, lnIdPagoDesde, lnIdPagoHasta )
+		If Not Empty( .pxyOPInterCo.Err.Value )
+			.Err.SetFrom( .pxyOPInterCo.Err )
+			.ErrWarning()
+			Return .F.
+		ENDIF
+* ERB Cambiar el res para que no pise el cursor anterior		
+		.pxyOPInterCo.invocar( .resOPInterCo, "ListarMedioPagoAReimprimir", lnIdEmpresa, lnIdRegion	,;
+			lnIdEntidadFin, lnIdSucursal, lnIdMedioPago, lcResponsable, ldFechaPago	,;
+			lnCCDesde, lnCCHasta, lnIdPagoDesde, lnIdPagoHasta )
+		If Not Empty( .pxyOP.Err.Value )
+			.Err.SetFrom( .pxyOP.Err )
+			.ErrWarning()
+			Return .F.
+		ENDIF
+	ELSE
+		.pxyOP.invocar( .resOP, "ListarMedioPagoAEmitir", lnIdEmpresa, lnIdRegion	,;
+			lnIdEntidadFin, lnIdSucursal, lnIdMedioPago, lcResponsable, ldFechaPago	,;
+			lnCCDesde, lnCCHasta, lnIdPagoDesde, lnIdPagoHasta )
+		If Not Empty( .pxyOP.Err.Value )
+			.Err.SetFrom( .pxyOP.Err )
+			.ErrWarning()
+			Return .F.
+		Endif
+* ERB Cambiar el res para que no pise el cursor anterior		
+		.pxyOPInterCo.invocar( .resOPInterCo, "ListarMedioPagoAEmitir", lnIdEmpresa, lnIdRegion	,;
+			lnIdEntidadFin, lnIdSucursal, lnIdMedioPago, lcResponsable, ldFechaPago	,;
+			lnCCDesde, lnCCHasta, lnIdPagoDesde, lnIdPagoHasta )
+		If Not Empty( .pxyOPInterCo.Err.Value )
+			.Err.SetFrom( .pxyOPInterCo.Err )
+			.ErrWarning()
+			Return .F.
+		ENDIF
+	ENDIF
+
+	*-- Ordeno por Nro de OP
+	Select * from ChequesAEmitir union select * from ChequesAEmitirIC into cursor ChequesAEmitir Readwrite
+	
+	If Reccount( .Alias ) = 0
+		goPresentador.Mensaje( "No hay cheques para imprimir.", MB_Ok + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+
+	Select * from ChequesAEmitir order by CC, IdPago into cursor ChequesAEmitir Readwrite
+	
+	Return .GenerarCheques()
+Endwith
+
+ENDPROC
+PROCEDURE cancelar
+*--------------------------------------------------------------------
+* Puesto por compatibilidad ya que el boton "Cancelar" llama a este
+* metodo.
+*--------------------------------------------------------------------
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycc
+Local lnIdEmpresa, lnIdRegion, lnIdPais, lcNomApp, lcMSG
+lnIdEmpresa	= Thisform.ctnEmpresaRegion.idEmpresa
+lnIdRegion	= Thisform.ctnEmpresaRegion.idRegion
+lnIdPais	= GoApp.IdPais
+lcNomApp	= GoApp.NomApp
+lcMSG		= ""
+
+With Thisform
+*!*	SE LLAMAN A DOS SERVICIOS DISTINTOS, DEPENDIENDO DEL TIPO DE CONSULTA (NACIONAL/REGIONAL)
+	If .nacionalregional = "N" && NACIONAL
+
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxTipo
+*!*	PARAMETROS: "A"
+*!*	ACCION:  Devuelve un Cursor CC con los CC que son Administraciones. Al cursor hay que filtrarlo por empresa
+*!*	Campos del Res (Idb, IdEmpresa)
+*!*	Obtener en una variable el idb para la empresa de la pantalla.
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxTipo", GoApp.IdPais, GoApp.NomApp, "PAG_Consulta", "H")
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select * From AuxCC				;
+			WHERE Estado = "A"			;
+			And idempresa = lnIdEmpresa	;
+			INTO Cursor Empresa_CC
+
+*!*		VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Reccount("Empresa_CC") = 0
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración de Holding"
+			Case Reccount("Empresa_CC") > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos de Administración de Holding activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG,MB_OK+MB_ICONEXCLAMATION,Informa)
+			Return .F.
+		Endif
+	Else && REGIONAL
+*!*	SISTEMA: MNL
+*!*	ENTIDAD: CC
+*!*	METODO:  ListarxERTipo
+*!*	PARAMETROS: Empresa,Region,"A", .T., Goapp.IdPais, Goapp.NomApp
+*!*	ACCION:  Devuelve un cursor CC con el CC de Administracion Regional
+
+*!*	Campos del Res (Idb)
+
+		.pxyListarxTipoCC.Invocar( .ResListarxTipoCC, "ListarxERTipo", lnIdEmpresa, lnIdRegion, "A", .T., GoApp.IdPais, GoApp.NomApp)
+		If !Empty(.pxyListarxTipoCC.Err.Value) Then
+			.Err.SetFrom( .pxyListarxTipoCC.Err)
+			.ErrWarning()
+			Return .F.
+		Endif
+
+*!*		Extraer Solamente la Empresa.
+		Select * From AuxCC		;
+			WHERE Estado = "A"	;
+			INTO Cursor Empresa_CC
+
+*!*		VALIDAR EL CURSOR SECUNDARIO CON LA EMPRESA DISCRIMINADA
+		Do Case
+			Case Reccount("Empresa_CC") = 0
+				lcMSG = "No se pudo obtener el Centro de Costo de Administración para la Empresa - Región"
+			Case Reccount("Empresa_CC") > 1
+				lcMSG = "Error de datos, se encontro mas de un Centro de Costos activo."
+		Endcase
+
+*!*		Mostrar el error
+		If Not Empty(lcMSG)
+			goPresentador.Mensaje(lcMSG,MB_OK+MB_ICONEXCLAMATION,Informa)
+			Return .F.
+		Endif
+	Endif
+Endwith
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxymediopago
+Local lnIdEmpresa, lnIdRegion, lcEjecutar , lcTipo
+
+With Thisform
+	lnIdEmpresa	= .ctnEmpresaRegion.IdEmpresa
+	lnIdRegion	= .ctnEmpresaRegion.IdRegion
+
+*!*	Invocar al servicio de medios de pago que lista todos los medios de pago
+*!*	para una Empresa/Region.
+	.pxyMedioPago.Invocar( .resMedioPago, "ListarxEmpReg", lnIdEmpresa, lnIdRegion )
+	If !Empty( .pxyMedioPago.Err.Value ) Then
+		.Err.SetFrom( .pxyMedioPago.Err )
+		.ErrWarning()
+		Return .F.
+	Endif
+
+*!*	Desboundear el combo del cursor
+	.cboTipoCheque.RowSourceType = 0
+
+*!*	Seleccionar solamente algunos medios de pago.
+	lcEjecutar = "Select IdMedioPago, "	;
+		+ "Descrip, TipoEmision "		;
+		+ "from MedioPago "				;
+		+ "where "
+	If Thisform.TipoEmision ="CH"
+		lcEjecutar = lcEjecutar + "TipoEmision = 'CH' "
+	Else
+		lcEjecutar = lcEjecutar + "TipoEmision in('PP','OE') "
+	Endif
+	lcEjecutar = lcEjecutar + " into Cursor TipoCheque"
+	&lcEjecutar
+
+	.cboTipoCheque.Enabled = ( Reccount( "TipoCheque" ) > 1 )
+	If Reccount( "TipoCheque" ) = 0
+		goPresentador.Mensaje( "No se encontraron medios de pago que emitan cheque.", MB_Ok + MB_IconExclamation, Informa )
+		If .ctnEmpresaRegion.CantidadEmpresas = 0
+			.ctnEmpresaRegion.ReInicializar()
+			Return .T.
+		Endif
+		Return .F.
+	Endif
+
+*!*	Boundear el combo con el cursor de tipos de cheque
+	.cboTipoCheque.RowSourceType = 2
+
+*!*	Si solo existe un medio de pago para la Empresa/Region
+*!*	Seleccionarlo, sino, blanquear el combo.
+	If Reccount( "TipoCheque" ) = 1
+		.cboTipoCheque.ListIndex = 1
+	Else
+		.cboTipoCheque.ListIndex = 0
+	Endif
+Endwith
+Return .T.
+
+ENDPROC
+PROCEDURE valid
+* Este método puede reemplazarse en los forms o subclases
+* pero debe invocarse a DODEFAULT y validar su retorno
+If Not Thisform.ValidarControles( Thisform )
+	goPresentador.Mensaje(FALTANDATOSOBLIG,Mb_IconInformation,Informa)
+	Return .F.
+Endif
+
+*!*	Local lcMSG
+*!*	lcMSG = ""
+*!*	Do Case
+*!*		Case Len( Alltrim( Thisform.txtDesdeNroOP.Value ) ) <> 14
+*!*			lcMSG = "El número de OP 'DESDE' debe contener 14 dígitos."
+*!*			Thisform.txtDesdeNroOP.SetFocus
+*!*		Case Len( Alltrim( Thisform.txtHastaNroOP.Value ) ) <> 14
+*!*			lcMSG = "El número de OP 'HASTA' debe contener 14 dígitos."
+*!*			Thisform.txtHastaNroOP.SetFocus
+*!*	Endcase
+
+*!*	If Not Empty( lcMSG )
+*!*		goPresentador.Mensaje( lcMSG, MB_Ok + MB_IconExclamation, Informa )
+*!*	Endif
+
+*!*	Return Empty( lcMSG )
+
+ENDPROC
+PROCEDURE imprimir_cheque
+*--------------------------------------------------------------------
+* Imprimir el cheque especificado
+* Al primer cheque se le resta 3 a las filas porque la impresora 
+* agrega espacios en blancos al principio en la primer hoja
+*--------------------------------------------------------------------
+Lparameters tnNroCheque , tnFileHandle, tlPrimerCheque
+
+Local llOk, lcOldError, lnFilaAnterior, lcRenglon, lnFila, lnLineasCheque
+
+#Define LINEAS_BLANCAS_PRIMER_HOJA	 3
+
+llOk = .T.
+
+* Controlar que no de un error al imprimir.
+lcOldError = On( "ERROR" )
+On Error llOk = .F.
+
+lnFilaAnterior = 1
+lcRenglon = Space(0)
+Select Cheque
+Scan
+	lnFila = Iif(tlPrimerCheque, Max(Cheque.Fila - LINEAS_BLANCAS_PRIMER_HOJA,1), Cheque.Fila)
+	If lnFila <> lnFilaAnterior
+		If Len(lcRenglon) > 0
+			Fwrite(tnFileHandle, lcRenglon) 
+		Endif
+		This.ImprimirCRLF(lnFila - lnFilaAnterior, tnFileHandle)
+		lcRenglon = Space(0)
+		lnFilaAnterior = lnFila 
+	Endif	
+	lcRenglon = lcRenglon + Space(Cheque.Columna - Len(lcRenglon) - 1) + Alltrim(Cheque.Dato)
+	*-- Si Cheque.Columna  < Len(lcRenglon) hay un error en el Formato del cheque. 
+	*-- esto sucede porque se cargo que un campo que comienza en una posicion que ya esta
+	*-- ocupada por otro campo(tener en cuenta donde termina cada campo).
+EndScan
+If Len(lcRenglon) > 0
+	Fwrite(tnFileHandle, lcRenglon) 
+EndIf
+lnLineasCheque = Iif(tlPrimerCheque, Max(FormatoCheque.Lineas - LINEAS_BLANCAS_PRIMER_HOJA,1), FormatoCheque.Lineas)
+This.ImprimirCRLF(lnLineasCheque - lnFilaAnterior + 1, tnFileHandle)
+
+If Not llOk
+	This.Err.SetNew(-1, "Se produjo un error al imprimir el cheque Nro. " + Alltrim( Str( tnNroCheque ) ) )
+Endif
+
+* Restaurar el error como estaba antes.
+On Error &lcOldError
+
+Return ( llOk )
+
+ENDPROC
+PROCEDURE reordenarobjetos
+*--------------------------------------------------------------------
+* Reordenar los objetos de la pantalla (y mostrar/ocultar) de acuerdo
+* al tipo de emision que se va a realizar .
+*--------------------------------------------------------------------
+Local llEmiteCheque
+
+llEmiteCheque = ( Thisform.tcTipoEmision == "CH" )
+
+*--------------------------------------------------------------------
+* Si se emite un cheque en lugar de una Orden de Entrega, se reacomodan
+* ciertos objetos de la pantalla para que sea mas prolija la visualizacion
+*--------------------------------------------------------------------
+thisform.chkEntregaEnInsFin.Visible	= Not llEmiteCheque
+
+*!*	If llEmiteCheque
+*!*		Thisform.txtDesdeNroOP.Top	= Thisform.txtDesdeNroOP.Top - 24
+*!*		Thisform.txtHastaNroOP.Top	= Thisform.txtHastaNroOP.Top - 24
+*!*		Thisform.txtNroCheque.Top	= Thisform.txtNroCheque.Top - 24
+*!*	Endif
+
+ENDPROC
+PROCEDURE numeroaletras
+LParameters tnNumero, taUnidad, taDecena1, taDecena, taCentena
+External Array taUnidad, taDecena1, taDecena, taCentena
+*-----------------------------------------------------------------
+*-- Obtiene el Número tnNumero expresado en palabras
+*-- Recibe como parámetro los nombres de las unidades, decenas, etc. en palabras
+*-----------------------------------------------------------------
+Local lcDecimal, lnEntero, lnCentena, lnDecena, lnUnidad
+Local lcNumero, lcLetrasDeEsteMil, lnEsteMil, lnNumeroDeMil
+ 
+	lcDecimal=Str(Mod(tnNumero*100,100),2,0)
+	lnEntero=Abs(Int(tnNumero))
+	lcNumero="con " + Ltrim(lcDecimal) + "/100"
+	 
+	*-- Si Numero=0
+	If lnEntero=0
+		lcNumero="cero" + lcNumero
+		Return lcNumero
+	Endif
+	 
+	*-- Calculo las palabras de cada "mil" por separado
+	lnNumeroDeMil=1
+	Do while (lnEntero <> 0)
+
+		lcLetrasDeEsteMil	=	Space(0)
+		lnEsteMil			= 	Mod(lnEntero,1000)
+		lnCentena			=	Val(Substr(Str(lnEsteMil,3),1,1))
+		lnDecena			=	Val(Substr(Str(lnEsteMil,3),2,1))
+		lnUnidad			=	Val(Substr(Str(lnEsteMil,3),3,1))
+		 
+		*--Armo la centena
+		If (lnCentena <> 0)
+			lcLetrasDeEsteMil	=	taCentena(lnCentena)
+			if lnCentena=1 and (lnEsteMil <> 100)
+				lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'TO'
+			Endif
+			lcLetrasDeEsteMil=lcLetrasDeEsteMil + Space(1)
+		Endif   
+		 
+		*--Armo la decena
+		If (lnDecena <> 0)
+			Do Case
+				Case lnDecena = 1
+					lcLetrasDeEsteMil = lcLetrasDeEsteMil + taDecena1(lnUnidad + 1) + Space(1)
+				Case lnDecena = 2 and lnUnidad = 0
+				    lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'VEINTE ' 
+				Other 
+					lcLetrasDeEsteMil = lcLetrasDeEsteMil + taDecena(lnDecena)
+				    If (lnDecena <> 2) and (lnUnidad <> 0)
+				    	lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'Y '
+				    Endif 
+			EndCase
+		EndIf 
+		 
+		*--Armo la unidad
+		If (lnUnidad <> 0) and (lnDecena <> 1)
+			If lnUnidad = 1
+				If lnNumeroDeMil = 1
+		    		lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'UNO '
+		   		Else
+		    		*-- En el caso 1000, se escribe mil y ni un mil
+		    		If Not (lnDecena = 0 and lnCentena = 0 And (lnNumeroDeMil = 2 Or lnNumeroDeMil = 4))
+		     			lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'UN '
+		    		EndIf
+		   		EndIf 
+		  	Else
+		   		lcLetrasDeEsteMil = lcLetrasDeEsteMil + taUnidad(lnUnidad) + Space(1)
+		  	EndIf
+		EndIf
+		 
+		*--Agrego si es mil o millón
+		Do Case
+			Case lnNumeroDeMil = 2 Or lnNumeroDeMil = 4
+				If (lnUnidad <> 0) Or (lnDecena <> 0) Or (lnCentena <> 0)
+		    		lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'MIL '
+		   		EndIf
+		  	Case lnNumeroDeMil = 3
+		   		If lnEsteMil = 1
+		    		lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'MILLON '
+		   		Else
+		    		lcLetrasDeEsteMil = lcLetrasDeEsteMil + 'MILLONES '
+		   		EndIf
+		EndCase
+		  
+		lnEntero = Int(lnEntero/1000)
+		lnNumeroDeMil = lnNumeroDeMil + 1
+		lcNumero = lcLetrasDeEsteMil + lcNumero
+	Enddo
+	 
+	If Substr(Alltrim(lcNumero),1,4) == 'MIL '
+		lcNumero = 'UN ' + Alltrim(lcNumero)
+	EndIf
+	 
+Return Rtrim(lcNumero)
+
+
+ENDPROC
+PROCEDURE cargarnombrenumeros
+LParameters aUnidad,aDecena1,aDecena,aCentena
+External Array aUnidad,aDecena1,aDecena,aCentena
+
+aUnidad(1)='UN'
+aUnidad(2)='DOS'
+aUnidad(3)='TRES'
+aUnidad(4)='CUATRO'
+aUnidad(5)='CINCO'
+aUnidad(6)='SEIS'
+aUnidad(7)='SIETE'
+aUnidad(8)='OCHO'
+aUnidad(9)='NUEVE'
+ 
+aDecena1(1)='DIEZ'
+aDecena1(2)='ONCE'
+aDecena1(3)='DOCE'
+aDecena1(4)='TRECE'
+aDecena1(5)='CATORCE'
+aDecena1(6)='QUINCE'
+aDecena1(7)='DIECISEIS'
+aDecena1(8)='DIECISIETE'
+aDecena1(9)='DIECIOCHO'
+aDecena1(10)='DIECINUEVE'
+ 
+aDecena(2)='VEINTI'
+aDecena(3)='TREINTA '
+aDecena(4)='CUARENTA '
+aDecena(5)='CINCUENTA '
+aDecena(6)='SESENTA '
+aDecena(7)='SETENTA '
+aDecena(8)='OCHENTA '
+aDecena(9)='NOVENTA '
+ 
+aCentena(1)='CIEN'
+aCentena(2)='DOSCIENTOS'
+aCentena(3)='TRESCIENTOS'
+aCentena(4)='CUATROCIENTOS'
+aCentena(5)='QUINIENTOS'
+aCentena(6)='SEISCIENTOS'
+aCentena(7)='SETECIENTOS'
+aCentena(8)='OCHOCIENTOS'
+aCentena(9)='NOVECIENTOS'
+
+ENDPROC
+PROCEDURE dividirendoslineas
+LParameters tcFrase, tnLargoLinea1, tnLargoLinea2, tbPonerAsteriscos, tcLinea1, tcLinea2
+*-----------------------------------------------------------------
+*-- Parte una frase en dos, para que pueda imprimirse en dos lineas
+*-- tcFrase: 			frase a imprimir
+*-- tnLargoLinea1: 		largo de la primera linea, en caracteres
+*-- tnLargoLinea2: 		largo de la segunda linea, en caracteres
+*-- tbPonerAsteriscos:	si deben completarse las lineas con asteríscos
+*-- tcLinea1: 			primera parte de la frase, resultado
+*-- tcLinea2: 			segunda parte de la frase, resultado
+*-----------------------------------------------------------------
+Local lnUltimoEspacioLinea1
+
+*-- Parte en las dos lineas 
+tcLinea1 = Left(tcFrase, tnLargoLinea1)
+tcLinea2 = SubStr(tcFrase, tnLargoLinea1 + 1, tnLargoLinea2)
+
+*-- Si quedan palabras cortadas, pasa el pedacito de la palabra que quedó
+*-- al final de la linea 1 a la linea 2
+If (Left(tcLinea2, 1) <> Space(1)) And (Right(tcLinea1, 1) <> Space(1)) And (Len(tcLinea2) > 0)
+	lnUltimoEspacioLinea1 = Rat(Space(1), tcLinea1)
+	tcLinea2 = Right(tcLinea1, Len(tcLinea1) - lnUltimoEspacioLinea1) + tcLinea2
+	tcLinea1 = Left(tcLinea1, lnUltimoEspacioLinea1 - 1)
+Endif
+
+*-- Saca los espacios del principio de la linea 2 y del final de la 1
+tcLinea1 = rtrim(tcLinea1)
+tcLinea2 = Ltrim(tcLinea2)
+
+*-- Si las lineas deben completarse con '*', lo hace
+If tbPonerAsteriscos
+	tcLinea1 = tcLinea1 + Replicate('*', tnLargoLinea1 - Len(tcLinea1))
+	tcLinea2 = tcLinea2 + Replicate('*', tnLargoLinea2 - Len(tcLinea2))
+Endif
+
+
+ENDPROC
+PROCEDURE cargarmeses
+LParameters NUM_MES
+External Array NUM_MES
+	
+NUM_MES(1,1) = 'Enero'
+NUM_MES(2,1) = 'Febrero'
+NUM_MES(3,1) = 'Marzo'
+NUM_MES(4,1) = 'Abril'
+NUM_MES(5,1) = 'Mayo'
+NUM_MES(6,1) = 'Junio'
+NUM_MES(7,1) = 'Julio'
+NUM_MES(8,1) = 'Agosto'
+NUM_MES(9,1) = 'Septiembre'
+NUM_MES(10,1)= 'Octubre'
+NUM_MES(11,1)= 'Noviembre'
+NUM_MES(12,1)= 'Diciembre'
+
+NUM_MES(1,2) = 31
+NUM_MES(2,2) = IIF(MOD(YEAR(DATE())-1988,4)=0,29,28)
+NUM_MES(3,2) = 31
+NUM_MES(4,2) = 30
+NUM_MES(5,2) = 31
+NUM_MES(6,2) = 30
+NUM_MES(7,2) = 31
+NUM_MES(8,2) = 31
+NUM_MES(9,2) = 30
+NUM_MES(10,2)= 31
+NUM_MES(11,2)= 30
+NUM_MES(12,2)= 31
+
+
+ENDPROC
+PROCEDURE fechaconmesenpalabras
+Lparameters tdFecha, taMeses
+External Array taMeses
+Return Ltrim(Str(Day(tdFecha))) + Space(7) + Upper(taMeses(Month(tdFecha),1))
+
+ENDPROC
+PROCEDURE marcarchequeemitido
+*---------------------------------------------
+*-- Marca el cheque como Emitido en la base de datos
+*-- Para eso, invoca al servicio bizOP.EmitirMedioPago
+*---------------------------------------------
+Lparameters lcTipoEmision, lnNroMedioPago, lcEmitirInsFin
+
+Local lnIdB, lnIdPago, lnIdMedioPagoEnOP, lcNroMedioPago
+
+With Thisform
+	lnIdB				= Evaluate( .Alias + ".IdB" )
+	lnIdPago			= Evaluate( .Alias + ".IdPago" )
+	lnIdMedioPagoEnOP	= Evaluate( .Alias + ".IdMedioPagoEnOP" )
+	lcNroMedioPago		= Alltrim( Transform( lnNroMedioPago ) )
+	lcTS				= Evaluate( .Alias + ".Ts" )
+	lcOrigen			= Evaluate( .Alias + ".Origen" )
+
+	IF lcOrigen = "I"   && Cheque de OP InterCo 
+		IF !(Thisform.reimpresion)
+			.pxyOPInterCo.invocar( , "EmitirMedioPago", lnIdB, lnIdPago, lnIdMedioPagoEnOP	,;
+				lcTipoEmision, lcNroMedioPago, lcTS, lcEmitirInsFin )
+		ELSE
+			.pxyOPInterCo.invocar( , "ReimprimirMedioPago", lnIdB, lnIdPago, lnIdMedioPagoEnOP	,;
+				lcTipoEmision, lcNroMedioPago, lcTS, lcEmitirInsFin )
+		ENDIF
+		If Not Empty( .pxyOPInterCo.Err.Value )
+			.Err.SetFrom( .pxyOPInterCo.Err )
+			Return .F.
+		Endif
+	else
+		IF !(Thisform.reimpresion)
+			.pxyOP.invocar( , "EmitirMedioPago", lnIdB, lnIdPago, lnIdMedioPagoEnOP	,;
+				lcTipoEmision, lcNroMedioPago, lcTS, lcEmitirInsFin )
+		ELSE
+			.pxyOP.invocar( , "ReimprimirMedioPago", lnIdB, lnIdPago, lnIdMedioPagoEnOP	,;
+				lcTipoEmision, lcNroMedioPago, lcTS, lcEmitirInsFin )
+		ENDIF
+		If Not Empty( .pxyOP.Err.Value )
+			.Err.SetFrom( .pxyOP.Err )
+			Return .F.
+		ENDIF
+	endif
+EndWith
+
+Return .T.
+
+ENDPROC
+PROCEDURE crearcursorcheque
+*---------------------------------------------
+*-- Armo el cursor "Cheque", que tiene:
+*-- Nombre del dato
+*-- Fila del dato
+*-- Columna del dato
+*-- Dato (vacío)
+*-- ATENCION: Revisar que el tipo de VFP N(5,2) corresponda al Numeric(5,2) de SQL
+*---------------------------------------------
+*-- Creo el cursor vacío
+Create Cursor Cheque ( NombreDato C(20), ;
+	Fila N(6,2), ;
+	Columna N(6,2), ;
+	Largo I, ;
+	Dato C(254);
+)
+
+*-- Ordeno el cursor por fila, columna, porque hay que imprimir en orden
+Select Cheque
+Index On Padl(Fila,6,"0") + Padl(Columna,6,"0") Tag FilaCol 
+
+
+ENDPROC
+PROCEDURE pasarformatoacursorcheque
+*---------------------------------------------
+*-- Pasa al cursor "Cheque" el formato de los cheques
+*-- Datos:
+*	- Monto15: de 15 dígitos enteros
+*	- Monto8: de 8 dígitos enteros
+*	- FechaDePago
+*	- AnioDePago
+*	- FechaDeVencimiento
+*	- AnioDeVencimiento
+*	- ALaOrden1
+*	- ALaOrden2
+*	- MontoEnPalabras1
+*	- MontoEnPalabras2
+*	- CtaCte
+*	- CtaCteYEmpresa
+*---------------------------------------------
+	
+*-- Monto de 15 dígitos enteros
+If Not Empty(FormatoCheque.Monto15F)
+	Append Blank
+	Replace	NombreDato with 'Monto15', ;
+			Fila with FormatoCheque.Monto15F, ;
+			Columna with FormatoCheque.Monto15C
+EndIf
+
+*-- Monto de 8 dígitos enteros
+If Not Empty(FormatoCheque.Monto8F)
+	Append Blank
+	Replace	NombreDato with 'Monto8', ;
+			Fila with FormatoCheque.Monto8F, ;
+			Columna with FormatoCheque.Monto8C
+EndIf
+
+*-- Fecha de Pago
+If Not Empty(FormatoCheque.FechaDePagoF)
+	Append Blank
+	Replace	NombreDato with 'FechaDePago', ;
+			Fila with FormatoCheque.FechaDePagoF, ;
+			Columna with FormatoCheque.FechaDePagoC
+EndIf
+
+*-- Año de Pago
+If Not Empty(FormatoCheque.AnioDePagoF)
+	Append Blank
+	Replace	NombreDato with 'AnioDePago', ;
+			Fila with FormatoCheque.AnioDePagoF, ;
+			Columna with FormatoCheque.AnioDePagoC
+EndIf
+
+*-- Fecha de Vencimiento
+If Not Empty(FormatoCheque.FechaDeVencimientoF)
+	Append Blank
+	Replace	NombreDato with 'FechaDeVencimiento', ;
+			Fila with FormatoCheque.FechaDeVencimientoF, ;
+			Columna with FormatoCheque.FechaDeVencimientoC
+EndIf
+
+*-- Año de Vencimiento
+If Not Empty(FormatoCheque.AnioDeVencimientoF)
+	Append Blank
+	Replace	NombreDato with 'AnioDeVencimiento', ;
+			Fila with FormatoCheque.AnioDeVencimientoF, ;
+			Columna with FormatoCheque.AnioDeVencimientoC
+EndIf
+
+*-- "A la Orden"
+If Not Empty(FormatoCheque.ALaOrden1F)
+	*-- Linea 2 de "A la Orden"
+	If Not Empty(FormatoCheque.ALaOrden2F)
+		Append Blank
+		Replace	NombreDato with 'ALaOrden2', ;
+				Fila with FormatoCheque.ALaOrden2F, ;
+				Columna with FormatoCheque.ALaOrden2C, ;
+				Largo with FormatoCheque.LargoALaOrdenFila2
+	EndIf
+
+	*-- Linea 1 de "A la Orden"
+	Append Blank
+	Replace	NombreDato with 'ALaOrden1', ;
+			Fila with FormatoCheque.ALaOrden1F, ;
+			Columna with FormatoCheque.ALaOrden1C, ;
+			Largo with FormatoCheque.LargoALaOrdenFila1
+EndIf
+
+*-- Monto en palabras
+If Not Empty(FormatoCheque.MontoEnLetras1F)
+	*-- Linea 2 del monto en palabras
+	If Not Empty(FormatoCheque.MontoEnLetras2F)
+		Append Blank
+		Replace	NombreDato with 'MontoEnLetras2', ;
+				Fila with FormatoCheque.MontoEnLetras2F, ;
+				Columna with FormatoCheque.MontoEnLetras2C, ;
+				Largo with FormatoCheque.LargoMontoEnLetrasFila2
+	EndIf
+
+	*-- Linea 1 del monto en palabras
+	Append Blank
+	Replace	NombreDato with 'MontoEnLetras1', ;
+			Fila with FormatoCheque.MontoEnLetras1F, ;
+			Columna with FormatoCheque.MontoEnLetras1C, ;
+			Largo with FormatoCheque.LargoMontoEnLetrasFila1
+EndIf
+
+*-- Cta Cte Bancaria
+If Not Empty(FormatoCheque.CtaCteF)
+	Append Blank
+	Replace	NombreDato with 'CtaCte', ;
+			Fila with FormatoCheque.CtaCteF, ;
+			Columna with FormatoCheque.CtaCteC
+EndIf
+
+*-- Cta Cte Bancaria y razón social de la empresa
+If Not Empty(FormatoCheque.CtaCteYEmpresaF)
+	Append Blank
+	Replace	NombreDato with 'CtaCteYEmpresa', ;
+			Fila with FormatoCheque.CtaCteYEmpresaF, ;
+			Columna with FormatoCheque.CtaCteYEmpresaC
+EndIf
+
+*-- Campos Adicionales
+*-- Son 3 Campos de texto con su respectiva fila y columna
+*-- Ahi se puede guardar el texto que uno quiera imprimir en forma fija
+*-- Se completa en la tabla de formatos de los cheques
+*-- Si no se usan vienen en Null
+If Not Isnull(FormatoCheque.Adicionaltext1) and !Empty(Alltrim(FormatoCheque.Adicionaltext1))
+	Append Blank
+	Replace	NombreDato with 'Adicionaltext1', ;
+			Fila with FormatoCheque.Adicional1F, ;
+			Columna with FormatoCheque.Adicional1C ;
+			Dato with FormatoCheque.Adicionaltext1 
+EndIf
+		
+
+If Not Isnull(FormatoCheque.Adicionaltext2) and !Empty(Alltrim(FormatoCheque.Adicionaltext2))
+	Append Blank
+	Replace	NombreDato with 'Adicionaltext2', ;
+			Fila with FormatoCheque.Adicional2F, ;
+			Columna with FormatoCheque.Adicional2C ;
+			Dato with FormatoCheque.Adicionaltext2 
+EndIf
+
+If Not Isnull(FormatoCheque.Adicionaltext3) and !Empty(Alltrim(FormatoCheque.Adicionaltext3))
+	Append Blank
+	Replace	NombreDato with 'Adicionaltext3', ;
+			Fila with FormatoCheque.Adicional3F, ;
+			Columna with FormatoCheque.Adicional3C ;
+			Dato with FormatoCheque.Adicionaltext3 
+EndIf
+ENDPROC
+PROCEDURE cargardatoscheque
+Lparameters taInfoMeses, tcDescripEmpresa, taUnidad, taDecena1, taDecena, taCentena
+External Array taInfoMeses, taUnidad, taDecena1, taDecena, taCentena
+*-------------------------------------------------------------------	
+*-- Le pone los datos del cheque al cursor "Cheque"
+*-- Datos del cursor Cheque:
+*	- Monto15: de 15 dígitos enteros
+*	- Monto8: de 8 dígitos enteros
+*	- FechaDePago
+*	- AnioDePago
+*	- FechaDeVencimiento
+*	- AnioDeVencimiento
+*	- ALaOrden1
+*	- ALaOrden2
+*	- MontoEnLetras1
+*	- MontoEnLetras2
+*	- CtaCte
+*	- CtaCteYEmpresa
+* ChequesAEmitir: tabla de cheques a imprimir, vienen sólo los que pueden imprimirse
+* 	Idb
+*	IdPago
+*	IdMedioPagoEnOP
+*	Fecha de Pago del Cheque
+*	Fecha de Vencimiento del Cheque
+*	Importe
+*	A la Orden
+*	Cta Cte Bancaria
+*
+* NOTA: en los formatos, siempre si hay dos renglones vienen seguidos
+*-------------------------------------------------------------------	
+Local lcFechaDePago, lcFechaDeVencimiento, lcAnioAnioDeVencimiento, lcMontoEnLetras
+Local lnLargoFila2, lcLinea1, lcLinea2
+
+*-------------------------------------------------------------------	
+*-- Se obtienen las fecha con el mes en palabras
+*-------------------------------------------------------------------	
+lcFechaDePago = This.FechaConMesEnPalabras(ChequesAEmitir.FhPago, @taInfoMeses)
+If ChequesAEmitir.AgregaDiasFinan = 'S'
+	lcFechaDeVencimiento = This.FechaConMesEnPalabras(ChequesAEmitir.FhVencimiento, @taInfoMeses)
+	lcAnioAnioDeVencimiento = Alltrim(Str(Year(ChequesAEmitir.FhVencimiento),4))
+Else
+	lcFechaDeVencimiento = ""
+	lcAnioAnioDeVencimiento = ""
+EndIf
+*-------------------------------------------------------------------	
+
+Select Cheque
+Scan
+	Do Case 
+		Case Alltrim(Cheque.NombreDato) == 'Monto15'
+			Replace Cheque.Dato with Transform(ChequesAEmitir.Importe, '***,***,***,***,***.**')
+
+		Case Alltrim(Cheque.NombreDato) == 'Monto8'
+			Replace Cheque.Dato with Transform(ChequesAEmitir.Importe, '**,***,***.**')
+
+		Case Alltrim(Cheque.NombreDato) == 'FechaDePago'
+			Replace Cheque.Dato with Upper(lcFechaDePago)
+
+		Case Alltrim(Cheque.NombreDato) == 'AnioDePago'
+			Replace Cheque.Dato with Alltrim(Str(Year(ChequesAEmitir.FhPago),4))
+
+		Case Alltrim(Cheque.NombreDato) == 'FechaDeVencimiento'
+			Replace Cheque.Dato with Upper(lcFechaDeVencimiento)
+
+		Case Alltrim(Cheque.NombreDato) == 'AnioDeVencimiento'
+			Replace Cheque.Dato with lcAnioAnioDeVencimiento
+
+		Case Alltrim(Cheque.NombreDato) == 'ALaOrden1'
+			*-- Si llegué acá y hay linea 2, imprimo todo en el otro Case
+			If Not ThisForm.LineaSiguienteEs('ALaOrden2') 	
+				Replace Cheque.Dato with Upper(ChequesAEmitir.ALaOrden)
+			EndIf
+			
+		Case Alltrim(Cheque.NombreDato) == 'ALaOrden2'
+			lnLargoFila2 = Cheque.Largo
+			*-- Me paro en la fila 1 de A la Orden
+			Skip -1
+			*-- Parto en 2 partes
+			ThisForm.DividirEnDosLineas(ChequesAEmitir.ALaOrden, Cheque.Largo, lnLargoFila2, .F., @lcLinea1, @lcLinea2)
+			*-- Actualizo el dato de la fila 1
+			Replace Cheque.Dato with Upper(lcLinea1)
+			*-- Actualizo el dato de la fila 2
+			Skip 
+			Replace Cheque.Dato with Upper(lcLinea2)
+			*-- Me paro como si hubiese procesado la linea 1
+
+		Case Alltrim(Cheque.NombreDato) == 'MontoEnLetras1'
+			*-- Si llegué acá y hay linea 2, imprimo todo el monto en el otro Case
+			If Not ThisForm.LineaSiguienteEs('MontoEnLetras2') 	
+				lcMontoEnLetras = ThisForm.NumeroALetras(ChequesAEmitir.Importe, @taUnidad, @taDecena1, @taDecena, @taCentena)
+				lcMontoEnLetras = lcMontoEnLetras + Replicate('*', Cheque.Largo - Len(lcMontoEnLetras))
+				Replace Cheque.Dato with Upper(lcMontoEnLetras)
+			Endif
+
+		Case Alltrim(Cheque.NombreDato) == 'MontoEnLetras2'
+			*-- Paso el monto a palabras
+			lcMontoEnLetras = ThisForm.NumeroALetras(ChequesAEmitir.Importe, @taUnidad, @taDecena1, @taDecena, @taCentena)
+			lnLargoFila2 = Cheque.Largo
+			*-- Me paro en la fila 1 del monto
+			Skip -1
+			*-- Parto el monto en 2 partes
+			ThisForm.DividirEnDosLineas(lcMontoEnLetras, Cheque.Largo, lnLargoFila2, .T., @lcLinea1, @lcLinea2)
+			*-- Actualizo el dato de la fila 1
+			Replace Cheque.Dato with Upper(lcLinea1)
+			*-- Actualizo el dato de la fila 2
+			Skip 
+			Replace Cheque.Dato with Upper(lcLinea2)
+			*-- Me paro como si hubiese procesado la linea 1
+			
+		Case Alltrim(Cheque.NombreDato) == 'CtaCte'
+			Replace Cheque.Dato with ChequesAEmitir.CtaCteBancaria
+
+		Case Alltrim(Cheque.NombreDato) == 'CtaCteYEmpresa'
+			Replace Cheque.Dato with AllTrim(ChequesAEmitir.CtaCteBancaria) + Space(7) + Upper(tcDescripEmpresa)
+
+	EndCase
+EndScan
+
+
+ENDPROC
+PROCEDURE imprimircrlf
+Lparameters tnCRLFCount, tnFileHandle
+********************************************************************
+* Imprime tantos CRLF como se le indica
+********************************************************************
+Local lnIndex
+
+For lnIndex = 1 to tnCRLFCount 
+	Fwrite(tnFileHandle, CRLF)
+EndFor
+ENDPROC
+PROCEDURE lineasiguientees
+Lparameters tcNombreDato
+*****************************************************************
+* Indica si la siguiente linea del formato de cheque es la 
+* indicada en tcNombreDato
+*****************************************************************
+Local llOtraLinea
+
+Skip
+If Not Eof()
+	If Alltrim(Cheque.NombreDato) == tcNombreDato
+		llOtraLinea = .T.
+	Endif
+EndIf
+Skip -1
+Return llOtraLinea 
+ENDPROC
+PROCEDURE Init
+Lparameters tcNacionalRegional, tcTipoEmision, tlReimpresion
+
+If Not DoDefault()
+	Return .F.
+Endif
+
+Local lcTipo as String
+With Thisform
+	.NacionalRegional	= tcNacionalRegional
+	.TipoEmision		= tcTipoEmision
+	.Reimpresion 		= tlReimpresion
+
+*!*	Invocar al proxy de la Empresa/Region
+	If Not .ctnEmpresaRegion.InvocarProxy( .NacionalRegional )
+		Return .F.
+	Endif
+
+	lcApeyNom = .pxyAcceso.Invocar( , "TraerXUsuarioNT" )
+	If Not Empty( .pxyAcceso.Err.Value )
+		.Err.SetFrom( .pxyAcceso.Err )
+		.ErrWarning()
+		Return .F.
+	Endif
+
+*!*	Cambiar el CAPTION de los controles dependiendo si es Cheque o OE.
+	If .TipoEmision == "CH"
+		If NOT tlReimpresion
+			.Caption = "Impresión de Cheques Automáticos"
+		Else
+			.Caption = "Reimpresión de Cheques Automáticos"
+		EndIf
+	Else
+		If NOT tlReimpresion
+			.Caption = "Impresión de Ordenes de Entrega"
+		Else
+			.Caption = "Reimpresión de Ordenes de Entrega"
+		EndIf
+	EndIf
+	lcTipo = iif( .TipoEmision == "CH", "Cheque", "OE" )
+	.lblTipoCheque.Caption = Strtran( .lblTipoCheque.Caption, "XXX", lcTipo )
+	.lblNroCheque.Caption = Strtran( .lblNroCheque.Caption, "XXX", lcTipo )
+	.lblPrimerCheque.Caption = Strtran( .lblPrimerCheque.Caption, "XXX", lcTipo )
+
+*!*	Solo es visible si el tipo de impresion es CHeque.
+	.chkEntregaEnInsFin.Visible	= ( .TipoEmision == "OE" )
+	.txtResponsable.Value		= lcApeyNom
+*!*	La fecha de pago es de modo predeterminado la del Server.
+	.cntFechaPago.txtDate.Value			= goApp.GetSvrDate( "D" )
+
+	* Accesos
+	If .TipoEmision == "CH"
+		.entidaddefault		=	"Cheques"
+		.acciondefault		=	"PAG_Cheques_Emitir"  + tcNacionalRegional
+		.accionpost			=	"PAG_Cheques_Emitir"  + tcNacionalRegional
+	Else
+		.entidaddefault		=	"OEntrega"
+		.acciondefault		=	"PAG_OEntrega_Emitir" + tcNacionalRegional
+		.accionpost			=	"PAG_OEntrega_Emitir" + tcNacionalRegional
+	EndIf
+EndWith
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+nacionalregional
+alias Nombre del cursor local resultado de la co nsulta.
+tipoemision Indica si el tipo de impresion es Cheque / EO
+reimpresion
+*generarcheques Recorre todos los cheques a imprimir y ejecuta el servicio que permite la impresion.
+*aceptar 
+*cancelar 
+*invocarproxycc 
+*invocarproxymediopago 
+*valid Occurs before a control loses the focus.
+*imprimir_cheque 
+*reordenarobjetos Reordena los objetos del form de acuerdo al parametro recibido
+*numeroaletras 
+*cargarnombrenumeros 
+*dividirendoslineas 
+*cargarmeses 
+*fechaconmesenpalabras 
+*marcarchequeemitido 
+*crearcursorcheque 
+*pasarformatoacursorcheque 
+*cargardatoscheque 
+*imprimircrlf 
+*lineasiguientees 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O30VG6BF
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 36
+Left = 84
+Height = 170
+Width = 480
+ZOrderSet = 0
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O01481J7
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] ctnEmpresaRegion
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 48
+Left = 128
+Width = 184
+Height = 57
+BorderWidth = 0
+TabIndex = 6
+ZOrderSet = 2
+filtrarinactivas = .T.
+Name = "ctnEmpresaRegion"
+LblRegion.Left = 16
+LblRegion.Top = 30
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 8
+LblEmpresa.Top = 8
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 58
+cboEmpresa.Top = 7
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 96
+Proxyloader8.Top = 14
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 58
+cboRegion.Top = 30
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE empprealcambiar
+This.SeleccionNuevaEmpresa = .T.
+*!*	Si existen datos en el proveedor debe preguntar si se cambian los datos
+*!*	del Banco/Sucursal.
+If	Not Empty( This.IdRegion )	And	;
+	Not Isnull( Thisform.ctnentfinsuc.IdEntidadFin )
+	If 	goPresentador.Mensaje("Al cambiar de Empresa se perderán los datos "	;
+			+ "de Región, Banco y Sucursal." + Chr(13)							;
+			+ "¿Desea cambiar igualmente?" ,MB_YesNo + MB_IconQuestion + MB_Def1, Informa) = 7 && NO
+		This.SeleccionNuevaEmpresa = .F.
+	Endif
+Endif
+
+Return ( This.SeleccionNuevaEmpresa )
+
+ENDPROC
+PROCEDURE emppostalcambiar
+With Thisform.ctnEntFinSuc
+	.ReInicializar()
+	.idEmpresa = This.idEmpresa
+	.InvocarProxy()
+Endwith
+
+ENDPROC
+PROCEDURE regprealcambiar
+If Not This.SeleccionNuevaEmpresa
+	If This.IdRegion <> 0
+*!*		Si existen datos en el proveedor debe preguntar si se cambian los datos de prov/division
+		If	Not Isnull( Thisform.ctnEntFinSuc.IdEntidadFin )
+			If 	goPresentador.Mensaje("Al cambiar de Región se perderán los datos "	;
+					+ "del Banco y la Sucursal." + Chr(13)								;
+					+ "¿Desea cambiar igualmente?" , MB_YesNo + MB_IconQuestion + MB_Def1, Informa ) = 7 && NO
+				Return .F.
+			Endif
+		Endif
+	Endif
+Endif
+
+If Not Thisform.InvocarProxyCC()
+	Return .F.
+Endif
+If Not Thisform.InvocarProxyMedioPago()
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O01481J8
+[CLASS] ctnentfinsuc
+[CLASSLOC] ..\libs\cpagos.vcx
+[BASECLASS] container
+[OBJNAME] ctnEntFinSuc
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 96
+Left = 129
+Width = 183
+Height = 48
+BorderWidth = 0
+TabIndex = 7
+ZOrderSet = 3
+acomodarvertical = .T.
+incluirinactivas = .T.
+Name = "ctnEntFinSuc"
+lblBanco.Name = "lblBanco"
+LblSucursal.Name = "LblSucursal"
+cboBanco.Enabled = .F.
+cboBanco.Name = "cboBanco"
+cboSucursal.Name = "cboSucursal"
+pxy_pxyEntFin.Name = "pxy_pxyEntFin"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RM0P6DSO
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtHastaTipoComp
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 40
+Enabled = .F.
+Height = 17
+InputMask = "99"
+Left = 408
+MaxLength = 2
+TabIndex = 19
+Top = 126
+Width = 19
+ZOrderSet = 4
+Name = "TxtHastaTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RM0P6DSN
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtHastaCC
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "9999"
+Left = 429
+MaxLength = 4
+TabIndex = 20
+Top = 126
+Width = 31
+ZOrderSet = 5
+esobligatorio = .T.
+Name = "TxtHastaCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(ThisForm.TxtDesdeCC.Value)
+		If ThisForm.TxtDesdeCC.Value > This.Value Or (ThisForm.TxtDesdeCC.Value = This.Value And Thisform.TxtDesdeIdMov.Value > ThisForm.TxtHastaIdMov.Value)
+			GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok + Mb_IconExclamation,INFORMA)
+			This.Value = 0
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RM0P6DSL
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtDesdeTipoComp
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 40
+Enabled = .F.
+Height = 17
+InputMask = "99"
+Left = 408
+MaxLength = 2
+TabIndex = 15
+Top = 101
+Width = 19
+ZOrderSet = 6
+Name = "TxtDesdeTipoComp"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RM0P6DSK
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtDesdeCC
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "9999"
+Left = 429
+MaxLength = 4
+TabIndex = 16
+Top = 101
+Width = 31
+ZOrderSet = 7
+esobligatorio = .T.
+Name = "TxtDesdeCC"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If (Not Empty( This.Value )) And Empty( Thisform.txtHastaCC.Value )
+	Thisform.txtHastaCC.Value = This.Value
+Endif
+
+If !Empty(This.Value)
+	If !Empty(ThisForm.TxtHastaCC.Value)
+		If This.Value > ThisForm.TxtHastaCC.Value Or (This.Value = ThisForm.TxtHastaCC.Value And ThisForm.TxtDesdeIdMov.Value > ThisForm.TxtHastaIdMov.Value)
+			GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok+Mb_IconExclamation,INFORMA)
+			This.Value = 0
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O01481J9
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] CboTipoCheque
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+BoundColumn = 2
+ColumnCount = 2
+ColumnWidths = "200,0"
+RowSourceType = 0
+RowSource = "TipoCheque.Descrip,IdMedioPago"
+Value = 0
+Enabled = .F.
+Height = 17
+ColumnLines = .F.
+Left = 186
+TabIndex = 9
+Top = 148
+Width = 116
+ZOrderSet = 8
+esobligatorio = .T.
+Name = "CboTipoCheque"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_OP
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "pxyOP"
+Left = 12
+Top = 24
+TabIndex = 2
+ZOrderSet = 9
+claseent = OP
+claseres = ResListarChequesLista
+autoinvocmetodo = 
+Name = "pxy_OP"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtResponsable
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 408
+TabIndex = 11
+Top = 54
+Width = 132
+ZOrderSet = 10
+esobligatorio = .T.
+Name = "txtResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroCheque
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "9999999999999999"
+Left = 408
+MaxLength = 16
+TabIndex = 23
+Top = 150
+Width = 132
+ZOrderSet = 11
+esobligatorio = .T.
+Name = "txtNroCheque"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _1580KHCBD
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "pxyOPInterCo"
+Left = 12
+Top = 72
+TabIndex = 2
+ZOrderSet = 9
+claseent = OPInterCo
+claseres = ResListarChequesICLista
+autoinvocmetodo = 
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_MedioPago
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "pxyMedioPago"
+Left = 12
+Top = 36
+TabIndex = 3
+ZOrderSet = 14
+claseent = MedioPago
+claseres = ResMedioPagoxERLista
+autoinvocmetodo = 
+Name = "pxy_MedioPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTipoCheque
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+AutoSize = .F.
+Alignment = 1
+Caption = "Tipo de XXX:"
+Height = 15
+Left = 91
+Top = 149
+Width = 90
+TabIndex = 8
+ZOrderSet = 15
+Name = "lblTipoCheque"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O01481JD
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblResponsable
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "Responsable:"
+Left = 339
+Top = 55
+TabIndex = 10
+ZOrderSet = 16
+Name = "lblResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGS
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblDesdeNroOP
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "Desde Nro. OP:"
+Left = 329
+Top = 103
+TabIndex = 14
+ZOrderSet = 17
+Name = "lblDesdeNroOP"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O01481JH
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblHastaNroOP
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "Hasta Nro. OP:"
+Left = 331
+Top = 127
+TabIndex = 18
+ZOrderSet = 18
+Name = "lblHastaNroOP"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGS
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNroCheque
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 1
+Caption = "Nro. de XXX:"
+Height = 15
+Left = 345
+Top = 152
+Width = 63
+TabIndex = 22
+ZOrderSet = 19
+Name = "lblNroCheque"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MD0PGSGR
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdAceptar
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 241
+Left = 264
+TabIndex = 27
+ZOrderSet = 20
+Name = "cmdAceptar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O014IB6F
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] cmdCancelar
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 241
+Left = 348
+TabIndex = 28
+ZOrderSet = 21
+Name = "cmdCancelar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O0152JMH
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_ListarxTipoCC
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "pxyListarxTipoCC"
+Left = 12
+Top = 48
+TabIndex = 4
+ZOrderSet = 22
+sistema = MNL
+claseent = CC
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "pxy_ListarxTipoCC"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O80LLJ61
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaPago
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "Fecha de Pago:"
+Left = 329
+Top = 79
+TabIndex = 12
+ZOrderSet = 23
+Name = "lblFechaPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q50Z5OUS
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtPrimerCheque
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 1
+Height = 17
+InputMask = "99"
+Left = 408
+MaxLength = 20
+TabIndex = 25
+Top = 176
+Width = 60
+ZOrderSet = 24
+esobligatorio = .T.
+Name = "txtPrimerCheque"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q50Z5OUT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblPrimerCheque
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 1
+Caption = "Nro. de XXX de la primera hoja:"
+Height = 15
+Left = 252
+Top = 177
+Width = 152
+TabIndex = 24
+ZOrderSet = 25
+Name = "lblPrimerCheque"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O80MFZYV
+[CLASS] ccheckbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] checkbox
+[OBJNAME] chkEntregaEnInsFin
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 216
+Left = 97
+Height = 15
+Width = 176
+Caption = "Entrega en Institución Financiera"
+Value = .T.
+TabIndex = 26
+ZOrderSet = 26
+Name = "chkEntregaEnInsFin"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RM0P6DSM
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtHastaIdMov
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "99999999"
+Left = 468
+MaxLength = 8
+TabIndex = 21
+Top = 126
+Width = 55
+ZOrderSet = 30
+esobligatorio = .T.
+Name = "TxtHastaIdMov"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If !Empty(ThisForm.TxtDesdeIdMov.Value)
+		If ThisForm.TxtDesdeCC.Value > ThisForm.TxtHastaCC.Value Or (ThisForm.TxtDesdeCC.Value = ThisForm.TxtHastaCC.Value And Thisform.TxtDesdeIdMov.Value > This.Value)
+			GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok+Mb_IconExclamation,INFORMA)
+			This.Value = 0
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OD13C32D
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] pxy_Formato
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Caption = "pxyFormato"
+Left = 12
+Top = 60
+TabIndex = 5
+ZOrderSet = 27
+autoinvocmetodo = 
+claseres = ResFormatoChequeLista
+claseent = FormatoCheque
+Name = "pxy_Formato"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0QO0RNMN2
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] cntFechaPago
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Top = 78
+Left = 408
+Width = 120
+Height = 18
+TabIndex = 13
+ZOrderSet = 28
+Name = "cntFechaPago"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Left = 101
+Lbloblig1.Top = -2
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE txtDate.Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If Not Empty( This.Value )
+	If This.Value < goApp.GetSvrDate( "D" )
+		this.Value = goApp.GetSvrDate( "D" )
+		goPresentador.Mensaje( "La fecha de pago debe ser mayor o a la sumo igual "	;
+			+ "que la fecha de hoy.", MB_ok + MB_IconExclamation, Informa )
+		Return .F.
+	Endif
+Endif
+Return .T.
+
+ENDPROC
+PROCEDURE cmdPickDate.Click
+If !DoDefault()
+	Return .F.
+EndIf
+
+This.Parent.txtDate.Valid()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0RM0P6DSJ
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtDesdeIdMov
+[PARENT] frmEmisionCheques
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "99999999"
+Left = 468
+MaxLength = 8
+TabIndex = 17
+Top = 101
+Width = 55
+ZOrderSet = 29
+esobligatorio = .T.
+Name = "TxtDesdeIdMov"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+If !DoDefault()
+	Return .F.
+EndIf
+
+If (Not Empty( This.Value )) And Empty( ThisForm.txtHastaIdMov.Value )
+	ThisForm.txtHastaIdMov.Value = This.Value
+Endif
+
+If !Empty(This.Value)
+	If !Empty(ThisForm.TxtHastaIdMov.Value)
+		If ThisForm.TxtDesdeCC.Value > ThisForm.TxtHastaCC.Value Or (ThisForm.TxtDesdeCC.Value = ThisForm.TxtHastaCC.Value And This.Value > ThisForm.TxtHastaIdMov.Value)
+			GoPresentador.Mensaje("'Hasta' no puede ser menor que 'Desde'.",Mb_Ok+Mb_IconExclamation,INFORMA)
+			This.Value = 0
+			Return .F.
+		EndIf
+	EndIf
+EndIf
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\pagstrings.h&nƒƒ. ..\generalint\libs\strings.h.wŒ¨. ..\libs\pagos.h6B{00[END RESERVED1]
+[EOF]

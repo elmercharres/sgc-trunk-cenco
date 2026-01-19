@@ -1,0 +1,581 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0ZM6Y6
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0ZM6Y7
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] asocnrogfgdat
+[START PROPERTIES]
+DataSession = 2
+Height = 403
+Width = 629
+DoCreate = .T.
+Caption = "Asociación N° GFG (AFIP)"
+acciondefault = no tiene
+Name = "asocnrogfgdat"
+Proxyloader1.Name = "Proxyloader1"
+cmdaceptar.Top = 264
+cmdaceptar.Left = 202
+cmdaceptar.ZOrderSet = 2
+cmdaceptar.Name = "cmdaceptar"
+cmdcancelar.Top = 264
+cmdcancelar.Left = 286
+cmdcancelar.ZOrderSet = 3
+cmdcancelar.Name = "cmdcancelar"
+Proxyloader1.ZOrderSet = 4
+Proxyloader1.claseent = GFG
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 24
+pgfSolapa.Left = 6
+pgfSolapa.Width = 594
+pgfSolapa.Height = 228
+pgfSolapa.ZOrderSet = 5
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lccodacc, lnidb, lnidmov
+
+If !DoDefault(lccodacc, lnidb)
+	Return .F.
+Endif
+
+If not Thisform.invocarproxyentidad(lnidb, lnIdMov, "LeerCompleto")
+	Return .F.
+EndIf
+
+Thisform.cargadatos()
+ENDPROC
+PROCEDURE cargadatos
+With Thisform.pgfsolapa.page1
+	.lblnrogfg.Caption = Alltrim(Str(tipocomp_gfg)) + '-' + Padl(Alltrim(Str(gfg.cc)),4,'0') + '-' + ;
+		Padl(Alltrim(Str(gfg.idmov)),8,'0')
+	.lblfechagen.Caption = Dtoc(gfg.fhgeneracion)
+	.lblusuario.Caption = thisform.invocarusuariologeado()
+	.lblscanning.Caption = gfg.scanning
+	.lblcantcabezas.Caption = Alltrim(Str(gfg.existenciacant))
+	.lbltotalpeso.Caption = Alltrim(Str(gfg.existenciakilos,10,2))
+	.lblempfrig.Caption = gfg.DescripEmp
+	.lblregfrig.Caption = gfg.DescripReg
+	.lblccadecla.Caption = Alltrim(Str(gfg.cc)) + '-' + Alltrim(gfg.DescripBoca)
+	.txtNroGFGBanco.Value = gfg.NroGuiaBanco
+Endwith
+
+
+ENDPROC
+PROCEDURE cmdaceptar.Click
+If Not Thisform.completoobligatorios()
+	Return .F.
+EndIf
+
+*!*	Graba el número de la Gfg
+Local lnIdb, lnIdMov, lnNroGuiaBanco, lcTS
+lnIdb = gfg.Idb
+lnIdMov = gfg.IdMov
+lnNroGuiaBanco = Thisform.pgfSolapa.page1.txtNroGFGBanco.Value
+
+lcTs = gfg.ts
+
+Thisform.pxyEntidad.Invocar( , "AsociarNroBanco", lnIdb, lnIdMov, lnNroGuiaBanco, lcTs)
+If not Empty(Thisform.pxyEntidad.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyEntidad.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyEntidad.Err)
+	Return .F.
+EndIf
+
+DoDefault()
+
+ENDPROC
+PROCEDURE invocarproxyentidad
+Parameters tnIdb, tnIdMov, tcMetodo
+
+If Empty(tcMetodo)
+	tcMetodo = "Leer"
+EndIf
+
+This.pxyEntidad.Invocar( This.resEntidad, tcMetodo, tnIdb, tnIdMov)
+If not Empty(This.pxyEntidad.Err.Value)
+	This.Err.SetFrom( This.pxyEntidad.Err)
+	This.ErrWarning("Fallo de invocación", This.pxyEntidad.Err)
+	Return .F.
+EndIf
+
+If Reccount("gfg") = 0
+	gopresentador.Mensaje(SINDATOS,MB_OK+MB_ICONINFORMATION,INFORMA)
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE invocarusuariologeado
+Local lcApeyNom
+lcApeyNom = thisform.pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(thisform.pxyAcceso.Err.Value)
+	thisform.Err.SetFrom(thisform.pxyAcceso.Err)
+	thisform.errwarning()
+	Return .F.
+Endif
+Return lcApeyNom
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+*invocarproxyentidad 
+*cargadatos 
+*invocarusuariologeado 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0W8NI7
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] Ccontainer1
+[PARENT] asocnrogfgdat
+[START PROPERTIES]
+Top = 144
+Left = 264
+Width = 240
+Height = 60
+ZOrderSet = 0
+Name = "Ccontainer1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O10OFHOM
+[CLASS] cshape
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] shape
+[OBJNAME] Cshape1
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Top = 120
+Left = 273
+Height = 72
+Width = 252
+ZOrderSet = 0
+pccaption = Totales
+Name = "Cshape1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0ZM6Y6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCCaDeclarar
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Nro. GFG:"
+Left = 59
+Top = 24
+TabIndex = 6
+ZOrderSet = 1
+Name = "lblCCaDeclarar"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLJ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Fecha Gen.:"
+Left = 48
+Top = 48
+TabIndex = 6
+ZOrderSet = 2
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLL
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl3
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Scanning:"
+Left = 60
+Top = 96
+TabIndex = 6
+ZOrderSet = 3
+Name = "Clbl3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLM
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl4
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Total Cant. Cabezas:"
+Left = 290
+Top = 134
+TabIndex = 6
+ZOrderSet = 4
+Name = "Clbl4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLT
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblNrogfg
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 113
+Top = 24
+Width = 120
+TabIndex = 6
+ZOrderSet = 5
+Name = "lblNrogfg"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0ZM6Y6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaGen
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 113
+Top = 48
+Width = 84
+TabIndex = 6
+ZOrderSet = 6
+Name = "lblFechaGen"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLU
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl7
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Usuario:"
+Left = 67
+Top = 72
+TabIndex = 6
+ZOrderSet = 7
+Name = "Clbl7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM6
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblUsuario
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 113
+Top = 72
+Width = 144
+TabIndex = 6
+ZOrderSet = 8
+Name = "lblUsuario"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM5
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl18
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+FontBold = .T.
+Caption = "N° GFG (AFIP):"
+Left = 27
+Top = 152
+TabIndex = 6
+ZOrderSet = 9
+Name = "Clbl18"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM4
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTotalPeso
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 401
+Top = 152
+Width = 108
+TabIndex = 6
+ZOrderSet = 10
+Name = "lblTotalPeso"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM3
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl16
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Total Peso en Kg:"
+Left = 308
+Top = 152
+TabIndex = 6
+ZOrderSet = 11
+Name = "Clbl16"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP0ZM6Y6
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtNroGFGBanco
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Format = "Z"
+Height = 17
+InputMask = "999999999999"
+Left = 113
+TabIndex = 4
+Top = 150
+Width = 100
+ZOrderSet = 12
+esobligatorio = .T.
+Name = "txtNroGFGBanco"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Valid
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM2
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCCaDecla
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 418
+Top = 72
+Width = 169
+TabIndex = 6
+ZOrderSet = 13
+Name = "lblCCaDecla"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM1
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl14
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Centro de Costo a Declarar:"
+Left = 274
+Top = 72
+TabIndex = 6
+ZOrderSet = 14
+Name = "Clbl14"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOM0
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRegFrig
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 418
+Top = 48
+Width = 169
+TabIndex = 6
+ZOrderSet = 15
+Name = "lblRegFrig"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLZ
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl12
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Región del Frigorífico:"
+Left = 305
+Top = 48
+TabIndex = 6
+ZOrderSet = 16
+Name = "Clbl12"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblEmpFrig
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 418
+Top = 24
+Width = 169
+TabIndex = 6
+ZOrderSet = 17
+Name = "lblEmpFrig"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl10
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+Caption = "Empresa del Frigorífico:"
+Left = 297
+Top = 24
+TabIndex = 6
+ZOrderSet = 18
+Name = "Clbl10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLW
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCantCabezas
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 401
+Top = 134
+Width = 108
+TabIndex = 6
+ZOrderSet = 19
+Name = "lblCantCabezas"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NP10NOLV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblscanning
+[PARENT] asocnrogfgdat.pgfSolapa.Page1
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 113
+Top = 96
+Width = 108
+TabIndex = 6
+ZOrderSet = 20
+Name = "lblscanning"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.h6µõLÜ, ..\generalint\libs\strings.h>¶'WL, ..\libs\_facturacion.hF·ì|Ö,[END RESERVED1]
+[EOF]

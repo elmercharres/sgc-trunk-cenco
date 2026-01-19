@@ -1,0 +1,396 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\generalint\libs\strings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Top = 220
+Left = 1
+Width = 520
+Height = 200
+DataSource = .NULL.
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3F
+[CLASS] cformrpt
+[CLASSLOC] ..\generalint\libs\creports.vcx
+[BASECLASS] form
+[OBJNAME] frm_repConsultaCompsNoCobrados
+[START PROPERTIES]
+Height = 210
+Width = 442
+DoCreate = .T.
+Caption = "Consulta de comprobantes no cobrados"
+acciondefault = NO TIENE
+invocaempregxacc = .T.
+Name = "frm_repConsultaCompsNoCobrados"
+Proxyloader1.TabIndex = 5
+Proxyloader1.Name = "Proxyloader1"
+botonerarpt.cmdVistaPrevia.Top = 0
+botonerarpt.cmdVistaPrevia.Left = 60
+botonerarpt.cmdVistaPrevia.Enabled = .F.
+botonerarpt.cmdVistaPrevia.Name = "cmdVistaPrevia"
+botonerarpt.cmdImprimir.Top = 0
+botonerarpt.cmdImprimir.Left = 144
+botonerarpt.cmdImprimir.Enabled = .F.
+botonerarpt.cmdImprimir.Name = "cmdImprimir"
+botonerarpt.controlrpt.Top = 8
+botonerarpt.controlrpt.Left = 0
+botonerarpt.controlrpt.pathrpt = reports\FacNoCobradas.rpt
+botonerarpt.controlrpt.Name = "controlrpt"
+botonerarpt.cmdGenerarRpd.Top = 0
+botonerarpt.cmdGenerarRpd.Left = 0
+botonerarpt.cmdGenerarRpd.Name = "cmdGenerarRpd"
+botonerarpt.cmdLimpiar.Top = 0
+botonerarpt.cmdLimpiar.Left = 228
+botonerarpt.cmdLimpiar.Name = "cmdLimpiar"
+botonerarpt.cmdExportar.Top = 0
+botonerarpt.cmdExportar.Left = 312
+botonerarpt.cmdExportar.Visible = .T.
+botonerarpt.cmdExportar.Name = "cmdExportar"
+botonerarpt.Proxyloader3.Name = "Proxyloader3"
+botonerarpt.Top = 160
+botonerarpt.Left = -28
+botonerarpt.Width = 396
+botonerarpt.Height = 28
+botonerarpt.TabIndex = 2
+botonerarpt.Name = "botonerarpt"
+cmdCerrar.Top = 161
+cmdCerrar.Left = 362
+cmdCerrar.TabIndex = 3
+cmdCerrar.Name = "cmdCerrar"
+Proxyloader2.TabIndex = 4
+Proxyloader2.claseent = FacComprobaTer
+Proxyloader2.claseres = ResListarFacNoCobradas
+Proxyloader2.sistema = FAC
+Proxyloader2.Name = "Proxyloader2"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+If !DoDefault()
+	Return .F.
+ENDIF
+
+If Not Thisform.cntDatos.cntEmpresaRegion.InvocarProxy()
+	Return .F.
+ENDIF
+THIS.Limpiar()
+*-Por ahora solo exportamos el informe
+THIS.botonerarpt.SetAll("Visible",.F.)
+THIS.botonerarpt.CmdExportar.Visible = .T.
+THIS.Validacion()
+
+
+	
+	
+	
+
+ENDPROC
+PROCEDURE botonerarpt.cmdExportar.Click
+IF THISFORM.PrepararDatos()
+	DODEFAULT()
+ENDIF	
+
+ENDPROC
+PROCEDURE exportar
+SELECT * FROM FacNoCobradas INTO CURSOR Exportar
+
+ENDPROC
+PROCEDURE limpiar
+With ThisForm.cntDatos
+	.cntEmpresaRegion.cboEmpresa.Value = 0
+	.cntEmpresaRegion.cboRegion.Value = 0
+*	.cntEmpresaRegion.cboRegion.RowSource = ''
+	.cntEmpresaRegion.cboEmpresa.SetFocus
+EndWith
+
+If Used('ResultaProv')
+	USE in ResultaProv
+EndIf
+
+ThisForm.Validacion()
+
+ENDPROC
+PROCEDURE llenarcbo
+*-- Lleno el cbo de Empresas
+If Used('EmpReg')
+	Select Distinct IdEmpresa,Empresa ;
+		From EmpReg ;
+		Where Estado = 'A' ;
+		Into Cursor EmpresasAcc ;
+		Order By Empresa
+		
+	ThisForm.cntDatos.cntEmp_Reg.cboEmpresa.RowSource = 'EmpresasAcc.Empresa,IdEmpresa'
+Else
+	GoPresentador.Mensaje("Verifique permisos para este punto.",Mb_OK+Mb_IconInformation,Informa)
+	Return .F.	
+EndIf
+
+ENDPROC
+PROCEDURE preparardatos
+*-- Invoco sp q me devuelve los datos
+*-- Parametros generales
+lnIdEmpresa = Thisform.cntDatos.cntEmpresaRegion.cboEmpresa.Value
+lnIdRegion  = IIF(Thisform.cntDatos.cntEmpresaRegion.cboRegion.Value=999 OR EMPTY(Thisform.cntDatos.cntEmpresaRegion.cboRegion.Value);
+			      ,Null,Thisform.cntDatos.cntEmpresaRegion.cboRegion.Value)
+lnIdCliente = IIF(EMPTY(ThisForm.cntDatos.txtCliente.Value),Null,ThisForm.cntDatos.txtCliente.Value)
+
+
+*-- Invocacion del Sp para q me devuelva los datos del Reporte
+Wait Window "Armando Reporte..." Nowait
+Thisform.MousePointer = 11
+
+*!* Elimino cursores si existen
+If Used('FacNoCobradas')
+	Use In ('FacNoCobradas')
+Endif
+
+*-- Sp para el boton exportar
+Thisform.ResDatos.Reset
+Thisform.ResDatos.CreateFromStruct()
+
+Thisform.pxyDatos.Invocar(Thisform.ResDatos,"ListarFacNoCobradas", lnIdEmpresa, lnIdRegion, lnIdCliente)
+
+If !Empty(Thisform.pxyDatos.Err.Value)
+	Thisform.Err.SetFrom(Thisform.pxyDatos.Err)
+	Thisform.ErrWarning()
+	Return Null
+Endif
+
+Thisform.MousePointer = 0
+Wait Clear
+
+
+SELECT FacNoCobradas
+
+If Reccount('FacNoCobradas') = 0
+	This.Err.SetNew(,SinDatos)
+	Thisform.ErrWarning()
+	Return .F.
+Else
+	Thisform.Exportar()
+Endif
+
+
+ENDPROC
+PROCEDURE prepararparametros
+With Thisform.botonerarpt.controlrpt
+	.agregarparametro("lcEmpresa",Thisform.cntDatos.cntEmp_Reg.cboEmpresa.DisplayValue)
+	.agregarparametro("lcRegion",Thisform.cntDatos.cntEmp_Reg.cboRegion.DisplayValue)
+	.agregarparametro("ldFhDesde",Thisform.cntDatos.cntFechas.cntFechaD.txtDate.Value)
+	.agregarparametro("ldFhHasta",Thisform.cntDatos.cntFechas.cntFechaH.txtDate.Value)
+EndWith
+ENDPROC
+PROCEDURE validacion
+*-- Prendo/Apago Boton exportar
+ThisForm.botonerarpt.cmdExportar.Enabled = 	(!Empty(ThisForm.cntDatos.cntEmpresaRegion.cboEmpresa.Value) And ;
+											 !Empty(ThisForm.cntDatos.cntEmpresaRegion.cboRegion.Value))		
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+lctipocomp
+tiporpt
+*validacion 
+*exportar 
+*llenarcbo 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50WFX3E
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntDatos
+[PARENT] frm_repConsultaCompsNoCobrados
+[START PROPERTIES]
+Top = 30
+Left = 48
+Width = 348
+Height = 119
+TabIndex = 1
+Name = "cntDatos"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2G10VSNNU
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] TxtCliente
+[PARENT] frm_repConsultaCompsNoCobrados.cntDatos
+[START PROPERTIES]
+Alignment = 3
+Value = 0
+Height = 17
+InputMask = "9999999"
+Left = 114
+Top = 81
+Width = 76
+Name = "TxtCliente"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE InteractiveChange
+DODEFAULT()
+Thisform.VAlidacion()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2G10YGSR0
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] cntEmpresaRegion
+[PARENT] frm_repConsultaCompsNoCobrados.cntDatos
+[START PROPERTIES]
+Top = 6
+Left = 12
+Width = 326
+Height = 63
+TabIndex = 1
+ZOrderSet = 1
+regmostrartodas = .T.
+Name = "cntEmpresaRegion"
+lblRegion.Left = 86
+lblRegion.Top = 33
+lblRegion.Name = "lblRegion"
+lblEmpresa.Left = 75
+lblEmpresa.Top = 10
+lblEmpresa.Name = "lblEmpresa"
+cboEmpresa.Height = 17
+cboEmpresa.Left = 125
+cboEmpresa.Top = 9
+cboEmpresa.Width = 116
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Left = 168
+Proxyloader8.Top = 46
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Height = 17
+cboRegion.Left = 126
+cboRegion.Top = 32
+cboRegion.Width = 116
+cboRegion.ItemTips = .F.
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cboEmpresa.InteractiveChange
+DODEFAULT()
+Thisform.VAlidacion()
+
+ENDPROC
+PROCEDURE cboRegion.InteractiveChange
+DODEFAULT()
+Thisform.VAlidacion()
+ENDPROC
+PROCEDURE cboRegion.ProgrammaticChange
+DODEFAULT()
+IF ISNULL(This.Value)
+	This.Value = 0
+ENDIF	
+ENDPROC
+PROCEDURE emppostalcambiar
+*Thisform.InvocarCC()
+*Thisform.HabilitaOpciones()
+*This.Parent.optTipoBusqueda.Enabled = ( Not Isnull(This.IdEmpresa) ) And ( Not Isnull(This.IdRegion ) )
+*This.Parent.optTipoBusqueda.Refresh
+
+
+ENDPROC
+PROCEDURE regpostalcambiar
+*!*	Thisform.InvocarProxyCC()
+*!*	With This.Parent.optTipoBusqueda
+*!*		.Enabled = .T.
+*!*		.Refresh
+*!*		.Valid
+*!*	EndWith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2G10VSNNV
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblCliente
+[PARENT] frm_repConsultaCompsNoCobrados.cntDatos
+[START PROPERTIES]
+Caption = "Cliente:"
+Height = 15
+Left = 68
+Top = 82
+Width = 39
+Name = "lblCliente"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _2G10VSNNW
+[CLASS] cmdpuntos
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] CmdBusCli
+[PARENT] frm_repConsultaCompsNoCobrados.cntDatos
+[START PROPERTIES]
+Top = 76
+Left = 198
+TabIndex = 2
+ZOrderSet = 6
+Name = "CmdBusCli"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Local lnAux
+
+
+If Type("goPresentador") != "O"
+	Do Form Forms\buscacliente  To lnAux
+Else
+	lnAux = goPresentador.EjecutarFormulario("Do Form Forms\buscacliente ", Thisform, .T.)
+Endif
+
+If !Empty(lnAux) And !Isnull(lnAux)
+	This.Parent.TxtCliente.Value = lnAux
+Endif
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Small Fonts, 0, 7, 5, 11, 9, 9, 2, 0
+Tahoma, 1, 9, 6, 14, 12, 28, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\generalint\libs\strings.hÎË‡~µ6[END RESERVED1]
+[EOF]

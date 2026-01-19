@@ -1,0 +1,768 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD203
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+1[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD204
+[CLASS] cform
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] frmopconfirmacion
+[START PROPERTIES]
+DataSession = 1
+Top = 1
+Left = 9
+Height = 396
+Width = 740
+DoCreate = .T.
+BorderStyle = 0
+Caption = "Confirmación de la Orden de Pago"
+WindowType = 1
+acepta_grabar = .F.
+acciondefault = no tiene
+Name = "frmopconfirmacion"
+Proxyloader1.Left = 0
+Proxyloader1.Top = 0
+Proxyloader1.Name = "Proxyloader1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc
+
+*!*	SETEO LAS GRILLAS DE MEDIOS DE PAGO Y RETENCIONES
+With ThisForm
+	.cntMediosPago.grdMediosPago.bind()
+	.cntMediosPago.grdMediosPago.SetFocus
+	.cntRetencion.grdRetencion.bind()
+	.cntRetencion.grdRetencion.SetFocus
+EndWith
+
+Local lnSubTotal, lnTotRetencion, lnSele
+
+lnSubTotal = OrdenPago.SubTotal
+lnSele = Select()
+
+*!*	CALCLULO EL TOTAL DE LAS RETENCIONES
+Select AuxOPRetencion
+Calculate SUM(AuxOPRetencion.MontoRetenido) TO lnTotRetencion
+ThisForm.txtRetenciones.Value = lnTotRetencion
+Goto top
+
+Select OpMediosPago
+Goto top
+
+Select(lnSele)
+
+ENDPROC
+PROCEDURE Unload
+Return Thisform.acepta_grabar
+
+ENDPROC
+PROCEDURE aceptar
+Return .T.
+
+ENDPROC
+PROCEDURE cancelar
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+acepta_grabar
+*cancelar 
+*aceptar 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD205
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntMediosPago
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Top = 12
+Left = 12
+Width = 720
+Height = 139
+TabIndex = 1
+ZOrderSet = 0
+pccaption = Medios de Pago
+Name = "cntMediosPago"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD206
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdMediosPago
+[PARENT] frmopconfirmacion.cntMediosPago
+[START PROPERTIES]
+ColumnCount = 7
+Height = 125
+Left = 12
+Panel = 1
+ReadOnly = .T.
+RecordSource = "OPMediosPago"
+Top = 7
+Width = 696
+Name = "grdMediosPago"
+Column1.ControlSource = ""
+Column1.Width = 100
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.ControlSource = ""
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.ControlSource = ""
+Column3.ReadOnly = .T.
+Column3.Name = "Column3"
+Column4.ControlSource = ""
+Column4.ReadOnly = .T.
+Column4.Name = "Column4"
+Column5.ControlSource = ""
+Column5.ReadOnly = .T.
+Column5.Name = "Column5"
+Column6.ControlSource = ""
+Column6.Width = 152
+Column6.ReadOnly = .T.
+Column6.Name = "Column6"
+Column7.Width = 118
+Column7.ReadOnly = .T.
+Column7.Name = "Column7"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column2.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column3.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column4.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column5.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column6.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column7.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "OpMediosPago"
+	.ReadOnly			= .T.
+	.Enabled			= .T.
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1
+				lcCtrSrc = .RecordSource + ".Descrip_Med"
+			Case lnCount = 2
+				lcCtrSrc = .RecordSource + ".Porcentaje"
+			Case lnCount = 3
+				lcCtrSrc = "CalcSetPago.Importe"
+			Case lnCount = 4
+				lcCtrSrc = "CalcSetPago.ImporteNac"
+			Case lnCount = 5			
+				lcCtrSrc = .RecordSource + ".Descrip_Est"
+			Case lnCount = 6
+				lcCtrSrc = .RecordSource + ".Descrip_Ent"
+			Case lnCount = 7
+				lcCtrSrc = .RecordSource + ".Descrip_Suc"
+		Endcase
+		If Not Empty( lcCtrSrc )
+			.Columns( lnCount ).ControlSource	= lcCtrSrc
+			.Columns( lnCount ).ReadOnly		= .T.
+			If lnCount = 2 then
+				.Columns( lnCount ).InputMask	= "999.99"
+			Endif
+			If InList(lnCount,3,4) then
+				.Columns( lnCount ).InputMask	= "999999999999.99"
+			Endif
+		Endif
+	Next lnCount
+	.Refresh()
+Endwith
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20D
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column1
+[START PROPERTIES]
+Caption = "Medios de Pago"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20E
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20F
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column2
+[START PROPERTIES]
+Caption = "Porcentaje"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20G
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20H
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column3
+[START PROPERTIES]
+Caption = "Monto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20I
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20J
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column4
+[START PROPERTIES]
+Caption = "Moneda Nac."
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20N
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20O
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column5
+[START PROPERTIES]
+Caption = "Estado"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20P
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20Q
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column6
+[START PROPERTIES]
+Caption = "Banco"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20R
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column6
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MX0NJZEK
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column7
+[START PROPERTIES]
+Caption = "Sucursal"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MX0NJZEL
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntMediosPago.grdMediosPago.Column7
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD217
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtTotal
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Alignment = 3
+Value = 0.00
+ControlSource = "CalcTotales.Total"
+Enabled = .F.
+Format = ""
+InputMask = "999999999999.99"
+Left = 624
+Top = 324
+ZOrderSet = 11
+Name = "txtTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD218
+[CLASS] ccmdaceptar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdaceptar1
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Top = 360
+Left = 279
+Name = "Ccmdaceptar1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+
+Thisform.acepta_grabar = .T.
+
+If !DoDefault()
+	Return .f.
+EndIf
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20S
+[CLASS] ccontainer
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] container
+[OBJNAME] cntRetencion
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Top = 156
+Left = 12
+Width = 720
+Height = 156
+TabIndex = 3
+ZOrderSet = 5
+pccaption = Retenciones
+Name = "cntRetencion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20T
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdRetencion
+[PARENT] frmopconfirmacion.cntRetencion
+[START PROPERTIES]
+ColumnCount = 3
+Height = 130
+Left = 12
+Panel = 1
+ReadOnly = .T.
+RecordSource = "AuxOPRetencion"
+TabIndex = 1
+Top = 12
+Width = 696
+Name = "grdRetencion"
+Column1.Enabled = .T.
+Column1.Width = 429
+Column1.ReadOnly = .T.
+Column1.Name = "Column1"
+Column2.ColumnOrder = 3
+Column2.Enabled = .T.
+Column2.Width = 111
+Column2.ReadOnly = .T.
+Column2.Name = "Column2"
+Column3.ColumnOrder = 2
+Column3.Width = 135
+Column3.ReadOnly = .T.
+Column3.Name = "Column3"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE Column2.Resize
+this.Parent.resizecolumnas()
+
+ENDPROC
+PROCEDURE bind
+Lparameters lcAlias
+
+With This
+	.RecordSourceType	= 1
+	.RecordSource		= "AuxOpRetencion"
+	.ReadOnly			= .T.
+	.Enabled			= .T.
+	For lnCount = 1 To .ColumnCount
+		lcCtrSrc = ""
+		Do Case
+			Case lnCount = 1
+				lcCtrSrc = .RecordSource + ".DescTipo"
+			Case lnCount = 2
+				lcCtrSrc = .RecordSource + ".MontoRetenido"
+			Case lnCount = 3
+				lcCtrSrc = 'Iif(' + .RecordSource + '.IdTipoCompDocAPagar <> 0 ,Padl(' + .RecordSource + '.IdTipoCompDocAPagar, 2, "0") + Padl(' + .RecordSource + '.CC,4,"0") + Padl(' + .RecordSource + '.IdMovDocAPagar, 8, "0"),"")'
+		Endcase
+		If Not Empty( lcCtrSrc )
+			.Columns( lnCount ).ControlSource	= lcCtrSrc
+			.Columns( lnCount ).ReadOnly		= .T.
+			If lnCount =2 then
+				.Columns( lnCount ).InputMask	= "999999999999.99"
+			Endif
+		Endif
+	Next lnCount
+	.Refresh()
+Endwith
+
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20U
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntRetencion.grdRetencion.Column1
+[START PROPERTIES]
+Caption = "Descripción"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20V
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntRetencion.grdRetencion.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20X
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntRetencion.grdRetencion.Column2
+[START PROPERTIES]
+Caption = "Monto"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20Y
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntRetencion.grdRetencion.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Enabled = .T.
+Margin = 0
+ReadOnly = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P90OMGKR
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] frmopconfirmacion.cntRetencion.grdRetencion.Column3
+[START PROPERTIES]
+Caption = "Comprobante"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0P90OMGKS
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] frmopconfirmacion.cntRetencion.grdRetencion.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD20Z
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblSubtotal
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Caption = "Subtotal:"
+Left = 254
+Top = 325
+TabIndex = 2
+ZOrderSet = 6
+Name = "lblSubtotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD210
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblRetenciones
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Caption = "Retenciones:"
+Left = 416
+Top = 325
+TabIndex = 4
+ZOrderSet = 7
+Name = "lblRetenciones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD211
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblTotal
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Caption = "Total:"
+Left = 595
+Top = 325
+TabIndex = 6
+ZOrderSet = 8
+Name = "lblTotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD212
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtSubtotal
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Alignment = 3
+Value = 0.00
+ControlSource = "CalcTotales.SubTotal"
+Enabled = .F.
+Format = ""
+InputMask = "999999999999.99"
+Left = 299
+Top = 324
+ZOrderSet = 9
+Name = "txtSubtotal"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD219
+[CLASS] ccmdcancelar
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Ccmdcancelar1
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Top = 360
+Left = 387
+Name = "Ccmdcancelar1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0MK0XD213
+[CLASS] ctextbox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] textbox
+[OBJNAME] txtRetenciones
+[PARENT] frmopconfirmacion
+[START PROPERTIES]
+Alignment = 3
+Value = 0.00
+Enabled = .F.
+Format = ""
+InputMask = "999999999999.99"
+Left = 479
+Top = 324
+ZOrderSet = 10
+Name = "txtRetenciones"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+[END PROPERTIES]
+[EOF]

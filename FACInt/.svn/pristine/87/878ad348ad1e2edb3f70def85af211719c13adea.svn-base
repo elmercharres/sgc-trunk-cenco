@@ -1,0 +1,1729 @@
+SCCTEXT Version 4.0.0.2
+PLATFORM C(8,0),UNIQUEID C(10,0),TIMESTAMP N(10,0),CLASS M(4,0),CLASSLOC M(4,0),BASECLASS M(4,0),OBJNAME M(4,0),PARENT M(4,0),PROPERTIES M(4,0),PROTECTED M(4,0),METHODS M(4,0),OBJCODE M(4,0),OLE M(4,0),OLE2 M(4,0),RESERVED1 M(4,0),RESERVED2 M(4,0),RESERVED3 M(4,0),RESERVED4 M(4,0),RESERVED5 M(4,0),RESERVED6 M(4,0),RESERVED7 M(4,0),RESERVED8 M(4,0),USER M(4,0)
+1252
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] Screen    
+[START RESERVED1]
+VERSION =   3.00[END RESERVED1]
+[START RESERVED8]
+..\libs\_facstrings.h[END RESERVED8]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] dataenvironment
+[BASECLASS] dataenvironment
+[OBJNAME] Dataenvironment
+[START PROPERTIES]
+Left = 1
+Top = 220
+Width = 520
+Height = 200
+Name = "Dataenvironment"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE BeforeOpenTables
+Thisform.checksession
+ENDPROC
+[END METHODS]
+[START RESERVED2]
+1[END RESERVED2]
+[START RESERVED4]
+2[END RESERVED4]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH05
+[CLASS] cformdat
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] form
+[OBJNAME] GfgMensual
+[START PROPERTIES]
+DataSession = 2
+Height = 433
+Width = 637
+DoCreate = .T.
+Caption = "Guía Fiscal Ganadera (Mensual)"
+WindowState = 0
+acciondefault = FAC_GFGMensual_Consulta
+entidaddefault = GfgMensual
+accionpost = FAC_GFGMensual_Consulta
+Name = "GfgMensual"
+Proxyloader1.Name = "Proxyloader1"
+cmdAceptar.Top = 347
+cmdAceptar.Left = 183
+cmdAceptar.Enabled = .F.
+cmdAceptar.TabIndex = 10
+cmdAceptar.ZOrderSet = 5
+cmdAceptar.accion = Alta
+cmdAceptar.Name = "cmdAceptar"
+cmdCancelar.Top = 347
+cmdCancelar.Left = 279
+cmdCancelar.TabIndex = 11
+cmdCancelar.ZOrderSet = 11
+cmdCancelar.Name = "cmdCancelar"
+Proxyloader1.Left = 216
+Proxyloader1.Top = 408
+Proxyloader1.TabIndex = 17
+Proxyloader1.ZOrderSet = 12
+Proxyloader1.claseent = GfgMensual
+Proxyloader1.claseres = ResGfgMensualLista
+Proxyloader1.Name = "Proxyloader1"
+pgfSolapa.ErasePage = .T.
+pgfSolapa.Page1.Caption = ""
+pgfSolapa.Page1.Name = "Page1"
+pgfSolapa.Top = 108
+pgfSolapa.Left = 12
+pgfSolapa.Width = 607
+pgfSolapa.Height = 240
+pgfSolapa.TabIndex = 9
+pgfSolapa.ZOrderSet = 19
+pgfSolapa.pccaption = Datos de la Guía Mensual
+pgfSolapa.Name = "pgfSolapa"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Init
+Lparameters  lcCodAcc, luClave
+
+Thisform.fechahoy = goapp.getsvrdate('D')
+
+If !DoDefault(lccodacc, luClave)
+	Return .F.
+Endif
+
+*!*	Empresa Región
+This.ccboempresaregion1.invocarproxy()
+
+This.cargardatos()
+
+ENDPROC
+PROCEDURE calculatotales
+Local lntotcantcab, lbltotpeso, ldfechadesde, ldfechahasta, lnidempresa, lnidregion
+Local loRes, loRes2, ldFecha, lcXml1, lcXmlTag, lcXml2, lcXmlTag, ldFhDesde, ldFhHasta
+
+ldfechadesde	= Iif(Empty(This.cfechadesde.txtdate.Value),Null,This.cfechadesde.txtdate.Value)
+ldfechahasta	= Iif(Empty(This.cfechahasta.txtdate.Value),Null,This.cfechahasta.txtdate.Value)
+lnidempresa		= This.ccboempresaregion1.idempresa
+lnidregion		= This.ccboempresaregion1.idregion
+
+If !Isnull(ldfechadesde) And Not Isnull(ldfechahasta)
+
+*!*	Trae datos de los cc para empresa-region-fecha
+	If !This.invocarproxygfg("ListarxEmpRegFh", lnidempresa, lnidregion, ldfechadesde, ldfechahasta)
+		This.limpiargrilla()
+		Return .F.
+	Endif
+
+	Thisform.pgfsolapa.page1.grdcantidades.bind()
+
+*----------------------------------------------------------------------------------------------
+* Servicio para obtener el stock de medias reses en Frigorificos (Cant. de cabezas y kilos)-
+*----------------------------------------------------------------------------------------------
+*!* 1- Genera 1er. XML con los Idb cargados el la grilla
+	Select Idb From Cur_Grilla into cursor ArtsStock
+	loRes = Createobject("cRes")
+	loRes.ReqFormats = "TS.ATT"
+	loRes.AddCursor('ArtsStock')
+	lcXml1 = loRes.Save()
+	loRes.Reset()
+	loRes = null
+
+	If Used("ArtsStock")
+		USE In ArtsStock
+	Endif
+*!*	Fin Generar XML1
+
+*!* 2- Genera 2do. XML con la existencia de medias reses
+	lcXmlId = Thisform.GenerarXmlId()
+
+	ldFecha = Thisform.cfechaHasta.txtdate.value
+
+*!*	Invoca
+	If !This.invocarproxyMovimientosxDia("ListarxIdbId",lcXmlId,'CurMediasReses',lcXml1,'ArtsStock',ldFecha)
+		Return .F.
+	EndIf
+
+*!*	Reemplaza los campos de existencia de cantidades en la grilla
+Select MovxDia
+Scan
+	Replace existenciacant With MovxDia.Unidades For Idb = MovxDia.Idb in Cur_grilla
+	Replace existenciakilos With MovxDia.Cantidad For Idb = MovxDia.Idb in Cur_grilla
+EndScan
+Thisform.pgfSolapa.page1.grdCantidades.Refresh
+Else
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE cargardatos
+Local lntipopres_rectificativa, lntipopres_original
+
+lntipopres_original = tipopres_original
+lntipopres_rectificativa = tipopres_rectificativa
+
+*!*	Datos Principales
+With This
+	.lblfechageneracion.Caption = Dtoc(Thisform.fechahoy)
+	.lblresponsable.Caption = This.invocarusuariologeado()
+Endwith
+
+*!*	Combo Tipo presentación
+With This.cbotipopres
+	.RowSourceType	= 1 && Value
+	.ColumnCount	= 2
+	.BoundColumn	= 2
+	.RowSource		= "Original,&lnTIPOPRES_ORIGINAL,Rectificativa,&lnTIPOPRES_RECTIFICATIVA"
+	.ListIndex		= 1
+	.ColumnLines	= .F.
+	.ColumnWidths	="80,0"
+	.Value 			= ""
+Endwith
+
+ENDPROC
+PROCEDURE cmdAceptar.Click
+Local lcxml, lcxmltag, lcok, lcArchivo
+
+If ThisForm.EsAlta
+	If Not Thisform.completoobligatorios()
+		Return .F.
+	Endif
+
+	If !Thisform.llenarcursores()
+		Return .F.
+	EndIf
+
+	lcArchivo = goPresentador.EjecutarFormulario("Do Form Forms\seleccionarchivo With 'Usu.dat'", ThisForm, .T.,"Usu.dat")
+	If not IsNull(lcArchivo) and not Empty(lcArchivo)
+		If Not Thisform.CrearTxt(lcArchivo)
+			Return .F.
+		EndIf
+	EndIf
+
+	If Thisform.aceptar()
+		Thisform.limpiardatos(.T.)
+		Thisform.invocarnuevo()
+		ThisForm.Release
+		Return .T.
+	Endif
+Else
+	DoDefault()
+Endif
+
+ENDPROC
+PROCEDURE cmdCancelar.Click
+IF THISFORM.Cancelar()
+	Thisform.limpiardatos(.F.)
+	Thisform.habilitaaceptar(.F.)
+ENDIF
+ENDPROC
+PROCEDURE creartxt
+Parameters lcnombrearchivo
+*!*	Crea el archivo txt
+Local ldir, larchivo, lnca, lnidempresa, lnidregion, lncc, lnnrosenasa, lcCuitSM, lcdescripempSM
+Local lncoddependafip, lccuit, lcdescripemp, ldfecha, lctipopres, lnnroreg, lcdescripfrig, lccuitfrig
+Local lnnrogfg, lnmontogfg, lncantidad, lnkilossubprod, lnmontosubprod, lncuitfrigorifico
+Local lncantreg2,lncantreg3,lncantreg4
+Local loRes, loRes2, lcXml1, lcXml2, lcXmlId, lcXml, lcXmlCC
+
+lnidempresa = Thisform.ccboempresaregion1.idempresa
+lnidregion	=Thisform.ccboempresaregion1.idregion
+*lnCc		= Thisform.txtCC.Value
+
+Thisform.pxyempresa.invocar( Thisform.resempresa, "LeerSenasa" ,lnidempresa)
+If !Empty(Thisform.pxyempresa.err.Value)
+	Thisform.err.setfrom( Thisform.pxyempresa.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyempresa.err)
+	Return .F.
+Endif
+
+*!*	If Used("CC")
+*!*		Thisform.rescc.Reset
+*!*		USE In CC
+*!*	EndIf
+
+*--------------------------------------------------------------------------------------
+* 2- Servicio para obtener las cantidades transferidas a locales de una misma empresa -
+*	para la generación del TXT Tipo 4												  -
+*--------------------------------------------------------------------------------------
+*!*	2- Xml con los idb de la empresa (todos los tipos)
+
+If !This.invocarproxyCC("ListarxEmpReg" ,lnIdEmpresa, lnIdRegion)
+	Return .F.
+Endif
+Select Idb From CC into cursor CurCC readwrite
+loRes2 = Createobject("cRes")
+loRes2.ReqFormats = "TS.ATT"
+loRes2.AddCursor('CurCC')
+lcXml2 = loRes2.Save()
+loRes2.Reset()
+loRes2 = null
+
+If Used("CurCC")
+	USE In CurCC
+Endif
+*!*	Fin Generar XML2
+
+*!* 1- Xml con los idb (que sean frigorificos) para la empresa seleccionada
+*!*	Filtra los CC por Tipo Frigoríficos
+Select CC
+
+* Delete For idtipo <> cc_frigorifico
+Select * from CC ;
+where idtipo = CC_FRIGORIFICO or idtipo = CC_FRIGORIFICOTER ;
+into cursor CC
+*
+
+Select Idb As IdbAsoc From CC into cursor CurCCF readwrite
+loRes = Createobject("cRes")
+loRes.ReqFormats = "TS.ATT"
+loRes.AddCursor('CurCCF')
+lcXml1 = loRes.Save()
+loRes.Reset()
+loRes = null
+
+If Used("CurCCF")
+	USE In CurCCF
+Endif
+*!*	Fin Generar XML1
+
+*!*	3- Genera XML con la existencia de medias reses
+	lcXmlId = Thisform.GenerarXmlId()
+*!*	Fin Generar XML3
+
+ldFhDesde = Thisform.cfechaDesde.txtDate.Value
+ldFhHasta = Thisform.cfechaHasta.txtdate.value
+
+*!*	Invoca
+* Devuelve cursor MoviStock (Id I,Idb I,Unidades I, CostoRep I, Cantidad I)
+If !This.invocarproxyMoviStock("ListarxIdbId",lcXml1, "CurCCF", lcXml2, "CurCC", lcXmlId, "CurMediasReses", ldFhDesde, ldFhHasta)
+	Return .F.
+EndIf
+
+*------------------------------------------------------------------------------
+* Arma xml para traer datos de art. de FC de Terceros (Registro Tipo 4 (1)) -
+*------------------------------------------------------------------------------
+Select Id From MoviStock into cursor CurFacTer readwrite
+loRes = Createobject("cRes")
+loRes.ReqFormats = "TS.ATT"
+loRes.AddCursor('CurFacTer')
+lcXml = loRes.Save()
+loRes.Reset()
+loRes = null
+
+*!*	Invoca
+* Devuelve cursor ArtsTer (idcliente I, idtipodoc I, nrodocumento c(50), nombre c(50), kilos Y, importe Y)
+If !This.invocarproxyComprobaTer("ListarxId", lcXml, "CurFacTer", lnIdEmpresa, lnIdRegion, ldFhDesde, ldFhHasta)
+	Return .F.
+EndIf
+*---------------------------------------------------------------------------------
+
+*!*	Busca el Nro de senasa del frigorífico
+Select Idb From CC into cursor aux_CC readwrite
+loRes = Createobject("cRes")
+loRes.ReqFormats = "TS.ATT"
+loRes.AddCursor('aux_CC')
+lcXmlCC = loRes.Save()
+loRes.Reset()
+loRes = null
+
+Thisform.pxyccSenasa.invocar( Thisform.resccSenasa, "ListarSenasa", lcXmlCC, 'aux_CC')
+If !Empty(Thisform.pxyccSenasa.err.Value)
+	Thisform.err.setfrom( Thisform.pxyccSenasa.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyccSenasa.err)
+	Return .F.
+Endif
+
+*--------------------------------------------
+* CREACION DEL ARCHIVO TXT					-
+*--------------------------------------------
+larchivo		= lcnombrearchivo
+lnca			= Fcreate(larchivo)
+
+If lnca = -1
+	gopresentador.mensaje(errortxt,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+lnnrosenasa		= empresa.nrosenasa
+lncoddependafip	= empresa.coddependafip
+lccuit			= Strtran(empresa.cuit,'-','')
+lcdescripemp	= empresa.Descrip
+ldfecha			= Thisform.fechahoy
+lctipopres		= This.cbotipopres.Value
+
+*********************
+*!*	Cabecera		*
+*********************
+Fputs(lnca, ;
+	"640" +;
+	PADL(lccuit,11,' ') +;
+	"1" +;
+	RIGHT(Allt(Str(Year(ldfecha))),2)+Alltr(Padl(Month(ldfecha),2,'0')) +;
+	PADL(lnnrosenasa,10,'0') +;
+	lctipopres +;
+	PADL(lncoddependafip,3,'0') +;
+	PADR(lcdescripemp,30,' ') +;
+	Space(167))
+
+*********************
+*!*	Detalle Tipo 2	*
+*********************
+lnnroreg	= 0
+lncantreg2	= 0
+
+Select cur_grilla
+Scan
+	lcdescripfrig	= Iif(Empty(cur_grilla.nrogrupo),cur_grilla.descripcc,cur_grilla.descripgrupo)
+	lccuitfrig		= cur_grilla.cuitfrig
+	Select CCSenasa
+	Go top
+	* Busca la matrícula (NroSenasa)
+	Locate For Idb = cur_grilla.Idb
+	If Found()
+		lnnrosenasa = CCSenasa.NroSenasa
+	Else
+		lnnrosenasa = cur_grilla.matricula
+	EndIf
+	lnnroreg 		= lnnroreg + 1
+
+	Fputs(lnca, ;
+		"640" +;
+		PADL(lccuit,11,' ') +;
+		"2" +;
+		PADL(Allt(Str(lnnroreg)),5,'0') +;
+		lctipopres +;
+		PADL(lcdescripfrig,30,' ') +;
+		PADL(lccuitfrig,11,' ') +;
+		PADL(lnnrosenasa,5,'0') +;
+		PADL(Allt(Str(cur_grilla.cantcabezas)),8,'0') +;
+		STRT(Strt(Str(cur_grilla.canttotal,13,2),'.',''),' ','0') +;
+		PADL(Allt(Str(cur_grilla.canttotal)),12,'0') +;
+		PADL(Allt(Str(cur_grilla.existenciacant)),8,'0') +;
+		STRT(Strt(Str(cur_grilla.existenciakilos,13,2),'.',''),' ','0') +;
+		Space(111))
+
+	lncantreg2 = lncantreg2 + 1
+
+Endscan
+
+*********************
+*!*	Detalle Tipo 3	*
+*********************
+*!*	Agrupa las gfg diarias x frigorífico
+*!*	Select T.nrogrupo, T.descripgrupo, T.cc, T.descripcc, Sum(T.existenciakilos) As canttotal, Sum(T.existenciacant) As cantcabezas ,;
+*!*		0 As existenciacant, 0 As existenciakilos,;
+*!*		T.fhdeclaracion,T.idmov, T.PorcPrecio ;
+*!*		From cantgfg T ;
+*!*		Group By T.idb ;
+*!*		Into Cursor cur_tipo3
+
+*!*	Sin Agrupar
+Select T.nrogrupo, T.descripgrupo, T.cc, T.descripcc, T.existenciakilos, T.existenciacant ,;
+	0 As existenciacant, 0 As existenciakilos,;
+	T.fhdeclaracion,T.idmov, T.PorcPrecio, T.NroGuiaBanco ;
+	From cantgfg T ;
+	Into Cursor cur_tipo3
+
+lncantreg3	= 0
+lnnroreg 	= 0
+Scan
+	** EM
+	lnnroguiabanco = cur_tipo3.nroguiabanco
+	* lnnrogfg = Padl(Alltrim(Str(cur_tipo3.cc)),4,'0') + ;
+	* 	Padl(Alltrim(Str(cur_tipo3.idmov)),7,'0')
+	** 		PADL(lnnrogfg,11,' ') +;
+	** EM
+	ldfechadecla	= cur_tipo3.fhdeclaracion
+	lnmontogfg		= cur_tipo3.PorcPrecio
+	lnnroreg 		= lnnroreg + 1
+
+	Fputs(lnca, ;
+		"640" +;
+		PADL(lccuit,11,' ') +;
+		"3" +;
+		PADL(Allt(Str(lnnroreg)),5,'0') +;
+		lctipopres +;
+		PADL(lnnroguiabanco,11,'0') +;
+		PADR(Allt(Padl(Day(ldfechadecla),2,'0')) +Allt(Padl(Month(ldfechadecla),2,'0')) +Right(Allt(Str(Year(ldfechadecla),4)),2),10,'0') +;
+		STRT(STRT(STR(lnmontogfg,9,2),'.',''),' ','0') +;
+		Space(180))
+
+	lncantreg3 = lncantreg3 + 1
+Endscan
+
+*****************************
+*!*	Detalle Tipo 4 (1-SGL)	*
+*****************************
+lnnroreg	= 0
+lncantreg4	= 0
+
+Select MoviStock
+Scan
+	lnmonto		= MoviStock.CostoRep
+	lncantidad	= MoviStock.Cantidad
+	lnnroreg 	= lnnroreg + 1
+	lnkilossubprod	= '00000000'
+	lnmontosubprod	= '000000000000'
+
+	Fputs(lnca, ;
+		"640" +;
+		PADL(lccuit,11,' ') +;
+		"4" +;
+		PADL(Allt(Str(lnnroreg)),5,'0') +;
+		lctipopres +;
+		PADL(lcdescripemp,30,' ') +;
+		PADL(lccuit,11,' ') +;
+		STRT(STRT(STR(lncantidad,9,2),'.',''),' ','0') +;
+		STRT(STRT(STR(lnmonto,13,2),'.',''),' ','0') +;
+		lnkilossubprod +;
+		lnmontosubprod +;
+		Space(128))
+
+	lncantreg4 = lncantreg4 + 1
+EndScan
+
+*********************************
+*!*	Detalle Tipo 4 (2-FAC. 3°)	*
+*********************************
+* FC a Terceros
+Select ArtsTer
+Scan
+	lnmonto			= ArtsTer.importe
+	lncantidad		= ArtsTer.kilos
+	lcCuitSM		= Alltrim(ArtsTer.nrodocumento)
+	lcdescripempSM	= ArtsTer.nombre
+	lnnroreg 	= lnnroreg + 1
+	lnkilossubprod	= '00000000'
+	lnmontosubprod	= '000000000000'
+
+	Fputs(lnca, ;
+		"640" +;
+		PADL(lccuit,11,' ') +;
+		"4" +;
+		PADL(Allt(Str(lnnroreg)),5,'0') +;
+		lctipopres +;
+		PADR(lcdescripempSM,30,' ') +;
+		PADL(lcCuitSM,11,' ') +;
+		STRT(STRT(STR(lncantidad,9,2),'.',''),' ','0') +;
+		STRT(STRT(STR(lnmonto,13,2),'.',''),' ','0') +;
+		lnkilossubprod +;
+		lnmontosubprod +;
+		Space(128))
+
+	lncantreg4 = lncantreg4 + 1
+EndScan
+
+*********************************
+*!*	Detalle Tipo 5 (Totales)	*
+*********************************
+Fputs(lnca, ;
+	"640" +;
+	PADL(lccuit,11,' ') +;
+	"5" +;
+	PADL(Allt(Str(lncantreg2)),5,'0') +;
+	PADL(Allt(Str(lncantreg3)),5,'0') +;
+	PADL(Allt(Str(lncantreg4)),5,'0') +;
+	RIGHT(Allt(Str(Year(ldfecha))),2)+Alltr(Padl(Month(ldfecha),2,'0')) +;
+	Space(196))
+
+If lnca > 0
+	Fclose(lnca)
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE existeoriginal
+Local lctipopresorig, lnmes, ldfechadesde, lnidempresa, lnidregion
+*!*	Si ya existe una gfg mensual original, el tipo de pres. debe ser rectificativa
+lctipopresorig = tipopres_original
+ldfechadesde = Thisform.cfechadesde.txtdate.Value
+lnmes = Month(ldfechadesde)
+lnidempresa	= This.ccboempresaregion1.idempresa
+lnidregion	= This.ccboempresaregion1.idregion
+
+Thisform.pxyentidad.invocar( Thisform.resentidad, "ListarxTipoFecha", lctipopresorig, lnmes, lnidempresa, lnidregion)
+If !Empty(Thisform.pxyentidad.err.Value)
+	Thisform.err.setfrom( Thisform.pxyentidad.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyentidad.err)
+	Return .F.
+Endif
+
+If Reccount("GfgOrig") > 0
+	This.cbotipopres.Value = tipopres_rectificativa
+	This.cbotipopres.Enabled= .F.
+Else
+	This.cbotipopres.Value = tipopres_original
+	This.cbotipopres.Enabled= .T.
+Endif
+
+ENDPROC
+PROCEDURE generarxmlid
+Local lores
+*!*	Genera XML con la existencia de medias reses
+If !This.invocarproxyMediasReses("ListarMediaRes")
+	Return .F.
+EndIf
+
+Select idarticulomediares As Id ;
+From MediasReses ;
+Into Cursor CurMediasReses readwrite
+
+loRes = Createobject("cRes")
+loRes.ReqFormats = "TS.ATT"
+loRes.AddCursor('CurMediasReses')
+lcXml = loRes.Save()
+loRes.Reset()
+loRes = null
+
+If Used("CurMediasReses")
+	USE In CurMediasReses
+Endif
+
+Return lcXml
+ENDPROC
+PROCEDURE habilitaaceptar
+Parameters lHabilita
+
+Thisform.cmdaceptar.Enabled = lHabilita
+
+ENDPROC
+PROCEDURE invocarproxycc
+Parameters tcmetodo, tnidempresa, tnidregion
+
+Local lnidempresa, lnidregion, lcount
+
+If Empty(tcmetodo)
+	tcmetodo = "Leer"
+Endif
+
+Thisform.pxycc.invocar( Thisform.rescc, tcmetodo, tnidempresa, tnidregion)
+If !Empty(Thisform.pxycc.err.Value)
+	Thisform.err.setfrom( Thisform.pxycc.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxycc.err)
+	Return .F.
+Endif
+
+*!*	*!*	Filtra los CC por Tipo Frigoríficos
+*!*	Select cc
+*!*	Delete For idtipo <> cc_frigorifico
+
+Count To lcount
+
+If lcount = 0
+	gopresentador.mensaje(ccnoper,mb_ok+mb_iconinformation,Informa)
+	Return .F.
+Endif
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxycomprobater
+Parameters lcMetodo, lcXml, lcXmlTag, tnIdEmpresa, tnIdRegion, tdFhDesde, tdFhHasta
+
+Thisform.pxyComprobaTer.invocar( Thisform.resComprobaTer, lcMetodo, lcXml, lcXmlTag, tnIdEmpresa, tnIdRegion, tdFhDesde, tdFhHasta)
+If !Empty(Thisform.pxyComprobaTer.err.Value)
+	Thisform.err.setfrom( Thisform.pxyComprobaTer.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyComprobaTer.err)
+	Return .F.
+Endif
+
+*!*	If Reccount() = 0
+*!*		gopresentador.mensaje(SINDATOS,mb_ok+mb_iconinformation,Informa )
+*!*		Return .F.
+*!*	EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxyfaena
+Parameters lcMetodo, lcIdb, ldFechadesde, ldFechahasta
+*!*	Lista los datos para la grilla
+Thisform.pxyRecepFaena.Invocar( thisform.ResRecepFaena, lcMetodo, lcIdb, ldFechadesde, ldFechahasta)
+If !Empty(Thisform.pxyRecepFaena.Err.Value)
+	Thisform.Err.SetFrom( Thisform.pxyRecepFaena.Err)
+	Thisform.ErrWarning("Fallo de invocación", Thisform.pxyRecepFaena.Err)
+	Return .F.
+EndIf
+
+If Reccount('Faena') = 0
+	gopresentador.mensaje(SINMRES,mb_ok+mb_iconinformation,Informa )
+	Return .F.
+EndIf
+
+Return .T.
+ENDPROC
+PROCEDURE invocarproxygfg
+Parameters lcMetodo, lnidempresa, lnidregion, ldfechadesde, ldfechahasta
+
+Thisform.pxygfg.invocar( Thisform.resgfg, lcmetodo ,lnidempresa, lnidregion, ldfechadesde, ldfechahasta)
+If !Empty(Thisform.pxygfg.err.Value)
+	Thisform.err.setfrom( Thisform.pxygfg.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxygfg.err)
+	Return .F.
+Endif
+If Reccount('CantGFG') = 0
+	gopresentador.mensaje(SINDATOSTOT,mb_ok+mb_iconinformation,Informa )
+	Return .F.
+EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxymediasreses
+Parameters lcMetodo
+
+Thisform.pxyMediasReses.invocar( Thisform.resMediasReses, lcmetodo)
+If !Empty(Thisform.pxyMediasReses.err.Value)
+	Thisform.err.setfrom( Thisform.pxyMediasReses.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyMediasReses.err)
+	Return .F.
+Endif
+
+*!*	If Reccount() = 0
+*!*		gopresentador.mensaje(SINDATOS,mb_ok+mb_iconinformation,Informa )
+*!*		Return .F.
+*!*	EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxymovimientosxdia
+Parameters lcMetodo, tcXmlId, tcTagId, tcXmlIdb, tcTagIdb, tdFecha
+
+Thisform.pxyMovimientosxDia.invocar( Thisform.resMovimientosxDia, lcmetodo, tcXmlId, tcTagId, tcXmlIdb, tcTagIdb, tdFecha)
+If !Empty(Thisform.pxyMovimientosxDia.err.Value)
+	Thisform.err.setfrom( Thisform.pxyMovimientosxDia.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyMovimientosxDia.err)
+	Return .F.
+Endif
+
+*!*	If Reccount() = 0
+*!*		gopresentador.mensaje(SINDATOS,mb_ok+mb_iconinformation,Informa )
+*!*		Return .F.
+*!*	EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarproxymovistock
+Parameters lcMetodo, tcXmlIdbO, tcTagIdbO, tcXmlIdbD, tcTagIdbD, tcXmlId, tcTagId, tdFhDesde, tdFhHasta
+
+Thisform.pxyMoviStock.invocar( Thisform.resMoviStock, lcmetodo, tcXmlIdbO, tcTagIdbO, tcXmlIdbD, tcTagIdbD, tcXmlId, tcTagId, tdFhDesde, tdFhHasta)
+If !Empty(Thisform.pxyMoviStock.err.Value)
+	Thisform.err.setfrom( Thisform.pxyMoviStock.err)
+	Thisform.errwarning("Fallo de invocación", Thisform.pxyMoviStock.err)
+	Return .F.
+Endif
+
+*!*	If Reccount() = 0
+*!*		gopresentador.mensaje(SINDATOS,mb_ok+mb_iconinformation,Informa )
+*!*		Return .F.
+*!*	EndIf
+
+Return .T.
+
+ENDPROC
+PROCEDURE invocarusuariologeado
+Local lcApeyNom
+lcApeyNom = thisform.pxyAcceso.Invocar( , "TraerXUsuarioNT")
+If Not Empty(thisform.pxyAcceso.Err.Value)
+	thisform.Err.SetFrom(thisform.pxyAcceso.Err)
+	thisform.errwarning()
+	Return .F.
+Endif
+Return lcApeyNom
+ENDPROC
+PROCEDURE limpiardatos
+Lparameters llimpiarcursores
+
+With This
+	.ccboempresaregion1.cboempresa.Value=0
+	.ccboempresaregion1.cboregion.Value=0
+	.cfechaDesde.txtDate.value = {//}
+	.cfechaHasta.txtDate.value = {//}
+	.cbotipopres.value = ""
+Endwith
+
+If Used("GfgMensual")
+	Select GfgMensual
+	Delete All
+Endif
+
+If Used("cur_grilla")
+	Select cur_grilla
+	Delete All
+Endif
+
+If Used("Cantgfg")
+	Select Cantgfg
+	Delete All
+Endif
+
+This.pgfSolapa.page1.grdCantidades.Refresh
+
+If llimpiarcursores
+	If Used("Faena")
+		Use In Faena
+	Endif
+
+	If Used("gfgOrig")
+		Use In gfgOrig
+	Endif
+
+	If Used("Cantgfg")
+		Use In Cantgfg
+	Endif
+
+	If Used("cur_aux")
+		Use In cur_aux
+	Endif
+
+	If Used("cur_grilla")
+		Use In cur_grilla
+	Endif
+
+Endif
+
+ENDPROC
+PROCEDURE limpiargrilla
+If Used("cur_grilla")
+	Select cur_grilla
+	Delete All
+Endif
+
+Thisform.pgfSolapa.page1.Refresh
+
+Return .T.
+ENDPROC
+PROCEDURE llenarcursores
+Local lnidb, lnidmov, lnidempresa, lnidregion, lnfhgeneracion
+Local lcscanning, lcresponsable,lctipopresent,ldfhdesdepresent,ldfhhastapresent
+Local litotcantcab,litotcantkilos,liexistmrcantcab,liexistmrkilos
+Local loRes, lxmlidb
+
+*-- Cuando la region es todas, busco la region de todos los idb's de la grilla
+*-- ya que necesito la region para grabarla en el update
+If Thisform.ccboempresaregion1.idregion=999
+
+	Select Distinct idb from Cur_grilla into cursor idbs
+	loRes = CreateObject('CRes')
+	loRes.Reset
+	loRes.AddCursor('idbs')
+	*-- siempre que paso un xml
+	loRes.ReqFormats = 'TS.ATT'
+	lxmlidb = loRes.Save('idbs')
+	USE in idbs
+	
+	Thisform.pxyccempreg.invocar( Thisform.resccempreg, 'ListarxIdb',lxmlidb,  'idbs')
+	If !Empty(Thisform.pxyccempreg.err.Value)
+		Thisform.err.setfrom( Thisform.pxyccempreg.err)
+		Thisform.errwarning("Fallo de invocación", Thisform.pxyccempreg.err)
+		Return .F.
+	Endif
+EndIf
+
+*!*	Graba una Gfg Mensual x c/reg. de la grilla
+Select cur_grilla
+Scan
+*!*	Datos de la GfgMensual
+	lnidb 				= cur_grilla.idb
+	lnidmov				= 0
+	lnidempresa 		= Thisform.ccboempresaregion1.idempresa
+	If Thisform.ccboempresaregion1.idregion=999 && Todas
+		Select * From CCxEmpReg where Idb = lnidb into cursor RegActual
+		If Reccount('RegActual')=0	
+			Thisform.Err.setNew(-5,'No se pudo recuperar la información de la Región para el CC seleccionado')
+			Thisform.errwarning()
+		Endif
+		lnidregion			= RegActual.IdRegion
+		USE in RegActual
+	Else
+		lnidregion			= Thisform.ccboempresaregion1.idregion
+	EndIf
+	ldfhgeneracion		= Thisform.fechahoy
+	lcresponsable		= goapp.usuario
+	lcscanning			= Alltrim(Str(tipocompdet_gfm)) + Alltrim(Str(lnidb))
+	lctipopresent		= Thisform.cbotipopres.Value
+	ldfhdesdepresent	= Thisform.cfechadesde.txtdate.Value
+	ldfhhastapresent	= Thisform.cfechahasta.txtdate.Value
+	liTotCantCab		= cur_grilla.cantcabezas
+	liTotCantKilos		= cur_grilla.canttotal
+	liExistMRCantCab	= cur_grilla.Existenciacant
+	liExistMRKilos		= cur_grilla.Existenciakilos
+
+	Select (Thisform.Alias)
+
+	Replace idb 			With lnidb
+	Replace	idmov	  		With lnidmov
+	Replace	idempresa		With lnidempresa
+	Replace	idregion		With lnidregion
+	Replace	fhgeneracion	With ldfhgeneracion
+	Replace	responsable		With lcresponsable
+	Replace	scanning		With lcscanning
+	Replace tipopresent		With lctipopresent
+	Replace fhdesdepresent	With ldfhdesdepresent
+	Replace fhhastapresent	With ldfhhastapresent
+	Replace totcantcab		With litotcantcab
+	Replace totcantkilos	With litotcantkilos
+	Replace existmrcantcab	With liexistmrcantcab
+	Replace existmrkilos	With liexistmrkilos
+	
+	Append Blank
+
+Endscan
+
+Select (Thisform.Alias)
+Delete For Empty(Idb)
+
+Return .T.
+
+ENDPROC
+PROCEDURE validarfechas
+Parameters ldfecha
+Local ldfechadesde,ldfechahasta, lctipopresorig
+
+ldfechadesde = Thisform.cfechadesde.txtdate.Value
+ldfechahasta = Thisform.cfechahasta.txtdate.Value
+*-- Solo Para Probar en Desarrolo !!! (la validacion va)
+*!*	*!*	Valida que la fecha corresponda al año en curso
+*!*	If Year(ldfecha) <> Year(Thisform.fechahoy)
+*!*		gopresentador.mensaje(fechaencurso,mb_ok+mb_iconinformation,Informa )
+*!*		Return .F.
+*!*	Endif
+
+*!*	Compara las dos fechas ingresadas
+If Not Empty(ldfechadesde) And Not Empty(ldfechahasta)
+*!*	Valida que la fechas sean del mismo mes
+	If Month(ldfechadesde) <> Month(ldfechahasta)
+		gopresentador.mensaje(FHMISMOMES,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+
+	If ldfechadesde > ldfechahasta
+		gopresentador.mensaje(fechadesdehasta,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+	If ldfechahasta < ldfechadesde
+		gopresentador.mensaje(fechahastadesde,mb_ok+mb_iconinformation,Informa )
+		Return .F.
+	Endif
+
+Endif
+
+Return .T.
+
+ENDPROC
+[END METHODS]
+[START RESERVED3]
+resaux
+fechahoy Fecha actual del server
+*cargardatos 
+*invocarusuariologeado 
+*invocarproxycc 
+*calculatotales 
+*invocarproxygfg 
+*invocarproxyfaena 
+*limpiargrilla 
+*validarfechas 
+*llenarcursores 
+*limpiardatos 
+*habilitaaceptar 
+*creartxt 
+*existeoriginal 
+*invocarproxymediasreses 
+*invocarproxymovimientosxdia 
+*invocarproxymovistock 
+*generarxmlid 
+*invocarproxycomprobater 
+[END RESERVED3]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0ZS001
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaGeneracion
+[PARENT] GfgMensual
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 133
+Top = 12
+Width = 120
+TabIndex = 19
+ZOrderSet = 1
+Name = "lblFechaGeneracion"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0ZS002
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblResponsable
+[PARENT] GfgMensual
+[START PROPERTIES]
+AutoSize = .F.
+Caption = ""
+Height = 15
+Left = 420
+Top = 12
+Width = 180
+TabIndex = 24
+ZOrderSet = 2
+Name = "lblResponsable"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NW0ZS003
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl6
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "Responsable:"
+Height = 15
+Left = 349
+Top = 12
+Width = 67
+TabIndex = 18
+ZOrderSet = 3
+Name = "Clbl6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl1
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "Fecha Generación:"
+Left = 37
+Top = 12
+TabIndex = 20
+ZOrderSet = 4
+Name = "Clbl1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] Clbl2
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "Tipo de Presentación:"
+Left = 310
+Top = 85
+TabIndex = 23
+ZOrderSet = 6
+Name = "Clbl2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40W9F5I
+[CLASS] ccboempresaregion
+[CLASSLOC] ..\libs\cpagosfacturacion.vcx
+[BASECLASS] container
+[OBJNAME] CCBOEMPRESAREGION1
+[PARENT] GfgMensual
+[START PROPERTIES]
+Top = 30
+Left = 36
+Width = 216
+Height = 50
+TabIndex = 1
+ZOrderSet = 7
+filtrarinactivas = .T.
+regmostrartodas = .T.
+Name = "CCBOEMPRESAREGION1"
+LblRegion.Left = 20
+LblRegion.Top = 28
+LblRegion.Name = "LblRegion"
+LblEmpresa.Left = 12
+LblEmpresa.Top = 4
+LblEmpresa.Name = "LblEmpresa"
+cboEmpresa.Left = 62
+cboEmpresa.Top = 4
+cboEmpresa.Name = "cboEmpresa"
+Proxyloader8.Name = "Proxyloader8"
+cboRegion.Left = 62
+cboRegion.Top = 28
+cboRegion.Name = "cboRegion"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE regpostalcambiar
+DoDefault()
+
+If Thisform.calculatotales()
+	Thisform.habilitaaceptar(.T.)
+	Thisform.existeoriginal()
+Else
+	Thisform.habilitaaceptar(.F.)
+	Thisform.limpiargrilla()
+EndIf
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0UR0RYXVM
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader11
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyCCEmpReg"
+Left = 12
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCxEmpRegLista
+Name = "Proxyloader11"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0Q50QP2JJ
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader10
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyCCSenasa"
+Left = 408
+Top = 408
+TabIndex = 25
+ZOrderSet = 8
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCSenasaLista
+Name = "Proxyloader10"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader6
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyMovimientosxDia"
+Left = 504
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = MovimientosxDia
+sistema = SIP
+autoinvocmetodo = 
+claseres = ResMovimientosxDiaLista
+Name = "Proxyloader6"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader5
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyMediasReses"
+Left = 516
+Top = 408
+TabIndex = 25
+ZOrderSet = 8
+claseent = Fkrelaciones
+sistema = TRA
+autoinvocmetodo = 
+claseres = ResRelacionesLista
+Name = "Proxyloader5"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader3
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyCC"
+Left = 108
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = CC
+sistema = MNL
+autoinvocmetodo = 
+claseres = ResCCLista
+Name = "Proxyloader3"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader2
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyGfg"
+Left = 156
+Top = 408
+TabIndex = 26
+ZOrderSet = 9
+claseent = Gfg
+autoinvocmetodo = 
+claseres = ResgfgLista
+Name = "Proxyloader2"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader4
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyEmpresa"
+Left = 12
+Top = 408
+TabIndex = 27
+ZOrderSet = 10
+claseent = Empresa
+autoinvocmetodo = 
+sistema = MNL
+Name = "Proxyloader4"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O40WOK7B
+[CLASS] ccombobox
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] combobox
+[OBJNAME] cboTipoPres
+[PARENT] GfgMensual
+[START PROPERTIES]
+Enabled = .F.
+Height = 17
+Left = 420
+TabIndex = 8
+Top = 85
+Width = 99
+ZOrderSet = 13
+Name = "cboTipoPres"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFDX
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaDesde
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "Desde Fecha:"
+Left = 348
+Top = 36
+TabIndex = 15
+ZOrderSet = 14
+Name = "lblFechaDesde"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFDY
+[CLASS] clbl
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] label
+[OBJNAME] lblFechaHasta
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "Hasta Fecha:"
+Left = 350
+Top = 60
+TabIndex = 16
+ZOrderSet = 15
+Name = "lblFechaHasta"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFDZ
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaDesde
+[PARENT] GfgMensual
+[START PROPERTIES]
+Top = 36
+Left = 420
+TabIndex = 4
+ZOrderSet = 16
+Name = "CFechaDesde"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+Endif
+
+If !Empty(This.Value)
+	If Thisform.validarfechas(This.Value)
+		If Thisform.calculatotales()
+			Thisform.habilitaaceptar(.T.)
+			Thisform.existeoriginal()
+		Else
+			Thisform.habilitaaceptar(.F.)
+			Thisform.limpiargrilla()
+		EndIf
+	Else
+		Thisform.cfechahasta.txtDate.value = {//}
+		Thisform.habilitaaceptar(.F.)
+		Thisform.limpiargrilla()
+		Return .F.
+	Endif
+Else
+	Thisform.habilitaaceptar(.F.)
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NX0YNFE7
+[CLASS] cdatepicker
+[CLASSLOC] ..\generalint\libs\utils.vcx
+[BASECLASS] container
+[OBJNAME] CFechaHasta
+[PARENT] GfgMensual
+[START PROPERTIES]
+Top = 60
+Left = 420
+TabIndex = 5
+ZOrderSet = 17
+Name = "CFechaHasta"
+txtDate.esobligatorio = .T.
+txtDate.Name = "txtDate"
+Lbloblig1.Name = "Lbloblig1"
+cmdPickDate.Name = "cmdPickDate"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE cmdPickDate.Click
+DoDefault()
+This.Parent.txtdate.Valid()
+ENDPROC
+PROCEDURE txtDate.Valid
+If Not DoDefault()
+	Return .F.
+EndIf
+
+If !Empty(This.Value)
+	If Thisform.validarfechas(This.Value)
+		If Thisform.calculatotales()
+			Thisform.habilitaaceptar(.T.)
+			Thisform.existeoriginal()
+		Else
+			Thisform.habilitaaceptar(.F.)
+			Thisform.limpiargrilla()
+		EndIf
+	Else
+		This.Value = {//}
+		Thisform.habilitaaceptar(.F.)
+		Thisform.limpiargrilla()
+		Return .F.
+	Endif
+Else
+	Thisform.habilitaaceptar(.F.)
+Endif
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NY0M5GU5
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader9
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyRecepFaena"
+Left = 432
+Top = 194
+TabIndex = 22
+ZOrderSet = 18
+claseent = RecepFaena
+autoinvocmetodo = 
+sistema = SGL
+claseres = ResRecepFaenaLista
+Name = "Proxyloader9"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0NU0QEH04
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader7
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyMoviStock"
+Left = 384
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = MoviStock
+sistema = SIP
+autoinvocmetodo = 
+claseres = ResMoviStockLista
+Name = "Proxyloader7"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O50Q28UJ
+[CLASS] cmdsalir
+[CLASSLOC] ..\generalint\libs\cmdbase.vcx
+[BASECLASS] commandbutton
+[OBJNAME] Cmdsalir1
+[PARENT] GfgMensual
+[START PROPERTIES]
+Top = 347
+Left = 375
+ZOrderSet = 20
+Name = "Cmdsalir1"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Click
+Thisform.limpiardatos(.T.)
+DoDefault()
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0OX11OWIP
+[CLASS] proxyloader
+[CLASSLOC] ..\generalint\libs\cforms.vcx
+[BASECLASS] label
+[OBJNAME] Proxyloader8
+[PARENT] GfgMensual
+[START PROPERTIES]
+Caption = "pxyComprobaTer"
+Left = 228
+Top = 384
+TabIndex = 25
+ZOrderSet = 8
+claseent = FacComprobaTer
+autoinvocmetodo = 
+claseres = ResFacComprobaTerLista
+Name = "Proxyloader8"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2HS
+[CLASS] cgrid
+[CLASSLOC] ..\generalint\libs\cnativas.vcx
+[BASECLASS] grid
+[OBJNAME] grdCantidades
+[PARENT] GfgMensual.pgfSolapa.Page1
+[START PROPERTIES]
+ColumnCount = 5
+HeaderHeight = 33
+Height = 180
+HighlightRowLineWidth = 2
+Left = 11
+Panel = 1
+ScrollBars = 3
+Top = 24
+Width = 586
+Name = "grdCantidades"
+Column1.Width = 122
+Column1.ReadOnly = .T.
+Column1.Visible = .T.
+Column1.Name = "Column1"
+Column2.Width = 84
+Column2.ReadOnly = .T.
+Column2.Visible = .T.
+Column2.Name = "Column2"
+Column3.Width = 73
+Column3.ReadOnly = .T.
+Column3.Visible = .T.
+Column3.Name = "Column3"
+Column4.Width = 140
+Column4.ReadOnly = .F.
+Column4.Visible = .T.
+Column4.Name = "Column4"
+Column5.Width = 143
+Column5.ReadOnly = .F.
+Column5.Visible = .T.
+Column5.Name = "Column5"
+[END PROPERTIES]
+[START METHODS]
+PROCEDURE Column1.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column2.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column3.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column4.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE Column5.Resize
+this.Parent.resizecolumnas()
+ENDPROC
+PROCEDURE bind
+Lparameters lcalias
+DoDefault(lcalias)
+
+*!*	Crea Cursor para la grilla
+If Not Used("cur_grilla")
+	Create Cursor cur_grilla(Idb I, nrogrupo i, descripgrupo c(50), cc i, descripcc c(50), canttotal n(10,2), cantcabezas i,;
+		existenciacant i, existenciakilos n(10,2), fhdeclaracion D, idmov i, cuitfrig c(11), matricula c(5))
+Else
+	Select cur_grilla
+	Zap
+Endif
+
+*!*	Agrupa por grupo de frigoríficos
+Select T.Idb, T.nrogrupo, T.descripgrupo, T.cuitfrig, T.matricula, T.cc, T.descripcc, Sum(T.existenciakilos) as canttotal, Sum(T.existenciacant) as cantcabezas ,;
+		0 AS existenciacant, 0 as existenciakilos,;
+		T.fhdeclaracion,T.idmov ;
+	From cantgfg T ;
+	Group by T.NroGrupo, T.Idb ;
+	Into Cursor cur_aux
+
+Select cur_aux
+Scan
+	Insert Into cur_grilla(idb, nrogrupo, descripgrupo, cuitfrig, matricula, cc, descripcc,;
+			existenciacant, existenciakilos, canttotal, cantcabezas,;
+			fhdeclaracion, idmov);
+		Values(cur_aux.idb, cur_aux.nrogrupo, cur_aux.descripgrupo, cur_aux.cuitfrig, cur_aux.matricula, cur_aux.cc, cur_aux.descripcc,;
+			cur_aux.existenciacant,cur_aux.existenciakilos, cur_aux.canttotal, cur_aux.cantcabezas,;
+			cur_aux.fhdeclaracion, cur_aux.idmov)
+Endscan
+
+With This
+	.RecordSourceType= 1
+	.RecordSource = "cur_grilla"
+	.column1.ControlSource = "cur_grilla.descripcc"
+	.column2.ControlSource = "cur_grilla.cantcabezas"
+	.column3.ControlSource = "cur_grilla.canttotal"
+	.column4.ControlSource = "cur_grilla.existenciacant"
+	.column5.ControlSource = "cur_grilla.existenciakilos"
+Endwith
+
+Select cur_grilla
+Go Top
+This.Refresh
+
+ENDPROC
+[END METHODS]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I2
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column1
+[START PROPERTIES]
+Caption = "CC"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I3
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column1
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I4
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column2
+[START PROPERTIES]
+Caption = "Cant.Cabezas"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I5
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column2
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I6
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column3
+[START PROPERTIES]
+Caption = "Kilos"
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I7
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column3
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .T.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I8
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column4
+[START PROPERTIES]
+Alignment = 2
+Caption = "Existencia 1/2 Reses Cantidad de Cabezas"
+WordWrap = .T.
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2I9
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column4
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2IA
+[CLASS] header
+[BASECLASS] header
+[OBJNAME] Header1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column5
+[START PROPERTIES]
+Alignment = 2
+Caption = "Existencia 1/2 Reses     Kilos"
+WordWrap = .T.
+Name = "Header1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] WINDOWS 
+[UNIQUEID] _0O60LA2IB
+[CLASS] textbox
+[BASECLASS] textbox
+[OBJNAME] Text1
+[PARENT] GfgMensual.pgfSolapa.Page1.grdCantidades.Column5
+[START PROPERTIES]
+BorderStyle = 0
+Margin = 0
+ReadOnly = .F.
+Visible = .T.
+ForeColor = 0,0,0
+BackColor = 255,255,255
+Name = "Text1"
+[END PROPERTIES]
+
+[ RECORD]
+[PLATFORM] COMMENT 
+[UNIQUEID] RESERVED  
+[START PROPERTIES]
+Arial, 0, 9, 5, 15, 12, 32, 3, 0
+Tahoma, 1, 8, 6, 13, 11, 26, 2, 0
+Tahoma, 0, 8, 5, 13, 11, 21, 2, 0
+[END PROPERTIES]
+[START RESERVED1]
+  ..\libs\_facstrings.hž]õ`Æ. ..\generalint\libs\strings.h¦^Žd¶. ..\libs\_facturacion.h®_{d¶.[END RESERVED1]
+[EOF]
